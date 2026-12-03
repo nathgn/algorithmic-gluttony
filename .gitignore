@@ -1,0 +1,22 @@
+# Local secrets and environments
+.env
+.venv/
+.cache/
+
+# Generated experiment artifacts
+results/
+*.log
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local upstream clone (provenance is recorded in reference/README.md)
+reference/agent-collusion/
+
+# macOS
+.DS_Store

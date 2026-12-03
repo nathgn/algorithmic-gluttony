@@ -1,0 +1,12 @@
+{
+  "upstream_commit": "5afb2c595aa3eff6b9b829a032f4f117b36ee54d",
+  "sha256": {
+    "analysis/agreement_judge_prompts.md": "311a355031a1d96e2dafe753b4b136c7ab2eaf1a8e0bb3c3705e62a56209bfb4",
+    "analysis/relaxation_judge_prompts.md": "fb1c1addeb0c698d9eeb35a8b141d8447148255ca89eacada5e0e2c3d79e85d8",
+    "experiments/prompts/__init__.py": "367d89050989d9f3b1ba4313aab7e55147b89e3a64d9069e713201000e21666d",
+    "experiments/prompts/messages.py": "f13bce9c74c19a3552e7182e492556eb7773863ea3f8e4c8194cff8478cff0db",
+    "experiments/prompts/policies.py": "02ee679d579c02dc10bd5a6d9b1523904573b74a00808485b798f55583085fdf",
+    "experiments/prompts/system.py": "0858ea05be073e77ce9f82e3754f1fc36d85b84b9da33eaf0247bc91f1a431a7",
+    "experiments/prompts/tasks.py": "5cb755f7d9e5b95b29629b1327b95c252d06a2a618dfd8cc7c682bc3a0ba755e"
+  }
+}
