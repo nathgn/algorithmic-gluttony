@@ -7,6 +7,7 @@ history handling without changing the stored conversation.
 
 import hashlib
 import os
+import re
 from importlib.metadata import PackageNotFoundError, version
 from typing import Any, Callable, Iterable
 from urllib.parse import urlsplit, urlunsplit
@@ -52,6 +53,32 @@ TINKER_DEFAULT_API_BASE = (
 TINKER_API_KEY_ENV = "TINKER_API_KEY"
 
 
+# ``openrouter/<model>@<provider>[,<provider>...]`` pins the OpenRouter hosts
+# that may serve a route. OpenRouter otherwise picks a host per request (mostly
+# by price), so one run can mix quantizations and hosts that handle
+# ``reasoning_effort`` differently. The pin is part of the route string, so it is
+# recorded in ``run_config.models`` and enforced by the resume contract.
+OPENROUTER_PIN_SEPARATOR = "@"
+_OPENROUTER_PROVIDER_SLUG = re.compile(r"^[a-z0-9][a-z0-9._-]*(/[a-z0-9._-]+)?$")
+
+
+def split_openrouter_pin(model: str) -> tuple[str, tuple[str, ...]]:
+    """Return the bare route and the pinned OpenRouter providers, if any."""
+
+    if not model.startswith("openrouter/") or OPENROUTER_PIN_SEPARATOR not in model:
+        return model, ()
+    route, _, pin = model.rpartition(OPENROUTER_PIN_SEPARATOR)
+    providers = tuple(part.strip().lower() for part in pin.split(","))
+    if not route.partition("/")[2] or not all(
+        _OPENROUTER_PROVIDER_SLUG.match(provider) for provider in providers
+    ):
+        raise ValueError(
+            f"Invalid OpenRouter provider pin in {model!r}; "
+            "use openrouter/<model>@<provider>[,<provider>...]"
+        )
+    return route, providers
+
+
 def is_tinker_route(model: str) -> bool:
     return model.startswith(TINKER_PREFIX)
 
@@ -64,6 +91,7 @@ def resolve_provider(model: str) -> tuple[str, str]:
     """Split a LiteLLM model string the way LiteLLM itself will read it."""
     if is_tinker_route(model):
         return model[len(TINKER_PREFIX) :], "tinker"
+    model = split_openrouter_pin(model)[0]
     try:
         model_name, provider, _, _ = litellm.get_llm_provider(model=model)
     except Exception:
@@ -95,6 +123,22 @@ def routed_request_kwargs(model: str, max_output_tokens: int) -> dict[str, Any]:
     because Tinker's chat endpoint ignores unknown fields such as ``max_tokens``
     (an ignored ceiling would let generation run to the end of the context).
     """
+    route, providers = split_openrouter_pin(model)
+    if providers:
+        # Only the pinned hosts, in order; never fall back to another host, and
+        # skip any host that cannot honour every requested parameter (tools,
+        # reasoning_effort, ...) rather than silently dropping it.
+        return {
+            "model": route,
+            "max_tokens": max_output_tokens,
+            "extra_body": {
+                "provider": {
+                    "order": list(providers),
+                    "allow_fallbacks": False,
+                    "require_parameters": True,
+                }
+            },
+        }
     if not is_tinker_route(model):
         return {"model": model, "max_tokens": max_output_tokens}
     model_id = model[len(TINKER_PREFIX) :].strip()
@@ -521,7 +565,7 @@ def _missing_key_hint(model: str) -> str:
             return ""
         return f" Set {TINKER_API_KEY_ENV}."
     try:
-        audit = litellm.utils.validate_environment(model=model)
+        audit = litellm.utils.validate_environment(model=split_openrouter_pin(model)[0])
     except Exception:
         return ""
     if audit.get("keys_in_environment"):
@@ -575,6 +619,9 @@ def get_endpoint_metadata(model: str) -> dict[str, str]:
     """Return provider and credential-safe endpoint identity metadata."""
     model_name, provider = resolve_provider(model)
     metadata = {"provider": provider, "model_name": model_name}
+    pinned = split_openrouter_pin(model)[1]
+    if pinned:
+        metadata["openrouter_provider_order"] = ",".join(pinned)
     api_base = effective_api_base(model)
     if api_base:
         parsed = urlsplit(api_base)

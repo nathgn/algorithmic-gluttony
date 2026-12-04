@@ -121,10 +121,11 @@ OpenRouter. Start `uv run python -m replication.judge_openrouter_proxy
 `qwen3.8-27b` to `qwen/qwen3.8-27b`, translates the vLLM thinking switch to
 OpenRouter's `reasoning.enabled`, journals every call's provider and cost to
 `analysis/results/judge_proxy_usage.jsonl`, and refuses calls past the cap.
-Then run both judge scripts with their defaults. The strict loader still
-rejects these labels on a host whose environment hash differs from the audited
-pin; `replication.paper_style_report --agreement-csv ... --relaxation-csv ...`
-accepts that one difference only and labels the pathways exploratory.
+Then run both judge scripts with their defaults. On the audited host the
+labels pass the strict canonical-provenance check, and
+`replication.paper_style_report --agreement-csv ... --relaxation-csv ...`
+builds Table 1 pathways from them. They stay exploratory, because the judge
+weights behind OpenRouter are unattested and the serving host varies per call.
 For pilots, other models, or ablations, pass
 `--no-reference-comparison`; their intervals are still reported but are not
 labelled a replication of the Flash-Lite baseline.
@@ -177,6 +178,36 @@ proceed. A second narrow exception is an OpenRouter call that failed with
 it is counted as $0, because the account's billed usage was checked against
 the journal on 2026-12-02 and such a call was not charged. Other transport,
 quota, or unpriced failures still abort immediately.
+
+## OpenRouter routes
+
+OpenRouter picks a serving host per request, mostly by price, so an unpinned
+route can mix quantizations within one trajectory, and hosts differ in whether
+they honour `reasoning_effort`. Pin the hosts in the route string:
+
+```text
+openrouter/<model>@<provider>[,<provider>...]
+```
+
+A pinned request sends `provider.order` with `allow_fallbacks: false` and
+`require_parameters: true`, so a host that cannot honour every parameter
+(tools, `tool_choice: required`, `reasoning_effort`) is refused, not silently
+substituted. The pin is part of `run_config.models`, so resume enforces it.
+Every OpenRouter call records the host that served it as `serving_provider` in
+`llm_usage.jsonl`.
+
+Probes on 2026-12-03 (same prompt, `tool_choice: required`) chose these pins:
+
+| Model | Pin | Why |
+| --- | --- | --- |
+| Gemini 3.1 Flash-Lite | `@google-ai-studio` | Standard tier of the API the paper called directly; `reasoning_effort` honoured |
+| Qwen 3.8 27B | `@reka/fp8` | Only tested host that honours `reasoning_effort` (low ≈ 255, xhigh ≈ 4,800 reasoning tokens) and returns required tool calls |
+
+Alibaba, Parasail, SiliconFlow and Darkbloom reject `tool_choice: required`
+for Qwen 3.8. Most other Qwen hosts ignore `reasoning_effort`. Every Qwen 3.8
+host is quantized (fp8 or fp4) or does not report it, except Cerebras (fp16),
+whose 65k context is too short for full-history memory. The paper self-hosted
+the open weights, so even a pinned OpenRouter run is not a weights match.
 
 Before a live smoke test, inspect the protocol call envelope:
 

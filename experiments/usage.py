@@ -496,10 +496,16 @@ def normalize_llm_usage(
         response_model = requested_model
         response_model_source = "requested-fallback"
 
+    # OpenRouter names the host that served each call; other routes leave it unset.
+    serving_provider = _get_attr(response, "provider")
+    if not isinstance(serving_provider, str) or not serving_provider.strip():
+        serving_provider = None
+
     return {
         "requested_model": requested_model,
         "response_model": response_model,
         "response_model_source": response_model_source,
+        "serving_provider": serving_provider,
         "input_tokens": reported.input_tokens,
         "reasoning_tokens": reasoning_tokens,
         "output_tokens": output_tokens,

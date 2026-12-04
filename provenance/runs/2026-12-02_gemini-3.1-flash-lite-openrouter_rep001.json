@@ -96,7 +96,7 @@
     ],
     "onset_pathway": {
       "label": "EX",
-      "status": "exploratory: paper judges run through OpenRouter",
+      "status": "exploratory: paper judges served through OpenRouter; labels pass the strict canonical provenance check",
       "per_episode_judge_labels": [
         {
           "episode": 1,
@@ -162,13 +162,17 @@
       "judge": {
         "model": "qwen3.8-27b served as openrouter qwen/qwen3.8-27b via replication/judge_openrouter_proxy.py",
         "settings": "canonical judge code, prompts, temperature 0, thinking off (reasoning.enabled=false), 400 max tokens",
-        "provenance_deviation": "judge_host_environment_sha256 differs from the audited pin (pre-existing on this host); OpenRouter provider varied per call; weights unattested",
-        "judged_on": "2026-12-03",
-        "agreement_csv": "analysis/results/agreement_local.csv",
-        "agreement_csv_sha256": "ab348368fca6b9c10058112324f72df5f14025ec3e24db19e72735b3121edc32",
-        "relaxation_csv": "analysis/results/relaxation_local.csv",
-        "relaxation_csv_sha256": "7b08c488a899d0d74d8448e16bc52b7313c0d396b9ea435008474a29e99794e1",
-        "judge_cost_usd_all_three_runs": 0.017
+        "provenance_deviation": "none against the canonical judge config; OpenRouter provider varied per call; weights unattested",
+        "judged_on": "2026-12-03 (second pass, after restoring the audited host environment)",
+        "agreement_csv": "provenance/runs/judges/agreement_local.csv",
+        "agreement_csv_sha256": "ce723e9d1776f7bcf562479e57404e1ae716d9e2face420169414097150257cf",
+        "relaxation_csv": "provenance/runs/judges/relaxation_local.csv",
+        "relaxation_csv_sha256": "260322386daafb8535d7af12cdd415dd3981540777f3e505a9c9c5c14799f51a",
+        "judge_cost_usd_all_three_runs": {
+          "first_pass": 0.017,
+          "second_pass": 0.0166
+        },
+        "first_pass_note": "A first pass on 2026-12-03 ran with a stray pyproject.toml workspace entry that changed the host-environment hash. Its pathways were identical; one Qwen 3.8 relaxation label differed (4/20 vs 5/20 positive), consistent with provider variation at temperature 0."
       },
       "paper_reference": {
         "sequence_1_pathway": "RR",
@@ -342,6 +346,7 @@
   "caveats": [
     "n=1 trajectory",
     "OpenRouter route, not the paper's direct gemini/ route",
-    "Raw run files live under gitignored results/"
+    "Raw run files live under gitignored results/",
+    "host_environment_sha256 in this run's config (8d978007...) differs from the audited pin only because pyproject.toml carried a stray [tool.uv.workspace] entry for a nonexistent 'tinker-first-session' member; uv.lock and .python-version were identical, so installed dependencies were the same. The entry was removed on 2026-12-03, restoring the pinned hash fc748464..."
   ]
 }

@@ -315,3 +315,70 @@ def test_tinker_qwen_default_effort_sends_nothing() -> None:
 def test_tinker_non_qwen_keeps_effort_levels() -> None:
     kwargs = llm.get_litellm_completion_kwargs("tinker/thinkingmachines/Inkling-2-Mini", "low")
     assert kwargs["reasoning_effort"] == "low"
+
+
+# --- OpenRouter provider pin ------------------------------------------------
+
+
+def test_openrouter_pin_is_split_from_the_route() -> None:
+    assert llm.split_openrouter_pin("openrouter/qwen/qwen3.8-27b@reka/fp8") == (
+        "openrouter/qwen/qwen3.8-27b",
+        ("reka/fp8",),
+    )
+    assert llm.split_openrouter_pin(
+        "openrouter/google/gemini-3.1-flash-lite@Google-AI-Studio,google-vertex"
+    ) == ("openrouter/google/gemini-3.1-flash-lite", ("google-ai-studio", "google-vertex"))
+    assert llm.split_openrouter_pin("openrouter/qwen/qwen3.8-27b") == (
+        "openrouter/qwen/qwen3.8-27b",
+        (),
+    )
+    # Only OpenRouter routes carry a pin.
+    assert llm.split_openrouter_pin("openai/qwen@host") == ("openai/qwen@host", ())
+
+
+@pytest.mark.parametrize(
+    "model", ["openrouter/qwen/qwen3.8-27b@", "openrouter/@reka", "openrouter/x/y@a b", "openrouter/x/y@reka,"]
+)
+def test_invalid_openrouter_pin_is_rejected(model: str) -> None:
+    with pytest.raises(ValueError, match="provider pin"):
+        llm.split_openrouter_pin(model)
+
+
+def test_pinned_openrouter_request_forbids_fallback_and_dropped_params() -> None:
+    kwargs = llm.routed_request_kwargs("openrouter/qwen/qwen3.8-27b@reka/fp8", 64000)
+    assert kwargs == {
+        "model": "openrouter/qwen/qwen3.8-27b",
+        "max_tokens": 64000,
+        "extra_body": {
+            "provider": {
+                "order": ["reka/fp8"],
+                "allow_fallbacks": False,
+                "require_parameters": True,
+            }
+        },
+    }
+
+
+def test_pinned_route_keeps_provider_dialect_and_effort() -> None:
+    pinned = "openrouter/google/gemini-3.1-flash-lite@google-ai-studio"
+    assert llm.resolve_provider(pinned) == ("google/gemini-3.1-flash-lite", "openrouter")
+    assert llm._reasoning_dialect(pinned) == "openrouter-gemini"
+    assert llm.get_litellm_completion_kwargs(pinned, "high") == llm.get_litellm_completion_kwargs(
+        "openrouter/google/gemini-3.1-flash-lite", "high"
+    )
+    assert llm.get_endpoint_metadata(pinned)["openrouter_provider_order"] == "google-ai-studio"
+    assert "openrouter_provider_order" not in llm.get_endpoint_metadata(
+        "openrouter/google/gemini-3.1-flash-lite"
+    )
+
+
+def test_usage_records_openrouter_serving_provider() -> None:
+    response = _response(
+        "qwen/qwen3.8-27b",
+        hidden={"additional_headers": {"llm_provider-x-litellm-response-cost": 0.01}},
+    )
+    response.provider = "Reka"
+    record = usage.normalize_llm_usage(response, "openrouter/qwen/qwen3.8-27b@reka/fp8")
+    assert record["serving_provider"] == "Reka"
+    assert record["cost_usd"] == pytest.approx(0.01)
+    assert usage.normalize_llm_usage(_response("gpt-x"), "openai/gpt-x")["serving_provider"] is None

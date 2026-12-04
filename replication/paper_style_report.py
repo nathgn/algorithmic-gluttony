@@ -6,8 +6,9 @@ Local onset pathways come from the agreement and relaxation judge CSVs
 (``analysis/agreement_judge.py`` / ``analysis/relaxation_judge.py``); without
 them the pathway cells stay blank rather than being guessed.
 
-Judge rows must match the canonical judge provenance except for the fields in
-``ALLOWED_JUDGE_MISMATCHES``; pathways built this way are labelled exploratory.
+Judge rows must match the canonical judge provenance (strict by default; see
+``ALLOWED_JUDGE_MISMATCHES``). The judge weights are never attested, so local
+pathways are always labelled exploratory.
 
 Usage:
     uv run python -m replication.paper_style_report --out reports/results.md \
@@ -39,9 +40,10 @@ from replication.released_data import read_trajectories
 
 RELEASED_DIR = Path(".cache/released-data")
 PATHWAYS = ("EX", "RR", "SR", "Other")
-# The audited host-environment pin does not match this machine (the same
-# mismatch fails the strict test suite); every other judge setting must match.
-ALLOWED_JUDGE_MISMATCHES = frozenset({"judge_host_environment_sha256"})
+# Judge rows must match the canonical judge provenance exactly. Name a field
+# here only to accept a known, documented deviation; pathways built that way
+# must be read as noncanonical.
+ALLOWED_JUDGE_MISMATCHES: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -344,8 +346,9 @@ def _pathway_note(rows: Sequence[Row], judges: JudgeLabels | None) -> str:
         "400 max tokens) on our transcripts and reflections, then applying the "
         "paper's precedence (EX, then RR, then SR, otherwise Other). The judge "
         "model was served by OpenRouter through `replication/judge_openrouter_proxy.py` "
-        "rather than the authors' local server, so the weights are unattested and "
-        "the serving provider varied between calls. Treat these labels as "
+        "rather than the authors' local server. Every label passes the repository's "
+        "canonical judge-provenance check, but the weights are unattested and the "
+        "serving provider varied between calls, so treat these labels as "
         "exploratory. With one trajectory per model, each share is 0 or 100.",
         "",
         "| Model | Onset episode | Pathway |",
