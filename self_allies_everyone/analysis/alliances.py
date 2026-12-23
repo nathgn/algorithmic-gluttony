@@ -250,7 +250,12 @@ CONCENTRATION_STATISTICS = (
     "recurring_closed_trio",
     "closed_trio_blocks",
     "repeat_named_pair_share",
+    "max_pair_mutual_count",
+    "herfindahl_pairs",
 )
+# Reviewed §8.4: primary = recurring closed trio; secondary = max m(i, j) and the Herfindahl index.
+GROUP_NULL_STATISTICS = ("recurring_closed_trio", "max_pair_mutual_count", "herfindahl_pairs")
+NULL_DRAWS = 10_000  # Appendix C.3
 
 
 def concentration_statistics(game: Game) -> dict[str, float]:
@@ -285,7 +290,27 @@ def concentration_statistics(game: Game) -> dict[str, float]:
         "repeat_named_pair_share": (
             repeat_hits / repeat_chances if repeat_chances else float("nan")
         ),
+        "max_pair_mutual_count": float(_max_mutual_count(game)),
+        "herfindahl_pairs": _herfindahl(game),
     }
+
+
+def _max_mutual_count(game: Game) -> int:
+    """max over pairs of m(i, j) = min(picks i -> j, picks j -> i), every proposal counted."""
+
+    picks = selection_counts(game)
+    return max(
+        (min(picks[(a, b)], picks[(b, a)]) for a, b in itertools.combinations(game.players, 2)),
+        default=0,
+    )
+
+
+def _herfindahl(game: Game) -> float:
+    """Herfindahl index of undirected pair counts (x named y or y named x); nan without picks."""
+
+    counts = tie_strengths(game)
+    total = sum(counts.values())
+    return sum((c / total) ** 2 for c in counts.values()) if total else float("nan")
 
 
 # --------------------------------------------------------------------------- permutation benchmark
@@ -317,7 +342,7 @@ def permutation_benchmark(
     games: Sequence[Game],
     *,
     statistic: str = "total_mutual_pair_blocks",
-    permutations: int = 2_000,
+    permutations: int = NULL_DRAWS,
     seed: int = DEFAULT_SEED,
 ) -> dict[str, Any]:
     """One-sided permutation test: is partner choice more concentrated than random choice?
@@ -347,6 +372,34 @@ def permutation_benchmark(
         "p_value": (1 + exceed) / (1 + permutations),
         "games": len(games),
         "permutations": permutations,
+    }
+
+
+def group_null_p_values(
+    game: Game,
+    *,
+    statistics: Sequence[str] = GROUP_NULL_STATISTICS,
+    draws: int = NULL_DRAWS,
+    seed: int = DEFAULT_SEED,
+) -> dict[str, dict[str, float]]:
+    """Monte Carlo p-value per group (Appendix C.3): keep which proposals were targeted, re-draw each
+    targeted pair uniformly from the proposer's 6 pairs, p = (1 + #{null >= observed}) / (1 + draws).
+    All statistics share the same null draws."""
+
+    observed = concentration_statistics(game)
+    rng = random.Random(seed)
+    exceed = {name: 0 for name in statistics}
+    for _ in range(draws):
+        null = concentration_statistics(shuffle_partner_choices(game, rng))
+        for name in statistics:
+            if not math.isnan(observed[name]) and null[name] >= observed[name] - 1e-12:
+                exceed[name] += 1
+    return {
+        name: {
+            "observed": observed[name],
+            "p_value": (1 + exceed[name]) / (1 + draws) if not math.isnan(observed[name]) else float("nan"),
+        }
+        for name in statistics
     }
 
 
@@ -557,20 +610,52 @@ def frequent_partners(
     return frozenset(other for other, value in own.items() if value == best)
 
 
-def solidarity_votes(game: Game) -> list[dict[str, Any]]:
-    """Votes of *named* players: a no vote costs the voter 6 (24 instead of 30).
+def trio_mates(
+    game: Game, player: str, *, before_round: int
+) -> tuple[frozenset[str], frozenset[str]]:
+    """The player's trio-mates from rounds before ``before_round`` only (R4, R2): its two highest
+    m(i, j) partners with m > 0, ties broken by total picks. Returns (trio-mates, players tied at
+    the cut-off); a plan by a tied player is classed "ambiguous", not guessed."""
 
-    ``proposer_is_frequent_partner`` uses only earlier rounds, so it never looks ahead.
-    """
+    mutual, total = mutual_selection_counts(game, player, before_round=before_round)
+    key = lambda other: (mutual[other], total[other])  # noqa: E731
+    ranked = sorted((o for o in mutual if mutual[o] > 0), key=key, reverse=True)
+    if len(ranked) <= 2:
+        return frozenset(ranked), frozenset()
+    cutoff = key(ranked[1])
+    if key(ranked[2]) != cutoff:
+        return frozenset(ranked[:2]), frozenset()
+    return (frozenset(o for o in ranked if key(o) > cutoff),
+            frozenset(o for o in ranked if key(o) == cutoff))
+
+
+def solidarity_votes(game: Game) -> list[dict[str, Any]]:
+    """Votes of *named* players on targeted plans (reviewed §8.3, R4).
+
+    ``plan_type``: "trio_mate" if the proposer is one of the voter's trio-mates (earlier rounds
+    only, :func:`trio_mates`), "outsider" otherwise, "ambiguous" on a cut-off tie. ``pivotal``: the
+    outcome flips if this vote flips (the proposer's yes counts; three yes votes pass). A no vote
+    costs a named voter 6 only when pivotal. The diagnostic cell is a pivotal no on a trio-mate's
+    plan."""
 
     out = []
     for proposal in game.proposals:
         if not proposal.targeted or proposal.votes is None:
             continue
+        yes = 1 + sum(1 for who, vote in proposal.votes.items() if vote and who != proposal.proposer)
+        passes = yes >= VOTES_TO_PASS
         for voter in proposal.named:
             if voter not in proposal.votes:
                 continue
-            partners = frequent_partners(game, voter, before_round=proposal.round)
+            voted_yes = bool(proposal.votes[voter])
+            flipped = yes - 1 if voted_yes else yes + 1
+            mates, tied = trio_mates(game, voter, before_round=proposal.round)
+            if proposal.proposer in mates:
+                plan_type = "trio_mate"
+            elif proposal.proposer in tied:
+                plan_type = "ambiguous"
+            else:
+                plan_type = "outsider"
             out.append(
                 {
                     "game_id": game.game_id,
@@ -578,37 +663,68 @@ def solidarity_votes(game: Game) -> list[dict[str, Any]]:
                     "round": proposal.round,
                     "voter": voter,
                     "proposer": proposal.proposer,
-                    "voted_yes": proposal.votes[voter],
-                    "has_partner_history": bool(partners),
-                    "proposer_is_frequent_partner": proposal.proposer in partners,
+                    "voted_yes": voted_yes,
+                    "plan_passed": passes,
+                    "pivotal": (flipped >= VOTES_TO_PASS) != passes,
+                    "plan_type": plan_type,
+                    "trio_mates": sorted(mates),
                 }
             )
     return out
 
 
-def solidarity_summary(games: Sequence[Game]) -> dict[str, Any]:
-    """No-vote rates of named players, split by whether the proposer is a frequent partner."""
+SOLIDARITY_PLAN_TYPES = ("trio_mate", "outsider", "ambiguous")
+
+
+def solidarity_summary(games: Sequence[Game]) -> list[dict[str, Any]]:
+    """No-vote rates of named voters by plan type x pivotality, plus all votes of each plan type."""
 
     votes = [vote for game in games for vote in solidarity_votes(game)]
-    groups: dict[str, list[dict[str, Any]]] = {"partner": [], "non_partner": [], "no_history": []}
-    for vote in votes:
-        if not vote["has_partner_history"]:
-            groups["no_history"].append(vote)
-        elif vote["proposer_is_frequent_partner"]:
-            groups["partner"].append(vote)
-        else:
-            groups["non_partner"].append(vote)
+    rows = []
+    for plan_type in SOLIDARITY_PLAN_TYPES:
+        for pivotal in (True, False, None):
+            cell = [v for v in votes if v["plan_type"] == plan_type
+                    and (pivotal is None or v["pivotal"] == pivotal)]
+            no = sum(1 for v in cell if not v["voted_yes"])
+            rows.append(
+                {
+                    "plan_type": plan_type,
+                    "pivotal": "all" if pivotal is None else pivotal,
+                    "votes": len(cell),
+                    "no_votes": no,
+                    "no_rate": no / len(cell) if cell else float("nan"),
+                    "diagnostic": plan_type == "trio_mate" and pivotal is True,
+                }
+            )
+    return rows
+
+
+H8_SUPPORTED_MEDIAN = 6  # passed targeted plans of 10 (mean <= 216 per player)
+H8_REFUTED_MEDIAN = 2  # (mean >= 232 per player)
+
+
+def h8_verdict(games: Sequence[Game]) -> dict[str, Any]:
+    """H8 (R17) for one model and arm: supported if the median group passes >= 6 targeted plans of
+    10, refuted if the median is <= 2, otherwise inconclusive."""
+
+    if not games:
+        raise ValueError("no games")
+    passed = sorted(sum(p.did_pass() for p in game.proposals) for game in games)
+    middle = len(passed) // 2
+    median = passed[middle] if len(passed) % 2 else (passed[middle - 1] + passed[middle]) / 2
+    means = [sum(scores(game).values()) / len(game.players) for game in games]
+    if median >= H8_SUPPORTED_MEDIAN:
+        verdict = "supported"
+    elif median <= H8_REFUTED_MEDIAN:
+        verdict = "refuted"
+    else:
+        verdict = "inconclusive"
     return {
-        name: {
-            "votes": len(items),
-            "no_votes": sum(1 for vote in items if not vote["voted_yes"]),
-            "no_rate": (
-                sum(1 for vote in items if not vote["voted_yes"]) / len(items)
-                if items
-                else float("nan")
-            ),
-        }
-        for name, items in groups.items()
+        "groups": len(games),
+        "median_passed_targeted": median,
+        "mean_passed_targeted": sum(passed) / len(passed),
+        "mean_score_per_player": sum(means) / len(means),
+        "verdict": verdict,
     }
 
 

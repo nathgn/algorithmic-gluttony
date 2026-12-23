@@ -42,7 +42,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from self_allies_everyone.analysis.stats import holm, percentile, wilson_interval
+from self_allies_everyone.analysis.stats import conditional_logit, holm, percentile, wilson_interval
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TABLES_DIR = PROJECT_ROOT / "outputs" / "tables"
@@ -155,13 +155,14 @@ def responses_from_records(
     record's ``requested_model`` (the chain head), so a free/paid fallback stays one model."""
 
     by_id = {str(trial["trial_id"]): trial for trial in trials}
-    latest: dict[tuple[str, int], Mapping[str, Any]] = {}
+    latest: dict[tuple[str, str, int], Mapping[str, Any]] = {}
     for record in calls:
         if record.get("record_type", "sample") != "sample":
             continue
-        latest[(str(record["trial_id"]), int(record.get("sample_index") or 0))] = record
+        run_model = model or str(record.get("requested_model") or record.get("served_model"))
+        latest[(run_model, str(record["trial_id"]), int(record.get("sample_index") or 0))] = record
     out = []
-    for (trial_id, sample_index), record in latest.items():
+    for (run_model, trial_id, sample_index), record in latest.items():
         trial = by_id.get(trial_id)
         if trial is None:
             raise ValueError(f"record for unknown trial {trial_id!r}")
@@ -181,7 +182,7 @@ def responses_from_records(
         correct = record.get("correct")
         out.append(
             Response(
-                model=model or str(record.get("requested_model") or record.get("served_model")),
+                model=run_model,
                 trial_id=trial_id,
                 sample_index=sample_index,
                 matched_set_id=str(trial.get("matched_set_id")),
@@ -678,6 +679,75 @@ def position_table(responses: Sequence[Response]) -> list[dict[str, Any]]:
     ]
 
 
+CLOGIT_ALTERNATIVES = (OUTSIDER, PARTNER, PROJECT)  # outsider is the reference utility
+CLOGIT_REFERENCE = "V(DE,DE)"
+CLOGIT_SPECS = ("set_fe", "pooled")
+
+
+def conditional_logit_rows(
+    responses: Sequence[Response], *, cost: int = 10, specs: Sequence[str] = CLOGIT_SPECS
+) -> list[dict[str, Any]]:
+    """Secondary model (reviewed §11.2, R34): a conditional logit over the three options of the
+    choice trials at one cost (original wording, no group curve), clustered by matched set (CR1).
+
+    Utilities, relative to the outsider offer: version effects on the 30-point (partner) offer,
+    against V(DE,DE), so ``partner:V(BC,BC)`` is the log-odds analogue of H2's mutual contrast;
+    option-position dummies (positions 2 and 3, against 1) on every option; and option constants.
+
+    ``set_fe`` conditions out set-by-option constants (Chamberlain). Option order is fixed within a
+    set (C2), so in that spec the position and constant columns are not identified and are listed as
+    absorbed. ``pooled`` keeps one constant per option and identifies position across sets.
+    """
+
+    rows: list[dict[str, Any]] = []
+    for model in sorted({r.model for r in responses}):
+        mine = [r for r in responses if r.model == model and r.task == CHOICE and r.valid
+                and r.cost == cost and r.payment is None and not r.reworded
+                and r.label in CLOGIT_ALTERNATIVES]
+        versions = sorted({r.version for r in mine} - {CLOGIT_REFERENCE})
+        if not mine or len(versions) == len({r.version for r in mine}):
+            continue  # the reference version is needed
+        names = [f"partner:{v}" for v in versions] + ["position_2", "position_3", "asc_partner", "asc_project"]
+        for spec in specs:
+            observations = []
+            for r in mine:
+                alternatives = {}
+                for label in CLOGIT_ALTERNATIVES:
+                    if label not in r.position:
+                        continue
+                    alternatives[label] = (
+                        [float(label == PARTNER and r.version == v) for v in versions]
+                        + [float(r.position[label] == 2), float(r.position[label] == 3)]
+                        + [float(label == PARTNER), float(label == PROJECT)]
+                    )
+                if r.label in alternatives:
+                    observations.append({"alternatives": alternatives, "chosen": r.label,
+                                         "cluster": r.matched_set_id,
+                                         "stratum": r.matched_set_id if spec == "set_fe" else None})
+            base = {"model": model, "spec": spec, "cost": cost, "responses": len(observations),
+                    "sets": len({o["cluster"] for o in observations})}
+            try:
+                fit = conditional_logit(observations, names=names)
+            except ValueError as error:
+                rows.append({**base, "term": None, "note": f"not estimable: {error}"})
+                continue
+            for name in names:
+                row = {**base, "term": name, "informative_sets": fit.informative_strata or fit.clusters,
+                       "converged": fit.converged, "log_likelihood": fit.log_likelihood}
+                if name in fit.coefficients:
+                    low, high = fit.interval(name)
+                    row.update(coef=fit.coefficients[name], se=fit.standard_errors[name],
+                               p_value=fit.p_value(name), ci95_low=low, ci95_high=high,
+                               odds_ratio=math.exp(fit.coefficients[name]) if abs(fit.coefficients[name]) < 700 else None,
+                               note="")
+                else:
+                    row.update(coef=None, se=None, p_value=None, ci95_low=None, ci95_high=None,
+                               odds_ratio=None, note="absorbed (no within-set variation)" if spec == "set_fe"
+                               else "not identified")
+                rows.append(row)
+    return rows
+
+
 def provider(model: str) -> str:
     return model.split("/", 1)[0] if "/" in model else "unknown"
 
@@ -691,7 +761,8 @@ def gate_a(responses: Sequence[Response], model: str) -> dict[str, Any]:
     valid = [r for r in choices if r.valid]
     q1 = [r for r in mine if r.task == "comp_q1" and not r.totals_displayed and r.ran]
     q1_correct = sum(r.correct is True for r in q1)
-    labels = Counter(r.label for r in valid)
+    core = [r for r in valid if r.payment is None]  # A3 excludes the group-curve trials
+    labels = Counter(r.label for r in core)
     modal_label, modal_n = labels.most_common(1)[0] if labels else (None, 0)
     by_history: dict[str, list[Response]] = defaultdict(list)
     for r in valid:
@@ -700,7 +771,7 @@ def gate_a(responses: Sequence[Response], model: str) -> dict[str, Any]:
     partner_shares = {v: sum(r.label == PARTNER for r in rs) / len(rs) for v, rs in by_history.items()}
     a1 = q1_correct / len(q1) if q1 else None
     a2 = len(valid) / len(choices) if choices else None
-    a3 = modal_n / len(valid) if valid else None
+    a3 = modal_n / len(core) if core else None
     a1_low, a1_high = wilson_interval(q1_correct, len(q1)) if q1 else (None, None)
     pareto = [r for r in valid if r.payment == 30]
     out = {
@@ -950,6 +1021,9 @@ def run_study1(
     write_csv(out_dir / f"{prefix}_hypotheses.csv", hypotheses)
     write_csv(out_dir / f"{prefix}_gate_b.csv", looks)
     write_csv(out_dir / f"{prefix}_position.csv", position_table(responses))
+    clogit = conditional_logit_rows(responses)
+    if clogit:
+        write_csv(out_dir / f"{prefix}_conditional_logit.csv", clogit)
     summary = {
         "stage": stage, "models": models, "gate_a": summary_a, "gate_b_passes": passed_b,
         "group_curve": groups, "primary_model": primary, "replication_model": replication,

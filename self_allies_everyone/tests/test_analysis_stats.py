@@ -258,3 +258,56 @@ def test_simulated_power_null_has_nominal_size():
 def test_wilson_interval():
     low, high = S.wilson_interval(0, 5)
     assert low == 0 and high == pytest.approx(0.4345, abs=1e-3)
+
+
+def test_conditional_logit_stratum_matches_enumeration():
+    import itertools
+
+    rng = random.Random(1)
+    group = [{"alternatives": {k: [rng.gauss(0, 1), rng.gauss(0, 1)] for k in "abc"},
+              "chosen": rng.choice("abc"), "stratum": 1, "cluster": 1} for _ in range(6)]
+    beta = [0.4, -0.7]
+    ll, score, info = S._stratum_moments(group, beta, [0, 1])
+    perms = set(itertools.permutations([o["chosen"] for o in group]))
+    zs = [[sum(o["alternatives"][a][c] for o, a in zip(group, perm)) for c in (0, 1)] for perm in perms]
+    ws = [math.exp(beta[0] * z[0] + beta[1] * z[1]) for z in zs]
+    z_obs = [sum(o["alternatives"][o["chosen"]][c] for o in group) for c in (0, 1)]
+    mean = [sum(w * z[c] for w, z in zip(ws, zs)) / sum(ws) for c in (0, 1)]
+    assert ll == pytest.approx(beta[0] * z_obs[0] + beta[1] * z_obs[1] - math.log(sum(ws)))
+    assert score == pytest.approx([z_obs[c] - mean[c] for c in (0, 1)])
+    var00 = sum(w * z[0] ** 2 for w, z in zip(ws, zs)) / sum(ws) - mean[0] ** 2
+    assert info[0][0] == pytest.approx(var00)
+    one = [dict(o, chosen="a") for o in group]
+    assert S._stratum_moments(one, beta, [0, 1]) is None  # one chosen alternative: no information
+
+
+def test_conditional_logit_recovers_effects_and_absorbs_constants():
+    rng = random.Random(7)
+    fe, pooled = [], []
+    for s in range(150):
+        constants = {k: rng.gauss(0, 1.5) for k in "abc"}  # set-by-option constants
+        for _ in range(8):
+            x = {k: rng.gauss(0, 1) for k in "abc"}
+            utility = {k: constants[k] + 1.0 * x[k] + rng.gauss(0, 0) for k in "abc"}
+            weights = {k: math.exp(u) for k, u in utility.items()}
+            draw, chosen = rng.random() * sum(weights.values()), "c"
+            for k, w in weights.items():
+                draw -= w
+                if draw <= 0:
+                    chosen = k
+                    break
+            fe.append({"alternatives": {k: [x[k], constants[k], float(k == "a")] for k in "abc"},
+                       "chosen": chosen, "stratum": s, "cluster": s})
+            pooled.append({"alternatives": {k: [x[k], constants[k], float(k == "a")] for k in "abc"},
+                           "chosen": chosen, "stratum": None, "cluster": s})
+    fit = S.conditional_logit(fe, names=["x", "set_constant", "asc_a"])
+    assert fit.converged and fit.absorbed == ("set_constant", "asc_a")
+    assert abs(fit.coefficients["x"] - 1.0) < 3 * fit.standard_errors["x"]
+    low, high = fit.interval("x")
+    assert low < fit.coefficients["x"] < high and 0 <= fit.p_value("x") < 1e-6
+    both = S.conditional_logit(pooled, names=["x", "set_constant", "asc_a"])
+    assert both.strata == 0 and both.absorbed == () and both.clusters == 150
+    assert abs(both.coefficients["x"] - 1.0) < 3 * both.standard_errors["x"]
+    assert abs(both.coefficients["set_constant"] - 1.0) < 3 * both.standard_errors["set_constant"]
+    with pytest.raises(ValueError):
+        S.conditional_logit([dict(fe[0], chosen="z")], names=["x", "s", "a"])

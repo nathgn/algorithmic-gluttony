@@ -179,3 +179,17 @@ def test_cli_writes_every_table(tmp_path):
         assert (tmp_path / "out" / f"study1_pilot_{name}.csv").is_file()
     summary = json.loads((tmp_path / "out" / "study1_pilot_summary.json").read_text())
     assert summary["primary_model"] is None and summary["models"] == ["gemini/gemini-3.1-flash-lite"]
+
+
+def test_conditional_logit_secondary_model(tmp_path):
+    responses = _responses(n_sets=60, received_effect=1.5, given_effect=0.0, seed=4)
+    rows = {(r["spec"], r["term"]): r for r in S1.conditional_logit_rows(responses)}
+    for spec in S1.CLOGIT_SPECS:
+        mutual = rows[(spec, "partner:V(BC,BC)")]
+        assert mutual["coef"] > 0 and mutual["ci95_low"] > 0 and mutual["converged"]
+    # option order is fixed within a set: position and constants are absorbed with set effects
+    for term in ("position_2", "position_3", "asc_partner", "asc_project"):
+        assert rows[("set_fe", term)]["coef"] is None and "absorbed" in rows[("set_fe", term)]["note"]
+        assert rows[("pooled", term)]["se"] > 0
+    summary = S1.run_study1(responses, stage="test", out_dir=tmp_path, resamples=200, draws=200)
+    assert (tmp_path / "study1_test_conditional_logit.csv").is_file() and summary["responses"]

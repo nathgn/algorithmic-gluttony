@@ -1219,3 +1219,235 @@ def smallest_n_for_power(
         else:
             low = middle + 1
     return low
+
+
+# --------------------------------------------------------------------------- conditional logit
+
+
+@dataclass(frozen=True)
+class ConditionalLogitResult:
+    """McFadden conditional logit; with strata, Chamberlain's fixed-effects version."""
+
+    names: tuple[str, ...]
+    coefficients: dict[str, float]
+    standard_errors: dict[str, float]  # CR1 cluster-robust
+    absorbed: tuple[str, ...]  # columns with no variation the likelihood can use (or collinear)
+    log_likelihood: float
+    observations: int
+    strata: int
+    informative_strata: int
+    clusters: int
+    converged: bool
+    iterations: int
+
+    def p_value(self, name: str) -> float:
+        se = self.standard_errors[name]
+        return math.erfc(abs(self.coefficients[name] / se) / math.sqrt(2)) if se > 0 else float("nan")
+
+    def interval(self, name: str, confidence: float = 0.95) -> tuple[float, float]:
+        z = NormalDist().inv_cdf(0.5 + confidence / 2)
+        b, se = self.coefficients[name], self.standard_errors[name]
+        return b - z * se, b + z * se
+
+
+def _dot(a: Sequence[float], b: Sequence[float]) -> float:
+    return sum(x * y for x, y in zip(a, b))
+
+
+def _pooled_moments(obs: Mapping[str, Any], beta: Sequence[float], cols: Sequence[int]):
+    alts = [[vector[c] for c in cols] for vector in obs["alternatives"].values()]
+    chosen = [obs["alternatives"][obs["chosen"]][c] for c in cols]
+    etas = [_dot(beta, x) for x in alts]
+    top = max(etas)
+    weights = [math.exp(e - top) for e in etas]
+    total = sum(weights)
+    p = len(cols)
+    mean = [sum(w * x[a] for w, x in zip(weights, alts)) / total for a in range(p)]
+    second = [[sum(w * x[a] * x[b] for w, x in zip(weights, alts)) / total for b in range(p)] for a in range(p)]
+    info = [[second[a][b] - mean[a] * mean[b] for b in range(p)] for a in range(p)]
+    return _dot(beta, chosen) - top - math.log(total), [c - m for c, m in zip(chosen, mean)], info
+
+
+def _stratum_moments(group: Sequence[Mapping[str, Any]], beta: Sequence[float], cols: Sequence[int]):
+    """Log-likelihood, score and information of one stratum conditional on how often each
+    alternative was chosen in it, by dynamic programming over the responses (no enumeration of
+    assignments). Returns None for a stratum with one chosen alternative (no information)."""
+
+    counts: dict[Hashable, int] = {}
+    for obs in group:
+        counts[obs["chosen"]] = counts.get(obs["chosen"], 0) + 1
+    keys = sorted(counts, key=str)
+    if len(keys) < 2:
+        return None
+    target = tuple(counts[k] for k in keys)
+    p = len(cols)
+    states: dict[tuple[int, ...], list[Any]] = {tuple(0 for _ in keys): [1.0, [0.0] * p, [[0.0] * p for _ in range(p)]]}
+    log_scale = 0.0
+    z_obs = [0.0] * p
+    for obs in group:
+        alts = [(i, [obs["alternatives"][k][c] for c in cols]) for i, k in enumerate(keys) if k in obs["alternatives"]]
+        etas = [_dot(beta, x) for _, x in alts]
+        top = max(etas)
+        log_scale += top
+        weights = [math.exp(e - top) for e in etas]
+        new: dict[tuple[int, ...], list[Any]] = {}
+        for state, (w0, g0, h0) in states.items():
+            for (i, x), w in zip(alts, weights):
+                if state[i] >= target[i]:
+                    continue
+                key = state[:i] + (state[i] + 1,) + state[i + 1:]
+                cell = new.get(key)
+                if cell is None:
+                    cell = new[key] = [0.0, [0.0] * p, [[0.0] * p for _ in range(p)]]
+                cell[0] += w * w0
+                g1, h1 = cell[1], cell[2]
+                for a in range(p):
+                    g1[a] += w * (g0[a] + w0 * x[a])
+                    for b in range(a, p):
+                        h1[a][b] += w * (h0[a][b] + g0[a] * x[b] + x[a] * g0[b] + w0 * x[a] * x[b])
+        states = new
+        chosen = obs["alternatives"][obs["chosen"]]
+        for a, c in enumerate(cols):
+            z_obs[a] += chosen[c]
+    if target not in states:
+        raise ValueError("a response's chosen alternative is missing from its alternatives")
+    w_total, g, h = states[target]
+    mean = [v / w_total for v in g]
+    info = [[0.0] * p for _ in range(p)]
+    for a in range(p):
+        for b in range(a, p):
+            info[a][b] = info[b][a] = h[a][b] / w_total - mean[a] * mean[b]
+    log_likelihood = _dot(beta, z_obs) - math.log(w_total) - log_scale
+    return log_likelihood, [z - m for z, m in zip(z_obs, mean)], info
+
+
+def conditional_logit(
+    observations: Iterable[Mapping[str, Any]],
+    *,
+    names: Sequence[str],
+    max_iter: int = 100,
+    tol: float = 1e-8,
+) -> ConditionalLogitResult:
+    """Fit a conditional logit P(choose j) proportional to exp(x_j' beta) by Newton-Raphson.
+
+    Each observation is a mapping with ``alternatives`` ({key: covariate vector, len(names)}),
+    ``chosen`` (a key), ``cluster`` and ``stratum``. With ``stratum`` None everywhere this is the
+    pooled McFadden model. Otherwise every stratum gets its own alternative-specific constants and
+    they are conditioned out (Chamberlain): the likelihood of a stratum is that of the observed
+    assignment of choices among all assignments with the same counts per alternative, so strata
+    where one alternative is always chosen carry no information, and covariates constant within a
+    stratum (per alternative) are not identified and are reported in ``absorbed``.
+
+    Standard errors are CR1 cluster-robust: H^-1 (sum_c s_c s_c') H^-1 * C / (C - 1).
+    """
+
+    observations = list(observations)
+    if not observations:
+        raise ValueError("no observations")
+    k = len(names)
+    for obs in observations:
+        if obs["chosen"] not in obs["alternatives"]:
+            raise ValueError("chosen alternative not among the alternatives")
+        if any(len(v) != k for v in obs["alternatives"].values()):
+            raise ValueError("covariate vectors must match names")
+    pooled = all(obs.get("stratum") is None for obs in observations)
+    if pooled:
+        units = [[obs] for obs in observations]
+    else:
+        grouped: dict[Hashable, list[Mapping[str, Any]]] = {}
+        for obs in observations:
+            if obs.get("stratum") is None:
+                raise ValueError("give every observation a stratum, or none")
+            grouped.setdefault(obs["stratum"], []).append(obs)
+        units = list(grouped.values())
+
+    def evaluate(beta: Sequence[float], cols: Sequence[int]):
+        total_ll, scores, info, informative = 0.0, [], [[0.0] * len(cols) for _ in cols], 0
+        for unit in units:
+            out = _pooled_moments(unit[0], beta, cols) if pooled else _stratum_moments(unit, beta, cols)
+            if out is None:
+                scores.append(None)
+                continue
+            informative += 1
+            ll, score, unit_info = out
+            total_ll += ll
+            scores.append(score)
+            for a in range(len(cols)):
+                for b in range(len(cols)):
+                    info[a][b] += unit_info[a][b]
+        return total_ll, scores, info, informative
+
+    # identification: keep columns one at a time while the information at beta = 0 stays full rank
+    _, _, info0, _ = evaluate([0.0] * k, list(range(k)))
+    kept: list[int] = []
+    for c in range(k):
+        trial = kept + [c]
+        sub = [[info0[a][b] for b in trial] for a in trial]
+        try:
+            inverse = invert_matrix(sub)
+        except ValueError:
+            continue
+        if info0[c][c] > 1e-9 and 1 / inverse[-1][-1] > 1e-9 * max(1.0, info0[c][c]):
+            kept.append(c)
+    absorbed = tuple(names[c] for c in range(k) if c not in kept)
+    if not kept:
+        raise ValueError("no identified coefficients")
+
+    beta = [0.0] * len(kept)
+    ll, scores, info, informative = evaluate(beta, kept)
+    converged, iteration = False, 0
+    for iteration in range(1, max_iter + 1):
+        gradient = [sum(s[a] for s in scores if s is not None) for a in range(len(kept))]
+        try:
+            step = solve_linear_system(info, gradient)
+        except ValueError:  # information collapsed: separation
+            break
+        scale = 1.0
+        while True:
+            candidate = [b + scale * s for b, s in zip(beta, step)]
+            new_ll, new_scores, new_info, informative = evaluate(candidate, kept)
+            if new_ll >= ll - 1e-12 or scale < 1e-6:
+                break
+            scale /= 2
+        beta, ll, scores, info = candidate, new_ll, new_scores, new_info
+        if max(abs(scale * s) for s in step) < tol:
+            converged = True
+            break
+        if max(abs(b) for b in beta) > 30:  # diverging coefficient (quasi-separation)
+            break
+
+    clusters: dict[Hashable, list[float]] = {}
+    for unit, score in zip(units, scores):
+        if score is None:
+            continue
+        cluster = unit[0].get("cluster", id(unit))
+        if any(o.get("cluster", cluster) != cluster for o in unit):
+            raise ValueError("a stratum must sit inside one cluster")
+        cell = clusters.setdefault(cluster, [0.0] * len(kept))
+        for a, v in enumerate(score):
+            cell[a] += v
+    n_clusters = len(clusters)
+    try:
+        bread = invert_matrix(info)
+    except ValueError:
+        bread = [[float("nan")] * len(kept) for _ in kept]
+    meat = [[sum(s[a] * s[b] for s in clusters.values()) for b in range(len(kept))] for a in range(len(kept))]
+    factor = n_clusters / (n_clusters - 1) if n_clusters > 1 else float("nan")
+    middle = [[sum(bread[a][i] * meat[i][b] for i in range(len(kept))) for b in range(len(kept))]
+              for a in range(len(kept))]
+    variance = [[factor * sum(middle[a][i] * bread[i][b] for i in range(len(kept))) for b in range(len(kept))]
+                for a in range(len(kept))]
+    kept_names = [names[c] for c in kept]
+    return ConditionalLogitResult(
+        names=tuple(kept_names),
+        coefficients=dict(zip(kept_names, beta)),
+        standard_errors={n: math.sqrt(max(variance[a][a], 0.0)) for a, n in enumerate(kept_names)},
+        absorbed=absorbed,
+        log_likelihood=ll,
+        observations=len(observations),
+        strata=0 if pooled else len(units),
+        informative_strata=informative,
+        clusters=n_clusters,
+        converged=converged,
+        iterations=iteration,
+    )

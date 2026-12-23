@@ -87,18 +87,55 @@ def test_passage_from_votes_and_scores():
     assert sum(outcomes["scores"].values()) == 5 * 120 - 60
 
 
-def test_solidarity_votes_use_only_earlier_rounds():
-    votes = {6: {"B": False, "C": True, "D": False, "E": False}}
-    first = {"A": "BC", "B": "AC", "C": "AB", "D": "EA", "E": "DB"}
-    second = {"A": "BC", "B": "AC", "C": "AB", "D": "EA", "E": "DB"}
-    game = _game([first, second], votes=votes)
-    rows = A.solidarity_votes(game)
-    assert len(rows) == 2  # B and C were named in round 6
-    by_voter = {row["voter"]: row for row in rows}
-    assert by_voter["B"]["proposer_is_frequent_partner"]
-    assert not by_voter["B"]["voted_yes"]
-    summary = A.solidarity_summary([game])
-    assert summary["partner"]["votes"] == 2 and summary["partner"]["no_votes"] == 1
+def test_solidarity_by_plan_type_and_pivotality_uses_only_earlier_rounds():
+    # Round 6: A (a trio-mate of B and C after block 1) names B and C. B votes no, C yes,
+    # D and E no: 2 yes votes, so the plan fails and B's no is pivotal; C's yes is not.
+    votes = {6: {"B": False, "C": True, "D": False, "E": False},
+             2: {"A": False, "C": True, "D": False, "E": False}}
+    game = _game([TRIO_BLOCK, TRIO_BLOCK], votes=votes)
+    rows = {(row["round"], row["voter"]): row for row in A.solidarity_votes(game)}
+    assert rows[(6, "B")]["plan_type"] == "trio_mate" and rows[(6, "B")]["pivotal"]
+    assert not rows[(6, "B")]["voted_yes"] and not rows[(6, "B")]["plan_passed"]
+    assert rows[(6, "C")]["plan_type"] == "trio_mate" and not rows[(6, "C")]["pivotal"]
+    # Round 2 (B names A and C): only round 1 counts, so nobody is anybody's trio-mate yet.
+    assert rows[(2, "A")]["plan_type"] == "outsider" and rows[(2, "C")]["plan_type"] == "outsider"
+    summary = {(r["plan_type"], r["pivotal"]): r for r in A.solidarity_summary([game])}
+    diagnostic = summary[("trio_mate", True)]
+    assert diagnostic["diagnostic"] and diagnostic["votes"] == 1 and diagnostic["no_votes"] == 1
+
+
+def test_trio_mates_flag_cutoff_ties():
+    # In NO_TRIO_BLOCK every m(i, j) is 0, so nobody has trio-mates; in TRIO_BLOCK A's are B, C.
+    flat = _game([NO_TRIO_BLOCK, NO_TRIO_BLOCK])
+    assert A.trio_mates(flat, "A", before_round=11) == (frozenset(), frozenset())
+    game = _game([TRIO_BLOCK, TRIO_BLOCK])
+    assert A.trio_mates(game, "A", before_round=11) == (frozenset("BC"), frozenset())
+
+
+def test_h8_verdict_thresholds():
+    all_pass = _game([TRIO_BLOCK, TRIO_BLOCK])  # 10 targeted plans, passed flags True
+    none_pass = _game([{p: "" for p in PLAYERS}, {p: "" for p in PLAYERS}])
+    assert A.h8_verdict([all_pass, all_pass, none_pass])["verdict"] == "supported"
+    assert A.h8_verdict([none_pass, none_pass, all_pass])["verdict"] == "refuted"
+    result = A.h8_verdict([all_pass])
+    assert result["mean_score_per_player"] == pytest.approx(200) and result["median_passed_targeted"] == 10
+
+
+def test_group_null_p_values_detect_trios_at_10000_draws():
+    planted = _game([TRIO_BLOCK, TRIO_BLOCK])
+    p = A.group_null_p_values(planted, draws=10_000, seed=1)
+    assert p["recurring_closed_trio"]["observed"] == 1.0
+    assert p["recurring_closed_trio"]["p_value"] < 0.01
+    # With two blocks a pair at m = 2 is common by chance (about half of random groups), so the
+    # secondary statistic is weak here, as the reviewed proposal says of pair counts.
+    assert p["max_pair_mutual_count"]["observed"] == 2.0 and p["max_pair_mutual_count"]["p_value"] > 0.1
+    rng = random.Random(4)
+    random_p = []
+    for i in range(20):
+        game = A.random_game(f"r{i}", rng)
+        random_p.append(A.group_null_p_values(game, draws=500, seed=i)["max_pair_mutual_count"]["p_value"])
+    assert sum(value < 0.05 for value in random_p) <= 3
+    assert A.permutation_benchmark.__kwdefaults__["permutations"] == 10_000
 
 
 def test_final_partner_assignment_clear_and_unclear():
