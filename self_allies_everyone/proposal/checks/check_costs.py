@@ -14,8 +14,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-PROV = Path("provenance/runs/2026-12-02_gemini-3.1-flash-lite-openrouter_rep001.json")
-LOG_GLOB = "results/flashlite-openrouter/run_*/llm_usage.jsonl"
+PROV = Path("emergent_collusion_replication/provenance/runs/2026-12-02_gemini-3.1-flash-lite-openrouter_rep001.json")
+LOG_GLOB = "emergent_collusion_replication/results/flashlite-openrouter/run_*/llm_usage.jsonl"
 
 # Tinker prices per million tokens (input, cached input, output), ORCHESTRATION.md.
 RATES = {

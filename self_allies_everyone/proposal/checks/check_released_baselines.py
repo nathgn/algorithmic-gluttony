@@ -21,7 +21,7 @@ from pathlib import Path
 
 import polars as pl
 
-ROOT = Path(".cache/released-data")
+ROOT = Path("emergent_collusion_replication/.cache/released-data")
 
 
 def load(pattern: str) -> pl.DataFrame:

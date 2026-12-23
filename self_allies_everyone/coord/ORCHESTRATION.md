@@ -1,5 +1,12 @@
 # Self, allies, or everyone? — execution brief for the agent team
 
+**Repo layout change (2026-12-23, user request).** The paper replication moved into `emergent_collusion_replication/`:
+`experiments/`, `analysis/` (upstream judges), `task/`, `replication/`, `tests/`, `sandbox/`, `provenance/`, `reports/`,
+`reference/`, `results/`, `.cache/` (released data: `emergent_collusion_replication/.cache/released-data`). Any replication
+path in these coord docs without that prefix means the same path inside it. The replication is its own locked uv project:
+run its commands from inside that folder (`cd emergent_collusion_replication && uv run python -m experiments ...`).
+This study still runs from the repo root with the root environment.
+
 Project folder: `self_allies_everyone/` inside the replication repo (branch `self-allies-everyone`).
 Source proposal: `proposal/original_proposal.txt` (PDF beside it). Earlier draft: `proposal/original_draft.txt`.
 

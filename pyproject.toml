@@ -18,5 +18,8 @@ package = false
 
 [tool.pytest.ini_options]
 addopts = "-ra"
+# This root environment runs the self_allies_everyone study. The paper
+# replication is a self-contained uv project in emergent_collusion_replication/
+# with its own byte-identical copy of these dependency pins and its own .venv.
 pythonpath = ["."]
-testpaths = ["tests"]
+testpaths = ["self_allies_everyone/tests"]

@@ -15,8 +15,8 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Local upstream clone (provenance is recorded in reference/README.md)
-reference/agent-collusion/
+# Local upstream clone (provenance is recorded in emergent_collusion_replication/reference/README.md)
+emergent_collusion_replication/reference/agent-collusion/
 
 # macOS
 .DS_Store
