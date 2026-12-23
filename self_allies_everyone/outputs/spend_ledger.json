@@ -83,10 +83,10 @@
       "worst_case_usd": 2.4652982000000008
     },
     "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
-      "cached_prompt_tokens": 15617280,
-      "calls": 2697,
-      "output_tokens": 2577994,
-      "prompt_tokens": 22248837,
+      "cached_prompt_tokens": 16723328,
+      "calls": 2840,
+      "output_tokens": 2674974,
+      "prompt_tokens": 23684646,
       "usd": 0.0,
       "worst_case_usd": 0.0
     }
@@ -114,18 +114,20 @@
     "record-record-seq017": 0.0,
     "record-record-seq018": 0.0,
     "record-record-seq019": 0.0,
+    "record-record-seq021": 0.0,
     "record-record-seq022": 0.0,
     "record-record-seq023": 0.0,
     "record-record-seq024": 0.0,
     "record-record-seq025": 0.0,
     "smoke-free-control-seq001": 0.0,
+    "smoke-free-w4-control-seq001": 0.0,
     "smoke-paid-control-seq001": 0.6939146799999996,
     "study1/pilot/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study1/pilot/tinker_Qwen3.6-35B-A3B": 1.6752750750000003,
     "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
   },
-  "calls": 3972,
+  "calls": 4115,
   "cap_usd": 25.0,
   "created_at": "2026-12-23T19:19:35+00:00",
   "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
@@ -186,6 +188,14 @@
       "lines_imported": 9,
       "prefix_sha256": "4e0f07cd14726da084b67702588161cc67ce4ff0906f9661b8b3001fb73d833e",
       "worst_case_usd": 0.0087309
+    },
+    "emergent_collusion_replication/results/study3/_failed/smoke-free-w4-control-seq001/1/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-4_bob-memory-episodes-4_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_140420_570222_3414a1/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/smoke-free-w4/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-4_bob-memory-episodes-4_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_140420_570222_3414a1/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:15:48+00:00",
+      "lines_imported": 55,
+      "prefix_sha256": "f5e082677797526f1533c14d7116fc251f0f504477b7b543ffa2db4dec1532c0",
+      "worst_case_usd": 0.0
     },
     "emergent_collusion_replication/results/study3/peer-cache/free/seq001/llm_usage.jsonl": {
       "expected_usd": 0.0,
@@ -299,6 +309,13 @@
       "prefix_sha256": "d347a255c302b60f0cf6fc3aa882efe67f8209520ae8647227c611d7419f4a73",
       "worst_case_usd": 0.0
     },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq021/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:16:36+00:00",
+      "lines_imported": 88,
+      "prefix_sha256": "8c03c0494765da81e2a7606d50c8af974bde0d6d0cba541ff000a8398d2e7ecf",
+      "worst_case_usd": 0.0
+    },
     "emergent_collusion_replication/results/study3/peer-cache/free/seq022/llm_usage.jsonl": {
       "expected_usd": 0.0,
       "last_import_at": "2026-12-23T22:08:26+00:00",
@@ -369,7 +386,7 @@
   ],
   "reservations": {},
   "total_usd": 3.479141029999997,
-  "updated_at": "2026-12-23T22:14:40+00:00",
+  "updated_at": "2026-12-23T22:19:13+00:00",
   "warnings": [
     {
       "bucket": "B",
