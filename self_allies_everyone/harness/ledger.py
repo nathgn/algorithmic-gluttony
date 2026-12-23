@@ -36,7 +36,9 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import json
+import math
 import os
 import sys
 import threading
@@ -89,6 +91,18 @@ def _relpath(path: Path) -> str:
         return str(resolved.relative_to(REPO_ROOT))
     except ValueError:
         return resolved.name
+
+
+def journal_usage(record: dict[str, Any]):
+    """Map a replication attempt to the same billable tokens for reports and imports."""
+    from .providers import Usage
+
+    output = record.get("billable_output_tokens")
+    if output is None:
+        output = record.get("provider_output_tokens") or record.get("output_tokens") or 0
+    return Usage(prompt_tokens=int(record.get("input_tokens") or 0),
+                 cached_prompt_tokens=int(record.get("cached_input_tokens") or 0),
+                 output_tokens=int(output))
 
 
 class SpendLedger:
@@ -193,14 +207,19 @@ class SpendLedger:
     def _drop_stale(self, data: dict[str, Any]) -> None:
         now = time.time()
         for rid, entry in list(data["reservations"].items()):
+            # A replication child may outlive its launcher. Only that stage's
+            # recovery path may release its hold, after importing the journal.
+            if entry.get("trajectory"):
+                continue
             pid = int(entry.get("pid", -1))
             age = now - float(entry.get("created_ts", now))
             if (pid != os.getpid() and not _pid_alive(pid)) or age > self.stale_after_s:
                 data["reservations"].pop(rid, None)
 
     @staticmethod
-    def _reserved(data: dict[str, Any], bucket: str | None = None) -> float:
-        return sum(float(r["usd"]) for r in data["reservations"].values()
+    def _reserved(data: dict[str, Any], bucket: str | None = None, *, worst_case: bool = False) -> float:
+        field = "worst_case_usd" if worst_case else "usd"
+        return sum(float(r.get(field, r["usd"])) for r in data["reservations"].values()
                    if bucket is None or r.get("bucket") == bucket)
 
     @staticmethod
@@ -217,24 +236,30 @@ class SpendLedger:
     # ------------------------------------------------------------------ API
 
     def reserve(self, *, route: str, projected_usd: float, run_name: str | None = None,
-                bucket: str | None = None) -> str | None:
-        """Reserve a paid request's projected cost; return a reservation id (None if free)."""
+                bucket: str | None = None, trajectory_worst_usd: float | None = None) -> str | None:
+        """Reserve a request, or a named trajectory held until explicitly released."""
+        projected_worst = projected_usd if trajectory_worst_usd is None else trajectory_worst_usd
+        if not math.isfinite(projected_usd) or not math.isfinite(projected_worst) or projected_worst < projected_usd:
+            raise ValueError("invalid expected or worst-case reserve")
+        if trajectory_worst_usd is not None and not run_name:
+            raise ValueError("trajectory reservations require a unique run name")
         if projected_usd <= 0:
             return None
         with self._locked():
             data = self._load()
             self._drop_stale(data)
             reserved = self._reserved(data)
+            worst_reserved = self._reserved(data, worst_case=True)
             expected = float(data["total_usd"])
             worst = float(data["worst_case_total_usd"])
             if expected + reserved + projected_usd > self.cap_usd + _EPS:
                 self._refuse(data, f"spend cap {self.cap_usd:.2f} USD (expected cost): spent {expected:.4f} + "
                              f"reserved {reserved:.4f} + this request {projected_usd:.4f} would exceed it",
                              route, bucket, projected_usd)
-            if worst + reserved + projected_usd > self.worst_case_cap_usd + _EPS:
+            if worst + worst_reserved + projected_worst > self.worst_case_cap_usd + _EPS:
                 self._refuse(data, f"worst-case cap {self.worst_case_cap_usd:.2f} USD (no cache discount): spent "
-                             f"{worst:.4f} + reserved {reserved:.4f} + this request {projected_usd:.4f} would "
-                             "exceed it", route, bucket, projected_usd)
+                             f"{worst:.4f} + reserved {worst_reserved:.4f} + this request {projected_worst:.4f} would "
+                             "exceed it", route, bucket, projected_worst)
             if bucket is None and self.require_bucket:
                 self._refuse(data, "paid request without a bucket tag", route, bucket, projected_usd)
             if bucket is not None:
@@ -249,11 +274,15 @@ class SpendLedger:
                     self._refuse(data, f"bucket {bucket} stopped at 120% of {budgets[bucket]:.2f} USD: spent "
                                  f"{spent:.4f} + reserved {bucket_reserved:.4f} + this request "
                                  f"{projected_usd:.4f} would exceed {limit:.4f}", route, bucket, projected_usd)
-            rid = uuid.uuid4().hex
+            rid = uuid.uuid4().hex if trajectory_worst_usd is None else f"trajectory:{run_name}"
+            if rid in data["reservations"]:
+                raise SpendCapExceeded(f"{run_name} already has an unreconciled reservation")
             data["reservations"][rid] = {
                 "usd": projected_usd, "route": route, "run_name": run_name, "bucket": bucket,
                 "pid": os.getpid(), "created_ts": time.time(), "created_at": _utc_now(),
             }
+            if trajectory_worst_usd is not None:
+                data["reservations"][rid].update(trajectory=True, worst_case_usd=projected_worst)
             self._save(data)
             return rid
 
@@ -338,9 +367,10 @@ class SpendLedger:
             data = self._load()
             self._drop_stale(data)
         data["reserved_usd"] = self._reserved(data)
+        data["worst_case_reserved_usd"] = self._reserved(data, worst_case=True)
         data["remaining_usd"] = max(0.0, self.cap_usd - float(data["total_usd"]) - data["reserved_usd"])
         data["worst_case_remaining_usd"] = max(
-            0.0, self.worst_case_cap_usd - float(data["worst_case_total_usd"]) - data["reserved_usd"])
+            0.0, self.worst_case_cap_usd - float(data["worst_case_total_usd"]) - data["worst_case_reserved_usd"])
         for bucket, budget in data["bucket_budgets_usd"].items():
             entry = data["by_bucket"].get(bucket, {"expected_usd": 0.0, "worst_case_usd": 0.0, "calls": 0})
             entry["budget_usd"] = budget
@@ -390,17 +420,27 @@ class SpendLedger:
     def reconcile(self, journal: str | os.PathLike[str], *, bucket: str | None, study: str | None = None,
                   run_name: str | None = None) -> dict[str, Any]:
         """Import new lines of an ``llm_usage.jsonl`` journal (Tinker routes only)."""
-        from .providers import Usage, rates_for, resolve_route  # local: providers imports nothing from here
+        from .providers import rates_for, resolve_route
 
         journal = Path(journal)
         key = _relpath(journal)
+        if key == journal.name and not journal.resolve().is_relative_to(REPO_ROOT):
+            # Outside this checkout (e.g. a relocated test run), the basename
+            # alone would conflate every trajectory's llm_usage.jsonl.
+            key = os.path.relpath(journal.resolve(), self.path.resolve().parent)
         lines = journal.read_text(encoding="utf-8").splitlines()
         result = {"journal": key, "lines": len(lines), "imported": 0, "skipped_non_tinker": 0,
                   "expected_usd": 0.0, "worst_case_usd": 0.0, "journal_reported_usd": 0.0}
         with self._locked():
             data = self._load()
+            if key != journal.name and not journal.resolve().is_relative_to(REPO_ROOT) and journal.name in data["imports"]:
+                # An old off-repo import had no path. Do not silently import it twice.
+                raise ValueError(f"ambiguous legacy journal import: {journal.name}")
             state = data["imports"].setdefault(key, {"lines_imported": 0, "expected_usd": 0.0, "worst_case_usd": 0.0})
             start = int(state["lines_imported"])
+            if start > len(lines) or (state.get("prefix_sha256") and
+                    state["prefix_sha256"] != hashlib.sha256("\n".join(lines[:start]).encode()).hexdigest()):
+                raise ValueError(f"{key}: previously imported journal lines changed")
             if bucket is not None and bucket not in data["bucket_budgets_usd"]:
                 raise SpendCapExceeded(f"unknown bucket {bucket!r}")
             for number, line in enumerate(lines[start:], start=start + 1):
@@ -415,12 +455,7 @@ class SpendLedger:
                 rates = rates_for(route)
                 if rates is None:
                     raise ValueError(f"{key}:{number}: no price for {route.name}")
-                output = record.get("billable_output_tokens")
-                if output is None:
-                    output = record.get("provider_output_tokens") or record.get("output_tokens") or 0
-                usage = Usage(prompt_tokens=int(record.get("input_tokens") or 0),
-                              cached_prompt_tokens=int(record.get("cached_input_tokens") or 0),
-                              output_tokens=int(output))
+                usage = journal_usage(record)
                 expected, worst = rates.cost(usage), rates.worst_case_cost(usage)
                 self._commit_into(data, reservation_id=None, route=route.name, expected_usd=expected,
                                   worst_case_usd=worst, usage=usage.to_dict(), run_name=run_name,
@@ -432,6 +467,7 @@ class SpendLedger:
                 result["worst_case_usd"] += worst
                 result["journal_reported_usd"] += float(record.get("cost_usd") or 0.0)
             state["lines_imported"] = len(lines)
+            state["prefix_sha256"] = hashlib.sha256("\n".join(lines).encode()).hexdigest()
             state["expected_usd"] = float(state["expected_usd"]) + result["expected_usd"]
             state["worst_case_usd"] = float(state["worst_case_usd"]) + result["worst_case_usd"]
             state["last_import_at"] = _utc_now()
