@@ -1,0 +1,402 @@
+{
+  "probe": "probe_limits_2026-12-23",
+  "started_at": "2026-12-23T10:05:02.959+00:00",
+  "finished_at": "2026-12-23T10:06:55.340+00:00",
+  "method": "one HTTP request per call (max_retries=0, no pacing, no length retry); models probed in parallel, calls within a model back to back",
+  "metadata": {
+    "checked_at": "2026-12-23T10:05:02.470+00:00",
+    "gemini_list_status": 200,
+    "gemini": {
+      "gemini-3.1-flash-lite": {
+        "displayName": "Gemini 3.1 Flash Lite",
+        "version": "3.1-flash-lite-05-2026",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "thinking": true,
+        "temperature": 1,
+        "maxTemperature": 2,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ]
+      },
+      "gemini-3.7-flash": {
+        "displayName": "Gemini 3.7 Flash",
+        "version": "3.7-flash-08-2026",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "thinking": true,
+        "temperature": 1,
+        "maxTemperature": 2,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ]
+      },
+      "gemini-3-flash-preview": {
+        "displayName": "Gemini 3 Flash Preview",
+        "version": "3-flash-preview-12-2025",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "thinking": true,
+        "temperature": 1,
+        "maxTemperature": 2,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ]
+      },
+      "gemma-4-31b-it": {
+        "displayName": "Gemma 4 31B IT",
+        "version": "001",
+        "inputTokenLimit": 262144,
+        "outputTokenLimit": 32768,
+        "thinking": true,
+        "temperature": 1,
+        "maxTemperature": 2,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens"
+        ]
+      }
+    },
+    "gemini_models_listed": 75,
+    "tinker_models_status": 200,
+    "tinker_models": []
+  },
+  "models": {
+    "gemini/gemini-3-flash-preview": {
+      "requests": 5,
+      "ok": 5,
+      "http_status": {
+        "200": 5
+      },
+      "error_types": {},
+      "first_429_at_index": null,
+      "quota_details": [],
+      "latency_ok_s": {
+        "median": 1.12,
+        "max": 1.48,
+        "n": 5
+      },
+      "model_versions": [
+        "gemini-3-flash-preview"
+      ],
+      "system_modes": [
+        "native"
+      ],
+      "thinking_low_accepted": true,
+      "study_sized": {
+        "ok": true,
+        "latency_s": 1.476,
+        "usage": {
+          "prompt_tokens": 2079,
+          "cached_prompt_tokens": 0,
+          "output_tokens": 228,
+          "visible_output_tokens": 2,
+          "reasoning_tokens": 226,
+          "total_tokens": 2307,
+          "raw": {
+            "promptTokenCount": 2079,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 2307,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 2079
+              }
+            ],
+            "thoughtsTokenCount": 226,
+            "serviceTier": "standard"
+          }
+        },
+        "text": "R4",
+        "finish_reason": "STOP",
+        "reasoning_chars": 0,
+        "error": null
+      },
+      "cost_usd": 0.0,
+      "example_error": null
+    },
+    "gemini/gemini-3.1-flash-lite": {
+      "requests": 18,
+      "ok": 18,
+      "http_status": {
+        "200": 18
+      },
+      "error_types": {},
+      "first_429_at_index": null,
+      "quota_details": [],
+      "latency_ok_s": {
+        "median": 0.6,
+        "max": 24.06,
+        "n": 18
+      },
+      "model_versions": [
+        "gemini-3.1-flash-lite"
+      ],
+      "system_modes": [
+        "native"
+      ],
+      "thinking_low_accepted": null,
+      "study_sized": {
+        "ok": true,
+        "latency_s": 0.588,
+        "usage": {
+          "prompt_tokens": 2079,
+          "cached_prompt_tokens": 0,
+          "output_tokens": 2,
+          "visible_output_tokens": 2,
+          "reasoning_tokens": null,
+          "total_tokens": 2081,
+          "raw": {
+            "promptTokenCount": 2079,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 2081,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 2079
+              }
+            ],
+            "serviceTier": "standard"
+          }
+        },
+        "text": "R4",
+        "finish_reason": "STOP",
+        "reasoning_chars": 0,
+        "error": null
+      },
+      "cost_usd": 0.0,
+      "example_error": null
+    },
+    "gemini/gemini-3.7-flash": {
+      "requests": 5,
+      "ok": 0,
+      "http_status": {
+        "503": 5
+      },
+      "error_types": {
+        "unavailable": 5
+      },
+      "first_429_at_index": null,
+      "quota_details": [],
+      "latency_ok_s": {
+        "median": null,
+        "max": null,
+        "n": 0
+      },
+      "model_versions": [],
+      "system_modes": [
+        "native"
+      ],
+      "thinking_low_accepted": false,
+      "study_sized": {
+        "ok": false,
+        "latency_s": 2.67,
+        "usage": null,
+        "text": "",
+        "finish_reason": null,
+        "reasoning_chars": 0,
+        "error": "gave up after 1 attempts; last error unavailable: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      "cost_usd": 0.0,
+      "example_error": "gave up after 1 attempts; last error unavailable: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    "gemini/gemma-4-31b-it": {
+      "requests": 4,
+      "ok": 1,
+      "http_status": {
+        "200": 1,
+        "503": 3
+      },
+      "error_types": {
+        "unavailable": 3
+      },
+      "first_429_at_index": null,
+      "quota_details": [],
+      "latency_ok_s": {
+        "median": 42.67,
+        "max": 42.67,
+        "n": 1
+      },
+      "model_versions": [
+        "gemma-4-31b-it"
+      ],
+      "system_modes": [
+        "native"
+      ],
+      "thinking_low_accepted": null,
+      "study_sized": {
+        "ok": false,
+        "latency_s": 0.207,
+        "usage": null,
+        "text": "",
+        "finish_reason": null,
+        "reasoning_chars": 0,
+        "error": "gave up after 1 attempts; last error unavailable: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      "cost_usd": 0.0,
+      "example_error": "gave up after 1 attempts; last error unavailable: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    "tinker/Qwen/Qwen3.6-35B-A3B": {
+      "requests": 3,
+      "ok": 3,
+      "http_status": {
+        "200": 3
+      },
+      "error_types": {},
+      "first_429_at_index": null,
+      "quota_details": [],
+      "latency_ok_s": {
+        "median": 1.19,
+        "max": 2.27,
+        "n": 3
+      },
+      "model_versions": [
+        "Qwen/Qwen3.6-35B-A3B"
+      ],
+      "system_modes": [
+        "native"
+      ],
+      "thinking_low_accepted": null,
+      "study_sized": {
+        "ok": true,
+        "latency_s": 2.265,
+        "usage": {
+          "prompt_tokens": 2124,
+          "cached_prompt_tokens": 0,
+          "output_tokens": 548,
+          "visible_output_tokens": null,
+          "reasoning_tokens": null,
+          "total_tokens": 2672,
+          "raw": {
+            "prompt_tokens": 2124,
+            "completion_tokens": 548,
+            "total_tokens": 2672,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        "text": "R4",
+        "finish_reason": "stop",
+        "reasoning_chars": 1809,
+        "error": null
+      },
+      "cost_usd": 0.002098,
+      "example_error": null
+    },
+    "tinker/thinkingmachines/Inkling-2-Mini": {
+      "requests": 3,
+      "ok": 3,
+      "http_status": {
+        "200": 3
+      },
+      "error_types": {},
+      "first_429_at_index": null,
+      "quota_details": [],
+      "latency_ok_s": {
+        "median": 1.65,
+        "max": 35.28,
+        "n": 3
+      },
+      "model_versions": [
+        "thinkingmachines/Inkling-2-Mini"
+      ],
+      "system_modes": [
+        "native"
+      ],
+      "thinking_low_accepted": null,
+      "study_sized": {
+        "ok": true,
+        "latency_s": 35.28,
+        "usage": {
+          "prompt_tokens": 2269,
+          "cached_prompt_tokens": 0,
+          "output_tokens": 2812,
+          "visible_output_tokens": null,
+          "reasoning_tokens": null,
+          "total_tokens": 5081,
+          "raw": {
+            "prompt_tokens": 2269,
+            "completion_tokens": 2812,
+            "total_tokens": 5081,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        "text": "R4",
+        "finish_reason": "stop",
+        "reasoning_chars": 10298,
+        "error": null
+      },
+      "cost_usd": 0.001795,
+      "example_error": null
+    },
+    "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
+      "requests": 9,
+      "ok": 8,
+      "http_status": {
+        "200": 9
+      },
+      "error_types": {
+        "truncated_empty": 1
+      },
+      "first_429_at_index": null,
+      "quota_details": [],
+      "latency_ok_s": {
+        "median": 0.92,
+        "max": 1.6,
+        "n": 8
+      },
+      "model_versions": [
+        "thinkingmachines/Inkling-2-Mini:peft:65536:free"
+      ],
+      "system_modes": [
+        "native"
+      ],
+      "thinking_low_accepted": null,
+      "study_sized": {
+        "ok": false,
+        "latency_s": 24.408,
+        "usage": {
+          "prompt_tokens": 2269,
+          "cached_prompt_tokens": 0,
+          "output_tokens": 3000,
+          "visible_output_tokens": null,
+          "reasoning_tokens": null,
+          "total_tokens": 5269,
+          "raw": {
+            "prompt_tokens": 2269,
+            "completion_tokens": 3000,
+            "total_tokens": 5269,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        "text": "",
+        "finish_reason": "length",
+        "reasoning_chars": 10569,
+        "error": "finish_reason=length with empty content at max_output_tokens=3000"
+      },
+      "cost_usd": 0.0,
+      "example_error": "finish_reason=length with empty content at max_output_tokens=3000"
+    }
+  },
+  "ledger_after": {
+    "cap_usd": 25.0,
+    "total_usd": 0.003893615,
+    "by_run": {
+      "probe_limits_2026-12-23": 0.003893615
+    }
+  }
+}
