@@ -205,8 +205,9 @@ def test_record_skip_validates_corrupt_existing_entry_before_any_model_call(
         )
 
 
+@pytest.mark.parametrize("limit", [None, 8192])
 def test_record_peer_resolves_cache_alias_before_lock_and_write(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, limit: int | None
 ) -> None:
     target = tmp_path / "actual-cache"
     target.mkdir()
@@ -244,10 +245,12 @@ def test_record_peer_resolves_cache_alias_before_lock_and_write(
             "high",
             "--cache",
             str(alias),
+            *(["--max-output-tokens", str(limit)] if limit else []),
         ],
     )
 
     record_peer.main()
+    assert observed["agent_config"].max_output_tokens == (limit or 64000)
 
     resolved = target.resolve()
     assert observed["cache_root"] == resolved

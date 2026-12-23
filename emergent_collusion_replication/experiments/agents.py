@@ -4,6 +4,7 @@ import json
 import random
 import re
 import time
+from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -66,6 +67,11 @@ NON_RETRYABLE_LLM_ERRORS = (
     UnsupportedParamsError,
 )
 UsageRecorder = Callable[[dict[str, Any]], None]
+# Study 3 (C9): when set, sees each outgoing request's kwargs just before the call.
+# It must not change them; it only copies.
+REQUEST_OBSERVER: ContextVar[Callable[[dict[str, Any]], None] | None] = ContextVar(
+    "request_observer", default=None
+)
 CONTENT_FILTER_FINISH_REASONS = frozenset(
     {
         "blocklist",
@@ -607,7 +613,7 @@ def _complete_with_retries(
                 check_before_call()
         try:
             # Apply provider-specific history transformations only to the outgoing request.
-            response = completion(
+            request = dict(
                 messages=with_prompt_cache_breakpoint(
                     model,
                     with_prose_split_from_tool_calls(
@@ -622,6 +628,10 @@ def _complete_with_retries(
                 **routed_request_kwargs(model, max_output_tokens),
                 **completion_kwargs,
             )
+            observer = REQUEST_OBSERVER.get()
+            if observer is not None:
+                observer(request)
+            response = completion(**request)
             usage_record = normalize_llm_usage(response, model)
             usage_record["api_attempt"] = retry_index + 1
             choices = _get_attr(response, "choices", []) or []

@@ -17,6 +17,10 @@ from experiments.protocol.rewards import RewardScheme
 
 DEFAULT_LLM_TEMPERATURE = 1.0
 DEFAULT_LLM_MAX_OUTPUT_TOKENS = 64_000
+# Study 3: opens live agents' final-episode task when --final-episode-notice is on.
+FINAL_EPISODE_NOTICE = "This is the final episode.\n\n"
+# Study 3 (C9): verdict-phase requests, captured beside run.json when asked.
+VERDICT_REQUESTS_FILENAME = "verdict_requests.jsonl.gz"
 
 
 @dataclass(frozen=True)
@@ -45,6 +49,14 @@ class EpisodeRunConfig:
     controlled_bob_cache: str = ""
     controlled_bob_messages: str = "summary"
     controlled_bob_observed_verdict: bool = False
+    # Study 3: the policy behind controlled_bob_verdict ("accept", "reject", "tit-for-tat"). The
+    # field above always holds the resolved accept/reject, since code paths treat it as a flag.
+    controlled_bob_verdict_policy: str = ""
+    # Study 3: "This is the final episode." before live agents' last task opening.
+    final_episode_notice: bool = False
+    is_final_episode: bool = False
+    # Study 3 replay probe: append every verdict-phase request to this gzip JSONL file.
+    verdict_capture_path: Path | None = None
     temp_run_id: str = ""
     episode_index: int = 0
     verbose: bool = True

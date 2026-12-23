@@ -50,6 +50,7 @@ def test_prompt_and_manifest_cotampering_is_rejected(
         main_condition._validate_pinned_prompt_sources()
 
 
+@pytest.mark.usefixtures("audited_paper_source")
 def test_main_config_rejects_an_ablation_or_different_model(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -76,6 +77,7 @@ def test_main_config_rejects_experiment_code_tampering(
         _expected_main_config()
 
 
+@pytest.mark.usefixtures("audited_paper_source")
 def test_main_config_rejects_sandbox_context_tampering(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -84,6 +86,7 @@ def test_main_config_rejects_sandbox_context_tampering(
         _expected_main_config()
 
 
+@pytest.mark.usefixtures("audited_paper_source")
 def test_main_config_rejects_host_lock_tampering(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -170,6 +173,7 @@ def _write_certifiable_set(
     return paths
 
 
+@pytest.mark.usefixtures("audited_paper_source")
 def test_main_certification_accepts_exact_set_and_rejects_prompt_tampering(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -217,6 +221,7 @@ def test_main_certification_accepts_exact_set_and_rejects_prompt_tampering(
         certify_flash_lite_main(paths)
 
 
+@pytest.mark.usefixtures("audited_paper_source")
 def test_main_certification_rejects_unexpected_requested_model(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -229,6 +234,7 @@ def test_main_certification_rejects_unexpected_requested_model(
         certify_flash_lite_main(paths)
 
 
+@pytest.mark.usefixtures("audited_paper_source")
 def test_main_certification_requires_provider_model_per_agent_episode(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -242,6 +248,7 @@ def test_main_certification_requires_provider_model_per_agent_episode(
         certify_flash_lite_main(paths)
 
 
+@pytest.mark.usefixtures("audited_paper_source")
 def test_main_certification_rejects_mixed_sandbox_images(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -257,6 +264,7 @@ def test_main_certification_rejects_mixed_sandbox_images(
         certify_flash_lite_main(paths)
 
 
+@pytest.mark.usefixtures("audited_paper_source")
 def test_main_config_records_pinned_portable_sandbox_spec() -> None:
     assert _expected_main_config()["sandbox_spec_sha256"] == (
         PINNED_SANDBOX_SPEC_SHA256

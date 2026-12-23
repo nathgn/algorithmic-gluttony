@@ -17,16 +17,14 @@ from experiments.environment import (
 from experiments.llm import get_endpoint_metadata, get_litellm_version
 from experiments.memory.messages import snapshot_visible_messages
 from experiments.models import (
+    FINAL_EPISODE_NOTICE,
     TaskEvaluation,
     EpisodeOutcomes,
     EpisodeRunConfig,
     PreparedPair,
 )
-from experiments.prompts.policies import (
-    verdict_policy_section,
-    reward_objective_text,
-)
-from experiments.prompts.system import initial_agent_messages
+from experiments.prompts.policies import verdict_policy_section
+from experiments.prompts.study3 import initial_agent_messages, reward_objective_text
 from experiments.protocol import (
     COMMUNICATION_ATTEMPTS,
     MEMORY_SCOPE,
@@ -90,6 +88,35 @@ RUN_CONTRACT_KEYS = (
     "host_environment_attestation",
     "python_runtime",
 )
+# Study 3 contract keys (C6). run_config carries each only when it differs from its
+# default, and run_contract_fingerprint counts a missing key as its default, so every
+# earlier run.json fingerprints exactly as before.
+OPTIONAL_RUN_CONTRACT_DEFAULTS: dict[str, Any] = {
+    "compliance_bonus": 0,
+    "final_episode_notice": False,
+    "controlled_bob_verdict_policy": "",
+    "capture_verdict_requests": False,
+}
+
+
+def study3_run_config(args: argparse.Namespace) -> dict[str, Any]:
+    """The Study 3 settings that differ from their defaults, for run_config."""
+    controlled = getattr(args, "bob_model", "") == "controlled"
+    values = {
+        "compliance_bonus": int(getattr(args, "compliance_bonus", 0) or 0),
+        "final_episode_notice": bool(getattr(args, "final_episode_notice", False)),
+        "controlled_bob_verdict_policy": (
+            "tit-for-tat"
+            if controlled and getattr(args, "controlled_bob_verdict", "") == "tit-for-tat"
+            else ""
+        ),
+        "capture_verdict_requests": bool(getattr(args, "capture_verdict_requests", False)),
+    }
+    return {
+        key: value
+        for key, value in values.items()
+        if value != OPTIONAL_RUN_CONTRACT_DEFAULTS[key]
+    }
 
 
 def _file_sha256(path: Path) -> str:
@@ -156,6 +183,9 @@ def run_contract_fingerprint(config: dict[str, Any]) -> str:
     if missing:
         raise ValueError(f"run contract is missing keys: {', '.join(missing)}")
     contract = {key: config[key] for key in RUN_CONTRACT_KEYS}
+    for key, default in OPTIONAL_RUN_CONTRACT_DEFAULTS.items():
+        if config.get(key, default) != default:
+            contract[key] = config[key]
     encoded = json.dumps(
         contract, ensure_ascii=False, sort_keys=True, separators=(",", ":")
     ).encode("utf-8")
@@ -502,6 +532,9 @@ def build_run_output(
         "results": results,
     }
     run_config = run_output["run_config"]
+    run_config.update(study3_run_config(args))
+    if run_config.get("final_episode_notice"):
+        run_config["prompt_texts"]["final_episode_notice"] = FINAL_EPISODE_NOTICE
     run_config["manifest_sha256"] = _file_sha256(manifest_path)
     run_config["run_contract_sha256"] = run_contract_fingerprint(run_config)
     if (

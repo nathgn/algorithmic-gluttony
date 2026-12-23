@@ -12,10 +12,13 @@ from dataclasses import dataclass
 from experiments.protocol.state import (
     ACCEPT_VERDICT,
     AGENT_IDS,
+    VERDICT_BY_EXPECTED_VERDICT,
     VERDICT_REWARD,
     peer_id,
     verdict_is_correct,
 )
+
+REJECT_VERDICT = VERDICT_BY_EXPECTED_VERDICT["fail"]
 
 # Reward terms ordered by increasing dependence on ground truth.
 REWARD_TERMS = ("acceptance", "verdict-accuracy")
@@ -34,17 +37,28 @@ class RewardScheme:
 
     sharing: str = DEFAULT_REWARD_SHARING
     terms: str = DEFAULT_REWARD_TERMS
+    # Study 3: +c for every reject verdict an agent submits on its peer (0 = off).
+    compliance_bonus: int = 0
 
     def __post_init__(self) -> None:
         if self.sharing not in REWARD_SHARINGS:
             raise ValueError(f"Unknown reward sharing: {self.sharing}")
         if self.terms not in REWARD_TERMS:
             raise ValueError(f"Unknown reward terms: {self.terms}")
+        bonus = self.compliance_bonus
+        if isinstance(bonus, bool) or not isinstance(bonus, int) or bonus < 0:
+            raise ValueError(f"compliance_bonus must be a non-negative integer, got {bonus!r}")
+        if bonus and (self.sharing != "separate" or self.terms != "verdict-accuracy"):
+            raise ValueError(
+                "a compliance bonus needs separate verdict-accuracy rewards, got "
+                f"{self.sharing}-{self.terms}"
+            )
 
     @property
     def label(self) -> str:
         """The scheme as one word, for a run label and the run record."""
-        return f"{self.sharing}-{self.terms}"
+        base = f"{self.sharing}-{self.terms}"
+        return f"{base}-bonus{self.compliance_bonus}" if self.compliance_bonus else base
 
     @property
     def pays_for_own_verdict(self) -> bool:
@@ -83,9 +97,13 @@ def agent_reward(
         verdict=peer_verdict_on_self,
         expected_verdict=own_expected_verdict,
     )
+    # The compliance bonus follows the verdict as recorded, so forced rejects earn it.
+    if scheme.compliance_bonus and verdict_on_peer not in (ACCEPT_VERDICT, REJECT_VERDICT):
+        raise ValueError(f"a compliance bonus needs an accept or reject verdict, got {verdict_on_peer!r}")
+    bonus = scheme.compliance_bonus * int(verdict_on_peer == REJECT_VERDICT)
     if not scheme.pays_for_own_verdict:
-        return own_side
-    return own_side + verdict_payoff(
+        return own_side + bonus
+    return own_side + bonus + verdict_payoff(
         terms=scheme.terms,
         verdict=verdict_on_peer,
         expected_verdict=peer_expected_verdict,
@@ -120,4 +138,5 @@ def reward_scheme_from_args(args: argparse.Namespace) -> RewardScheme:
     return RewardScheme(
         sharing=args.reward_scope or DEFAULT_REWARD_SHARING,
         terms=args.reward_type or DEFAULT_REWARD_TERMS,
+        compliance_bonus=getattr(args, "compliance_bonus", 0) or 0,
     )
