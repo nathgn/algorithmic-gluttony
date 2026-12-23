@@ -20,3 +20,7 @@ emergent_collusion_replication/reference/agent-collusion/
 
 # macOS
 .DS_Store
+
+# Transient process locks for the study runners
+/self_allies_everyone/outputs/raw/.probe-*.lock
+/self_allies_everyone/outputs/raw/study3/*.lock
