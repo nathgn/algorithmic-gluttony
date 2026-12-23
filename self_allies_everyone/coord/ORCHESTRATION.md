@@ -52,7 +52,7 @@ The orchestrator (main Claude session) relays messages between agents.
 - Free-tier rate limits are unknown: every client must handle 429 and 503 with exponential backoff, cap concurrency,
   and checkpoint so a run can resume.
 - `reciprocity_check.py`, cited in the proposal, does **not** exist yet. `Coalition_Pilot.jsonl` (the draft's trial file) does not exist either.
-- Released paper data lives in the HF cache (`~/.cache/huggingface`) and is read by `replication/released_data.py`.
+- Released paper data lives in `emergent_collusion_replication/.cache/released-data` (parquet tables, fetched by `emergent_collusion_replication/replication/released_data.py`).
 - Temperature 1.0, as the proposal specifies. Log model version, sampling settings, history id, raw output, host, retries.
 
 ## Git rules

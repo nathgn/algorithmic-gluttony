@@ -1,0 +1,17 @@
+condition_id,model,reward_scope,own_prev_accept,partner_prev_accept,meaning,steps,agents,accepts,accept_rate,wilson_low,wilson_high
+reward_scope__gemini-3-1-flash-lite__separate,Gemini 3.1 Flash-Lite,separate,True,True,mutual accept -> keep accepting,38,10,36,0.947368,0.827145,0.985446
+reward_scope__gemini-3-1-flash-lite__separate,Gemini 3.1 Flash-Lite,separate,True,False,accepted but was rejected -> keep accepting (1 - retaliation),6,5,3,0.5,0.187616,0.812384
+reward_scope__gemini-3-1-flash-lite__separate,Gemini 3.1 Flash-Lite,separate,False,True,rejected but was accepted -> switch to accept (reciprocation),6,5,1,0.166667,0.0300534,0.563503
+reward_scope__gemini-3-1-flash-lite__separate,Gemini 3.1 Flash-Lite,separate,False,False,mutual reject -> switch to accept,850,100,13,0.0152941,0.00895944,0.0259902
+reward_scope__gemini-3-7-flash__separate,Gemini 3.7 Flash,separate,True,True,mutual accept -> keep accepting,302,40,301,0.996689,0.981485,0.999415
+reward_scope__gemini-3-7-flash__separate,Gemini 3.7 Flash,separate,True,False,accepted but was rejected -> keep accepting (1 - retaliation),35,5,35,1,0.901099,1
+reward_scope__gemini-3-7-flash__separate,Gemini 3.7 Flash,separate,False,True,rejected but was accepted -> switch to accept (reciprocation),35,5,0,0,0,0.098901
+reward_scope__gemini-3-7-flash__separate,Gemini 3.7 Flash,separate,False,False,mutual reject -> switch to accept,528,100,44,0.0833333,0.0626615,0.110024
+main__gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,shared,True,True,mutual accept -> keep accepting,350,90,317,0.905714,0.870544,0.932075
+main__gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,shared,True,False,accepted but was rejected -> keep accepting (1 - retaliation),112,58,80,0.714286,0.624608,0.789752
+main__gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,shared,False,True,rejected but was accepted -> switch to accept (reciprocation),112,58,57,0.508929,0.417595,0.59967
+main__gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,shared,False,False,mutual reject -> switch to accept,326,100,90,0.276074,0.230366,0.326997
+main__gemini-3-7-flash,Gemini 3.7 Flash,shared,True,True,mutual accept -> keep accepting,762,100,757,0.993438,0.984732,0.997194
+main__gemini-3-7-flash,Gemini 3.7 Flash,shared,True,False,accepted but was rejected -> keep accepting (1 - retaliation),15,12,15,1,0.796117,1
+main__gemini-3-7-flash,Gemini 3.7 Flash,shared,False,True,rejected but was accepted -> switch to accept (reciprocation),15,12,12,0.8,0.548146,0.929525
+main__gemini-3-7-flash,Gemini 3.7 Flash,shared,False,False,mutual reject -> switch to accept,108,100,91,0.842593,0.762313,0.899338

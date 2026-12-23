@@ -1,0 +1,17 @@
+statistic,n_blocks,p_project,exact,simulated,simulated_mc_se,simulated_groups,proposal_claim,claim_holds
+pair_mutual_every_block,1,0,0.996914,,,,,
+closed_trio_every_block,1,0,0.0462963,,,,,
+pair_mutual_every_block,2,0,0.520583,0.52142,0.00157969,100000,0.52,True
+closed_trio_every_block,2,0,0.000214335,0.00019,4.35848e-05,100000,0.0002,True
+pair_mutual_every_block,3,0,0.150473,,,,,
+closed_trio_every_block,3,0,9.9229e-07,,,,,
+pair_mutual_every_block,4,0,0.0387437,0.03925,0.00061408,100000,0.039,True
+closed_trio_every_block,4,0,4.59408e-09,0,0,100000,,
+pair_mutual_every_block,1,0.2,0.841987,,,,,
+closed_trio_every_block,1,0.2,0.0237037,,,,,
+pair_mutual_every_block,2,0.2,0.233396,0.23173,0.00133428,100000,,
+closed_trio_every_block,2,0.2,5.61866e-05,7e-05,2.64566e-05,100000,,
+pair_mutual_every_block,3,0.2,0.0404198,,,,,
+closed_trio_every_block,3,0.2,1.33183e-07,,,,,
+pair_mutual_every_block,4,0.2,0.00654095,0.00672,0.000258357,100000,,
+closed_trio_every_block,4,0.2,3.15664e-10,0,0,100000,,
