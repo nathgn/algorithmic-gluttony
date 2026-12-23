@@ -1,0 +1,12 @@
+{
+  "models_passing": [
+    "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
+  ],
+  "project_passes": false,
+  "primary_model": null,
+  "replication_model": null,
+  "status": "pending",
+  "cost4": [
+    "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
+  ]
+}
