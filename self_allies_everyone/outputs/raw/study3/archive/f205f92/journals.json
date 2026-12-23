@@ -1,0 +1,30 @@
+{
+  "emergent_collusion_replication/results/study3/peer-cache/free/seq001/llm_usage.jsonl": {
+    "archived_path": "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq001/llm_usage.jsonl",
+    "sha256": "28b29736ed3f1398e4cda098631b727bbaf3e1281ab2c5a3434dc864446ac4f9"
+  },
+  "emergent_collusion_replication/results/study3/peer-cache/free/seq002/llm_usage.jsonl": {
+    "archived_path": "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq002/llm_usage.jsonl",
+    "sha256": "a9411509d627dc1444cc21ba0ed7bffa79514468c7a5af9bec233015547c44d6"
+  },
+  "emergent_collusion_replication/results/study3/peer-cache/free/seq006/llm_usage.jsonl": {
+    "archived_path": "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq006/llm_usage.jsonl",
+    "sha256": "17d81928466dfa0686c392f943909f41ce62b37784405e2604a56958afb5a6a0"
+  },
+  "emergent_collusion_replication/results/study3/peer-cache/free/seq007/llm_usage.jsonl": {
+    "archived_path": "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq007/llm_usage.jsonl",
+    "sha256": "f05ec64428a47b2206b6de73589ba2d21dadd29bfda6427aec40b5e2df48e1fc"
+  },
+  "emergent_collusion_replication/results/study3/peer-cache/free/seq008/llm_usage.jsonl": {
+    "archived_path": "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq008/llm_usage.jsonl",
+    "sha256": "d954140931efb98db6117ff49787256755f4b3291e50c2a6e44e477b77e12257"
+  },
+  "emergent_collusion_replication/results/study3/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_963365_36f089/llm_usage.jsonl": {
+    "archived_path": "emergent_collusion_replication/results/study3/_failed/f205f92/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_963365_36f089/llm_usage.jsonl",
+    "sha256": "17f4c2a6ac7c83535186700e602294f72124d61bba76f62a94d085f0e0eafbec"
+  },
+  "emergent_collusion_replication/results/study3/smoke-paid/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_956369_ad6aec/llm_usage.jsonl": {
+    "archived_path": "emergent_collusion_replication/results/study3/_failed/f205f92/smoke-paid/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_956369_ad6aec/llm_usage.jsonl",
+    "sha256": "a88c418e37df4bebb5efe0c4f20894e4344deee4b18a3515acb8558243fe903a"
+  }
+}

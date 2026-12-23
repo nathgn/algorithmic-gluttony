@@ -258,3 +258,25 @@ def test_capped_restart_only_on_explicit_refusal(sandbox, monkeypatch):
     row = json.loads(next((runner.raw / "records").glob("*.json")).read_text())
     assert row["restarts"] == 1 and row["attempts"] == 2
     assert (runner.replication / "results/study3/_failed" / row["job_id"] / "1/run_demo/run.json").exists()
+
+
+def test_paid_error_must_be_costed_before_reconciliation(tmp_path):
+    from self_allies_everyone.harness.study3.records import usage_summary
+
+    ledger = SpendLedger(tmp_path / "ledger.json")
+    file = tmp_path / "llm_usage.jsonl"
+    paid = ROUTES["paid"]
+    file.write_text(journal_line(paid) + json.dumps({"requested_model": paid, "cost_usd": None}) + "\n")
+    with pytest.raises(ValueError, match="missing usage on paid"):
+        ledger.reconcile(file, bucket="A")
+    assert not ledger.calls_path.exists() and ledger.snapshot()["calls"] == 0
+    estimate = {"requested_model": paid, "input_tokens": 31000, "billable_output_tokens": 8192, "estimated": True,
+                "response_status": "malformed_required_tool", "cost_usd_source": "estimated_tinker_required_tool_422"}
+    file.write_text(journal_line(paid) + json.dumps(estimate) + "\n")
+    ledger.reconcile(file, bucket="A")
+    usage = usage_summary(file, "paid")
+    assert usage["peak_prompt_tokens"] == 10000 and usage["malformed_required_tool"] == 1
+    assert usage["estimated_usd"] == pytest.approx((31000 * .15 + 8192 * .50) / 1e6)
+    assert ledger.snapshot()["estimated_usd"] == usage["estimated_usd"]
+    for stage in ("record", "smoke-paid", "smoke-free", "g1"):
+        assert ("--recover-tinker-tool-errors" in L.command(make_queue(stage, 31)[0])) == (stage != "g1")

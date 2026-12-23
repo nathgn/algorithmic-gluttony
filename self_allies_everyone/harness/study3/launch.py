@@ -41,6 +41,8 @@ def command(job: dict) -> list[str]:
               "--start-index", str(job["sequence"]), "--repeats", "1"]
     if job["max_cost_usd"] is not None:
         common += ["--max-cost-usd", str(job["max_cost_usd"])]
+    if job["route"] in ("free", "paid"):
+        common.append("--recover-tinker-tool-errors")
     if job["arm"] == "record":
         return UV + ["experiments.record_peer", "--model", route, "--reasoning-effort", "high",
                      "--max-output-tokens", "8192", "--cache", job["output_dir"], *common]

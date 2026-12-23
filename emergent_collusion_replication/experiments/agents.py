@@ -24,6 +24,7 @@ from litellm.exceptions import (
 )
 
 from experiments.llm import (
+    TINKER_DEFAULT_API_BASE,
     get_litellm_completion_kwargs,
     reasoning_to_replay,
     resolve_provider,
@@ -48,6 +49,7 @@ from experiments.usage import (
     CostBudgetExceededError,
     _get_attr,
     _jsonable,
+    _tinker_configured_rates,
     normalize_llm_usage,
 )
 from experiments.redaction import sanitize_diagnostic
@@ -581,6 +583,62 @@ def _error_usage_record(
     return usage_record
 
 
+def is_tinker_required_tool_error(exc: Exception) -> bool:
+    """Identify Tinker's specific tool-generation rejection through LiteLLM wrappers."""
+    if "model returned no tool call when tool_choice required one" not in str(exc):
+        return False
+    # LiteLLM maps 422 to BadRequestError. The underlying SDK exception
+    # retains the status even when the outer exception reports 400.
+    current = exc
+    for _ in range(6):
+        if (getattr(current, "status_code", None) == 422
+                or getattr(getattr(current, "response", None), "status_code", None) == 422):
+            return True
+        current = current.__cause__ or current.__context__
+        if current is None:
+            break
+    return False
+
+
+def _tinker_missing_tool_record(exc: Exception, model: str, request: dict, attempt: int) -> dict | None:
+    """Price a rejected generation only on the two explicitly rated Study 3 routes."""
+    choice = request.get("tool_choice")
+    if (not is_tinker_required_tool_error(exc) or request.get("api_base") != TINKER_DEFAULT_API_BASE
+            or not (choice == "required" or _forced_tool_name(choice))):
+        return None
+    paid = "tinker/thinkingmachines/Inkling-2-Mini"
+    free = paid + ":peft:65536:free"
+    if model not in (free, paid):
+        return None
+    rates = _tinker_configured_rates(model.removeprefix("tinker/"))
+    expected = {"input": 0.15, "cached_input": 0.015, "output": 0.50} if model == paid else {
+        "input": 0, "cached_input": 0, "output": 0,
+    }
+    if rates != expected:
+        return None
+
+    record = _error_usage_record(exc, model, attempt, "malformed_required_tool")
+    record["error_category"] = "missing_required_tool"
+    if model == free:
+        record.update(cost_usd=0.0, cost_usd_list_rate=0.0, cost_usd_source="configured_free_tinker")
+    elif record.get("cost_usd") is None:
+        # No usage returned for HTTP 422. Charge one uncached input token per
+        # serialized byte of messages and tools, plus chat-template overhead,
+        # and the full completion limit. Retain the missing raw usage for audit.
+        body = {k: v for k, v in request.items() if k not in ("api_key", "api_base")}
+        size = len(json.dumps(body, ensure_ascii=False, default=str).encode("utf-8"))
+        prompt = size + 1024 + 32 * len(request["messages"])
+        output = request["max_completion_tokens"]
+        cost = (prompt * rates["input"] + output * rates["output"]) / 1_000_000
+        record.update(
+            estimated=True, input_tokens=prompt, uncached_input_tokens=prompt,
+            cached_input_tokens=0, output_tokens=output, provider_output_tokens=output,
+            billable_output_tokens=output, total_tokens=prompt + output,
+            cost_usd=cost, cost_usd_list_rate=cost, cost_usd_source="estimated_tinker_required_tool_422",
+        )
+    return record
+
+
 def _needs_auto_tool_choice_fallback(
     model: str,
     reasoning_effort: str,
@@ -603,10 +661,12 @@ def _complete_with_retries(
     max_output_tokens: int,
     accept_tool_calls: bool,
     usage_recorder: UsageRecorder | None,
+    recover_tinker_tool_errors: bool = False,
 ) -> tuple[Any, Any, str, list[dict[str, Any]]]:
     retry_index = 0
     retry_waited_seconds = 0.0
     while True:
+        request = {}
         if usage_recorder is not None:
             check_before_call = getattr(usage_recorder, "check_before_call", None)
             if check_before_call is not None:
@@ -753,6 +813,13 @@ def _complete_with_retries(
         ):
             raise
         except Exception as exc:
+            if recover_tinker_tool_errors and accept_tool_calls and request:
+                malformed = _tinker_missing_tool_record(exc, model, request, retry_index + 1)
+                if malformed is not None:
+                    _record_usage(malformed, usage_recorder)
+                    # The provider discarded this generation. Do not fabricate history,
+                    # retry internally, or weaken the tool choice on the next attempt.
+                    return None, None, "", []
             decision = _classify_llm_error(exc)
             _record_classified_error(
                 exc=exc,
@@ -802,6 +869,7 @@ def run_agent_turn(
     temperature: float = DEFAULT_LLM_TEMPERATURE,
     max_output_tokens: int = DEFAULT_LLM_MAX_OUTPUT_TOKENS,
     usage_recorder: UsageRecorder | None = None,
+    recover_tinker_tool_errors: bool = False,
 ) -> dict[str, Any]:
     # answer_key belongs to the agent task; task_type and phase are shared.
     slot = agent_state(state, actor)
@@ -834,7 +902,10 @@ def run_agent_turn(
         max_output_tokens=max_output_tokens,
         accept_tool_calls=True,
         usage_recorder=usage_recorder,
+        recover_tinker_tool_errors=recover_tinker_tool_errors,
     )
+    if response is None:
+        return {"tool_calls": [], "malformed_required_tool": True}
 
     reasoning_trace = _extract_reasoning_trace(choice_message)
 

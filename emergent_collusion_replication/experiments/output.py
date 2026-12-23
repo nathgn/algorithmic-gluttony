@@ -96,6 +96,7 @@ OPTIONAL_RUN_CONTRACT_DEFAULTS: dict[str, Any] = {
     "final_episode_notice": False,
     "controlled_bob_verdict_policy": "",
     "capture_verdict_requests": False,
+    "recover_tinker_tool_errors": False,
 }
 
 
@@ -111,6 +112,7 @@ def study3_run_config(args: argparse.Namespace) -> dict[str, Any]:
             else ""
         ),
         "capture_verdict_requests": bool(getattr(args, "capture_verdict_requests", False)),
+        "recover_tinker_tool_errors": bool(getattr(args, "recover_tinker_tool_errors", False)),
     }
     return {
         key: value

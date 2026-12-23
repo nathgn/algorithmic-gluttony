@@ -1,0 +1,40 @@
+{
+  "freeze": "f205f92bc961211d9b4b68d0f444facc870e7281c2334939bff672f13d23b467",
+  "jobs": {
+    "record-record-seq001": {
+      "attempts": 1,
+      "restarts": 0,
+      "started": 1798061863.8296478
+    },
+    "record-record-seq002": {
+      "attempts": 1,
+      "restarts": 0,
+      "retry_at": 1798062504.194901,
+      "started": 1798061863.875869
+    },
+    "record-record-seq006": {
+      "attempts": 1,
+      "restarts": 0,
+      "started": 1798061904.2761788
+    },
+    "record-record-seq007": {
+      "attempts": 1,
+      "restarts": 0,
+      "started": 1798061920.466243
+    },
+    "record-record-seq008": {
+      "attempts": 1,
+      "restarts": 0,
+      "started": 1798061938.647174
+    }
+  },
+  "queue_sha256": "24ae657bde4c00468eb25104a1566e99f28ed03f71e9218de5fa56ced184cfa6",
+  "started": 1798061863.8296478,
+  "started_blocks": [
+    1,
+    2,
+    6,
+    7,
+    8
+  ]
+}

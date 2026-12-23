@@ -476,3 +476,27 @@ Approved before launch following independent review (see `signoffs/S4_pack.md`).
 order, two high-first then two low-first, in place of random order. Both positions have 20 templates each and 10
 in the reduced probe. The order is constant within each template, so it cannot vary across its paired conditions.
 Report position shares. A five-point margin is descriptive for H10a and H10b, which remain exploratory.
+
+## 2026-12-23 (Supervisor) D39 — Restart the Study 3 smoke under a corrected freeze
+
+The first freeze, f205f92, produced no completed live episodes. Each smoke ended on a Tinker 422
+for a missing required tool call. A scripted recording exceeded the free 65,536-token context on
+a single task. Save all seven journals and the launch state under the original hash. They are
+excluded from inference. The fresh recordings use the ordinary bounded restart policy if a single
+task is too long. Do not truncate evidence or mix recordings across freezes.
+
+The updated freeze is `42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317`.
+Use `replication.preflight --study3` for these runs. The original paper checks still reject this source.
+The first completion in the journalled smoke checks live routing. Under the opt-in recovery flag, the
+specific Tinker 422 consumes one normal attempt. Paid estimates charge uncached input using serialized
+request bytes plus formatting allowance and the full output ceiling. Keep estimates separate from measured
+prompt lengths. The first failed paid request predates capture of these bounds. The ledger has a separate
+$0.0434176 conservative adjustment for 262,144 input and 8,192 output tokens. This is an accounting allowance,
+not a provider-reported charge. No spending limits change.
+
+## 2026-12-23 (Supervisor) D40 — Judge coverage
+
+During calibration, after seeing parse failures, add a sensitivity condition to the original κ threshold.
+Require 200 attempted episodes with no quota failures, at least 100 valid pairs and both valid-pair and adverse
+κ ≥ 0.70. Report malformed outputs separately and count all of them as errors for adverse κ. No further retries.
+The decision applies to this exploratory replacement judge only.

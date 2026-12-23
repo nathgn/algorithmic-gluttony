@@ -668,3 +668,105 @@ def test_study3_code_cannot_certify_as_the_audited_paper_tree() -> None:
 
     with pytest.raises(ValueError, match="experiment code differs from the audited replication tree"):
         _expected_main_config()
+
+
+# D39 — a rejected required-tool generation has no assistant message to append.
+
+PAID = "tinker/thinkingmachines/Inkling-2-Mini"
+
+
+def _rejection(monkeypatch, route, *, status=422, message=None):
+    import httpx
+    from experiments import agents
+    from experiments.llm import TINKER_DEFAULT_API_BASE
+
+    monkeypatch.setenv("TINKER_API_KEY", "fake-test-key")
+    monkeypatch.setenv("TINKER_BASE_URL", TINKER_DEFAULT_API_BASE)
+    monkeypatch.setenv("TINKER_RATES_MODEL", route.removeprefix("tinker/"))
+    for field, value in zip(("INPUT", "CACHED_INPUT", "OUTPUT"), (.15, .015, .50)):
+        monkeypatch.setenv(f"TINKER_{field}_USD_PER_MTOK", str(value if route == PAID else 0))
+
+    requests = []
+    rejection = message or "model returned no tool call when tool_choice required one. Request ID: dummy"
+
+    def fake(**kwargs):
+        requests.append(kwargs)
+        raise agents.BadRequestError(
+            rejection, model=route, llm_provider="openai",
+            response=httpx.Response(status, request=httpx.Request("POST", TINKER_DEFAULT_API_BASE)),
+        )
+
+    monkeypatch.setattr(agents, "completion", fake)
+    return requests
+
+
+def _attempts(route, config):
+    from experiments.episode_runner import _run_agent_attempts
+    from experiments.protocol.state import set_phase
+
+    state = create_channel_state("test")
+    set_phase(state, "communication")
+    runtime = AgentRuntime("alice", AgentConfig(route, "high", max_output_tokens=8192),
+                           [{"role": "user", "content": "Evidence …"}])
+    complete = _run_agent_attempts(
+        runtime=runtime, state=state, phase="communication", episode_id="test", round_index=0,
+        tool_choice={"type": "function", "function": {"name": "send_message"}},
+        config=config, usage_records=[], reasoning_traces=[],
+    )
+    assert not complete and runtime.messages == [{"role": "user", "content": "Evidence …"}]
+
+
+@pytest.mark.parametrize("route", [FREE, PAID])
+def test_tinker_required_tool_rejection_consumes_one_attempt_and_charges_budget(
+    route, tmp_path, monkeypatch
+):
+    from experiments.usage import CostBudget, read_llm_usage_journal
+
+    requests = _rejection(monkeypatch, route)
+    journal = tmp_path / "usage.jsonl"
+    budget = CostBudget(1)
+    _attempts(route, EpisodeRunConfig(recover_tinker_tool_errors=True, cost_budget=budget,
+                                      usage_journal_path=journal))
+    rows = read_llm_usage_journal(journal)
+    assert [row["agent_attempt"] for row in rows] == [1, 2, 3]
+    assert {row["response_status"] for row in rows} == {"malformed_required_tool"}
+    assert len(requests) == 3
+    assert requests[0] == requests[1] == requests[2]
+    assert requests[0]["tool_choice"]["function"]["name"] == "send_message"
+    assert "fake-test-key" not in journal.read_text()
+    if route == FREE:
+        assert budget.spent_usd == 0
+        assert all(row["cost_usd_source"] == "configured_free_tinker" for row in rows)
+    else:
+        for row in rows:
+            assert row["estimated"] is True
+            assert row["cost_usd_source"] == "estimated_tinker_required_tool_422"
+            assert row["input_tokens"] > len(json.dumps(requests[0]).encode())
+            assert row["cached_input_tokens"] == 0
+            assert row["billable_output_tokens"] == 8192
+            assert row["cost_usd"] == pytest.approx((.15 * row["input_tokens"] + .50 * 8192) / 1e6)
+        assert budget.spent_usd > 0
+    assert CostBudget.from_journal(1, journal).spent_usd == budget.spent_usd
+
+
+@pytest.mark.parametrize("scenario", ["off", "wrong_rate", "other_error", "other_status", "wrong_route"])
+def test_unrelated_or_unpriced_errors_still_stop_capped_runs(monkeypatch, scenario):
+    from experiments.usage import CostBudget, CostAccountingUnavailableError
+
+    route = "tinker/Qwen/Qwen3.6-35B-A3B" if scenario == "wrong_route" else PAID
+    requests = _rejection(monkeypatch, route, status=400 if scenario == "other_status" else 422,
+                          message="bad payload" if scenario == "other_error" else None)
+    if scenario == "wrong_rate":
+        monkeypatch.setenv("TINKER_OUTPUT_USD_PER_MTOK", "0")
+    with pytest.raises(CostAccountingUnavailableError):
+        _attempts(route, EpisodeRunConfig(recover_tinker_tool_errors=scenario != "off", cost_budget=CostBudget(1)))
+    assert len(requests) == 1
+
+
+def test_tool_error_recovery_is_part_of_child_command_and_run_contract(tmp_path):
+    flag = "--recover-tinker-tool-errors"
+    assert flag in _dry_run(*LIVE_FLAGS, flag).split()
+    path = _checkpoint(tmp_path, _run_args(flag))
+    assert json.loads(path.read_text())["run_config"]["recover_tinker_tool_errors"]
+    with pytest.raises(ValueError, match="canonical run contract differs"):
+        _resume(path, _run_args())

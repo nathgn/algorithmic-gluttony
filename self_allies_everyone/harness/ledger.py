@@ -443,6 +443,9 @@ class SpendLedger:
                 raise ValueError(f"{key}: previously imported journal lines changed")
             if bucket is not None and bucket not in data["bucket_budgets_usd"]:
                 raise SpendCapExceeded(f"unknown bucket {bucket!r}")
+            # Validate the whole suffix before appending any audit rows. An unpriced
+            # paid error must leave the trajectory reservation in place.
+            checked = []
             for number, line in enumerate(lines[start:], start=start + 1):
                 if not line.strip():
                     continue
@@ -456,11 +459,19 @@ class SpendLedger:
                 if rates is None:
                     raise ValueError(f"{key}:{number}: no price for {route.name}")
                 usage = journal_usage(record)
+                if not rates.is_free and record.get("cost_usd_source") != "nonbillable_context_rejection":
+                    if record.get("input_tokens") is None or all(
+                            record.get(field) is None for field in
+                            ("billable_output_tokens", "provider_output_tokens", "output_tokens")):
+                        raise ValueError(f"{key}:{number}: missing usage on paid attempt")
+                checked.append((number, record, route, rates, usage))
+            for number, record, route, rates, usage in checked:
                 expected, worst = rates.cost(usage), rates.worst_case_cost(usage)
                 self._commit_into(data, reservation_id=None, route=route.name, expected_usd=expected,
                                   worst_case_usd=worst, usage=usage.to_dict(), run_name=run_name,
-                                  call_id=f"{key}:{number}", estimated=False,
+                                  call_id=f"{key}:{number}", estimated=bool(record.get("estimated")),
                                   tags={"bucket": bucket, "study": study, "source": "reconcile",
+                                        "journal_cost_source": record.get("cost_usd_source"),
                                         "journal_cost_usd": record.get("cost_usd")}, save=False)
                 result["imported"] += 1
                 result["expected_usd"] += expected

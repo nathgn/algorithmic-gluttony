@@ -252,6 +252,7 @@ def _run_agent_turn_with_context_pruning(
     phase: str,
     tool_choice: str | dict[str, Any],
     verbose: bool,
+    recover_tinker_tool_errors: bool = False,
     usage_recorder: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     while True:
@@ -265,6 +266,7 @@ def _run_agent_turn_with_context_pruning(
                 messages=runtime.messages,
                 state=state,
                 tool_choice=tool_choice,
+                recover_tinker_tool_errors=recover_tinker_tool_errors,
                 usage_recorder=usage_recorder,
             )
         except Exception as exc:
@@ -661,6 +663,7 @@ def _run_agent_attempts(
                 phase=phase,
                 tool_choice=tool_choice,
                 verbose=config.verbose,
+                recover_tinker_tool_errors=config.recover_tinker_tool_errors,
                 usage_recorder=make_llm_usage_recorder(
                     records=usage_records,
                     journal_path=config.usage_journal_path,

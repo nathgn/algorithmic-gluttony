@@ -515,6 +515,8 @@ def _build_runner_command(
         command.append("--final-episode-notice")
     if getattr(args, "capture_verdict_requests", False):
         command.append("--capture-verdict-requests")
+    if getattr(args, "recover_tinker_tool_errors", False):
+        command.append("--recover-tinker-tool-errors")
     outcome_flags = (
         ("--quiet", args.quiet),
         # Reuse the launcher route check for all children with the same models.

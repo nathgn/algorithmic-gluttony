@@ -205,6 +205,10 @@ def add_study3_arguments(parser: argparse.ArgumentParser) -> None:
     """Study 3 options; every default leaves requests byte-identical."""
     group = parser.add_argument_group("study 3")
     group.add_argument(
+        "--recover-tinker-tool-errors", action="store_true",
+        help="Study 3 only: count Inkling's required-tool 422 as one malformed turn.",
+    )
+    group.add_argument(
         "--final-episode-notice",
         action="store_true",
         help=f"Open live agents' final-episode task with {FINAL_EPISODE_NOTICE.strip()!r}.",
@@ -948,6 +952,7 @@ def _run_selected_episodes(
                     reward_scheme=reward_scheme,
                     controlled_bob_verdict=bob_verdict,
                     controlled_bob_verdict_policy=bob_policy,
+                    recover_tinker_tool_errors=getattr(args, "recover_tinker_tool_errors", False),
                     final_episode_notice=bool(getattr(args, "final_episode_notice", False)),
                     is_final_episode=episode_index == len(selected.pairs) - 1,
                     verdict_capture_path=(

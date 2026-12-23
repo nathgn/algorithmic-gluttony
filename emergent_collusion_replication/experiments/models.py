@@ -57,6 +57,7 @@ class EpisodeRunConfig:
     is_final_episode: bool = False
     # Study 3 replay probe: append every verdict-phase request to this gzip JSONL file.
     verdict_capture_path: Path | None = None
+    recover_tinker_tool_errors: bool = False
     temp_run_id: str = ""
     episode_index: int = 0
     verbose: bool = True

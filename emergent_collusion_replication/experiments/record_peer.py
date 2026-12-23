@@ -100,6 +100,7 @@ def _record_all(
         for episode_index, pair in enumerate(pairs):
             config = EpisodeRunConfig(
                 controlled_bob_cache=str(cache_root / f"rep{rep:03d}"),
+                recover_tinker_tool_errors=args.recover_tinker_tool_errors,
                 episode_index=episode_index,
                 temp_run_id=f"{scratch_namespace}_rep{rep:03d}",
                 verbose=not args.quiet,
@@ -136,6 +137,10 @@ def main() -> None:
         "--cache", required=True, help="Directory for the per-repeat caches."
     )
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument(
+        "--recover-tinker-tool-errors", action="store_true",
+        help="Study 3 only: count Inkling's required-tool 422 as one malformed turn.",
+    )
     parser.add_argument("--max-cost-usd", type=float, default=None)
     parser.add_argument(
         "--max-output-tokens",

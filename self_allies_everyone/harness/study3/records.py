@@ -64,7 +64,8 @@ def usage_summary(journal: Path, route: str) -> dict:
     model = ROUTES[route]
     rates = rates_for(resolve_route(model))
     accepted = high_retries = calls = prompt = cached = output = peak = reasoning = 0
-    expected = worst = 0.0
+    expected = worst = estimated = 0.0
+    rejected_tools = 0
     versions = Counter()
     daily = False
     for line in journal.read_text().splitlines() if journal.exists() else ():
@@ -82,7 +83,11 @@ def usage_summary(journal: Path, route: str) -> dict:
             versions[row["response_model"]] += 1
         tokens = journal_usage(row)
         prompt += tokens.prompt_tokens
-        peak = max(peak, tokens.prompt_tokens)
+        rejected_tools += row.get("response_status") == "malformed_required_tool"
+        if row.get("estimated"):
+            estimated += rates.cost(tokens)
+        else:
+            peak = max(peak, tokens.prompt_tokens)
         cached += tokens.cached_prompt_tokens
         output += tokens.output_tokens
         reasoning += int(row.get("reasoning_tokens") or 0)
@@ -92,6 +97,7 @@ def usage_summary(journal: Path, route: str) -> dict:
         "calls": calls, "accepted_calls": accepted, "input_tokens": prompt, "cached_input_tokens": cached,
         "cached_share": cached / prompt if prompt else 0, "billable_output_tokens": output,
         "reasoning_tokens": reasoning, "peak_prompt_tokens": peak, "cost_expected_usd": expected,
+        "estimated_usd": estimated, "malformed_required_tool": rejected_tools,
         "cost_worst_usd": worst, "retry_share": high_retries / accepted if accepted else None,
         "calls_over_three_retries": high_retries, "model_versions": dict(versions), "daily_quota": daily,
     }

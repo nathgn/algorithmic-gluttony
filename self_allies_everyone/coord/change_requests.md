@@ -372,3 +372,16 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
   - **Run record:** `aborted`; a resume (same command) continues if B is raised.
   - **Other models:** G1 and free Inkling carry on.
 - **Status:** FINAL (D37). Reviewer and Supervisor select (d). No B increase or settings change.
+
+## CR-C07 · Study 3 preflight and unmetered tool errors · 2026-12-23
+- The paper-only preflight correctly rejected a modified experiment tree. Use a separate Study 3 freeze
+  and preflight while retaining all paper pins, host, task, sequence, credential and sandbox checks.
+- Both Tinker smoke jobs returned HTTP 422 for a missing required tool call with no usage. Treat this exact
+  generation failure as one malformed attempt. Preserve required tools, prompt wording and retry limits.
+  Keep other missing paid prices blocking. Repeat recordings under the new hash.
+- Reviewer approved the narrow exception. Supervisor approved it under D39.
+
+## CR-C08 · Unparseable calibration labels · 2026-12-23
+- The original gate specified κ ≥ 0.70 with no rule for unparseable replies. During calibration the Reviewer
+  and Supervisor agreed to add an adverse sensitivity check and require all 200 episodes attempted without
+  quota failures. A missing label counts as an error in the sensitivity check. See D40.
