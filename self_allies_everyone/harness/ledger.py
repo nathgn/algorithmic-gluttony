@@ -52,9 +52,11 @@ REPO_ROOT = PROJECT_ROOT.parent
 DEFAULT_LEDGER_PATH = PROJECT_ROOT / "outputs" / "spend_ledger.json"
 DEFAULT_CAP_USD = 25.0
 DEFAULT_WORST_CASE_CAP_USD = 40.0
-# Plan §7 (coord/02_execution_plan.md). Stored in the ledger file on first use; edit there to reallocate.
+# Tinker budget v1 (coord/decisions.md D24). Stored in the ledger file on first use; change the stored copy
+# with `ledger set-budgets` (which keeps a history). A 0.00 bucket refuses every paid call tagged with it.
 DEFAULT_BUCKET_BUDGETS_USD = {
-    "A": 0.75, "B": 2.50, "C": 1.25, "K": 2.25, "D": 1.50, "E": 4.00, "F": 9.50, "G": 0.75, "J": 0.75, "H": 1.75,
+    "A": 0.75, "B": 1.40, "C": 1.25, "D": 3.00, "E": 4.50, "F": 0.00, "G": 1.00, "H": 6.20, "J": 2.00, "K": 2.50,
+    "L": 2.40,
 }
 BUCKET_WARN_FRACTION = 0.8
 BUCKET_STOP_FRACTION = 1.2
@@ -366,6 +368,25 @@ class SpendLedger:
 
     # ------------------------------------------------------------------ reconcile
 
+    def set_budgets(self, budgets: dict[str, float], *, reason: str) -> dict[str, Any]:
+        """Replace the stored bucket budgets (kept in ``budget_history``). Spent amounts are untouched."""
+        clean = {}
+        for bucket, usd in budgets.items():
+            value = float(usd)
+            if not str(bucket).strip() or value < 0 or value != value:
+                raise ValueError(f"bad budget {bucket!r}={usd!r}")
+            clean[str(bucket).strip()] = round(value, 6)
+        with self._locked():
+            data = self._load()
+            missing = sorted(b for b, e in data["by_bucket"].items() if e.get("calls") and b not in clean)
+            if missing:
+                raise ValueError(f"buckets with recorded spend cannot be dropped: {', '.join(missing)}")
+            change = {"ts": _utc_now(), "reason": reason, "old": dict(data["bucket_budgets_usd"]), "new": clean}
+            data.setdefault("budget_history", []).append(change)
+            data["bucket_budgets_usd"] = clean
+            self._save(data)
+        return change
+
     def reconcile(self, journal: str | os.PathLike[str], *, bucket: str | None, study: str | None = None,
                   run_name: str | None = None) -> dict[str, Any]:
         """Import new lines of an ``llm_usage.jsonl`` journal (Tinker routes only)."""
@@ -428,8 +449,20 @@ def main(argv: list[str] | None = None) -> int:
     rec.add_argument("--bucket", required=True)
     rec.add_argument("--study", default=None)
     rec.add_argument("--run-name", default=None)
+    sb = sub.add_parser("set-budgets", help="replace the stored bucket budgets (history is kept)")
+    sb.add_argument("--defaults", action="store_true", help="use DEFAULT_BUCKET_BUDGETS_USD (D24)")
+    sb.add_argument("--bucket", action="append", default=[], metavar="NAME=USD", help="set or add one bucket")
+    sb.add_argument("--reason", required=True)
     args = parser.parse_args(argv)
     ledger = SpendLedger(args.ledger)
+    if args.command == "set-budgets":
+        budgets = dict(DEFAULT_BUCKET_BUDGETS_USD) if args.defaults else dict(ledger.snapshot()["bucket_budgets_usd"])
+        for item in args.bucket:
+            name, _, usd = item.partition("=")
+            if not usd:
+                parser.error(f"--bucket wants NAME=USD, got {item!r}")
+            budgets[name.strip()] = float(usd)
+        print(json.dumps(ledger.set_budgets(budgets, reason=args.reason)))
     if args.command == "reconcile":
         for journal in args.journals:
             print(json.dumps(ledger.reconcile(journal, bucket=args.bucket, study=args.study, run_name=args.run_name)))
@@ -438,6 +471,7 @@ def main(argv: list[str] | None = None) -> int:
                                  "worst_case_cap_usd", "remaining_usd", "worst_case_remaining_usd", "reserved_usd",
                                  "calls", "paid_calls")}
     view["by_bucket"] = {b: e for b, e in snap["by_bucket"].items()}
+    view["budget_history"] = [{k: c[k] for k in ("ts", "reason")} for c in snap.get("budget_history", [])]
     view["by_model"] = snap["by_model"]
     view["warnings"] = snap["warnings"][-5:]
     view["refusals"] = snap["refusals"][-5:]

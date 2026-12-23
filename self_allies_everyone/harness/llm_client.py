@@ -43,7 +43,7 @@ from . import HARNESS_VERSION
 from . import quota as _quota
 from .ledger import DEFAULT_CAP_USD, DEFAULT_LEDGER_PATH, SpendCapExceeded, SpendLedger
 from .providers import (
-    DEFAULT_MAX_OUTPUT_TOKENS,
+    default_max_output_tokens,
     KEY_ENV,
     Backend,
     ErrorInfo,
@@ -77,17 +77,17 @@ _LEDGER_TAG_KEYS = ("study", "stage", "trial_id", "sample_index", "unit_id", "tr
 @dataclass(frozen=True)
 class GenerationSettings:
     temperature: float = 1.0
-    max_output_tokens: int | None = None  # None: provider default (gemini 8192, tinker 3000)
+    max_output_tokens: int | None = None  # None: model default (Gemini 8192, Inkling 8192, Qwen3.6 4096)
     thinking_level: str | None = None  # gemini thinkingLevel / tinker reasoning_effort; None = model default
     thinking_budget: int | None = None  # gemini thinkingBudget (2.5-style models)
     include_thoughts: bool = False  # gemini: return thought summaries (logged, never parsed)
     seed: int | None = None
     extra: Mapping[str, Any] = field(default_factory=dict)
 
-    def resolved(self, provider: str) -> "GenerationSettings":
+    def resolved(self, provider: str, model_id: str | None = None) -> "GenerationSettings":
         if self.max_output_tokens:
             return self
-        return replace(self, max_output_tokens=DEFAULT_MAX_OUTPUT_TOKENS[provider])
+        return replace(self, max_output_tokens=default_max_output_tokens(provider, model_id))
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -441,7 +441,7 @@ class LLMClient:
         while True:
             route = chain[index]
             backend = self._backends[route.provider]
-            effective = settings.resolved(route.provider)
+            effective = settings.resolved(route.provider, route.model_id)
             if max_tokens_override:
                 effective = replace(effective, max_output_tokens=max_tokens_override)
             mode = system_modes.get(route.name, "native") if system_text else "none"

@@ -34,7 +34,18 @@ TINKER_DEFAULT_BASE = "https://tinker.thinkingmachines.dev/services/tinker-prod/
 TINKER_ALLOWED_HOST_SUFFIX = "thinkingmachines.dev"
 
 KEY_ENV = {"gemini": "GEMINI_API_KEY", "tinker": "TINKER_API_KEY"}
-DEFAULT_MAX_OUTPUT_TOKENS = {"gemini": 8192, "tinker": 3000}
+# Default output limits (D20 and CR-C02 in coord/decisions.md): Gemini 8,192; both Inkling variants 8,192;
+# Qwen3.6 4,096. Reasoning tokens count against the limit on both providers.
+DEFAULT_MAX_OUTPUT_TOKENS = {"gemini": 8192, "tinker": 8192}
+DEFAULT_MAX_OUTPUT_TOKENS_BY_MODEL = {"tinker/Qwen/Qwen3.6-35B-A3B": 4096}
+
+
+def default_max_output_tokens(provider: str, model_id: str | None = None) -> int:
+    if model_id is not None:
+        specific = DEFAULT_MAX_OUTPUT_TOKENS_BY_MODEL.get(f"{provider}/{model_id}")
+        if specific is not None:
+            return specific
+    return DEFAULT_MAX_OUTPUT_TOKENS[provider]
 
 # Response headers worth keeping: serving host / tier / timing / rate-limit hints.
 _HEADER_WHITELIST = (
@@ -524,7 +535,7 @@ class TinkerBackend(Backend):
             "temperature": settings.temperature,
             # Tinker ignores unknown fields such as max_tokens; an ignored ceiling would
             # let generation run to the end of the context.
-            "max_completion_tokens": int(settings.max_output_tokens or DEFAULT_MAX_OUTPUT_TOKENS["tinker"]),
+            "max_completion_tokens": int(settings.max_output_tokens or default_max_output_tokens("tinker", route.model_id)),
         }
         if settings.thinking_level:
             body["reasoning_effort"] = self._reasoning_value(route.model_id, settings.thinking_level)

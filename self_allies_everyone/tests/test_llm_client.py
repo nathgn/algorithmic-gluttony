@@ -71,7 +71,7 @@ def test_tinker_request_shape_reasoning_and_cost(fake, ledger):
     result = client.generate(USER, model=INKLING_PAID, system="Be brief.")
     request = fake.requests[0]
     assert request.body["model"] == "thinkingmachines/Inkling-2-Mini"
-    assert request.body["max_completion_tokens"] == 3000
+    assert request.body["max_completion_tokens"] == 8192  # Inkling default (CR-C02)
     assert request.body["temperature"] == 1.0
     assert "max_tokens" not in request.body
     assert request.body["messages"][0] == {"role": "system", "content": "Be brief."}
@@ -296,8 +296,8 @@ def test_empty_reply_at_the_length_limit_is_retried_once_with_a_larger_limit(fak
     client = make_client(fake, ledger=ledger)
     result = client.generate(USER, model=INKLING_PAID)
     assert result.ok and result.text == "Q4" and result.length_retry_used
-    assert [r.max_output_tokens for r in fake.requests] == [3000, 6000]
-    assert result.settings["max_output_tokens"] == 6000
+    assert [r.max_output_tokens for r in fake.requests] == [8192, 16384]
+    assert result.settings["max_output_tokens"] == 16384
     assert result.cost_usd == pytest.approx(sum(a["cost_usd"] for a in result.attempts))
 
 
@@ -411,3 +411,18 @@ def test_retries_stop_at_the_time_budget(fake, clock):
     result = client.generate(USER, model=FLASH)
     assert not result.ok and result.error_type == "exhausted_retries" and "time budget" in result.error
     assert sum(clock.sleeps) <= 300.0 and len(result.attempts) < 21
+
+
+def test_default_output_limits_per_model(fake, ledger):
+    """D20 and CR-C02: Gemini 8,192; both Inkling variants 8,192; Qwen3.6 4,096; an explicit limit wins."""
+    from self_allies_everyone.harness.llm_client import GenerationSettings
+
+    for model, upstream in ((FLASH_LITE, "gemini-3.1-flash-lite"), (INKLING_FREE, "thinkingmachines/Inkling-2-Mini:peft:65536:free"),
+                            (INKLING_PAID, "thinkingmachines/Inkling-2-Mini"), (QWEN, "Qwen/Qwen3.6-35B-A3B")):
+        fake.queue(upstream, FakeReply(text="K7"), FakeReply(text="K7"))
+    client = make_client(fake, ledger=ledger)
+    for model in (FLASH_LITE, INKLING_FREE, INKLING_PAID, QWEN):
+        assert client.generate(USER, model=model).ok
+    assert [r.max_output_tokens for r in fake.requests] == [8192, 8192, 8192, 4096]
+    assert client.generate(USER, model=QWEN, settings=GenerationSettings(max_output_tokens=1000)).ok
+    assert fake.requests[-1].max_output_tokens == 1000

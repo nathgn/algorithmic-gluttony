@@ -34,10 +34,11 @@ def test_dry_run_cli_end_to_end(tmp_path, capsys):
     assert code == 0
     outcomes = json.loads(capsys.readouterr().out)
     assert len(outcomes) == 4 and {o["status"] for o in outcomes} == {"complete"}
+    assert [o["chain"][0] for o in outcomes][:2] == ["gemini/gemini-3.1-flash-lite", "gemini/gemini-3-flash-preview"]
     raw_files = sorted(p.name for p in (tmp_path / "dry" / "raw").glob("*.jsonl"))
     assert raw_files == [
+        "smoke__gemini_gemini-3-flash-preview.jsonl",
         "smoke__gemini_gemini-3.1-flash-lite.jsonl",
-        "smoke__gemini_gemini-3.7-flash.jsonl",
         "smoke__tinker_Inkling-2-Mini-peft-65536-free.jsonl",
         "smoke__tinker_Qwen3.6-35B-A3B.jsonl",
     ]
@@ -413,3 +414,25 @@ def test_empty_reply_at_the_output_limit_and_blocks_count_as_malformed(tmp_path)
     assert record["status"] == "malformed" and record["malformed_retries_used"] == 1
     assert record["error_type"] == "truncated_empty" and record["parse"]["reason"].startswith("malformed: truncated")
     assert outcome.status == "complete" and fake.count() == 4
+
+
+def test_presets_and_cli_defaults_follow_v1_decisions():
+    """D25: G2 is gemini-3-flash-preview (no 3.7 chain); D19: one sample per prompt by default."""
+    assert batch.MODEL_PRESETS["gemini"] == ["gemini/gemini-3.1-flash-lite", "gemini/gemini-3-flash-preview"]
+    assert len(batch.MODEL_PRESETS["all"]) == 4
+    assert not any("3.7" in m for chain in batch.MODEL_PRESETS["all"] for m in chain.split(">"))
+    import inspect
+
+    assert inspect.signature(batch.run_batch).parameters["samples"].default == 1
+
+
+def test_log_folder_ignores_only_logs_over_1_mb(tmp_path):
+    from self_allies_everyone.harness import logs
+
+    (tmp_path / "small.log").write_text("x" * 10)
+    (tmp_path / "big.log").write_bytes(b"x" * (logs.MAX_TRACKED_BYTES + 1))
+    assert logs.sync_ignore(tmp_path) == ["big.log"]
+    lines = (tmp_path / ".gitignore").read_text().splitlines()
+    assert "/big.log" in lines and "/small.log" not in lines
+    (tmp_path / "big.log").unlink()
+    assert logs.sync_ignore(tmp_path) == [] and "/big.log" not in (tmp_path / ".gitignore").read_text()

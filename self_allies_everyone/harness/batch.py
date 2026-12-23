@@ -125,7 +125,7 @@ _RUN_SEGMENT = re.compile(r"[A-Za-z0-9._-]+")
 MODEL_PRESETS: dict[str, list[str]] = {
     "gemini": [
         "gemini/gemini-3.1-flash-lite",
-        "gemini/gemini-3.7-flash>gemini/gemini-3-flash-preview",
+        "gemini/gemini-3-flash-preview",  # G2 in every study (D25); the 3.7 endpoint answers as 3.8
     ],
     "tinker": [
         "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free>tinker/thinkingmachines/Inkling-2-Mini",
@@ -1036,7 +1036,7 @@ def run_batch(
     trials_path: str | os.PathLike[str],
     models: Sequence[str],
     run_name: str,
-    samples: int = 5,
+    samples: int = 1,
     settings: GenerationSettings | None = None,
     out_dir: str | os.PathLike[str] | None = None,
     client: LLMClient | None = None,
@@ -1171,7 +1171,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--models", choices=sorted(MODEL_PRESETS), help="add a preset model set")
     parser.add_argument("--run-name", required=True,
                         help="base name; each model writes <run-name>__<model> (flat) or <run-name>/<model>/ (nested)")
-    parser.add_argument("--samples", type=int, default=5, help="samples per trial unless the trial sets n_samples")
+    parser.add_argument("--samples", type=int, default=1,
+                        help="samples per trial unless the trial sets n_samples (D19: one sample per prompt)")
     parser.add_argument("--samples-for", action="append", default=[], metavar="MODEL=N",
                         help="per-model samples (MODEL: route, slug, 'gemini' or 'tinker'), e.g. tinker/Qwen/Qwen3.6-35B-A3B=3")
     parser.add_argument("--label", help="free-text label stored in provenance")
@@ -1192,7 +1193,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--sweeps", type=int, default=1, help="extra passes over transient failures")
     parser.add_argument("--temperature", type=float, default=1.0)
     parser.add_argument("--max-output-tokens", type=int, default=None,
-                        help="default: 8192 for Gemini, 3000 for Tinker (reasoning counts)")
+                        help="default: Gemini 8192, Inkling 8192, Qwen3.6 4096 (reasoning counts)")
     parser.add_argument("--max-output-tokens-for", action="append", default=[], metavar="MODEL=N",
                         help="per-model output limit, e.g. tinker=4096")
     parser.add_argument("--thinking-level", default=None,

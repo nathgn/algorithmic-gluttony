@@ -11,11 +11,14 @@ import pytest
 
 from self_allies_everyone.harness.fake_model import FakeReply, tinker_error
 from self_allies_everyone.harness.ledger import SpendCapExceeded, SpendLedger
+from self_allies_everyone.harness.llm_client import GenerationSettings
 from self_allies_everyone.harness.providers import Rates, Usage
 
 from .conftest import FLASH_LITE, INKLING_FREE, INKLING_PAID, QWEN, make_client
 
 USER = [{"role": "user", "content": "Pick K7 or M2."}]
+# The cap arithmetic below was written for a 3,000-token output limit (the projection's output part).
+OUT_3000 = GenerationSettings(max_output_tokens=3000)
 # completion_tokens=2000 on paid Inkling costs exactly 0.001 USD (2000 * 0.50 / 1e6)
 EXPENSIVE = FakeReply(text="K7", usage={"prompt_tokens": 0, "completion_tokens": 2000, "total_tokens": 2000})
 
@@ -89,7 +92,7 @@ def test_cap_blocks_paid_calls_before_they_are_sent(fake, tmp_path):
     client = make_client(fake, ledger=ledger)
     # projected per call ~0.00151 USD (69 prompt + 3000 output tokens), actual 0.001 USD:
     # call 3 fits (0.002 + 0.00151 <= 0.00352), call 4 does not (0.003 + 0.00151)
-    results = [client.generate(USER, model=INKLING_PAID) for _ in range(4)]
+    results = [client.generate(USER, model=INKLING_PAID, settings=OUT_3000) for _ in range(4)]
     assert [r.ok for r in results] == [True, True, True, False]
     refused = results[-1]
     assert refused.error_type == "spend_cap" and refused.fatal
@@ -108,7 +111,7 @@ def test_worst_case_cap_blocks_even_when_expected_spend_is_low(fake, tmp_path):
     ledger = SpendLedger(tmp_path / "ledger.json", cap_usd=25.0, worst_case_cap_usd=0.008)
     fake.queue("thinkingmachines/Inkling-2-Mini", *[cached_reply(20_000, 20_000, 100)] * 5)
     client = make_client(fake, ledger=ledger)
-    results = [client.generate(USER, model=INKLING_PAID) for _ in range(4)]
+    results = [client.generate(USER, model=INKLING_PAID, settings=OUT_3000) for _ in range(4)]
     # worst case after 2 calls = 0.0061; + projection 0.00151 = 0.0076 <= 0.008 -> call 3 runs;
     # after 3 calls 0.00915 + projection > 0.008 -> call 4 refused
     assert [r.ok for r in results] == [True, True, True, False]
@@ -316,3 +319,31 @@ def test_reconcile_imports_study3_usage_journals_incrementally(tmp_path):
     assert ledger.reconcile(journal, bucket="E")["imported"] == 0
     with pytest.raises(SpendCapExceeded):
         ledger.reconcile(journal, bucket="nope")
+
+
+def test_v1_budgets_zero_bucket_refuses_and_set_budgets_keeps_history(tmp_path, capsys):
+    from self_allies_everyone.harness import ledger as L
+
+    assert L.DEFAULT_BUCKET_BUDGETS_USD == {"A": 0.75, "B": 1.40, "C": 1.25, "D": 3.00, "E": 4.50, "F": 0.00,
+                                            "G": 1.00, "H": 6.20, "J": 2.00, "K": 2.50, "L": 2.40}
+    assert sum(L.DEFAULT_BUCKET_BUDGETS_USD.values()) == pytest.approx(25.0)
+    path = tmp_path / "ledger.json"
+    old = SpendLedger(path, bucket_budgets_usd={"A": 0.75, "B": 2.50, "F": 9.50})
+    rid = old.reserve(route=INKLING_PAID, projected_usd=0.01, bucket="A")
+    old.commit(reservation_id=rid, route=INKLING_PAID, expected_usd=0.01, worst_case_usd=0.02, tags={"bucket": "A"})
+    ledger = SpendLedger(path)  # stored budgets win over the code defaults
+    assert ledger.snapshot()["bucket_budgets_usd"]["F"] == 9.50
+    assert L.main(["--ledger", str(path), "set-budgets", "--defaults", "--reason", "D24"]) == 0
+    view = json.loads(capsys.readouterr().out.split("\n", 1)[1])
+    assert view["by_bucket"]["L"]["budget_usd"] == 2.40 and view["by_bucket"]["F"]["budget_usd"] == 0.0
+    assert view["budget_history"][-1]["reason"] == "D24"
+    snap = SpendLedger(path).snapshot()
+    assert snap["bucket_budgets_usd"] == L.DEFAULT_BUCKET_BUDGETS_USD
+    assert snap["by_bucket"]["A"]["expected_usd"] == pytest.approx(0.01)  # spend is kept
+    assert snap["budget_history"][-1]["old"]["F"] == 9.50
+    with pytest.raises(SpendCapExceeded, match="bucket F stopped"):
+        SpendLedger(path).reserve(route=INKLING_PAID, projected_usd=0.0001, bucket="F")
+    with pytest.raises(ValueError, match="recorded spend"):
+        SpendLedger(path).set_budgets({"B": 1.0}, reason="drop A")
+    with pytest.raises(ValueError):
+        SpendLedger(path).set_budgets({"A": -1.0}, reason="negative")

@@ -1,0 +1,100 @@
+{
+  "bucket_budgets_usd": {
+    "A": 0.75,
+    "B": 1.4,
+    "C": 1.25,
+    "D": 3.0,
+    "E": 4.5,
+    "F": 0.0,
+    "G": 1.0,
+    "H": 6.2,
+    "J": 2.0,
+    "K": 2.5,
+    "L": 2.4
+  },
+  "budget_history": [
+    {
+      "new": {
+        "A": 0.75,
+        "B": 1.4,
+        "C": 1.25,
+        "D": 3.0,
+        "E": 4.5,
+        "F": 0.0,
+        "G": 1.0,
+        "H": 6.2,
+        "J": 2.0,
+        "K": 2.5,
+        "L": 2.4
+      },
+      "old": {
+        "A": 0.75,
+        "B": 2.5,
+        "C": 1.25,
+        "D": 1.5,
+        "E": 4.0,
+        "F": 9.5,
+        "G": 0.75,
+        "H": 1.75,
+        "J": 0.75,
+        "K": 2.25
+      },
+      "reason": "D24: Tinker budget v1 (ticket C0 v1 wrap-up 1)",
+      "ts": "2026-12-23T19:47:04+00:00"
+    }
+  ],
+  "by_bucket": {
+    "A": {
+      "calls": 31,
+      "expected_usd": 0.04401412,
+      "worst_case_usd": 0.05458372
+    }
+  },
+  "by_model": {
+    "tinker/Qwen/Qwen3.6-35B-A3B": {
+      "cached_prompt_tokens": 2432,
+      "calls": 13,
+      "output_tokens": 3692,
+      "prompt_tokens": 48842,
+      "usd": 0.0260322,
+      "worst_case_usd": 0.02690772
+    },
+    "tinker/thinkingmachines/Inkling-2-Mini": {
+      "cached_prompt_tokens": 71808,
+      "calls": 9,
+      "output_tokens": 3197,
+      "prompt_tokens": 173850,
+      "usd": 0.01798192,
+      "worst_case_usd": 0.027676
+    },
+    "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
+      "cached_prompt_tokens": 217344,
+      "calls": 24,
+      "output_tokens": 4424,
+      "prompt_tokens": 286037,
+      "usd": 0.0,
+      "worst_case_usd": 0.0
+    }
+  },
+  "by_run": {
+    "c0/smoke/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "c0/smoke/tinker_Qwen3.6-35B-A3B": 0.003604185,
+    "probe_capabilities_2026-12-23": 0.03651632,
+    "probe_limits_2026-12-23": 0.003893615
+  },
+  "calls": 46,
+  "cap_usd": 25.0,
+  "created_at": "2026-12-23T19:19:35+00:00",
+  "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
+  "estimated_usd": 0.0,
+  "imports": {},
+  "ledger_version": 2,
+  "paid_calls": 22,
+  "refusals": [],
+  "reservations": {},
+  "total_usd": 0.04401412,
+  "updated_at": "2026-12-23T19:47:04+00:00",
+  "warnings": [],
+  "worst_case_cap_usd": 40.0,
+  "worst_case_total_usd": 0.05458372
+}
