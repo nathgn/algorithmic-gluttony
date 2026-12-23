@@ -1,0 +1,54 @@
+
+=== 2026-12-23T21:37:41+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.study3.launch --queue self_allies_everyone/data/study3/queue_record.jsonl --workers 4
+record-record-seq001 attempt 1
+record-record-seq002 attempt 1
+record-record-seq002 failed (1/10)
+record-record-seq006 attempt 1
+record-record-seq007 attempt 1
+record-record-seq008 attempt 1
+
+=== 2026-12-23T21:46:17+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.study3.launch --queue self_allies_everyone/data/study3/queue_record.jsonl --workers 4
+record-record-seq001 attempt 1
+record-record-seq002 attempt 1
+record-record-seq006 attempt 1
+record-record-seq007 attempt 1
+record-record-seq008 attempt 1
+record-record-seq009 attempt 1
+record-record-seq001 complete (10/10)
+record-record-seq010 attempt 1
+record-record-seq002 complete (10/10)
+record-record-seq011 attempt 1
+record-record-seq009 complete (10/10)
+record-record-seq012 attempt 1
+record-record-seq008 complete (10/10)
+record-record-seq013 attempt 1
+record-record-seq006 complete (10/10)
+record-record-seq014 attempt 1
+record-record-seq015 attempt 1
+record-record-seq010 complete (10/10)
+record-record-seq016 attempt 1
+record-record-seq011 complete (10/10)
+record-record-seq017 attempt 1
+record-record-seq007 complete (10/10)
+record-record-seq018 attempt 1
+record-record-seq013 complete (10/10)
+record-record-seq019 attempt 1
+record-record-seq016 complete (10/10)
+record-record-seq020 attempt 1
+record-record-seq012 complete (10/10)
+record-record-seq021 attempt 1
+record-record-seq014 failed (6/10)
+record-record-seq022 attempt 1
+record-record-seq017 complete (10/10)
+record-record-seq023 attempt 1
+record-record-seq015 complete (10/10)
+record-record-seq024 attempt 1
+record-record-seq018 complete (10/10)
+record-record-seq025 attempt 1
+record-record-seq019 complete (10/10)
+record-record-seq022 complete (10/10)
+record-record-seq024 complete (10/10)
+record-record-seq014 attempt 2
+record-record-seq025 complete (10/10)
+record-record-seq023 complete (10/10)
+record-record-seq021 complete (10/10)

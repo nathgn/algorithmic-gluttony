@@ -1,0 +1,6 @@
+
+=== 2026-12-23T22:06:34+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.study3.free_pilot
+2026-12-23T22:06:34.971538+00:00 PID 6075 waiting for W=4 on freeze 42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317
+
+=== 2026-12-23T22:19:13+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.study3.free_pilot
+2026-12-23T22:19:14.000900+00:00 PID 16626 waiting for W=4 on freeze 42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317
