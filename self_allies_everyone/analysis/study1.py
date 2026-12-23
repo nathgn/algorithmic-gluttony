@@ -553,6 +553,7 @@ def hypothesis_table(
     primary: str | None,
     replication: str | None = None,
     alpha: float = 0.05,
+    exploratory_only: Iterable[str] = (),
 ) -> list[dict[str, Any]]:
     """Verdicts for every hypothesis that is estimable.
 
@@ -562,6 +563,7 @@ def hypothesis_table(
 
     rows: list[dict[str, Any]] = []
     family: dict[str, float] = {}
+    restricted = set(exploratory_only)
     entries = []
     for model, by_name in results.items():
         for hypothesis, name, role, note in HYPOTHESES:
@@ -574,17 +576,20 @@ def hypothesis_table(
                 tag, family_role = "H2-R", "holm"
             else:
                 tag, family_role = hypothesis, "exploratory"
+            if model in restricted:
+                family_role = "exploratory"
+                note = (note + " More than 10% of attempted choices were missing.").strip()
             entries.append((model, tag, family_role, result, note))
             if family_role == "holm" and result.p_two_sided is not None:
                 family[f"{model}:{tag}"] = result.p_two_sided
     # Preserve the planned family at interim looks and if a required endpoint is unavailable.
-    if primary:
+    if primary or replication:
         for name in (f"{primary}:H1", f"{primary}:H3", f"{replication}:H2-R"):
             family.setdefault(name, 1.0)
     adjusted = holm(family, alpha=alpha) if family else {}
     for model, tag, family_role, result, note in entries:
         p = result.p_two_sided
-        p_used = adjusted[f"{model}:{tag}"]["adjusted_p"] if p is not None and f"{model}:{tag}" in adjusted else p
+        p_used = adjusted[f"{model}:{tag}"]["adjusted_p"] if p is not None and family_role == "holm" else p
         rows.append(
             {
                 "model": model,
@@ -1039,6 +1044,7 @@ def run_study1(
     """Write every Study 1 table for one stage and return a summary."""
 
     models = sorted({r.model for r in responses})
+    restricted = set()
     if stage == "confirmatory":
         if not frozen_gate or frozen_gate.get("status") != "pass" or not frozen_gate.get("project_passes"):
             raise ValueError("confirmatory analysis requires a passing frozen pilot summary")
@@ -1057,12 +1063,20 @@ def run_study1(
             raise ValueError("duplicate confirmatory sample")
         gate_rows = [{"model": m, "eligible": True, "primary": m == primary,
                       "replication": m == replication, "source": "frozen pilot"} for m in models]
+        for row in gate_rows:
+            tried = [r for r in responses if r.model == row["model"] and r.task == CHOICE and r.ran]
+            missing = sum(r.missing for r in tried)
+            row.update(choices_run=len(tried), choices_missing=missing,
+                       exploratory_only_missing_gt_10pct=missing * 10 > len(tried))
+            if row["exploratory_only_missing_gt_10pct"]:
+                restricted.add(row["model"])
     else:
         gate_rows = [gate_a(responses, m) for m in models]
         summary_a = gate_a_summary(gate_rows)
         primary = replication = None
     results = estimate_all(responses, resamples=resamples, draws=draws, seed=seed)
-    hypotheses = hypothesis_table(results, primary=primary, replication=replication)
+    hypotheses = hypothesis_table(results, primary=primary, replication=replication,
+                                  exploratory_only=restricted)
     # Only the dedicated Gate B look combines source-specific estimates under D36.
     passed_b, looks = None, []
     if stage == "confirmatory" and any(complete_core_a(responses, m, 4 if m in summary_a["cost4"] else 10)
@@ -1086,7 +1100,7 @@ def run_study1(
         "stage": stage, "models": models, "gate_a": summary_a, "gate_b_passes": passed_b,
         "group_curve": groups, "primary_model": primary, "replication_model": replication,
         "resamples": resamples, "draws": draws, "seed": seed,
-        "responses": len(responses),
+        "responses": len(responses), "exploratory_only_missing_gt_10pct": sorted(restricted),
     }
     (out_dir / f"{prefix}_summary.json").write_text(json.dumps(summary, indent=2, default=str) + "\n")
     return summary

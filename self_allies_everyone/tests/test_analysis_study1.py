@@ -229,3 +229,24 @@ def test_gate_b_start_and_pilot_fallback_for_crossed_histories():
         "mut_k4": "confirmatory", "mut_k10": "pilot", "R_k10": "pilot"}
     assert S1.classify(0, 0, 0, 1, delta=5) == "inconclusive"
     assert S1.classify(1, 1, 1, 1, delta=5) == "inconclusive"
+
+
+def test_confirmatory_missingness_preserves_roles_but_limits_inference(tmp_path):
+    from dataclasses import replace
+    import csv
+
+    model = "gemini/flash-lite"
+    gate = dict(status="pass", project_passes=True, primary_model=model, replication_model="tinker/inkling",
+                models_passing=[model, "tinker/inkling"], cost4=[])
+    rows = _responses(n_sets=10, samples=1, stage="confirmatory", model=model,
+                      costs=(0, 10), comprehension=False, malformed_rate=0)
+    for count, restricted in ((12, False), (13, True)):
+        mixed = [replace(r, status="malformed", label=None) if i < count else r for i, r in enumerate(rows)]
+        summary = S1.run_study1(mixed, stage="confirmatory", out_dir=tmp_path, resamples=30, draws=30,
+                                frozen_gate=gate)
+        assert summary["primary_model"] == model
+        assert summary["exploratory_only_missing_gt_10pct"] == ([model] if restricted else [])
+        with (tmp_path / "study1_confirmatory_hypotheses.csv").open() as stream:
+            h = {r["hypothesis"]: r for r in csv.DictReader(stream)}
+        assert h["H2"]["role"] == ("exploratory" if restricted else "primary")
+        assert h["H1"]["role"] == ("exploratory" if restricted else "holm")
