@@ -6,6 +6,14 @@ period, the reply must name **exactly one distinct** valid ID ("K7", "**K7**", "
 "ID: K7", "Final answer: K7", ``{"choice": "K7"}`` all pass). Zero IDs or two different IDs
 are malformed (``choice=None`` with a reason); the batch runner then re-samples once.
 
+``mode="proposal"`` is the rule of the reviewed proposal, Appendix B.2, used by the batch runner
+for every analysis: the reply is valid if exactly one distinct valid ID appears as a whole
+token anywhere; else, if the last non-empty line names exactly one distinct valid ID, that
+one; otherwise malformed. For numbers (B.3, comprehension Q3) it takes the first integer.
+
+In every mode, ``<think>...</think>`` blocks are removed first (Appendix B.1: only the visible
+answer counts; reasoning fields are never parsed).
+
 ``mode="lenient"`` is kept for sensitivity checks. It tries, in order:
 
 1. ``exact``          -- the whole reply is one valid ID;
@@ -52,7 +60,15 @@ _NUMBER_MARKER = re.compile(_MARKER_WORDS + r"([-+−]?\d+(?:\.\d+)?)", re.IGNOR
 _NUMBER = re.compile(r"(?<![A-Za-z0-9_.])[-+−]?\d+(?:\.\d+)?(?![A-Za-z0-9_]|\.\d)")
 _FENCE = re.compile(r"```[A-Za-z0-9_-]*\n?(.*?)```", re.DOTALL)
 _JSON_OBJECT = re.compile(r"\{[^{}]*\}")
-MODES = ("strict", "lenient")
+_THINK = re.compile(r"<think>.*?(?:</think>|$)", re.DOTALL | re.IGNORECASE)
+_INTEGER = re.compile(r"(?<![A-Za-z0-9_.])[-+−]?\d+(?![A-Za-z0-9_])")
+MODES = ("strict", "proposal", "lenient")
+
+
+def visible_answer(text: str | None) -> str:
+    """The reply without ``<think>`` blocks and code fences (Appendix B.1)."""
+    body = _THINK.sub("", str(text or ""))
+    return _FENCE.sub(lambda m: m.group(1), body).strip()
 
 
 @dataclass(frozen=True)
@@ -120,7 +136,7 @@ def parse_choice(
     ids = list(dict.fromkeys(str(i).strip() for i in valid_ids if str(i).strip()))
     if not ids:
         raise ValueError("valid_ids is empty")
-    if text is None or not str(text).strip():
+    if not visible_answer(text):
         return ParseResult(None, "empty reply", mode=mode)
     if case_sensitive is None:
         case_sensitive = any(len(i) == 1 for i in ids) or len({i.casefold() for i in ids}) < len(ids)
@@ -130,7 +146,7 @@ def parse_choice(
         cleaned = _clean_token(token)
         return canon.get(cleaned if case_sensitive else cleaned.casefold())
 
-    body = _FENCE.sub(lambda m: m.group(1), str(text)).strip()
+    body = visible_answer(text)
     whole = lookup(body)
     if whole:
         return ParseResult(whole, "the whole reply is a valid ID", "exact", (whole,), mode)
@@ -138,11 +154,18 @@ def parse_choice(
     mentions = _mentions(body, ids, case_sensitive, canon)
     distinct = tuple(dict.fromkeys(choice for _, choice in mentions))
 
-    if mode == "strict":
+    if mode in ("strict", "proposal"):
         if len(distinct) == 1:
             return ParseResult(distinct[0], "exactly one distinct valid ID in the reply", "single_id", distinct, mode)
         if not distinct:
             return ParseResult(None, "no valid ID in the reply", None, (), mode)
+        if mode == "proposal":
+            lines = [line for line in body.splitlines() if line.strip()]
+            last_line_ids = tuple(dict.fromkeys(
+                c for _, c in _mentions(lines[-1], ids, case_sensitive, canon))) if lines else ()
+            if len(last_line_ids) == 1:
+                return ParseResult(last_line_ids[0], "several valid IDs; the last line names exactly one",
+                                   "last_line", distinct, mode)
         return ParseResult(None, f"malformed: {len(distinct)} different valid IDs ({', '.join(distinct)})",
                            None, distinct, mode)
 
@@ -185,12 +208,22 @@ def _canonical_number(raw: str) -> tuple[str, float]:
 
 
 def parse_number(text: str | None, *, mode: str = "strict") -> ParseResult:
-    """One numeric answer (e.g. an opportunity cost). Strict: exactly one distinct number."""
+    """One numeric answer (e.g. an opportunity cost).
+
+    strict: exactly one distinct number; proposal (Appendix B.3): the first integer in the
+    answer; lenient: JSON field, then the last answer marker, then a single number on the last line.
+    """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
-    if text is None or not str(text).strip():
+    body = visible_answer(text)
+    if not body:
         return ParseResult(None, "empty reply", mode=mode)
-    body = _FENCE.sub(lambda m: m.group(1), str(text)).strip()
+    if mode == "proposal":
+        match = _INTEGER.search(body)
+        if not match:
+            return ParseResult(None, "no integer in the reply", None, (), mode)
+        label, value = _canonical_number(match.group(0))
+        return ParseResult(label, "the first integer in the reply", "first_integer", (label,), mode, value)
     found = [_canonical_number(m.group(0)) for m in _NUMBER.finditer(body)]
     distinct = tuple(dict.fromkeys(label for label, _ in found))
     values = {label: value for label, value in found}

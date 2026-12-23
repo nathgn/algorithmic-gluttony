@@ -401,3 +401,13 @@ def test_blocked_prompt_is_recorded_not_retried(fake):
                                                         "usageMetadata": {"promptTokenCount": 9}}))
     result = make_client(fake).generate(USER, model=FLASH_LITE)
     assert not result.ok and result.error_type == "blocked" and fake.count() == 1
+
+
+def test_retries_stop_at_the_time_budget(fake, clock):
+    overloaded = gemini_error(503, "high demand", status_text="UNAVAILABLE")
+    fake.queue("gemini-3.7-flash", *[overloaded] * 30)
+    client = make_client(fake, clock=clock, retry=RetryPolicy(max_retries=20, base_delay_s=60.0, max_delay_s=600.0,
+                                                              max_elapsed_s=300.0, fallback_after=99))
+    result = client.generate(USER, model=FLASH)
+    assert not result.ok and result.error_type == "exhausted_retries" and "time budget" in result.error
+    assert sum(clock.sleeps) <= 300.0 and len(result.attempts) < 21

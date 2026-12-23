@@ -97,7 +97,10 @@ class GenerationSettings:
 
 @dataclass(frozen=True)
 class RetryPolicy:
-    max_retries: int = 8  # extra attempts after the first, across the whole chain
+    """Defaults follow the reviewed proposal, Appendix B.6: up to 20 retries or 20 minutes per call."""
+
+    max_retries: int = 20  # extra attempts after the first, across the whole chain
+    max_elapsed_s: float | None = 1200.0  # stop retrying once a call has run this long (None: no limit)
     base_delay_s: float = 2.0
     max_delay_s: float = 90.0
     timeout_s: float = 180.0
@@ -610,6 +613,11 @@ class LLMClient:
                 return fail(route, self._exhausted(error, len(state["attempts"])))
             consecutive += 1
             delay = self._backoff(policy, consecutive, error.server_delay_s)
+            elapsed = self._clock.monotonic() - t_start
+            if policy.max_elapsed_s is not None and elapsed + delay > policy.max_elapsed_s:
+                exhausted = self._exhausted(error, len(state["attempts"]))
+                exhausted.message += f" (time budget {policy.max_elapsed_s:.0f} s reached)"
+                return fail(route, exhausted)
             if error.type == "rate_limited":
                 gate.limiter.penalize(delay)
             attempt["backoff_s"] = round(delay, 3)

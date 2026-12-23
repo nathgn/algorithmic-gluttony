@@ -14,9 +14,11 @@ Each trial line is a JSON object::
 Valid option IDs for parsing come from ``valid_ids`` (top level or in ``analysis_only``), else the
 values of ``analysis_only.ids_by_label`` / ``option_ids``. ``answer_type: "number"`` parses a number
 (comprehension Q3). Without either, a reply is stored unparsed with status ``ok``. The primary
-parse is the strict rule of ticket C0 (exactly one distinct valid ID); the lenient parse is stored
-beside it for sensitivity checks. A reply that fails the strict rule is re-sampled once
-(``--malformed-retries``) and then recorded as ``malformed`` (missing); both replies are kept.
+parse is the reviewed proposal's rule (Appendix B.2: exactly one distinct valid ID, else the last
+line's single ID; B.3: the first integer); the lenient parse is stored beside it for sensitivity
+checks. A malformed reply -- including an empty one cut off at the output limit and a safety block
+(B.6) -- is re-sampled once (``--malformed-retries``) and then recorded as ``malformed``
+(missing); both replies are kept.
 
 Layouts -- every model gets its own run:
 
@@ -221,14 +223,24 @@ def load_trials(path: str | os.PathLike[str], *, limit: int | None = None) -> li
     return trials
 
 
+PARSE_RULE = "proposal"  # reviewed proposal Appendix B.2 (choices) and B.3 (Q3: first integer)
+# A call that ends like this is a malformed answer (Appendix B.6), not an API failure: it gets the
+# one malformed re-sample and is then recorded as missing.
+MALFORMED_CALL_ERRORS = frozenset({"truncated_empty", "blocked"})
+
+
 def parse_reply(trial: Trial, text: str) -> tuple[ParseResult | None, ParseResult | None]:
-    """(strict, lenient) parse of a reply, or (None, None) for unparsed trials."""
+    """(primary, lenient) parse of a reply, or (None, None) for unparsed trials."""
     if trial.answer_type == "number":
-        return parse_number(text, mode="strict"), parse_number(text, mode="lenient")
+        return parse_number(text, mode=PARSE_RULE), parse_number(text, mode="lenient")
     if trial.answer_type == "choice" and trial.valid_ids:
-        return (parse_choice(text, trial.valid_ids, mode="strict"),
+        return (parse_choice(text, trial.valid_ids, mode=PARSE_RULE),
                 parse_choice(text, trial.valid_ids, mode="lenient"))
     return None, None
+
+
+def _malformed_call(result: CallResult) -> ParseResult:
+    return ParseResult(None, f"malformed: {result.error_type} ({(result.error or '')[:120]})", None, (), PARSE_RULE)
 
 
 def _is_correct(trial: Trial, parse: ParseResult | None) -> bool | None:
@@ -334,7 +346,7 @@ class RunConfig:
             "model_chain": self.chain,
             "settings": {m: self.settings_for(m).to_dict() for m in self.chain},
             "malformed_retries": self.malformed_retries,
-            "parse_rule": "strict",
+            "parse_rule": PARSE_RULE,
             "pin": self.pin,
             "unit_field": self.unit_field if self.pin == "unit" else None,
         }
@@ -397,7 +409,7 @@ def _sample_record(config: RunConfig, trial: Trial, sample_index: int, calls: li
     final = calls[-1]
     if final.ok and (parse is None or parse.ok):
         status = "ok"
-    elif final.ok:
+    elif final.ok or final.error_type in MALFORMED_CALL_ERRORS:
         status = "malformed"
     else:
         status = "failed"
@@ -800,19 +812,26 @@ class _Run:
                 if config.on_daily_quota == "stop" or pauses >= config.max_daily_pauses:
                     return result
 
+        def judge(result: CallResult) -> tuple[ParseResult | None, ParseResult | None]:
+            if result.ok:
+                return parse_reply(trial, result.text)
+            if result.error_type in MALFORMED_CALL_ERRORS:
+                return _malformed_call(result), None
+            return None, None
+
         result = call({})
         parse = lenient = None
         malformed_used = 0
-        if result is not None and result.ok:
-            parse, lenient = parse_reply(trial, result.text)
+        if result is not None and (result.ok or result.error_type in MALFORMED_CALL_ERRORS):
+            parse, lenient = judge(result)
             while parse is not None and not parse.ok and malformed_used < config.malformed_retries \
                     and not self._stopped():
                 malformed_used += 1
                 result = call({"malformed_retry": malformed_used})
-                if result is None or not result.ok:
+                if result is None or not (result.ok or result.error_type in MALFORMED_CALL_ERRORS):
                     parse = lenient = None
                     break
-                parse, lenient = parse_reply(trial, result.text)
+                parse, lenient = judge(result)
         if result is None:
             reason = ("quota_daily: daily quota exhausted on every model of the chain "
                       f"(on-daily-quota={config.on_daily_quota})")
@@ -821,7 +840,8 @@ class _Run:
                 self.stop.set()
             return "aborted"
         final = calls[-1]
-        if not final.ok and (final.fatal or final.error_type in RUN_STOPPING_ERRORS):
+        if not final.ok and final.error_type not in MALFORMED_CALL_ERRORS and (
+                final.fatal or final.error_type in RUN_STOPPING_ERRORS):
             # Not a property of this sample (bad key, spend cap, daily quota, request cap): stop the
             # run and leave the sample for a later resume.
             self.abort_reason = f"{final.error_type}: {final.error}"
@@ -1188,7 +1208,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--limit-trials", type=int, default=None, help="only the first N trials (smoke tests)")
     parser.add_argument("--rpm", type=float, default=None, help="override requests/minute for every model (0 = unpaced)")
     parser.add_argument("--concurrency", type=int, default=None, help="override in-flight cap for every model")
-    parser.add_argument("--max-retries", type=int, default=8)
+    parser.add_argument("--max-retries", type=int, default=20, help="per call (Appendix B.6: 20 retries or 20 min)")
     parser.add_argument("--timeout", type=float, default=180.0, help="per-request timeout, seconds")
     parser.add_argument("--fallback-after", type=int, default=3,
                         help="consecutive retryable failures before moving down a fallback chain")

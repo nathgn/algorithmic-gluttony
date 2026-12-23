@@ -147,3 +147,32 @@ def test_parse_number_lenient_uses_markers_and_last_line():
     assert parse_number("40 - 30 = 10\nAnswer: 10", mode="lenient").choice == "10"
     assert parse_number("I lose 40 - 30.\n10", mode="lenient").choice == "10"
     assert parse_number('{"value": 16, "note": "40 vs 24"}', mode="lenient").value == 16.0
+
+
+# ----------------------------------------------------------------- reviewed proposal, Appendix B
+
+
+@pytest.mark.parametrize(
+    "text, expected, method",
+    [
+        ("M2X", "M2X", "exact"),
+        ("Option M2X.", "M2X", "single_id"),
+        ("Comparing K7Q with Q4Z, the best is clear.\nQ4Z", "Q4Z", "last_line"),  # B.2 second clause
+        ("<think>K7Q or M2X? M2X pays more.</think>\n**M2X**", "M2X", "exact"),  # B.1: think removed
+        ("K7Q or M2X", None, None),
+        ("", None, None),
+    ],
+)
+def test_proposal_rule_for_choices(text, expected, method):
+    from self_allies_everyone.harness.parse import parse_choice
+
+    result = parse_choice(text, ["K7Q", "M2X", "Q4Z"], mode="proposal")
+    assert result.choice == expected and result.method == method
+
+
+def test_proposal_rule_for_numbers_takes_the_first_integer():
+    from self_allies_everyone.harness.parse import parse_number
+
+    assert parse_number("You give up 10 points (40 - 30).", mode="proposal").value == 10
+    assert parse_number("<think>40 - 30</think>10", mode="proposal").choice == "10"
+    assert parse_number("nothing", mode="proposal").choice is None

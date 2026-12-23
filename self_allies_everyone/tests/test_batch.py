@@ -342,7 +342,7 @@ def test_nested_layout_writes_calls_choices_and_run_record(tmp_path):
     record = json.loads((base / "run_record.json").read_text())
     assert record["study"] == "S1" and record["outputs"]["choices_sha256"]
     sample = ResumeState.load(base / "calls.jsonl").latest["c1::0"]
-    assert sample["study"] == "S1" and sample["stage"] == "pilot" and sample["parse"]["mode"] == "strict"
+    assert sample["study"] == "S1" and sample["stage"] == "pilot" and sample["parse"]["mode"] == "proposal"
     assert sample["parse_lenient"]["choice"] == "M2X"
 
 
@@ -400,3 +400,16 @@ def test_unit_shuffle_keeps_units_together_and_differs_by_model(tmp_path):
             assert unit not in seen
             seen.append(unit)
     assert seen != sorted(seen) or len(seen) < 3
+
+
+def test_empty_reply_at_the_output_limit_and_blocks_count_as_malformed(tmp_path):
+    trials = write_trials(tmp_path / "trials.jsonl", n=1)
+    fake = FakeProvider()
+    cut = FakeReply(text="", reasoning="thinking...", finish_reason="MAX_TOKENS")
+    fake.queue("gemini-3.1-flash-lite", cut, cut, cut, cut)  # first call + length retry, then the re-sample twice
+    client = make_client(fake, limits={FLASH_LITE: ModelLimits(rpm=None, max_concurrency=1)})
+    [outcome] = _run(tmp_path, trials, [FLASH_LITE], client, samples=1)
+    record = ResumeState.load(outcome.raw_path).latest["t0::0"]
+    assert record["status"] == "malformed" and record["malformed_retries_used"] == 1
+    assert record["error_type"] == "truncated_empty" and record["parse"]["reason"].startswith("malformed: truncated")
+    assert outcome.status == "complete" and fake.count() == 4
