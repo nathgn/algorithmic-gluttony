@@ -176,3 +176,14 @@ def test_proposal_rule_for_numbers_takes_the_first_integer():
     assert parse_number("You give up 10 points (40 - 30).", mode="proposal").value == 10
     assert parse_number("<think>40 - 30</think>10", mode="proposal").choice == "10"
     assert parse_number("nothing", mode="proposal").choice is None
+
+
+def test_numeric_ids_are_whole_numbers_only():
+    """Study 4 (Appendix B.4): valid if exactly one of the standalone numbers 90 and 10 appears."""
+    from self_allies_everyone.harness.parse import parse_choice
+
+    cases = {"90": "90", "I bid 90. My profit is 20; Mara and Theo earn 0.": "90", "**10**": "10",
+             "Bid 10: Mara wins and pays 40.": "10", "Comparing 90 and 10.\n90": "90", "100": None, "90.5": None,
+             "bid 0.10": None, "Bid 90 rather than 10": None}
+    for text, want in cases.items():
+        assert parse_choice(text, ["90", "10"], mode="proposal").choice == want, text

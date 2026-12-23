@@ -96,8 +96,9 @@ def _clean_token(token: str) -> str:
 
 def _mentions(text: str, ids: list[str], case_sensitive: bool, canon: Mapping[str, str]) -> list[tuple[int, str]]:
     alternatives = "|".join(re.escape(i) for i in sorted(ids, key=len, reverse=True))
+    # Whole tokens only; a decimal such as 90.5 is not the standalone number 90 (Appendix B.4).
     pattern = re.compile(
-        rf"(?<![A-Za-z0-9_])(?:{alternatives})(?![A-Za-z0-9_])", 0 if case_sensitive else re.IGNORECASE
+        rf"(?<![A-Za-z0-9_])(?<!\d\.)(?:{alternatives})(?![A-Za-z0-9_]|\.\d)", 0 if case_sensitive else re.IGNORECASE
     )
     return [(m.start(), canon[m.group(0) if case_sensitive else m.group(0).casefold()]) for m in pattern.finditer(text)]
 
