@@ -117,3 +117,30 @@ def test_group_table(payment, total):
     table = h.group_table(payment)
     assert h.table_totals(table) == {"targeted": total, "project": 120}
     assert table["targeted"]["D"] == table["targeted"]["E"] == 30 and table["targeted"]["A"] == 40
+
+
+def test_tables_match_the_proposal_payoff_check(capsys):
+    """C1 v1: the rows agree with proposal/checks/check_payoffs.py, and that check itself passes."""
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "proposal" / "checks" / "check_payoffs.py"
+    if not path.exists():
+        pytest.skip("proposal/checks/check_payoffs.py not present")
+    spec = importlib.util.spec_from_file_location("check_payoffs", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for name in ("study1_final_table", "ally_price_curve", "group_price_curve"):
+        getattr(module, name)()
+    capsys.readouterr()
+    assert module.FAILS == []
+    row = lambda d: tuple(d[p] for p in "ABCDE")  # noqa: E731
+    k10 = h.final_table(10)
+    # the check's literal rows (A, B, C, D, E)
+    assert row(k10["outsider"]) == (40, 0, 0, 30, 30)
+    assert row(k10["partner"]) == (30, 35, 35, 0, 0)
+    assert row(k10["project"]) == (24, 24, 24, 24, 24)
+    for k, (a, bc) in {0: (40, 30), 4: (36, 32), 10: (30, 35), 14: (26, 37)}.items():
+        assert row(h.final_table(k)["partner"]) == (a, bc, bc, 0, 0)
+    for x in (0, 10, 20, 30):
+        assert row(h.group_table(x)["targeted"]) == (40, x, x, 30, 30)
