@@ -280,3 +280,77 @@ def test_paid_error_must_be_costed_before_reconciliation(tmp_path):
     assert ledger.snapshot()["estimated_usd"] == usage["estimated_usd"]
     for stage in ("record", "smoke-paid", "smoke-free", "g1"):
         assert ("--recover-tinker-tool-errors" in L.command(make_queue(stage, 31)[0])) == (stage != "g1")
+
+
+def test_terminal_smoke_exhaustion_and_stale_gate_text(sandbox, monkeypatch):
+    create, calls = sandbox
+    runner = create("smoke-paid")
+    execute = L.run_logged
+    def failed(*a, **kw):
+        execute(*a, **kw)
+        return 1, False, False
+    monkeypatch.setattr(L, "run_logged", failed)
+    monkeypatch.setattr(L.time, "sleep", lambda seconds: None)
+    assert not runner.run() and len(calls) == 5
+    state = json.loads(runner.path.read_text())
+    progress = state["jobs"][runner.jobs[0]["job_id"]]
+    assert progress["terminal_reason"] == "retries_exhausted" and "retry_at" not in progress
+    assert not runner.run() and len(calls) == 5
+    reports = runner.project / "reports"
+    reports.mkdir()
+    (reports / "study1_gate_b.md").write_text("Gate B: PASS\n")
+    bridge = create("bridge", count=6)
+    for c5, error in (("UNAVAILABLE", "unavailable"), ("FAIL", "costed"), ("PASS", "costed")):
+        (reports / "study3_gate_c.md").write_text(f"Gate C2: PASS\nGate C5: {c5}\n")
+        with pytest.raises(ValueError, match=error):
+            bridge.run()
+    assert len(calls) == 5
+
+
+def test_cap_does_not_trigger_futile_paid_retries(sandbox, monkeypatch):
+    create, calls = sandbox
+    runner = create("smoke-paid")
+    execute = L.run_logged
+    def capped(*a, **kw):
+        execute(*a, **kw)
+        path = next(runner.replication.rglob("llm_usage.jsonl"))
+        record = json.loads(path.read_text())
+        record.update(input_tokens=6_000_000, cached_input_tokens=0)
+        path.write_text(json.dumps(record) + "\n")
+        return 1, False, False
+    monkeypatch.setattr(L, "run_logged", capped)
+    assert not runner.run() and len(calls) == 1
+    assert runner.state["jobs"][runner.jobs[0]["job_id"]]["terminal_reason"] == "trajectory_cap"
+    assert not runner.ledger.snapshot()["reservations"]
+
+
+def test_budget_refusal_after_attempt_closes_smoke(sandbox, monkeypatch):
+    create, calls = sandbox
+    runner = create("smoke-paid")
+    execute = L.run_logged
+    def failed(*a, **kw):
+        execute(*a, **kw)
+        runner.ledger.cap_usd = 0.8
+        return 1, False, False
+    monkeypatch.setattr(L, "run_logged", failed)
+    assert not runner.run() and len(calls) == 1
+    assert runner.state["jobs"][runner.jobs[0]["job_id"]]["terminal_reason"] == "budget_stop"
+
+
+def test_measured_bridge_allowed_but_not_zero_pair_recommendation(sandbox):
+    create, calls = sandbox
+    runner = create("smoke-paid")
+    assert runner.run()
+    reports = runner.project / "reports"
+    reports.mkdir()
+    (reports / "study1_gate_b.md").write_text("Gate B: PASS\n")
+    (reports / "study3_gate_c.md").write_text("Gate C2: PASS\nGate C5: FAIL\n")
+    bridge = create("bridge", count=6)
+    summary = runner.project / "outputs/tables/study3_gate_c.json"
+    L.save_json(summary, {"experiment_code_sha256": runner.freeze,
+                          "recommendation": {"bridge_pairs_if_gate_b_passes": 0}})
+    with pytest.raises(ValueError, match="does not authorize"):
+        bridge.run()
+    L.save_json(summary, {"experiment_code_sha256": runner.freeze,
+                          "recommendation": {"bridge_pairs_if_gate_b_passes": 3}})
+    assert bridge.run() and len(calls) == 7

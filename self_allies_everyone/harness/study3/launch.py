@@ -1,7 +1,8 @@
 """Run a C7 queue from the repo root. --dry-run only prints the child commands.
 
-The bridge requires explicit verdict lines in reports/study1_gate_b.md (Gate B: PASS)
-and reports/study3_gate_c.md (Gate C2: PASS and Gate C5: PASS or FAIL).
+The bridge requires a completed paid smoke and explicit verdict lines in
+reports/study1_gate_b.md (Gate B: PASS) and reports/study3_gate_c.md
+(Gate C2: PASS and Gate C5: PASS or FAIL). UNAVAILABLE blocks every paid follow-up.
 For a C5 failure, generate the shorter queue with --bridge-pairs 3. The raised-cap
 extension additionally needs coord/signoffs/S3_paidmain.md with "STATUS: APPROVED"
 and "Billing: CONFIRMED", and funded, explicitly raised limits in the ledger.
@@ -9,6 +10,7 @@ and "Billing: CONFIRMED", and funded, explicitly raised limits in the ledger.
 from __future__ import annotations
 
 import argparse
+import csv
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import ExitStack
 from datetime import datetime, timezone
@@ -27,8 +29,8 @@ from dotenv import dotenv_values
 from ..ledger import DEFAULT_CAP_USD, PROJECT_ROOT, SpendCapExceeded, SpendLedger
 from ..providers import KEY_ENV, TINKER_DEFAULT_BASE, rates_for, resolve_route
 from ..quota import seconds_until_daily_reset
-from .make_queue import ROUTES, cache_dir, validate_queue
-from .records import build_record, lock, run_dir, save_json, update_index
+from .make_queue import ROUTES, cache_dir, make_queue, validate_queue
+from .records import build_record, digest, lock, run_dir, save_json, update_index
 
 UV = ["uv", "run", "--frozen", "python", "-m"]
 RETRY_SECONDS = (600, 1800, 7200, 7200)
@@ -187,18 +189,36 @@ class Launcher:
         if _verdict(reports / "study1_gate_b.md", "Gate B") != "PASS" or _verdict(c, "Gate C2") != "PASS":
             raise ValueError("paid follow-up requires Gate B and Gate C2 PASS")
         c5 = _verdict(c, "Gate C5")
+        if c5 == "UNAVAILABLE":
+            raise ValueError("paid smoke unavailable, no bridge or paid main run")
         if c5 not in ("PASS", "OK", "FAIL"):
             raise ValueError("missing Gate C5 decision")
         if self.stage == "bridge":
             if c5 == "FAIL" and any(j["sequence"] > 8 for j in self.jobs):
                 raise ValueError("Gate C5 failed, bridge limited to three pairs")
-            return
-        go = self.project / "coord/signoffs/S3_paidmain.md"
-        ledger = _read(self.ledger.path)
-        if (_verdict(go, "STATUS") != "APPROVED" or _verdict(go, "Billing") != "CONFIRMED"
-                or ledger.get("cap_usd", 0) <= DEFAULT_CAP_USD or not ledger.get("bucket_budgets_usd", {}).get("F")):
-            raise ValueError("paidmain needs written approval, verified billing, a raised cap and bucket F")
-        self.ledger.cap_usd = ledger["cap_usd"]
+        else:
+            go = self.project / "coord/signoffs/S3_paidmain.md"
+            ledger = _read(self.ledger.path)
+            if (_verdict(go, "STATUS") != "APPROVED" or _verdict(go, "Billing") != "CONFIRMED"
+                    or ledger.get("cap_usd", 0) <= DEFAULT_CAP_USD or not ledger.get("bucket_budgets_usd", {}).get("F")):
+                raise ValueError("paidmain needs written approval, verified billing, a raised cap and bucket F")
+            self.ledger.cap_usd = ledger["cap_usd"]
+
+        # Stale report text must never promote failed or partial paid calibration.
+        smoke = make_queue("smoke-paid", 31)[0]
+        path = self.raw / "records" / (smoke["job_id"] + ".json")
+        data = _read(path)
+        with (self.raw / "index.csv").open() as stream:
+            indexed = [r for r in csv.DictReader(stream) if r["job_id"] == smoke["job_id"]]
+        if (not self._complete(smoke) or data.get("episodes_complete") != 10
+                or not 0 < data.get("cost_expected_usd", 0) <= data.get("cost_worst_usd", 0)
+                or len(indexed) != 1 or indexed[0]["status"] != "complete"
+                or indexed[0]["record_sha256"] != digest(path)):
+            raise ValueError("a completed, costed paid smoke is required")
+        summary = _read(self.project / "outputs/tables/study3_gate_c.json")
+        if summary and (summary.get("experiment_code_sha256") != self.freeze or
+                        (summary.get("recommendation") or {}).get("bridge_pairs_if_gate_b_passes", 0) == 0):
+            raise ValueError("Gate C does not authorize a bridge under this freeze")
 
     def _pool_size(self) -> int:
         path = self.raw / "pool_size"
@@ -266,6 +286,7 @@ class Launcher:
         if job["block"] not in self.state["started_blocks"]:
             self.state["started_blocks"].append(job["block"])
         progress = self.state["jobs"].setdefault(job["job_id"], {"started": now, "attempts": 0, "restarts": 0})
+        progress.pop("retry_at", None)
         progress["attempts"] += 1
         save_json(self.path, self.state)
         print(f"{job['job_id']} attempt {progress['attempts']}", flush=True)
@@ -283,7 +304,10 @@ class Launcher:
                     progress["restarts"] = record["restarts"]
                     print(f"{job['job_id']} {record['status']} ({record['episodes_complete']}/10)", flush=True)
                     if record["status"] != "complete":
-                        if daily and job["route"] == "gemini":
+                        if job["stage"] == "smoke-paid" and record["cost_expected_usd"] >= job["max_cost_usd"]:
+                            progress["terminal_reason"] = "trajectory_cap"
+                            ok = False
+                        elif daily and job["route"] == "gemini":
                             self.state["pause_until"] = _now() + seconds_until_daily_reset()
                             progress["attempts"] -= 1
                             pending.insert(0, job)
@@ -291,6 +315,8 @@ class Launcher:
                             progress["retry_at"] = _now() + RETRY_SECONDS[progress["attempts"] - 1]
                             pending.append(job)
                         else:
+                            if job["stage"] == "smoke-paid":
+                                progress["terminal_reason"] = "retries_exhausted"
                             ok = False
                     save_json(self.path, self.state)
                 if pending and self.state.get("pause_until", 0) <= _now():
@@ -318,6 +344,10 @@ class Launcher:
                             slot.close()
                             if active:  # A finishing trajectory may free enough reserved headroom.
                                 break
+                            if job["stage"] == "smoke-paid" and progress.get("attempts"):
+                                progress.pop("retry_at", None)
+                                progress["terminal_reason"] = "budget_stop"
+                                save_json(self.path, self.state)
                             print(f"Stopped before {job['job_id']}: {exc}", flush=True)
                             return False
                         active[executor.submit(self._attempt, job, self._start(job), hold, slot)] = job
@@ -347,6 +377,9 @@ class Launcher:
             pending = [j for j in self.jobs if not self._complete(j)]
             if not pending:
                 return True
+            if self.stage == "smoke-paid" and self.state["jobs"].get(pending[0]["job_id"], {}).get("terminal_reason"):
+                print("Paid smoke closed after a terminal failure.", flush=True)
+                return False
             self._check_gates()
             # A crash after the runner exited may have left a durable trajectory hold.
             if pending[0]["bucket"]:
