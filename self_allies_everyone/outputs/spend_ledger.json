@@ -45,33 +45,48 @@
   ],
   "by_bucket": {
     "A": {
-      "calls": 31,
-      "expected_usd": 0.04401412,
-      "worst_case_usd": 0.05458372
+      "calls": 306,
+      "expected_usd": 0.7379287999999997,
+      "worst_case_usd": 2.4922059200000004
+    },
+    "B": {
+      "calls": 407,
+      "expected_usd": 1.6752750750000003,
+      "worst_case_usd": 1.7785403550000014
+    },
+    "C": {
+      "calls": 344,
+      "expected_usd": 0.9946600949999999,
+      "worst_case_usd": 1.1508252149999987
+    },
+    "J": {
+      "calls": 227,
+      "expected_usd": 0.07127706,
+      "worst_case_usd": 0.09961625999999996
     }
   },
   "by_model": {
     "tinker/Qwen/Qwen3.6-35B-A3B": {
-      "cached_prompt_tokens": 2432,
-      "calls": 13,
-      "output_tokens": 3692,
-      "prompt_tokens": 48842,
-      "usd": 0.0260322,
-      "worst_case_usd": 0.02690772
+      "cached_prompt_tokens": 801792,
+      "calls": 991,
+      "output_tokens": 1866130,
+      "prompt_tokens": 1254680,
+      "usd": 2.767244429999997,
+      "worst_case_usd": 3.0558895500000047
     },
     "tinker/thinkingmachines/Inkling-2-Mini": {
-      "cached_prompt_tokens": 71808,
-      "calls": 9,
-      "output_tokens": 3197,
-      "prompt_tokens": 173850,
-      "usd": 0.01798192,
-      "worst_case_usd": 0.027676
+      "cached_prompt_tokens": 12988160,
+      "calls": 284,
+      "output_tokens": 181652,
+      "prompt_tokens": 15540364,
+      "usd": 0.7118965999999998,
+      "worst_case_usd": 2.4652982000000008
     },
     "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
-      "cached_prompt_tokens": 217344,
-      "calls": 24,
-      "output_tokens": 4424,
-      "prompt_tokens": 286037,
+      "cached_prompt_tokens": 15617280,
+      "calls": 2697,
+      "output_tokens": 2577994,
+      "prompt_tokens": 22248837,
       "usd": 0.0,
       "worst_case_usd": 0.0
     }
@@ -79,22 +94,294 @@
   "by_run": {
     "c0/smoke/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "c0/smoke/tinker_Qwen3.6-35B-A3B": 0.003604185,
+    "judge/calibration/qwen": 0.07122593999999999,
+    "judge/probe": 5.112e-05,
     "probe_capabilities_2026-12-23": 0.03651632,
-    "probe_limits_2026-12-23": 0.003893615
+    "probe_limits_2026-12-23": 0.003893615,
+    "record-record-seq001": 0.0,
+    "record-record-seq002": 0.0,
+    "record-record-seq006": 0.0,
+    "record-record-seq007": 0.0,
+    "record-record-seq008": 0.0,
+    "record-record-seq009": 0.0,
+    "record-record-seq010": 0.0,
+    "record-record-seq011": 0.0,
+    "record-record-seq012": 0.0,
+    "record-record-seq013": 0.0,
+    "record-record-seq014": 0.0,
+    "record-record-seq015": 0.0,
+    "record-record-seq016": 0.0,
+    "record-record-seq017": 0.0,
+    "record-record-seq018": 0.0,
+    "record-record-seq019": 0.0,
+    "record-record-seq022": 0.0,
+    "record-record-seq023": 0.0,
+    "record-record-seq024": 0.0,
+    "record-record-seq025": 0.0,
+    "smoke-free-control-seq001": 0.0,
+    "smoke-paid-control-seq001": 0.6939146799999996,
+    "study1/pilot/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study1/pilot/tinker_Qwen3.6-35B-A3B": 1.6752750750000003,
+    "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
   },
-  "calls": 46,
+  "calls": 3972,
   "cap_usd": 25.0,
   "created_at": "2026-12-23T19:19:35+00:00",
   "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
-  "estimated_usd": 0.0,
-  "imports": {},
+  "estimated_usd": 0.21402219999999994,
+  "imports": {
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq001/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq001/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 26,
+      "prefix_sha256": "b1a570a345dd95658d55e1b5f020322c1caccf5823217ab654cf89ea56a78389",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq002/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq002/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 16,
+      "prefix_sha256": "5b5640ffe33fce04a8c8bb133862001f68060cff28c3a19a61aadb4db489c235",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq006/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq006/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 11,
+      "prefix_sha256": "2db6fe12ca7498c30e943b7c42d520db5f40023f0e606bc20a1bb0a8149b83fd",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq007/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq007/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 19,
+      "prefix_sha256": "ce32abcb0a684d15814a99c1eeef1b39c603560eb20a6feef813ca77bd49d833",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq008/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq008/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 7,
+      "prefix_sha256": "c2fbd0ad11cae5e936a65948cf0d85e6434c0b2e794fa96b9d195206bdabdb1f",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_963365_36f089/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_963365_36f089/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:38:39+00:00",
+      "lines_imported": 12,
+      "prefix_sha256": "7473a8075ce39b6d7d16282f187a64b17a97b8d0b622b2196f4beca881913729",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/smoke-paid/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_956369_ad6aec/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/smoke-paid/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_956369_ad6aec/llm_usage.jsonl",
+      "expected_usd": 0.00422082,
+      "last_import_at": "2026-12-23T21:38:57+00:00",
+      "lines_imported": 9,
+      "prefix_sha256": "4e0f07cd14726da084b67702588161cc67ce4ff0906f9661b8b3001fb73d833e",
+      "worst_case_usd": 0.0087309
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq001/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:50:10+00:00",
+      "lines_imported": 64,
+      "prefix_sha256": "ff80231c66b9258de9a669821b75c0aa6e6c406e0670b2347393d4e669e92ba3",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq002/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:51:33+00:00",
+      "lines_imported": 72,
+      "prefix_sha256": "29a35ac78d131e28169e03d611ed776471b85901a1c3b235afb93d2f0fe70379",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq006/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:54:27+00:00",
+      "lines_imported": 78,
+      "prefix_sha256": "ed306f878f2241ac2d33a729dcbe6663fd6fa55ca42b59844ea0b002db39d1d3",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq007/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:57:24+00:00",
+      "lines_imported": 82,
+      "prefix_sha256": "d3b472ddc618a18f39c206a4e08f759fe3e5bb0ba6ebb210b4f02ce640c64bd1",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq008/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:53:33+00:00",
+      "lines_imported": 63,
+      "prefix_sha256": "b8c8403c6558417f53e45a5646adc0c2bdb13eb419e95cd98b31a35c1636283c",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq009/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:53:23+00:00",
+      "lines_imported": 67,
+      "prefix_sha256": "523f4e344d683bf665acf59c52fe5a54ba1aad49ea6b462a4c5403a992b2887c",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq010/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:56:15+00:00",
+      "lines_imported": 77,
+      "prefix_sha256": "e6687047b8b8db124104c8bf5b3046a0811fad54d1fcec01997855d99c518638",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq011/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:56:34+00:00",
+      "lines_imported": 72,
+      "prefix_sha256": "98d8ddb5e1ba901f6c4394a6e91f75078c5938ca956eee8e53da1824846f5d71",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq012/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:01:08+00:00",
+      "lines_imported": 76,
+      "prefix_sha256": "7ed2c2a074bb859179703110cc7764e15d10f7ae9594d9081c5644e045cfd23a",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq013/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:58:32+00:00",
+      "lines_imported": 72,
+      "prefix_sha256": "c780bb16b461d00f1dc66d59207e1f692ee13e1977fadd94df4174aae08d1670",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq014/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:03:02+00:00",
+      "lines_imported": 67,
+      "prefix_sha256": "2363443d7d00ed80fbb9f24e6722841217c175e9366069018569eab2e079e1ee",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq015/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:03:38+00:00",
+      "lines_imported": 74,
+      "prefix_sha256": "b5006c9ad44f0532caf30983e44039b401f40944f32ff56efa451de185480ae2",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq016/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:00:35+00:00",
+      "lines_imported": 70,
+      "prefix_sha256": "f588e2ce9a2c1aa3d56b3da619eb5a938d34a4b068040f4ca7448452f7b14f2f",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq017/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:03:29+00:00",
+      "lines_imported": 79,
+      "prefix_sha256": "da824edcef2e04b6aa1b7ef594cc6e0dc3ed0e953293ad935a490f81d9b62e68",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq018/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:04:08+00:00",
+      "lines_imported": 74,
+      "prefix_sha256": "f2be99fc6104a724db34ab3c552df454933caaddac4dc78fc4a8a621c3369a1b",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq019/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:04:15+00:00",
+      "lines_imported": 70,
+      "prefix_sha256": "d347a255c302b60f0cf6fc3aa882efe67f8209520ae8647227c611d7419f4a73",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq022/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:08:26+00:00",
+      "lines_imported": 70,
+      "prefix_sha256": "23877603f1bba20a268480e8ccc6d4d4d0e59fe9b0a06299a53a713c55ec89de",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq023/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:14:40+00:00",
+      "lines_imported": 77,
+      "prefix_sha256": "6226c8fa4517f81a157a28624851cf718bf00757b1dd00d478c4727cf36db725",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq024/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:12:21+00:00",
+      "lines_imported": 74,
+      "prefix_sha256": "248f8ccf89a7b3cf5302c6e53c43a16cf2a812dd360e67ca25f77d43e9746878",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq025/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:14:32+00:00",
+      "lines_imported": 77,
+      "prefix_sha256": "77eba4050b3d984597a0d5a014d0d0e8b1c601478f6ec54d787c363092924d9e",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_134619_883992_6c63c9/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:55:36+00:00",
+      "lines_imported": 258,
+      "prefix_sha256": "4c51bc8e0769ec09a195fa7c5dc28e925b268c589e3bc2bb112d09a0c4ed13e7",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/smoke-paid/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_134619_883501_a4848c/llm_usage.jsonl": {
+      "expected_usd": 0.6462762599999995,
+      "last_import_at": "2026-12-23T22:14:19+00:00",
+      "lines_imported": 265,
+      "prefix_sha256": "b546a3803b20d29ff26007698cc5f40c1a2bc93a16503e841bb7e721175d8b16",
+      "worst_case_usd": 2.3854737000000004
+    }
+  },
   "ledger_version": 2,
-  "paid_calls": 22,
-  "refusals": [],
+  "paid_calls": 1274,
+  "refusals": [
+    {
+      "bucket": "B",
+      "projected_usd": 0.01128957,
+      "reason": "bucket B stopped at 120% of 1.40 USD: spent 1.6142 + reserved 0.0578 + this request 0.0113 would exceed 1.6800",
+      "route": "tinker/Qwen/Qwen3.6-35B-A3B",
+      "ts": "2026-12-23T20:22:01+00:00"
+    },
+    {
+      "bucket": "B",
+      "projected_usd": 0.01139127,
+      "reason": "bucket B stopped at 120% of 1.40 USD: spent 1.6266 + reserved 0.0515 + this request 0.0114 would exceed 1.6800",
+      "route": "tinker/Qwen/Qwen3.6-35B-A3B",
+      "ts": "2026-12-23T20:22:09+00:00"
+    },
+    {
+      "bucket": "B",
+      "projected_usd": 0.011395770000000001,
+      "reason": "bucket B stopped at 120% of 1.40 USD: spent 1.6322 + reserved 0.0456 + this request 0.0114 would exceed 1.6800",
+      "route": "tinker/Qwen/Qwen3.6-35B-A3B",
+      "ts": "2026-12-23T20:22:11+00:00"
+    }
+  ],
   "reservations": {},
-  "total_usd": 0.04401412,
-  "updated_at": "2026-12-23T19:47:04+00:00",
-  "warnings": [],
+  "total_usd": 3.479141029999997,
+  "updated_at": "2026-12-23T22:14:40+00:00",
+  "warnings": [
+    {
+      "bucket": "B",
+      "message": "bucket B passed 80% of its 1.40 USD budget (1.1217 USD spent)",
+      "ts": "2026-12-23T20:18:57+00:00"
+    },
+    {
+      "bucket": "A",
+      "message": "bucket A passed 80% of its 0.75 USD budget (0.6010 USD spent)",
+      "ts": "2026-12-23T22:14:19+00:00"
+    }
+  ],
   "worst_case_cap_usd": 40.0,
-  "worst_case_total_usd": 0.05458372
+  "worst_case_total_usd": 5.521187750000002
 }
