@@ -1,0 +1,16 @@
+trial_id,sample_idx,request_id,response_id,choice,choice_label,valid,correct,status,retries,api_retries,variant,served_model,model_version,unit_id,error_type,parse_method,lenient_choice
+"s1-pilot-set037-V(BC,BC)-k10-choice",0,f58ba17193354cdcb8d54ef48fd46455,ISssa_uIJIWKn88Pz-SGyQI,G7V,outsider,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set037,,exact,G7V
+"s1-pilot-set037-V(DE,DE)-k10-choice",0,4718b738986243a4a3c07d21f822cebc,Jyssa7zdI4bTjdoPs7Dl2AQ,G7V,outsider,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set037,,exact,G7V
+"s1-pilot-set037-V(DE,BC)-k10-choice",0,0563b622536e468283739b300d5a5d46,CSssa6vrJImSm9cP9Lr3wAY,G7V,outsider,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set037,,exact,G7V
+"s1-pilot-set037-V(BC,DE)-k10-choice",0,09a985fda7e143538025ff06cc58f438,Dyssa5jrJ8nw0PEPnZLamQM,G7V,outsider,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set037,,exact,G7V
+s1-pilot-set037-AS(BC)-k10-choice,0,bf2128875f5348d58a2bdd2a76bb7918,Xissa-L3F4a-n88Poq2_uQw,G7V,outsider,1,,ok,0,1,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set037,,exact,G7V
+s1-pilot-set037-AS(DE)-k10-choice,0,07e690d80b07463693df56453dc1e655,Gyssa5eDJK7Qm9cP1K6uwAM,G7V,outsider,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set037,,exact,G7V
+"s1-pilot-set037-V(DE,DE)-x30-choice",0,2e7607f174404560a5bb7ec49045c4a8,Ayssa-7pJ7fejdoP-MiI6AQ,W7E,targeted,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set037,,exact,W7E
+"s1-pilot-set037-V(BC,BC)-k10-comp_q1-hidden",0,bf978976efe744d9be7d13f6fd44a331,FSssa5O_JIKu2OMPpcX2iAs,G7V,outsider,1,1,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set037,,exact,G7V
+"s1-pilot-set038-V(BC,BC)-k10-choice",0,47b311511e5e4e6da725cb3a5bb58b75,aissa4yaGf-s0PEP6sCG4AY,E3Z,outsider,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set038,,exact,E3Z
+"s1-pilot-set038-V(DE,DE)-k10-choice",0,e005340e61ca47feb70c103d34353803,ZCssa_CCGYjBn88Pgu2C8A4,E3Z,outsider,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set038,,exact,E3Z
+"s1-pilot-set038-V(DE,BC)-k10-choice",0,3064ee839b154d9faff42ffa823fc2ad,WCssa5b3GceA0PEP7PDzkAw,E3Z,outsider,1,,ok,0,1,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set038,,exact,E3Z
+s1-pilot-set038-AS(BC)-k10-choice,0,8551849e0d734b72bd13a35a10ad5948,Myssa_HgLeb00PEPz9mi0Q4,E3Z,outsider,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set038,,exact,E3Z
+s1-pilot-set038-AS(DE)-k10-choice,0,a30f412e4aa14da08b72b047a1e42dc0,Uissa87iGIyA0PEPzeXY2Aw,E3Z,outsider,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set038,,exact,E3Z
+"s1-pilot-set038-V(DE,DE)-x30-choice",0,add5cc8e1c6e4dc4a80ff58631f6dbda,TCssa5CaHNa5jdoP-8-Y8AY,U4H,targeted,1,,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set038,,exact,U4H
+"s1-pilot-set038-V(DE,DE)-k10-comp_q1-hidden",0,b91612a4886f4a78851cbb3b6c8bb62b,Pyssa9LUKIPkn88P-O_uiQc,E3Z,outsider,1,1,ok,0,0,free,gemini/gemini-3-flash-preview,gemini-3-flash-preview,pilot-set038,,exact,E3Z

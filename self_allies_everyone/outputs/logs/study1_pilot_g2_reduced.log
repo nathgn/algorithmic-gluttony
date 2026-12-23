@@ -1,0 +1,39 @@
+
+=== 2026-12-23T20:11:47+00:00 launch: uv run python -m self_allies_everyone.harness.batch --trials self_allies_everyone/data/study1/trials_pilot_g2_reduced.jsonl --run-name study1/pilot-g2-reduced --study S1 --stage pilot --shuffle-seed 12 --samples 1 --pin unit --order unit-shuffle --layout nested --on-daily-quota wait --max-daily-pauses 10 --sweeps 2 --thinking-level-for gemini=high --max-output-tokens-for tinker=8192 --max-output-tokens-for tinker/Qwen/Qwen3.6-35B-A3B=4096 --fallback-bucket D --model gemini/gemini-3-flash-preview
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] planned=320 already_done=0 to_run=320 chain=gemini/gemini-3-flash-preview pin=unit
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 1/320 ok=1 requests=4 elapsed=3s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 3/320 ok=3 requests=6 elapsed=20s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 7/320 ok=7 requests=10 elapsed=38s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 9/320 ok=9 requests=13 elapsed=62s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 11/320 ok=11 requests=16 elapsed=81s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 14/320 ok=14 requests=19 elapsed=99s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 11.81 h until the reset (midnight Pacific)
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 11.80 h until the reset (midnight Pacific)
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 11.80 h until the reset (midnight Pacific)
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 11.80 h until the reset (midnight Pacific)
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 15/320 ok=15 requests=22 elapsed=139s
+[
+  {
+    "run_name": "study1/pilot-g2-reduced/gemini_gemini-3-flash-preview",
+    "chain": [
+      "gemini/gemini-3-flash-preview"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/study1/pilot-g2-reduced/gemini_gemini-3-flash-preview/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/study1/pilot-g2-reduced/gemini_gemini-3-flash-preview/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/study1/pilot-g2-reduced/gemini_gemini-3-flash-preview/choices.csv",
+    "status": "interrupted",
+    "planned": 320,
+    "written_this_session": 15,
+    "status_counts": {
+      "ok": 15
+    },
+    "cost_usd": 0.0,
+    "worst_case_cost_usd": 0.0,
+    "abort_reason": null
+  }
+]
+
+=== 2026-12-23T20:14:19+00:00 launch: uv run python -m self_allies_everyone.harness.batch --trials self_allies_everyone/data/study1/trials_pilot_g2_reduced.jsonl --run-name study1/pilot-g2-reduced --study S1 --stage pilot --shuffle-seed 12 --samples 1 --pin unit --order unit-shuffle --layout nested --on-daily-quota wait --max-daily-pauses 10 --sweeps 2 --thinking-level-for gemini=high --max-output-tokens-for tinker=8192 --max-output-tokens-for tinker/Qwen/Qwen3.6-35B-A3B=4096 --fallback-bucket D --model gemini/gemini-3-flash-preview
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] planned=320 already_done=15 to_run=305 chain=gemini/gemini-3-flash-preview pin=unit
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 11.79 h until the reset (midnight Pacific)
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 11.79 h until the reset (midnight Pacific)
