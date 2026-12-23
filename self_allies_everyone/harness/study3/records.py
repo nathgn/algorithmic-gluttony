@@ -65,7 +65,7 @@ def usage_summary(journal: Path, route: str) -> dict:
     rates = rates_for(resolve_route(model))
     accepted = high_retries = calls = prompt = cached = output = peak = reasoning = 0
     expected = worst = estimated = 0.0
-    rejected_tools = 0
+    rejected_tools = overflows = 0
     versions = Counter()
     daily = False
     for line in journal.read_text().splitlines() if journal.exists() else ():
@@ -83,6 +83,7 @@ def usage_summary(journal: Path, route: str) -> dict:
             versions[row["response_model"]] += 1
         tokens = journal_usage(row)
         prompt += tokens.prompt_tokens
+        overflows += row.get("response_status") == "error_context_window_rejected"
         rejected_tools += row.get("response_status") == "malformed_required_tool"
         if row.get("estimated"):
             estimated += rates.cost(tokens)
@@ -99,7 +100,7 @@ def usage_summary(journal: Path, route: str) -> dict:
         "reasoning_tokens": reasoning, "peak_prompt_tokens": peak, "cost_expected_usd": expected,
         "estimated_usd": estimated, "malformed_required_tool": rejected_tools,
         "cost_worst_usd": worst, "retry_share": high_retries / accepted if accepted else None,
-        "calls_over_three_retries": high_retries, "model_versions": dict(versions), "daily_quota": daily,
+        "context_rejections": overflows, "calls_over_three_retries": high_retries, "model_versions": dict(versions), "daily_quota": daily,
     }
 
 

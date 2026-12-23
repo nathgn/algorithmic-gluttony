@@ -268,3 +268,36 @@ def test_failed_smoke_requires_terminal_evidence_and_reconciliation(tmp_path, re
     assert result["recommendation"]["bridge_pairs_if_gate_b_passes"] == 0
     assert "## Gate C5: UNAVAILABLE" in s.gate_report(result)
     assert "No paid bridge" in s.gate_report(result)
+
+
+def test_followup_only_resmokes_once_and_checks_cache_contents(tmp_path):
+    from self_allies_everyone.harness.study3.free_pilot import next_queue
+    from self_allies_everyone.harness.study3.make_queue import cache_dir
+    from self_allies_everyone.harness.study3.records import digest
+    records = jobs("smoke-free") + jobs("smoke-free", window=4)
+    records[0]["usage"]["peak_prompt_tokens"] = 65000
+    records[1]["usage"]["context_rejections"] = 1
+    assert next_queue(records, tmp_path) == make_queue("smoke-free", 31, window=3)
+    records += jobs("smoke-free", window=3)
+    records[-1]["usage"]["context_rejections"] = 1
+    with pytest.raises(ValueError, match="no qualifying"):
+        next_queue(records, tmp_path)
+    records[-1]["usage"]["context_rejections"] = 0
+    with pytest.raises(ValueError, match="missing free recording"):
+        next_queue(records, tmp_path)
+    for j in jobs("record")[:2]:
+        seq = j["sequence"]
+        folder = tmp_path / cache_dir(seq) / f"rep{seq:03d}"
+        folder.mkdir(parents=True)
+        for i in range(10):
+            (folder / f"{i}.json").write_text(str(i))
+        j["provenance"] = {"cache_sha256": {p.name: digest(p) for p in folder.glob("*.json")}}
+        records.append(j)
+    queue = next_queue(records, tmp_path)
+    assert queue == make_queue("pilot", 31, window=3)
+    assert len(queue) == 11 and all(j["route"] == "free" and not j["bucket"] for j in queue)
+    with pytest.raises(ValueError, match="already started"):
+        next_queue(records + queue, tmp_path)
+    (folder / "0.json").write_text("changed")
+    with pytest.raises(ValueError, match="changed recording"):
+        next_queue(records, tmp_path)

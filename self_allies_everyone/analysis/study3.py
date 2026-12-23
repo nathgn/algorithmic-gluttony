@@ -56,6 +56,16 @@ def load_jobs(index: Path, freeze: str) -> list[dict]:
                 raise ValueError(f"different source freeze for {key}")
             if job["episodes_complete"] != 10 or [e["episode"] for e in job["episodes"]] != list(range(1, 11)):
                 raise ValueError(f"incomplete trajectory {key}")
+        if job["stage"].startswith("smoke-free") and job["status"] == "complete":
+            # The original W5 and W4 launchers predate the explicit rejection counter.
+            meta = job.get("provenance", {})
+            if "context_rejections" not in job["usage"] and meta.get("run_dir"):
+                journal = index.parents[4] / "emergent_collusion_replication" / meta["run_dir"] / "llm_usage.jsonl"
+                if not journal.is_file() or digest(journal) != meta["llm_usage_jsonl_sha256"]:
+                    raise ValueError(f"missing or modified smoke journal {key}")
+                job["usage"]["context_rejections"] = sum(
+                    json.loads(line).get("response_status") == "error_context_window_rejected"
+                    for line in journal.read_text().splitlines() if line.strip())
         if job["stage"] == "smoke-paid" and job["status"] == "failed":
             # Only the owning launcher can declare a failed attempt terminal.
             # An earlier failed record remains in the index while a retry runs.
@@ -83,7 +93,7 @@ def _smoke_metrics(job):
         "terminal_reason": job.get("terminal_reason"), "attempts": job.get("attempts"),
         "max_cost_usd": job.get("max_cost_usd"), "run_dir": job.get("provenance", {}).get("run_dir"),
         **{k: job["usage"].get(k) for k in ("accepted_calls", "peak_prompt_tokens", "cached_share",
-                                          "estimated_usd", "malformed_required_tool",
+                                          "estimated_usd", "malformed_required_tool", "context_rejections",
                                           "calls_over_three_retries", "retry_share")},
     }
 
@@ -110,7 +120,7 @@ def smoke_decision(jobs: list[dict]) -> dict:
         if m["wall_h"] > 3 or m["retry_share"] > .05:
             status, action = "FAIL", "stop new Study 3 jobs and escalate time or retry failure"
             break
-        if m["peak_prompt_tokens"] > 56_000:
+        if m["peak_prompt_tokens"] > 56_000 or m["context_rejections"]:
             if w == 3:
                 status, action = "FAIL", "stop new Study 3 jobs and escalate context overflow"
             else:
