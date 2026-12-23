@@ -89,6 +89,8 @@ DEFAULT_LIMIT_RULES: tuple[tuple[str, ModelLimits], ...] = (
     (":free", ModelLimits(rpm=20, max_concurrency=4)),  # free Tinker variants are rate-limited
     ("tinker/", ModelLimits(rpm=60, max_concurrency=8)),
     ("flash-lite", ModelLimits(rpm=15, max_concurrency=4)),
+    # measured 2026-12-23: GenerateRequestsPerMinutePerProjectPerModel-FreeTier = 5 (model gemini-3-flash)
+    ("3-flash-preview", ModelLimits(rpm=5, max_concurrency=2)),
     ("gemma", ModelLimits(rpm=5, max_concurrency=3)),
     ("flash", ModelLimits(rpm=10, max_concurrency=4)),
     ("pro", ModelLimits(rpm=2, max_concurrency=1)),

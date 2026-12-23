@@ -116,7 +116,7 @@ def test_circuit_breaker_opens_and_closes_with_time():
     [
         ("gemini/gemini-3.1-flash-lite", 15, 4),
         ("gemini/gemini-3.7-flash", 10, 4),
-        ("gemini/gemini-3-flash-preview", 10, 4),
+        ("gemini/gemini-3-flash-preview", 5, 2),
         ("gemini/gemma-4-31b-it", 5, 3),
         ("tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free", 20, 4),
         ("tinker/thinkingmachines/Inkling-2-Mini", 60, 8),
