@@ -445,3 +445,12 @@
    This is recorded as a deviation.
 5. **Gate B looks start** when the Study 1 confirmatory core A is complete on any model that passed Gate A. The bridge
    may start on the first PASS. Every look is reported.
+
+## 2026-12-23 (orchestrator) Notes carried forward from the Reviewer's Study 1 sign-off
+- Study 1 pack: `STATUS: APPROVED` (coord/signoffs/S1_pack.md), checked over all 520 + 320 pilot trials by an
+  independent checker (proposal/checks/check_study1_pack.py).
+- Before the confirmatory files are built: replace the name "Elsa" (a famous character) in the name pool, and run
+  check_study1_pack.py on every confirmatory file.
+- For the Study 3 addendum (`sae-prereg-v1-s3`), Supervisor to include: at the released per-trajectory SD of 0.42,
+  H9b's 95% interval is about ±34 points at 12 trajectories per arm and ±26 at 20, so the ±20 null bound is reachable
+  only near the floor; outside the floor branch, "inconclusive" is the expected H9b result and must be stated in advance.

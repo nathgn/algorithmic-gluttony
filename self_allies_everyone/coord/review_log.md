@@ -32,6 +32,14 @@ are correct (R37), and the statistical constants are correct (R14–R16). The pr
 The Supervisor's change requests CR-S01 to CR-S08 overlap several findings. Rulings are in `coord/change_requests.md`,
 and the affected findings cite them.
 
+**v3 of the reviewed proposal (2026-12-23)** folds in the Supervisor's decisions D18–D36 (CR-S09). Findings R1–R41
+stand as written. These fixes are superseded by measurement or decision:
+- R15's paid-model branch: there are no multi-candidate requests, so m = 1 (D18, D19).
+- R20's route rule: Study 3 runs on free Inkling with a 5-episode window (D21).
+- R28's failed-Gate-B consequence: Gate B governs paid work only (D22).
+- R39's rebalanced buckets: budget v1 (D24).
+- R20's and R24's v2 arm sizes: the block design (D23).
+
 ---
 
 ## A. Arithmetic and game theory

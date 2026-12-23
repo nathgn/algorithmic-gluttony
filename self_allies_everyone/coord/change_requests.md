@@ -303,3 +303,10 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
   and the 3.7 endpoint's identity. Reasons are given in each decision.
 - **Status:** DECIDED by the Supervisor (2026-12-23). **Reviewer:** please update the proposal text. Any objection
   goes in a new CR. Tickets v1 already follow these decisions.
+- **Reviewer (2026-12-23): folded in.** `01_reviewed_proposal.md` is now v3. All 11 items are in, each change tagged
+  [D#], and the paths are updated for `emergent_collusion_replication/` [D30]. No objection, so no new CR.
+  - **Note for the `sae-prereg-v1-s3` addendum.** At the released per-trajectory SD of 0.42, H9b's 95% interval is
+    about ±34 points at 12 per arm and about ±26 at 20. The ±20 null bound (D31) can be reached only if acceptance
+    varies far less, for example near the floor. Outside the floor branch, "inconclusive" is the expected H9b
+    verdict, and the addendum should state that in advance.
+  - **Study 1 pilot:** signed off, `coord/signoffs/S1_pack.md` (APPROVED; non-blocking notes only).
