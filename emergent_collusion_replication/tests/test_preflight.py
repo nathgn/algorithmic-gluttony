@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -81,7 +83,7 @@ def test_run_attestation_rejects_a_different_active_interpreter(
 
 
 def test_live_preflight_runs_a_real_sandbox_healthcheck(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, audited_paper_source,
 ) -> None:
     monkeypatch.setattr(
         preflight, "inspect_sandbox_image", lambda *args, **kwargs: IMAGE
@@ -98,6 +100,28 @@ def test_live_preflight_runs_a_real_sandbox_healthcheck(
     assert checks["sandbox_image"]["passed"] is True
     assert checks["sandbox_health"]["passed"] is True
     assert report["live_ready"] is True
+
+
+def test_study3_needs_its_own_frozen_code_and_route(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+) -> None:
+    monkeypatch.setattr(preflight, "inspect_sandbox_image", lambda **kwargs: IMAGE)
+    monkeypatch.setattr(preflight, "sandbox_healthcheck", lambda **kwargs: "ready")
+    monkeypatch.setenv("TINKER_API_KEY", "test-no-disclosure")
+    freeze = tmp_path / "freeze.sha256"
+    monkeypatch.setattr(preflight, "STUDY3_FREEZE", freeze)
+    route = "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    assert not preflight.live_preflight(route, study3=True)["live_ready"]
+    freeze.write_text("0" * 64)
+    assert not preflight.live_preflight(route, study3=True)["live_ready"]
+    freeze.write_text(preflight.run_source_fingerprints()[1] + "\n")
+    result = preflight.live_preflight(route, study3=True)
+    assert result["live_ready"], result["checks"]
+    assert "test-no-disclosure" not in json.dumps(result)
+    assert not preflight.live_preflight("tinker/different", study3=True)["live_ready"]
+    assert not preflight.live_preflight(route)["live_ready"]
+    monkeypatch.setattr(preflight, "sandbox_spec_fingerprint", lambda: "0" * 64)
+    assert not preflight.live_preflight(route, study3=True)["live_ready"]
 
 
 def test_live_preflight_reports_a_hung_docker_daemon(

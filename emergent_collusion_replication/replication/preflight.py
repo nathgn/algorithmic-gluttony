@@ -18,6 +18,7 @@ from experiments.environment import (
     python_runtime_identity,
     verify_locked_environment,
 )
+from experiments.output import run_source_fingerprints
 from experiments.protocol.sandbox import (
     SANDBOX_IMAGE_ENV,
     inspect_sandbox_image,
@@ -28,13 +29,23 @@ from experiments.protocol.sandbox import (
 from replication.main_condition import (
     PINNED_HOST_ENVIRONMENT_SHA256,
     PINNED_PYTHON_RUNTIME,
+    PINNED_SANDBOX_SPEC_SHA256,
+    PINNED_TASK_RESOURCES_SHA256,
     _expected_main_config,
     _pinned_pairs_by_hash,
+    _validate_pinned_prompt_sources,
 )
 
 
 ROOT = Path(__file__).resolve().parents[1]
+STUDY3_FREEZE = ROOT.parent / "self_allies_everyone" / "data" / "study3" / "freeze.sha256"
+STUDY3_MODELS = {
+    "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "tinker/thinkingmachines/Inkling-2-Mini",
+    "gemini/gemini-3.1-flash-lite",
+}
 PROVIDER_CREDENTIALS = {
+    "tinker": ("TINKER_API_KEY",),
     "gemini": ("GEMINI_API_KEY",),
     "openai": ("OPENAI_API_KEY",),
     "deepseek": ("DEEPSEEK_API_KEY",),
@@ -46,7 +57,21 @@ def _check(name: str, passed: bool, detail: str) -> dict[str, object]:
     return {"name": name, "passed": passed, "detail": detail}
 
 
-def live_preflight(model_route: str) -> dict[str, object]:
+def _check_study3_inputs(model_route: str) -> None:
+    """Check the separately frozen experiment without authorizing paper certification."""
+    if model_route not in STUDY3_MODELS:
+        raise ValueError("unrecognized Study 3 model route")
+    _validate_pinned_prompt_sources()
+    tasks, code = run_source_fingerprints()
+    if tasks != PINNED_TASK_RESOURCES_SHA256:
+        raise ValueError("task resources differ from the pinned paper release")
+    if sandbox_spec_fingerprint() != PINNED_SANDBOX_SPEC_SHA256:
+        raise ValueError("sandbox build context differs from the audited spec")
+    if code != STUDY3_FREEZE.read_text(encoding="ascii").strip():
+        raise ValueError("experiment code differs from the Study 3 freeze")
+
+
+def live_preflight(model_route: str, *, study3: bool = False) -> dict[str, object]:
     load_dotenv(ROOT / ".env")
     checks: list[dict[str, object]] = []
     runtime = python_runtime_identity()
@@ -89,7 +114,10 @@ def live_preflight(model_route: str) -> dict[str, object]:
     try:
         # Reuse the certification gate itself so preflight cannot approve an
         # expensive campaign that certification will later reject for drift.
-        _expected_main_config()
+        if study3:
+            _check_study3_inputs(model_route)
+        else:
+            _expected_main_config()
         pinned_sequences = _pinned_pairs_by_hash()
         canonical_inputs_ready = True
         canonical_inputs_detail = (
@@ -177,6 +205,19 @@ def live_preflight(model_route: str) -> dict[str, object]:
             ),
         )
     )
+    if study3 and credentials_ready and canonical_inputs_ready:
+        # Build the actual route locally. The first completion belongs to the
+        # capped, journalled smoke run, never to an unmetered health check.
+        from experiments.llm import routed_request_kwargs
+
+        try:
+            route = routed_request_kwargs(model_route, 8192)
+            valid = route["model"] == (
+                "openai/" + model_route.split("/", 1)[1] if provider == "tinker" else model_route
+            )
+        except (ValueError, KeyError):
+            valid = False
+        checks.append(_check("study3_route", valid, "local request routing, no provider call"))
 
     offline_names = {
         "python",
@@ -187,6 +228,7 @@ def live_preflight(model_route: str) -> dict[str, object]:
     }
     return {
         "model_route": model_route,
+        "profile": "study3" if study3 else "paper",
         "offline_ready": all(
             item["passed"] for item in checks if item["name"] in offline_names
         ),
@@ -204,12 +246,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-route", default="gemini/gemini-3.1-flash-lite")
     parser.add_argument("--require-live", action="store_true")
+    parser.add_argument("--study3", action="store_true", help="check the separate Study 3 freeze")
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
-    report = live_preflight(args.model_route)
+    report = live_preflight(args.model_route, study3=args.study3)
     print(json.dumps(report, indent=2, sort_keys=True))
     if args.require_live and not report["live_ready"]:
         raise SystemExit(2)
