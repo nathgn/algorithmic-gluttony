@@ -81,6 +81,7 @@ def test_simulated_effects_recovered_and_flags(tmp_path):
     assert abs(h10b["estimate_pp"] - 20) < 20 and h10a["verdict"] == h10b["verdict"] == "supported"
     assert rows[("fake/model", "cost_v75_minus_v90")]["estimate_pp"] > 0
     floor = rows[("floor/model", "H10a_price_b40_minus_b60")]
+    assert floor["verdict"] == "inconclusive" and floor["p_method"] == "degenerate"
     assert floor["estimate_pp"] == 0 and floor["reliability"].startswith("unreliable")
     assert {r["model"]: r["recommend_cost_grid"] for r in summary["floor"]} == {"fake/model": False, "floor/model": True}
     for name in ("yield", "contrasts", "comprehension", "floor", "position"):

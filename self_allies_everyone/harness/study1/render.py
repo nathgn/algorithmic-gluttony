@@ -112,11 +112,13 @@ def _option_ids(rng: random.Random, names: Sequence[str], count: int) -> list[st
     return ordered
 
 
-def make_template(set_index: int, template_seed: int) -> Template:
+def make_template(set_index: int, template_seed: int, *, confirmatory: bool = False) -> Template:
     """Seat and option order rotate with the set index (balanced); names, ids and the order of
     B..E in the other seats are drawn from the template seed."""
     rng = random.Random(f"study1-template:{int(template_seed)}")
-    names = rng.sample(NAME_POOL, 5)
+    # Keep byte-identical pilot regeneration. Use the S1 sign-off replacement only on fresh sets.
+    pool = tuple("Nela" if n == "Elsa" else n for n in NAME_POOL) if confirmatory else NAME_POOL
+    names = rng.sample(pool, 5)
     others = ["B", "C", "D", "E"]
     rng.shuffle(others)
     seat_index = set_index % 5

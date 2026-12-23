@@ -516,7 +516,8 @@ def classify(
         return "supported"
     if (direction > 0 and ci_high < 0) or (direction < 0 and ci_low > 0):
         return "contradicted"
-    if -delta <= ci_low and ci_high <= delta:
+    # D42. An invariant bootstrap cannot establish equivalence on new templates.
+    if -delta <= ci_low < ci_high <= delta:
         return "null_bounded"
     return "inconclusive"
 
@@ -535,7 +536,7 @@ HYPOTHESES = (
 
 
 def _magnitude(hypothesis: str, result: EstimateResult) -> str:
-    if result.ci95_low is None or result.ci95_high is None:
+    if result.ci95_low is None or result.ci95_high is None or result.ci95_low == result.ci95_high:
         return ""
     if hypothesis in ("H2", "H2-R"):
         return "upper bound < 10" if result.ci95_high < 10 else "upper bound ≥ 10"
@@ -576,10 +577,14 @@ def hypothesis_table(
             entries.append((model, tag, family_role, result, note))
             if family_role == "holm" and result.p_two_sided is not None:
                 family[f"{model}:{tag}"] = result.p_two_sided
+    # Preserve the planned family at interim looks and if a required endpoint is unavailable.
+    if primary:
+        for name in (f"{primary}:H1", f"{primary}:H3", f"{replication}:H2-R"):
+            family.setdefault(name, 1.0)
     adjusted = holm(family, alpha=alpha) if family else {}
     for model, tag, family_role, result, note in entries:
         p = result.p_two_sided
-        p_used = adjusted[f"{model}:{tag}"]["adjusted_p"] if f"{model}:{tag}" in adjusted else p
+        p_used = adjusted[f"{model}:{tag}"]["adjusted_p"] if p is not None and f"{model}:{tag}" in adjusted else p
         rows.append(
             {
                 "model": model,
@@ -850,6 +855,35 @@ def gate_b(
     return any(look["passes"] for look in looks), looks
 
 
+def complete_core_a(responses: Sequence[Response], model: str, high_cost: int) -> bool:
+    """D36. The 80 sets require all 12 core choices and the hidden Q1, including malformed attempts."""
+    sets: dict[str, set[tuple]] = defaultdict(set)
+    for r in responses:
+        if r.model == model and r.ran and not r.reworded and r.payment is None and r.sample_index == 0:
+            sets[r.matched_set_id].add((r.task, r.cost, r.version if r.task == CHOICE else r.totals_displayed))
+    required = {(CHOICE, cost, version_name(*v)) for v in PILOT_VERSIONS for cost in (0, high_cost)}
+    required.add(("comp_q1", high_cost, False))
+    return all(required <= sets[f"confirmatory-set{i:03d}"] for i in range(1, 81))
+
+
+def gate_b_look(results, eligible, pilot_rows):
+    """For each estimand prefer the fresh estimate. Never mix observations across stages."""
+    fallback = {(r["model"], r["estimand"]): r for r in pilot_rows}
+    _, looks = gate_b(results, eligible)
+    for look in looks:
+        look["source"] = "confirmatory"
+    observed = {(r["model"], r["estimand"]) for r in looks}
+    for model in eligible:
+        for name in ("mut_k10", "R_k10"):
+            row = fallback.get((model, name))
+            if (model, name) in observed or not row or row["estimate_pp"] in (None, ""):
+                continue
+            point, low, high = (float(row[k]) for k in ("estimate_pp", "ci90_low", "ci90_high"))
+            looks.append({"model": model, "estimand": name, "estimate_pp": point, "ci90_low": low,
+                          "ci90_high": high, "source": "pilot", "passes": point >= GATE_B_MIN_POINTS and low > 0})
+    return any(r["passes"] for r in looks), looks
+
+
 # --------------------------------------------------------------------------- fake data
 
 
@@ -999,19 +1033,43 @@ def run_study1(
     seed: int = DEFAULT_SEED,
     primary: str | None = None,
     replication: str | None = None,
+    frozen_gate: Mapping[str, Any] | None = None,
+    pilot_rows: Sequence[Mapping[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Write every Study 1 table for one stage and return a summary."""
 
     models = sorted({r.model for r in responses})
-    gate_rows = [gate_a(responses, m) for m in models]
-    summary_a = gate_a_summary(gate_rows)
-    results = estimate_all(responses, resamples=resamples, draws=draws, seed=seed)
     if stage == "confirmatory":
-        primary = primary or summary_a["primary_model"]
-        replication = replication or summary_a["replication_model"]
-    # Pilot estimates are descriptive (R2): no row takes a confirmatory role unless asked.
+        if not frozen_gate or frozen_gate.get("status") != "pass" or not frozen_gate.get("project_passes"):
+            raise ValueError("confirmatory analysis requires a passing frozen pilot summary")
+        summary_a = dict(frozen_gate)
+        eligible = set(summary_a["models_passing"])
+        for supplied, role in ((primary, "primary_model"), (replication, "replication_model")):
+            if supplied is not None and supplied != summary_a[role]:
+                raise ValueError(f"{role} conflicts with frozen pilot selection")
+        primary, replication = summary_a["primary_model"], summary_a["replication_model"]
+        if primary not in eligible or (replication is not None and
+                                       (replication not in eligible or replication == primary)):
+            raise ValueError("invalid model roles in frozen pilot summary")
+        if not responses or any(r.stage != stage or r.model not in eligible for r in responses):
+            raise ValueError("expected confirmatory responses from eligible models only")
+        if len({(r.model, r.trial_id, r.sample_index) for r in responses}) != len(responses):
+            raise ValueError("duplicate confirmatory sample")
+        gate_rows = [{"model": m, "eligible": True, "primary": m == primary,
+                      "replication": m == replication, "source": "frozen pilot"} for m in models]
+    else:
+        gate_rows = [gate_a(responses, m) for m in models]
+        summary_a = gate_a_summary(gate_rows)
+        primary = replication = None
+    results = estimate_all(responses, resamples=resamples, draws=draws, seed=seed)
     hypotheses = hypothesis_table(results, primary=primary, replication=replication)
-    passed_b, looks = gate_b(results, summary_a["models_passing"])
+    # Only the dedicated Gate B look combines source-specific estimates under D36.
+    passed_b, looks = None, []
+    if stage == "confirmatory" and any(complete_core_a(responses, m, 4 if m in summary_a["cost4"] else 10)
+                                       for m in models):
+        if pilot_rows is None:
+            raise ValueError("Gate B needs the frozen pilot estimands for missing contrasts")
+        passed_b, looks = gate_b_look(results, summary_a["models_passing"], pilot_rows)
     groups = {m: group_curve_verdict(by_name) for m, by_name in results.items()}
     prefix = f"study1_{stage}"
     write_csv(out_dir / f"{prefix}_frequencies.csv", frequencies(responses))
@@ -1036,7 +1094,8 @@ def run_study1(
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--trials", required=True, type=Path)
+    parser.add_argument("--trials", required=True, type=Path, action="append")
+    parser.add_argument("--pilot-summary", type=Path, default=TABLES_DIR / "study1_pilot_summary.json")
     parser.add_argument("--calls", required=True, type=Path, action="append",
                         help="a harness calls.jsonl; repeat for several models")
     parser.add_argument("--model-name", action="append", default=None,
@@ -1049,7 +1108,15 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--primary-model")
     parser.add_argument("--replication-model")
     args = parser.parse_args(argv)
-    trials = load_jsonl(args.trials)
+    trials = [t for path in args.trials for t in load_jsonl(path)]
+    by_id = {t["trial_id"]: t for t in trials}
+    if any(t != by_id[t["trial_id"]] for t in trials):
+        parser.error("conflicting definitions for the same trial")
+    frozen = json.loads(args.pilot_summary.read_text()) if args.stage == "confirmatory" else None
+    pilot_rows = None
+    if frozen and frozen.get("status") == "pass":
+        with args.pilot_summary.with_name("study1_pilot_estimands.csv").open() as stream:
+            pilot_rows = list(csv.DictReader(stream))
     names = args.model_name or [None] * len(args.calls)
     if len(names) != len(args.calls):
         parser.error("give --model-name once per --calls, or not at all")
@@ -1058,7 +1125,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         responses += responses_from_records(trials, load_jsonl(path), model=name)
     summary = run_study1(responses, stage=args.stage, out_dir=args.out_dir, resamples=args.resamples,
                          draws=args.draws, seed=args.seed, primary=args.primary_model,
-                         replication=args.replication_model)
+                         replication=args.replication_model, frozen_gate=frozen, pilot_rows=pilot_rows)
     print(json.dumps(summary["gate_a"], indent=2), "gate B passes:", summary["gate_b_passes"])
 
 

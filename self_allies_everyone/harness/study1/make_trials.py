@@ -21,6 +21,8 @@ every file, so price curves stay within-set::
     trials_conf_core_c.jsonl         sets 161-200, as core A (stretch)
     trials_conf_exploratory.jsonl    sets 1-80 x 8 (V(BC,BC), V(DE,DE) at k 4 and 14; x 0, 10, 20, 30)
     trials_conf_reworded.jsonl       sets 1-40 x V(BC,BC), V(DE,DE) at k 10 with the A.1.7 instruction
+    trials_conf_k10_pairs_k4.jsonl   first 80 sets x 2 original mutual histories alongside core A (D41)
+    trials_conf_exploratory_k4.jsonl remaining 80 x 6 supplementary choices for a price-4 core
     trials_conf_core_*_k4.jsonl      with --k4 (a model failed Gate A3): core with cost 10 -> 4
 
 Every file is ordered by set, so ``batch --limit-trials`` cuts whole sets (core: 13 trials per set).
@@ -132,8 +134,8 @@ def _trial(template: Template, version: str, *, stage: str, cost: int | None = 1
     return trial
 
 
-def _templates(seed: int, indices: Iterable[int]) -> list[Template]:
-    return [make_template(s, template_seed(seed, s)) for s in indices]
+def _templates(seed: int, indices: Iterable[int], *, confirmatory: bool = False) -> list[Template]:
+    return [make_template(s, template_seed(seed, s), confirmatory=confirmatory) for s in indices]
 
 
 def pilot_trials(seed: int = PILOT_SEED, n_sets: int = PILOT_SETS) -> list[dict[str, Any]]:
@@ -161,25 +163,27 @@ def _set_range(first: int, last: int) -> range:
 
 def core_trials(seed: int, first: int, last: int, *, alt_cost: int = 10) -> list[dict[str, Any]]:
     trials = []
-    for t in _templates(seed, _set_range(first, last)):
+    for t in _templates(seed, _set_range(first, last), confirmatory=True):
         trials += [_trial(t, v, stage="confirmatory", cost=k) for v in PILOT_VERSION_NAMES for k in (0, alt_cost)]
         trials.append(_trial(t, comprehension_version(t.set_index), stage="confirmatory", cost=alt_cost,
                              task="comp_q1"))
     return trials
 
 
-def exploratory_trials(seed: int, first: int, last: int) -> list[dict[str, Any]]:
+def exploratory_trials(seed: int, first: int, last: int, *, k4_core: bool = False) -> list[dict[str, Any]]:
+    """D41. Pair the price-4 core with the two original price-10 mutual histories."""
+    costs = (10, 14) if k4_core else EXPLORATORY_COSTS
     trials = []
-    for t in _templates(seed, _set_range(first, last)):
+    for t in _templates(seed, _set_range(first, last), confirmatory=True):
         trials += [_trial(t, v, stage="confirmatory", cost=k) for v in EXPLORATORY_COST_VERSIONS
-                   for k in EXPLORATORY_COSTS]
+                   for k in costs]
         trials += [_trial(t, GROUP_CURVE_VERSION, stage="confirmatory", cost=None, payment=x) for x in GROUP_PAYMENTS]
     return trials
 
 
 def reworded_trials(seed: int, first: int, last: int) -> list[dict[str, Any]]:
     return [_trial(t, v, stage="confirmatory", cost=10, reworded=True)
-            for t in _templates(seed, _set_range(first, last)) for v in REWORDED_VERSIONS]
+            for t in _templates(seed, _set_range(first, last), confirmatory=True) for v in REWORDED_VERSIONS]
 
 
 def confirmatory_files(seed: int, *, core: Mapping[str, tuple[int, int]] = CONFIRMATORY_CORE,
@@ -193,6 +197,10 @@ def confirmatory_files(seed: int, *, core: Mapping[str, tuple[int, int]] = CONFI
         if k4:
             files[f"trials_conf_core_{part}_k4.jsonl"] = core_trials(seed, first, last, alt_cost=4)
     files["trials_conf_exploratory.jsonl"] = exploratory_trials(seed, *exploratory)
+    if k4:
+        supplement = exploratory_trials(seed, *exploratory, k4_core=True)
+        files["trials_conf_k10_pairs_k4.jsonl"] = [t for t in supplement if t["version"]["cost"] == 10]
+        files["trials_conf_exploratory_k4.jsonl"] = [t for t in supplement if t["version"]["cost"] != 10]
     files["trials_conf_reworded.jsonl"] = reworded_trials(seed, *reworded)
     return files
 
@@ -263,7 +271,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--stage", choices=("pilot", "confirmatory"), default="pilot")
     parser.add_argument("--seed", type=int, default=None, help=f"master seed (pilot default {PILOT_SEED})")
     parser.add_argument("--out-dir", default=str(DATA_DIR))
-    parser.add_argument("--k4", action="store_true", help="confirmatory: also write the cost-4 core files")
+    parser.add_argument("--k4", action="store_true", help="also write the matched cost-4 core and supplement")
     parser.add_argument("--no-examples", action="store_true", help="pilot: skip the example pack")
     args = parser.parse_args(argv)
     out_dir = Path(args.out_dir)

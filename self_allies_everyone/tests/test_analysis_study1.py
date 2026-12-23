@@ -193,3 +193,39 @@ def test_conditional_logit_secondary_model(tmp_path):
         assert rows[("pooled", term)]["se"] > 0
     summary = S1.run_study1(responses, stage="test", out_dir=tmp_path, resamples=200, draws=200)
     assert (tmp_path / "study1_test_conditional_logit.csv").is_file() and summary["responses"]
+
+
+def test_confirmatory_selection_requires_frozen_pass_and_no_pilot_observations(tmp_path):
+    rows = _responses(n_sets=6, samples=1, stage="confirmatory", model="gemini/flash-lite",
+                      costs=(0, 4), comprehension=False)
+    args = dict(stage="confirmatory", out_dir=tmp_path, resamples=50, draws=50)
+    gate = dict(status="pass", project_passes=True, primary_model="gemini/flash-lite",
+                replication_model="tinker/inkling", models_passing=["gemini/flash-lite", "tinker/inkling"],
+                cost4=["gemini/flash-lite"])
+    for frozen in (None, dict(gate, status="pending")):
+        with pytest.raises(ValueError, match="frozen pilot"):
+            S1.run_study1(rows, **args, frozen_gate=frozen)
+    with pytest.raises(ValueError, match="conflicts"):
+        S1.run_study1(rows, **args, frozen_gate=gate, primary="tinker/inkling")
+    with pytest.raises(ValueError, match="eligible models"):
+        S1.run_study1(_responses(stage="pilot", model=gate["primary_model"]), **args, frozen_gate=gate)
+    summary = S1.run_study1(rows, **args, frozen_gate=gate)
+    assert summary["gate_a"] == gate and summary["gate_b_passes"] is None
+    assert summary["primary_model"] == gate["primary_model"]
+
+
+def test_gate_b_start_and_pilot_fallback_for_crossed_histories():
+    from self_allies_everyone.harness.study1.make_trials import core_trials
+    trials = core_trials(777, 1, 80, alt_cost=4)
+    calls = [{"trial_id": t["trial_id"], "status": "ok", "choice_label": "outsider"} for t in trials]
+    rows = S1.responses_from_records(trials, calls, model="m")
+    assert S1.complete_core_a(rows, "m", 4) and not S1.complete_core_a(rows[:-1], "m", 4)
+    assert not S1.complete_core_a(rows, "m", 10)
+    pilot = [dict(model="m", estimand=name, estimate_pp=8, ci90_low=2, ci90_high=12)
+             for name in ("mut_k4", "mut_k10", "R_k10")]
+    results = S1.estimate_all(rows, resamples=30, draws=30)
+    passed, looks = S1.gate_b_look(results, ["m"], pilot)
+    assert passed and {r["estimand"]: r["source"] for r in looks} == {
+        "mut_k4": "confirmatory", "mut_k10": "pilot", "R_k10": "pilot"}
+    assert S1.classify(0, 0, 0, 1, delta=5) == "inconclusive"
+    assert S1.classify(1, 1, 1, 1, delta=5) == "inconclusive"

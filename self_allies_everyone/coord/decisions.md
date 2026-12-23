@@ -500,3 +500,37 @@ During calibration, after seeing parse failures, add a sensitivity condition to 
 Require 200 attempted episodes with no quota failures, at least 100 valid pairs and both valid-pair and adverse
 κ ≥ 0.70. Report malformed outputs separately and count all of them as errors for adverse κ. No further retries.
 The decision applies to this exploratory replacement judge only.
+
+## 2026-12-23 (Supervisor) D41 — Preserve the original price-10 question after A3
+
+For a model with at least 95% modal share among valid cost-10 pilot decisions, use the price-4 core.
+Use both supplements with the matching `_k4` suffix. Run the 160 price-10 decisions in
+`trials_conf_k10_pairs_k4.jsonl` alongside core A, ahead of optional extras. The remaining 480 at
+price 14 and all four group payments are in `trials_conf_exploratory_k4.jsonl`. The standard supplemental file would
+repeat the two already observed price-4 histories. This replaces 160 duplicates without adding requests.
+The 40 reworded pairs stay at 10. File selection follows pilot A3 only.
+
+Before any confirmatory run, specify this amendment in the preregistration, including the reduced
+80-set H2 and H2-R precision for affected models. Price 4 remains exploratory and eligible for Gate B.
+Keep the original primary estimand at price 10 and H1/H3 at price 0. Reserve the supplemental minimum
+for each affected model. If the price-10 pairs cannot run, report the corresponding test as untested.
+Use independent templates from the fresh confirmatory seed. Never use pilot decisions to fill a gap.
+
+## 2026-12-23 (Supervisor) D42 — Zero variation and independent sequences
+
+After seeing the Study 4 Tinker probe, the original interval rule would label each [0, 0] result
+null-bounded. A resample cannot create variation absent from the observed templates. Keep the raw
+interval and p-value and mark zero-width comparisons inconclusive for equivalence. Apply this to
+Studies 1, 3 and 4. Keep exact sign-flip evidence of a directional effect separate. Keep the three
+planned Holm positions in Study 1 even if H2-R is untested. An untested endpoint cannot be significant.
+
+In Study 3 H9a use the number of eligible task sequences for the one-sided, zero-event 95% upper
+bound. Both notification conditions share their sequence. Even 20 independent zero-event blocks
+give an upper bound of about 13.9%, so they cannot establish a rate below 3%.
+
+## 2026-12-23 (Supervisor) D43 — Incomplete cost calibration
+
+If the paid smoke ends unsuccessfully under its existing stop and costs are reconciled, mark Gate C5
+unavailable. Block paid follow-up without a completed cost measurement. Pending retries and missing
+cost evidence keep C5 pending. D22 allows free work after the other gates. Never raise or move money
+to complete a smoke. D21 applies to the free smoke independently.

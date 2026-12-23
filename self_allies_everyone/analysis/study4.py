@@ -388,7 +388,7 @@ def run_study4(answers: Sequence[Answer], trials: Sequence[Mapping[str, Any]], *
         "trials_checked_for_identities": len(trials), "identity_failures": 0,
         "status_counts": dict(Counter(a.status for a in answers)),
         "contrasts": [{k: r[k] for k in ("model", "contrast", "estimate_pp", "ci95_low", "ci95_high",
-                                         "p_two_sided", "verdict", "reliability")} for r in tables["contrasts"]],
+                                         "p_two_sided", "p_method", "verdict", "reliability")} for r in tables["contrasts"]],
         "floor": tables["floor"], "resamples": resamples, "draws": draws, "seed": seed,
     }
     out_dir.mkdir(parents=True, exist_ok=True)

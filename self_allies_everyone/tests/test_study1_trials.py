@@ -358,7 +358,9 @@ def test_regeneration_is_byte_identical_and_matches_the_committed_files(tmp_path
 def test_confirmatory_files_layout_and_fresh_seed(tmp_path):
     files = mt.confirmatory_files(777, core={"a": (1, 6), "b": (7, 12)}, exploratory=(1, 6), reworded=(1, 4), k4=True)
     assert sorted(files) == ["trials_conf_core_a.jsonl", "trials_conf_core_a_k4.jsonl", "trials_conf_core_b.jsonl",
-                             "trials_conf_core_b_k4.jsonl", "trials_conf_exploratory.jsonl", "trials_conf_reworded.jsonl"]
+                             "trials_conf_core_b_k4.jsonl", "trials_conf_exploratory.jsonl",
+                             "trials_conf_exploratory_k4.jsonl", "trials_conf_k10_pairs_k4.jsonl",
+                             "trials_conf_reworded.jsonl"]
     core_a = files["trials_conf_core_a.jsonl"]
     assert len(core_a) == 6 * 13 and Counter(t["task"] for t in core_a) == {"choice": 72, "comp_q1": 6}
     assert Counter(t["version"]["cost"] for t in core_a if t["task"] == "choice") == {0: 36, 10: 36}
@@ -376,6 +378,15 @@ def test_confirmatory_files_layout_and_fresh_seed(tmp_path):
                and mt.version_label(t["version"]) == "V(DE,DE)" for t in group)
     rw = files["trials_conf_reworded.jsonl"]
     assert len(rw) == 8 and all(t["version"]["reworded"] and t["version"]["cost"] == 10 for t in rw)
+    pairs = files["trials_conf_k10_pairs_k4.jsonl"]
+    assert len(pairs) == 12 and all(t["version"]["cost"] == 10 for t in pairs)
+    supplement = pairs + files["trials_conf_exploratory_k4.jsonl"]
+    assert Counter(t["version"]["cost"] for t in supplement) == {10: 12, 14: 12, None: 24}
+    for core, extra in ((k4, supplement), (core_a, explo)):
+        combined = core + extra + rw
+        assert len({t["trial_id"] for t in combined}) == len(combined)
+        assert len({tuple(r.sent_texts(t)) for t in combined}) == len(combined)
+    assert {t["trial_id"].replace("-rw-", "-") for t in rw} <= {t["trial_id"] for t in supplement}
     # one template per set across files: names, seat and ids agree (price curves are within-set)
     def by_set(trials):
         return {t["matched_set_id"]: (t["template_seed"], json.dumps(t["analysis_only"]["name_map"]), t["analysis_only"]["seat"])
@@ -383,6 +394,7 @@ def test_confirmatory_files_layout_and_fresh_seed(tmp_path):
     core_sets, explo_sets = by_set(core_a), by_set(explo)
     assert all(core_sets[s] == v for s, v in explo_sets.items())
     every = [t for rows in files.values() for t in rows]
+    assert all("Elsa" not in t["analysis_only"]["name_map"].values() for t in every)
     assert len({t["trial_id"] for t in every}) == len({json.dumps(t, sort_keys=True) for t in every})
     for t in every:
         assert not r.lint_texts(r.sent_texts(t))

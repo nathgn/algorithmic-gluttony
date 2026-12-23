@@ -385,3 +385,15 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
 - The original gate specified κ ≥ 0.70 with no rule for unparseable replies. During calibration the Reviewer
   and Supervisor agreed to add an adverse sensitivity check and require all 200 episodes attempted without
   quota failures. A missing label counts as an error in the sensitivity check. See D40.
+
+## CR-C09 · Prevent repeated prompts under the A3 price switch · 2026-12-23
+- Reviewer found 160 duplicate IDs and prompts where the price-4 core intersects the price-4 portion of
+  the supplemental file. Replace those two slots per set with the two standard price-10 mutual histories.
+  This retains the price-10 test and the reworded comparison at the same total request count.
+- Supervisor accepted prospectively before any confirmatory prompt files or responses (D41).
+
+## CR-C10 · Degenerate intervals in exported verdicts · 2026-12-23
+- The two Tinker probes showed no yielding and every resampled difference was zero. The exported
+  label still implied equivalence. D42 revises interpretation after these probes and before any
+  confirmation. The raw observations, thresholds, and bootstrap estimates stay unchanged.
+- The two Study 3 dilemma arms share a sequence. Count the sequence once in the zero-event bound.
