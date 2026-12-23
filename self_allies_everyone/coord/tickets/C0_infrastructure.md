@@ -1,69 +1,66 @@
-# C0 — API infrastructure: clients, ledger, quota discovery, batch runner, option parser
+# C0 — Call infrastructure (clients, ledger, quotas, batch runner, parser)
 
-**Status:** DRAFT v0 (in progress; the orchestrator assigned it before this plan). This file lists the acceptance
-criteria the Supervisor needs.
-**Owner:** Coder · **Serves:** every single-call study (S1, S2, S4), C8, C9 · **Blocks:** C3, C4, C5, C8, C9
+**Status:** v1, 2026-12-23. **Done.** The wrap-up items below were committed in `ddfcbb1`; confirm them with the
+acceptance tests.
+- Done so far: commits `fe291f0` and `53d5c23`; the probes in `outputs/raw/probe_*_2026-12-23.*`; ledger spend
+  0.04 USD.
+- **Owner:** Coder.
+- **Serves:** every single-call study, plus C8 and C9.
+- **Blocks:** W1.
+- **Working directory:** repo root `/Users/nathanguan/Repos/agentswarmreplication`.
 
-## Goal
-One tested call layer for free-tier Gemini and Tinker that never loses work, never overspends, and tells us the free
-quotas.
+## What exists
+- **`self_allies_everyone/harness/`:**
+  - `llm_client.py` (Gemini direct and Tinker; backoff that honours RetryInfo; fallback chains);
+  - `ledger.py` (25 USD expected cap, 40 USD worst-case stop, a stop at 120% of each bucket);
+  - `quota.py` (429 discovery, daily reset);
+  - `batch.py` (resume, `--pin unit`, `--order unit-shuffle`, nested layout);
+  - `parse.py` (Appendix B rules, CR-C03);
+  - `probe_limits.py`, `probe_capabilities.py`, `availability.py`.
+- **Tests:** `self_allies_everyone/tests/`.
+- **Measured** (see D20, D25, D34):
+  - Neither provider takes more than one candidate per request.
+  - Context limits: free Inkling 65,536; paid Inkling ≥ 99k.
+  - Study-prompt costs: paid Inkling about 0.0018 USD, Qwen3.6 about 0.002.
+  - The `gemini-3.7-flash` endpoint answers as gemini-3.8-flash, 20 requests per day.
 
-## Spec
-1. **Providers.**
-   - Gemini direct (`generativelanguage.googleapis.com`, `GEMINI_API_KEY`).
-   - Tinker OpenAI-compatible chat endpoint (`TINKER_API_KEY`; output limit in `max_completion_tokens`; answer read
-     from `content`; `reasoning_content` stored separately).
-   - Model ids as in plan §3.1.
-2. **Retries.**
-   - 429, 503 and 5xx: exponential backoff with jitter, honouring `RetryInfo` and `Retry-After`.
-   - A daily-quota 429 pauses that model's queue until the reset (midnight Pacific) instead of burning retries.
-   - Concurrency is capped per model (configurable).
-3. **Quota discovery.** Every 429 appends its `QuotaFailure` violations (quota id, metric, value, dimensions) to
-   `outputs/raw/quota_events.jsonl`. A helper prints the discovered limits per model.
-4. **Tinker ledger** (`outputs/spend_ledger.json`).
-   - Persistent, atomic writes, file lock.
-   - One entry per paid call: time, model, variant, input, cached and output tokens, rate card, cost, bucket tag
-     (A–K per plan §7), study, trial or trajectory id.
-   - Refuse a paid call when spent + projected cost (input at the uncached rate + `max_completion_tokens` at the
-     output rate) > 25.00.
-   - Warn at 80% of a bucket; stop the bucket at 120%.
-   - A `reconcile` entry point imports Study 3 `llm_usage.jsonl` files (C7) so all Tinker spend is in one place.
-5. **Free → paid Inkling fallback.** Only at unit boundaries (a matched set, group or trajectory), never mid-unit.
-   The variant is logged per call.
-6. **Multi-sample test.** For each roster model, test `candidate_count` (Gemini) or `n` (Tinker) with 3 samples.
-   Record in `coord/coder_log.md` whether it is supported and whether the samples differ. When supported, the runner
-   sends one request per prompt; each sample gets its own row (`sample_idx`, shared `request_id`).
-7. **Call log** (`calls.jsonl`, one row per sample):
-   - when and where: timestamp, provider, endpoint host;
-   - which model: requested model, returned model or version (Gemini `modelVersion`);
-   - settings: temperature, output limit, reasoning setting;
-   - what was asked: prompt SHA-256, study, stage, trial id, history or template id, sample index;
-   - what came back: raw content, reasoning (separate field), finish reason, token usage;
-   - how it went: latency, retries, error class, cost (Tinker).
-8. **Checkpoint and resume.** Append-only JSONL with fsync. A rerun skips completed `(model, trial_id, sample_idx)`
-   keys. Safe to kill at any point.
-9. **Option parser.** Extracts one option id from the content. It accepts surrounding whitespace, quotes or
-   backticks, a trailing period, and the forms "Option X" and "ID: X". It rejects zero ids or two different ids as
-   malformed. The runner makes one retry (a fresh sample of the same prompt) and then records the sample as missing.
-   A numeric parser handles the comprehension Q3 answer.
-10. **Availability probe.** One minimal call each to `gemini-3.7-flash`, `gemini-3.6-flash` and `gemini-3.5-flash`,
-    schedulable (about every 2 h), logged to `outputs/raw/availability.jsonl`.
-11. **Context-limit probe.** Find the maximum accepted prompt for paid Inkling and Qwen3.6 on Tinker (filler prompt,
-    binary search, ≤ 0.05 USD, bucket A). Record it in `coder_log.md`.
-12. **Secrets.** Never print keys. Tests run offline against a fake transport.
+## Wrap-up items (all required before W1)
+1. **Ledger buckets v1** (D24). Set the stored budgets in `self_allies_everyone/outputs/spend_ledger.json` and
+   `DEFAULT_BUCKET_BUDGETS_USD` in `harness/ledger.py` to:
+   A 0.75, B 1.40, C 1.25, D 3.00, E 4.50, F 0.00, G 1.00, H 6.20, J 2.00, K 2.50, L 2.40.
+   - L is new.
+   - With F at 0.00, any F-tagged paid call must be refused.
+2. **G2 preset** (D25). In `harness/batch.py`, `MODEL_PRESETS["gemini"]` becomes
+   `["gemini/gemini-3.1-flash-lite", "gemini/gemini-3-flash-preview"]`. The 3.7 chain is removed.
+3. **Defaults** (D19, D34):
+   - `--samples` defaults to 1.
+   - Default output limits: Gemini 8,192; both Inkling variants 8,192; Qwen3.6 4,096.
+
+   The tickets' commands also pass these explicitly.
+4. **`coord/coder_log.md`.** Create it with:
+   - a measured-limits table: per model, latency, output tokens on a study prompt, context limit, multi-candidate
+     result, reasoning `high` accepted, cost per call;
+   - the 3.7 → 3.8 finding;
+   - a "Runs" section where every launch, stop and resume gets one line: time, command, run name, PID, reason.
+5. **Availability probe at each wave.** At the start of W1–W4, run
+   `uv run python -m self_allies_everyone.harness.availability` and log `modelVersion` for `gemini-3.7-flash`. A 3.7
+   version string is reported to the Supervisor (D25); a 3.8 one is just logged.
+6. **Run-log folder.** Background runs write stdout and stderr to `self_allies_everyone/outputs/logs/<run>.log`.
+   The folder is tracked, and its log files are gitignored if over 1 MB.
 
 ## Acceptance tests
-- Fake-transport tests:
-  - a 429 with `RetryInfo` waits for the stated delay;
-  - a daily-quota 429 pauses the queue;
-  - a 503 retries with backoff;
-  - the ledger refuses the call that would pass the cap and warns or stops by bucket;
-  - resume skips completed keys after a simulated crash;
-  - every parser case (valid, decorated, empty, two ids, unknown id).
-- Live smoke: 5 calls per roster model (Tinker total ≤ 0.05 USD), with ledger entries matching usage × rates.
-- `coder_log.md` records the multi-sample support table, the context limits and any quota values seen.
+- `uv run pytest self_allies_everyone/tests -q` passes.
+- `uv run python -m self_allies_everyone.harness.ledger show` lists the v1 budgets, including L, with F at 0.00.
+- `uv run python -m self_allies_everyone.harness.batch --trials <any small file> --run-name c0-check --models all --dry-run`
+  lists exactly 4 models, with G2 = `gemini/gemini-3-flash-preview`.
+- `coord/coder_log.md` exists with the limits table.
 
-## Outputs
-`self_allies_everyone/harness/` (client, ledger, runner, parser), `self_allies_everyone/tests/`,
-`outputs/spend_ledger.json`, `outputs/raw/quota_events.jsonl`, `outputs/raw/availability.jsonl`, `coord/coder_log.md`.
-Commit at M1 with explicit paths. End the message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+## State and resume
+- **Done** = the four acceptance checks pass.
+- **Check progress:** `git log --oneline -- self_allies_everyone/harness | head`, `ledger show`, and whether
+  `coord/coder_log.md` exists.
+
+## Commit (M1)
+`git add self_allies_everyone/harness self_allies_everyone/tests self_allies_everyone/outputs/spend_ledger.json`.
+Explicit paths only. The message ends with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. The
+orchestrator commits `coord/coder_log.md`.

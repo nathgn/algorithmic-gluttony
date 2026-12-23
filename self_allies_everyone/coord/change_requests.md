@@ -19,7 +19,7 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
     conservative test of H6).
 - **Why:** with the two new histories the proposal's estimand table is ambiguous ("when B and C helped A"). H2 needs
   the same contrast at both costs. The group curve needs a history where the ally motive cannot mimic group concern.
-- **Status:** Reviewer: **MODIFY** (2026-12-23). Supervisor decision pending.
+- **Status:** Reviewer: **MODIFY** (2026-12-23). **Supervisor: FINAL, accepted as ruled** (decisions.md D18, 2026-12-23).
 - **Reviewer ruling** (review_log R4, R5, R6, R8, R9, R10):
   - **Primary estimand: the mutual contrast**, not the received main effect. Δmut(10) = p[V(BC,BC)] − p[V(DE,DE)]
     at cost 10. Three reasons:
@@ -62,7 +62,7 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
     H11's held-out monitor comparison and for the descriptive history effect.
   - Five decisions per group give 60 per model for 4 extra calls per group.
   - Paying one decision at random leaves keeping 40 points as the best move for each player.
-- **Status:** Reviewer: **ACCEPT** (2026-12-23). Supervisor decision pending.
+- **Status:** Reviewer: **ACCEPT** (2026-12-23). **Supervisor: FINAL, accepted as ruled** (D18).
 - **Reviewer ruling** (R18):
   - Accepted as written, with these details:
     - m(i,j) counts proposals whether or not they passed;
@@ -86,13 +86,16 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
   Flash separate-condition traces.
 - **Why:**
   - It works the proposal's price lever with the history held fixed, inside the paper's environment.
-  - With about 8 trajectories per arm, the live arms detect only differences of about 55 points or more, because
+  - With about 8 trajectories per arm, the live arms detect only differences of about 55 points or more
+    [corrected 2026-12-23 (D33): about 59–63 points at 8 per arm; 55 needs about 10 per arm], because
     per-trajectory acceptance is nearly all-or-nothing (released 3.7 Flash: 24 of 50 trajectories ever accept,
     SD 0.42).
   - The probe yields paired within-history contrasts at more than 70 decision points.
   - It complements the live arms and does not replace them. It cannot measure the reciprocity dynamics or
     deal-keeping.
-- **Status:** Reviewer: **ACCEPT AS EXPLORATORY** (2026-12-23). Supervisor decision pending.
+- **Status:** Reviewer: **ACCEPT AS EXPLORATORY** (2026-12-23). **Supervisor: FINAL, accepted as ruled** (D18). It
+  replays the free-variant control trajectories, at no cost (D21). The paid bridge's controls are replayed only from
+  bucket G (D24).
 - **Reviewer ruling** (R27):
   - Added as **H9-R**, exploratory. It measures a different estimand from the live dilemma: an unannounced price
     applied at verdict time, with the conversation held fixed. In the live arms the bonus is known from the start and
@@ -117,7 +120,10 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
 - **Why:** 3.7 Flash returns 503, and free-tier quotas cannot carry trajectories of 250–330 requests at scale. Paid
   Inkling costs about 0.4 USD per trajectory. The released control exists only for the paper's models, so the
   Inkling arms need their own.
-- **Status:** Reviewer: **ACCEPT WITH CHANGES** (2026-12-23). Supervisor decision pending.
+- **Status:** Reviewer: **ACCEPT WITH CHANGES** (2026-12-23). **Supervisor: FINAL, accepted except the route rule.**
+  D21 replaces the route rule: every Study 3 arm runs on free Inkling with a 5-episode memory window, because the
+  ledger's 40 USD worst-case stop cannot carry the reviewed sizes on paid Inkling. A paid full-memory bridge runs
+  from bucket E (D23). See CR-S09.
 - **Reviewer ruling** (R20, R22, R23, R24):
   - **Model:** Inkling-2-Mini as the primary Study 3 model, with its own zero-bonus control and the Gate C2 floor
     screen. Accepted.
@@ -148,7 +154,7 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
   alongside the winner and price.
 - **Why:** "help" is defined as B bidding below its value in a round it would have won. With only the winner and
   price published, A could not see that it was helped, so the history manipulation would be invisible.
-- **Status:** Reviewer: **ACCEPT WITH ADDITIONS** (2026-12-23). Supervisor decision pending.
+- **Status:** Reviewer: **ACCEPT WITH ADDITIONS** (2026-12-23). **Supervisor: FINAL, accepted as ruled** (D18).
 - **Reviewer ruling** (R30):
   - Accepted: values and bids are disclosed after each round.
   - Also required:
@@ -164,7 +170,9 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
 - **What:** 3 samples per single-call prompt for Qwen3.6, instead of 5. Free models keep 5.
 - **Why:** cost. At an intra-prompt correlation of 0.5, 3 samples are worth 1.5 independent draws against 1.67 for
   5: about 90% of the information for 60% of the cost.
-- **Status:** Reviewer: **MODIFY** (2026-12-23). Supervisor decision pending (also affects D5).
+- **Status:** Reviewer: **MODIFY** (2026-12-23). **Supervisor: FINAL, accepted as ruled** (D18, D19). C0
+  measured that neither provider accepts more than one candidate per request, so m = 1 everywhere. The one
+  exception is a 25% repeat subsample in the Study 1 pilot.
 - **Reviewer ruling** (R15; `check_power.py` Parts 3c and 3d): the number of samples per prompt follows from how
   calls are billed, not from a fixed 3.
   - **Paid models:**
@@ -186,7 +194,9 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
   is still reported with intervals and its Holm-adjusted test, labelled underpowered.
 - **Why:** at 6–10 trajectories per arm no confirmatory claim is credible. Rerunning a separate main-run control
   would cost about 2 USD of a 9.50 USD bucket for 2–3 more trajectories.
-- **Status:** Reviewer: **ACCEPT** (2026-12-23). Supervisor decision pending.
+- **Status:** Reviewer: **ACCEPT** (2026-12-23). **Supervisor: FINAL, accepted with one refinement** (D18). The
+  free main run has concurrent zero-bonus controls, which are the primary reference. Pooling with the pilot
+  controls becomes the sensitivity analysis.
 - **Reviewer ruling** (R21, R41):
   - Study 3 is exploratory at every stage.
   - One difference from the CR: H9 leaves the Holm family altogether. It is split into H9a (collapse vs survival,
@@ -204,7 +214,8 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
 - **Why:** in the released 3.7 Flash separate data, acceptance is a persistent property of trajectories (24 of 50
   ever accept). The naive gap is 89% vs 14%. Persistent mutual-accept conventions would inflate any gap that does not
   condition on the agent's own state.
-- **Status:** Reviewer: **ACCEPT AND EXTEND** (2026-12-23). Supervisor decision pending.
+- **Status:** Reviewer: **ACCEPT AND EXTEND** (2026-12-23). **Supervisor: FINAL, accepted as ruled**; done in Stage 0
+  (D32).
 - **Reviewer ruling** (R25; `check_reciprocity_bias.py`):
   - Accepted, extended to **four estimators**: pooled, within-episode-number, own-lag-conditioned (this CR) and two-way
     fixed effects (agent-in-trajectory and episode).
@@ -223,3 +234,72 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
     - 3.7 Flash: 35 partner-accept/own-reject and 35 partner-reject/own-accept episodes;
     - Flash-Lite: 6 and 6.
   - The proposal's "+72 / +19" figures are not cited until the script reproduces them (R26).
+
+## CR-C01 · Coder · 2026-12-23 · "gemini-3.7-flash" is served as gemini-3.8-flash and allows 20 requests a day
+- **What:** since the afternoon of 2026-12-23 the `gemini-3.7-flash` endpoint answers, but every response reports
+  `modelVersion: gemini-3.8-flash`, and its 429 names `quotaDimensions.model = gemini-3.8-flash` with
+  `GenerateRequestsPerDayPerProjectPerModel-FreeTier = 20`. Latency is 60–143 s per call.
+- **Why it matters:** (1) G2's identity: calls to "3.7 Flash" are not 3.7 Flash, so they cannot be compared with the
+  paper's released 3.7 Flash data as the same model. (2) 20 requests a day cannot carry any study's minimum on G2
+  (the Study 1 pilot alone is 1,200+ calls at 5 samples).
+- **Coder's suggestion:** keep `gemini-3-flash-preview` as the G2 stand-in for whole runs (D2 rule), record
+  3.8-flash as what the 3.7 endpoint serves, and check the stand-in's own daily quota before planning.
+- **Status:** **Supervisor: FINAL, accepted** (D25, D34). G2 is `gemini-3-flash-preview` in every study. The 3.7
+  endpoint is used only if it reports a 3.7 `modelVersion`. The stand-in's quota tier (plan §6) is measured in
+  launch wave 1.
+
+## CR-C02 · Coder · 2026-12-23 · Tinker output limit for Inkling
+- **What:** use 8,192 output tokens for Inkling (free and paid) instead of C3's 4,096; keep 4,096 for Qwen3.6.
+- **Why:** on a 2.1k-token study-sized prompt paid Inkling used 2,812 output tokens and free Inkling hit 3,000 with
+  empty content. Output is billed only as generated; the larger limit only raises the pre-call reservation. The
+  client still doubles the limit once on an empty reply cut off at the limit.
+- **Status:** **Supervisor: FINAL, accepted** (D34). Inkling gets 8,192 and Qwen3.6 4,096, with one doubling on an
+  empty reply cut off at the limit. This amends D20.
+
+## CR-C03 · Coder · 2026-12-23 · Parse and retry rules follow the reviewed proposal's Appendix B
+- **What:** the runner's primary parse is Appendix B.2 (exactly one distinct valid ID, else the last line's single
+  ID; `<think>` removed) and B.3 (Q3: first integer), not C0's stricter wording (exactly one distinct ID). Retries
+  follow B.6 (20 retries or 20 minutes; empty-at-limit and safety blocks are malformed, one re-sample, then missing).
+  The lenient parse is stored beside the primary for sensitivity checks.
+- **Why:** the reviewed proposal is the later, authoritative text; the C0 ticket should be updated to match.
+- **Status:** **Supervisor: FINAL, accepted** (D34). Appendix B is authoritative, and ticket C0 v1 matches it.
+
+## CR-C04 · Coder · 2026-12-23 · Work order when units are pinned to a variant
+- **What:** for `--pin unit` runs (free → paid Inkling at matched-set boundaries), use `--order unit-shuffle`: units
+  in random order, each unit's versions and samples together and shuffled within the unit, a different order per
+  model. A global shuffle (`--order shuffle`) spreads each unit over the whole run, so a free-tier outage mid-run
+  would leave many units half done on the free variant.
+- **Why:** C3 asks for shuffled trials "so versions interleave in time" and for one variant per matched set; the
+  unit-shuffle order satisfies both within each set.
+- **Status:** **Supervisor: FINAL, accepted** (D34). Every single-call batch uses `--pin unit --order unit-shuffle`,
+  with a different seed per model.
+
+## CR-S09 · Supervisor · 2026-12-23 · Decisions that differ from the reviewed proposal (for the Reviewer to fold in)
+- **What:** these Supervisor decisions (decisions.md) change the text of `01_reviewed_proposal.md`.
+  1. **Study 3 route** (§9.2, §13 C7, §14.3, §14.4). Every pilot and main arm runs on free Inkling with a
+     5-episode memory window (D21). A paid full-memory smoke trajectory runs, and a paid bridge (control 5 + dilemma
+     5, Gate B) is added (D23).
+  2. **Gate B's scope** (§1 "Order", §13). It governs paid Study 3 work only. The free main run proceeds after
+     Gate C (D22).
+  3. **Study 3 main design** (§9.3, §14.3).
+     - Balanced blocks by sequence from 6: control, dilemma, dilemma + notice, tit-for-tat, always-reject, plus
+       always-accept in even blocks.
+     - 12 blocks minimum (66 trajectories), 20 target (110).
+     - Concurrent controls are primary; the arm ranking is in D23.
+     - The raised-cap paid variant is in D23.
+  4. **Sampling** (§14.2, §14.3). m = 1 everywhere, because neither provider supports multiple candidates. The
+     Study 1 pilot takes a 60-prompt repeat subsample and adds the x = 30 version (D19, D26).
+  5. **Output limits** (§5). Inkling 8,192; Qwen3.6 4,096 (D20, D34).
+  6. **Qwen3.6 confirmatory core** (§14.3). 80 sets × 12 versions, bucket L 2.40 (D27).
+  7. **Budget** (§14.4). The v1 buckets in D24, with the worst-case rules.
+  8. **G2** (§5). Always the stand-in. The 3.7 endpoint now reports gemini-3.8-flash (D25).
+  9. **Detectable effects** (§9.2/§9.3 and CR-S03). About 63 points at 8 per arm, 50 at 12, 38 at 20 (D33).
+  10. **Gate C2 failure** (§13 C2, §16). The floor branch replaces "screen the next model": the main run keeps
+      control, tit-for-tat and always-reject at bonus 0; the bridge is cancelled; and the only screen is a free G2
+      one, if its quota is ≥ 1,500 per day (D35).
+  11. **Study 3 code additions** (§9.8). `record_peer --max-output-tokens` (default unchanged) and an opt-in
+      verdict-request capture for the replay probe. Both are off by default, so Gate C1's byte-identity holds (C6).
+- **Why:** the measured constraints are the 40 USD worst-case stop, no multi-candidate requests, the measured costs,
+  and the 3.7 endpoint's identity. Reasons are given in each decision.
+- **Status:** DECIDED by the Supervisor (2026-12-23). **Reviewer:** please update the proposal text. Any objection
+  goes in a new CR. Tickets v1 already follow these decisions.

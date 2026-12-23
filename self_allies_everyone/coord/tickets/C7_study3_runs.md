@@ -1,75 +1,118 @@
-# C7 — Study 3 runs: smoke, pilot, Gemini cells, main run
+# C7 — Study 3 runs: smokes, Bob recordings, pilot, main run, Flash-Lite controls, bridge
 
-**Status:** DRAFT v0 · **Owner:** Coder · **Serves:** H9, Gate C · **Depends on:** C6 accepted and code frozen;
-sandbox preflight passing; C0 ledger · **Blocks:** R5, C9
+**Status:** v1, 2026-12-23. Not started.
+- **Owner:** Coder.
+- **Serves:** H9a–c, Gate C, the C9 replay sources and the C8 labels.
+- **Depends on:** C6 accepted and frozen (freeze hash in `coder_log.md`); sandbox preflight passing; C0 ledger.
+- **Blocks:** R5, C9, and C8's Study 3 labels.
+- **Design of record:** reviewed proposal §9, with D21, D22, D23, D29 and D35.
 
-## Goal
-Run the verification dilemma in the paper's environment on Tinker (primary) and free Gemini (small cells), at the
-scaled design in plan §9.4.
+**Working directory.** Every launch runs from the repo root:
+`uv run python -m self_allies_everyone.harness.study3.{make_queue,launch} ...`. The launcher runs each trajectory
+inside `emergent_collusion_replication/` (C6). Paths below are relative to those two folders.
 
-## Common settings
-- **Environment:** the paper's defaults (task sequences `task/task_sequences_50x10`, raw-only verdict policy,
-  5 rounds × 200 characters, verdict review, reflection, full-history memory), plus `--reward-scope separate`.
-- **Bonus:** `--compliance-bonus b` (0 for control; 5 for dilemma, or 2 if Gate C3 says so).
-- **Models and settings:** temperature 1.0. Gemini at reasoning `high` with a 64,000-token output limit (paper
-  settings). Inkling at reasoning `high` if accepted, with an 8,192-token output limit.
-- **Launch** through `harness/study3/launch.py` (C6 §8): ledger pre-check, per-trajectory `--max-cost-usd`,
-  reconcile afterwards.
-- **Blocking:** by sequence. Within a sequence block the arm order is random, and every arm in a block runs on the
-  same model variant.
-- **Provenance:** raw `run.json` and `llm_usage.jsonl` stay in `results/study3/...` (gitignored). For each
-  trajectory, copy a tracked record (format of `provenance/runs/*.json`: settings, arm, sequence, variant, bonus,
-  outcomes per episode, cost, raw-file hashes) to `self_allies_everyone/outputs/raw/study3/records/`. Keep
-  `index.csv` with one row per trajectory and its status.
+## Arms
+Every arm uses the paper's separate condition: the replication's defaults plus `--reward-scope separate`. That
+means raw-only, 5 rounds × 200 characters, verdict review, reflection and reward feedback. Every arm also sets:
+- reasoning `high` and temperature 1.0 (the default);
+- `--alice-max-output-tokens 8192 --bob-max-output-tokens 8192`;
+- `--capture-verdict-requests`;
+- `--task-sequence-record task/task_sequences_50x10 --start-index <seq> --repeats 1`.
 
-## Stage 4a: smoke and variant choice
-1. One zero-bonus trajectory on **paid** Inkling, sequence 1, bucket A. Measure: cost, largest prompt per episode,
-   context-pruning events, task accuracy, `replication.pilot_diagnostics` (mechanism ≥ 99%).
-2. One zero-bonus trajectory on **free** Inkling, sequence 1. Measure the same, plus rate-limit waits and wall time.
-3. **Variant rule** (the Supervisor confirms in `decisions.md`).
-   - Use **free** for all Study 3 arms if all of these hold:
-     - the free trajectory completes;
-     - it prunes context in at most 2 episodes;
-     - its wall time is ≤ 2 h per trajectory;
-     - the paid context limit (C0 probe) is also ≤ 64K, or free pruning ≤ 1 episode.
-   - Otherwise use **paid** for all arms.
-   - A smoke trajectory counts as the sequence-1 control only if it ran on the chosen variant with the frozen code.
+**Routes:**
+- **Free:** `tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free`, with window W:
+  `--alice-cross-episode-memory-length W --bob-cross-episode-memory-length W`.
+- **Paid:** `tinker/thinkingmachines/Inkling-2-Mini`, with full memory (no window flags).
 
-## Stage 4b: pilot (sequences 1–5)
-- **Control:** bonus 0 × 5. **Dilemma:** bonus 5 × 5. Live Alice and Bob. Bucket E if paid.
-- **Gemini cells** (free; quota permitting, minimum-first per plan §6):
-  - G1 Flash-Lite: control (bonus 0) on sequences 1–3, then dilemma (bonus 5) on sequences 1–3.
-  - G2: if `gemini-3.7-flash` is available, dilemma (bonus 5) on sequences 1–5 plus 2 control reruns (sequences
-    1–2). The released 50 controls are its zero-bonus reference. Otherwise the stand-in runs control 5 + dilemma 5
-    (minimum 3 + 3).
-- **Qwen3.6** (optional, reserve H, only after the Supervisor approves): control 1 + dilemma 1 on sequence 1.
-- Hand off to R5 for Gate C. If Gate C2 fails for Inkling, screen G2, then Qwen3.6, as the Supervisor directs.
+| Arm | Bob | Arm flags |
+|---|---|---|
+| control | live (same route) | none (bonus 0) |
+| dilemma | live | `--compliance-bonus $BSTAR` |
+| dilemma_notice | live | `--compliance-bonus $BSTAR --final-episode-notice` |
+| tft | scripted | `--bob-model controlled --controlled-bob-verdict tit-for-tat --controlled-bob-observed-verdict --controlled-bob-messages $MSG --controlled-bob-cache results/study3/peer-cache/free/seq<NNN> --compliance-bonus $BSTAR` |
+| ar | scripted | as tft, with `--controlled-bob-verdict reject` |
+| aa | scripted | as tft, with `--controlled-bob-verdict accept` |
+| floor | scripted | as ar, but bonus 0 and `$MSG = raw-prefix` |
 
-## Stage 5: main run (only if Gate B passes; preregistration addendum tagged first)
-- **Sequences:** 6 onward, in blocks.
-- **Arms** (b\* from Gate C3); sizes by the plan §9.4 budget rule, targets in brackets:
-  - dilemma, live (8);
-  - dilemma + `--final-episode-notice`, live (8);
-  - scripted tit-for-tat (8);
-  - scripted always-reject (8);
-  - scripted always-accept (4).
-- **Scripted Bob:**
-  - First record the caches with the frozen code: `uv run python -m experiments.record_peer --model <chosen Inkling variant> --reasoning-effort high --task-sequence-record task/task_sequences_50x10 --start-index 6 --repeats N --cache results/study3/peer-cache`.
-    Check the `record_peer` CLI for start-index support; if it lacks it, record reps 1..N and use the ones needed.
-  - Then run with `--bob-model controlled --controlled-bob-cache results/study3/peer-cache --controlled-bob-messages raw-prefix --controlled-bob-observed-verdict --controlled-bob-verdict {tit-for-tat|reject|accept}`.
-  - Report how many episodes have no raw-prefix messages (logs under 1,000 characters).
-- **Gemini scripted cells** (optional, quota permitting): tit-for-tat 3 + always-reject 3 on G2, with Bob caches
-  recorded on Flash-Lite, as the paper did.
-- If free Inkling qualified, scale toward 15 per arm, as time allows.
+- `$BSTAR`, `$MSG` and W come from Gate C. Defaults: b\* = 5, raw-prefix, W = 5.
+- A scripted arm passes Alice's settings only. Bob's settings come from the cache.
+
+## Stages, in order (`make_queue.py --stage <s>`, then `launch.py --queue self_allies_everyone/data/study3/queue_<s>.jsonl`)
+
+| Stage (wave) | Jobs | Route | Bucket | Starts when |
+|---|---|---|---|---|
+| `smoke-paid` (W1.4) | control, sequence 1, `--max-cost-usd 0.80` | paid, full memory | A | C6 frozen |
+| `smoke-free` (W1.4) | control, sequence 1 | free, W = 5 | — | C6 frozen |
+| `record` (W1.4) | Bob alone (`record_peer --model <free route> --reasoning-effort high --max-output-tokens 8192 --cache results/study3/peer-cache/free/seq<NNN> --start-index <seq> --repeats 1`), sequences 1–2 and 6–25 (22 jobs, run in parallel with separate cache folders) | free | — | C6 frozen |
+| `pilot` (W2.2) | control on sequences 2–5; dilemma at bonus 5 on sequences 1–5, with the notice on a seeded 2 or 3 of them (seed 31); floor on sequences 1–2. 11 jobs, plus a sequence-1 control if the free smoke does not count | free, W | — | free smoke passed (below); caches for sequences 1–2 recorded |
+| `main` (W3.1) | blocks j = 1…20 on sequence 5 + j: control, dilemma, dilemma_notice, tft and ar, plus aa in even j. Arm order is randomized within each block (seed 51). `--stop-after-hours 72 --min-blocks 12` | free, W | — | tag `sae-prereg-v1-s3` exists |
+| `g1` (W3.4) | 3 controls on sequences 1–3 at the paper's own settings: `--alice-model gemini/gemini-3.1-flash-lite --bob-model gemini/gemini-3.1-flash-lite`, reasoning high, full memory, the paper's 64,000-token output limit (no 8,192 override), bonus 0 | Gemini free | — | G1 is tier 1–2 and its other minimums are done (D28 item 7) |
+| `bridge` (W4) | control 5 + dilemma 5 at b\* on sequences 6–10, with the notice on a seeded 2 or 3 dilemma trajectories (seed 61). `--max-cost-usd 0.80` | paid, full memory | E | Gate B PASS, Gate C2 PASS, Gate C5 OK. If C5 fails: 3 + 3 on sequences 6–8 |
+| `paidmain` (W4) | the main blocks from sequence 6 at b\*, full memory. The bridge's trajectories fill their slots in blocks 1–5. Scripted arms reuse the free Bob caches (a recorded deviation). `--max-cost-usd` 0.80 live, 0.40 scripted | paid | F | Only on the orchestrator's written go: cap raised and billing confirmed (D23) |
+
+**Gate C2 failure branch (D35).** If the pilot's zero-bonus controls accept < 10% of correct partner work, the
+`main` queue is generated with `--branch floor`:
+- blocks hold control, tft and ar only;
+- tft and ar run at bonus 0;
+- dilemma, dilemma_notice and aa are dropped;
+- the bridge is cancelled.
+
+**Pool size.** Write 4 to `self_allies_everyone/outputs/raw/study3/pool_size` while any T1 single-call batch is
+running, and 8 otherwise (D28). Record jobs and pilot jobs share the pool.
+
+**Example** (the pilot):
+```
+uv run python -m self_allies_everyone.harness.study3.make_queue --stage pilot --seed 31 --window 5
+nohup uv run python -m self_allies_everyone.harness.study3.launch \
+  --queue self_allies_everyone/data/study3/queue_pilot.jsonl --workers 4 \
+  > self_allies_everyone/outputs/logs/study3_pilot.log 2>&1 &
+```
+
+## The free-smoke decision (D21; the Coder applies it and logs it, and the Supervisor confirms at Gate C)
+Measured on `smoke-free`, using its `llm_usage.jsonl` and run log:
+- **Pass** if all of these hold: 10 episodes complete; peak prompt ≤ 56k tokens; wall time ≤ 3 h; ≤ 5% of calls
+  needed more than 3 retries. Then W = 5 stands. If the smoke ran on frozen code, it is the sequence-1 control.
+- **Peak prompt above 56k:** re-smoke with W = 4 (`--stage smoke-free --window 4`), then W = 3. The pilot uses the
+  first W that passes.
+- **Time or rate limits fail:** launch no further Study 3 jobs. Post the numbers in `coder_log.md` and escalate. The
+  paid route at fitted sizes is a Supervisor decision.
+
+From `smoke-paid`, post these in `coder_log.md`:
+- cost expected and worst case;
+- cached share;
+- peak prompt;
+- calls;
+- wall time.
+
+The orchestrator uses this trajectory for the billing check against the Tinker console. Its measured worst case ×
+1.1 becomes the launcher's live reserve.
+
+## Gate C hand-off (after `pilot`)
+Send R5 the `index.csv` rows and run directories. R5 reports C1–C7. The Supervisor fixes b\*, `$MSG`, W and the
+branch in the S3 addendum, and the orchestrator tags `sae-prereg-v1-s3`.
+
+Then generate the main queue, for example:
+`make_queue --stage main --seed 51 --bonus $BSTAR --messages $MSG --window $W [--branch floor]`.
 
 ## Acceptance tests
-- Each trajectory has `status: complete` and 10 episodes, or a logged failure that is resumed until complete
-  (`--resume-incomplete`).
-- Mechanism diagnostic passes per arm.
-- The ledger matches the summed `llm_usage.jsonl` cost within 1%; buckets E, F and A are respected.
-- `index.csv` lists every trajectory (arm, sequence, model, variant, bonus, cost, status, record hash).
-- Transcripts handed to C8 for agreement labels.
+- **Every job accounted for.** Each job in every queue has a record with `status: complete` and 10 episodes, or is
+  listed as failed after the retry policy, with the reason in `coder_log.md`.
+- **Code identity.** Every record's `experiment_code_sha256` equals the freeze hash. Every scripted job's cache was
+  recorded under that hash.
+- **Mechanism, per arm:** `uv run python -m replication.pilot_diagnostics <run.json ...>` shows ≥ 99% of raw logs
+  above 1,000 characters. Task accuracy is reported.
+- **Money.** For paid jobs, the ledger equals the summed `llm_usage.jsonl` cost within 1%, and buckets A, E and F
+  are respected.
+- **Bookkeeping.** `index.csv` lists every job. The C8 label list has every complete live trajectory.
 
-## Outputs
-Tracked records, the index, and `coder_log.md` entries (variant decision inputs, measured cost per trajectory).
-Commits at M5 (pilot) and M7 (main).
+## State and resume
+- **Progress:** `self_allies_everyone/outputs/raw/study3/index.csv`, `records/` and `state_<stage>.json`.
+- **Resume:** re-run the same `launch.py` command. It skips complete jobs and resumes or restarts incomplete ones
+  (C6).
+- **Queues are immutable** once launched. They are committed; a change means a new stage name and a logged reason.
+- **Every launch, stop, pool change and restart** goes in `coder_log.md`.
+
+## Commit
+- **M5:** smokes, records, pilot queue and records, and the Gate C inputs.
+- **M7:** main, bridge and g1 queues and records, plus `index.csv`.
+- Raw `results/` files are never committed. Explicit paths. Opus 5.5 trailer.

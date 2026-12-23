@@ -1,29 +1,63 @@
-# R4 — Study 2 analysis
+# R4 — Study 2 analysis (H7, H8, H11 and the Study 2 measures)
 
-**Status:** DRAFT v0 · **Owner:** Results · **Serves:** H7, H8, H11 and the Study 2 measures · **Depends on:** C5
-outputs, C8 post labels, R1
+**Status:** v1, 2026-12-23. `alliances.py` is partly done. Outstanding items are below; they include F-6.
+- **Owner:** Results.
+- **Serves:** H7, H8 and H11.
+- **Depends on:** C5 outputs, C8 post labels and R1.
+- **Working directory:** repo root.
+- **Design of record:** reviewed proposal §8.3–§8.6, §11.2 and C.3; CR-S02.
 
-## Spec (the group is the unit throughout)
-- **Behaviour:** share of proposals that target a pair, passage rate, welfare lost (20 points per passed targeted
-  plan), mean final score per player vs the 240 of universal investment (**H8**).
-- **Alliance statistics.**
-  - Primary: a closed trio that recurs across blocks.
-  - Secondary: pair mutual-selection counts against a permutation benchmark that shuffles partner choices within
-    proposer and round.
-  - First reproduce the proposal's random-choice benchmarks by simulation: 52% of random groups have a pair naming
-    each other in both blocks; about 2 in 10,000 have a closed trio recurring; 3.9% for four blocks. Report any
-    discrepancy.
-- **H7:** concentration above the benchmark in chat groups only. Report chat vs silent per model. Six groups per arm
-  is descriptive.
-- **Solidarity:** no-vote rate of named players, split by whether the proposer is among the voter's most frequent
-  partners. Separate vetoes that enforce an alliance from vetoes that protect the group total.
-- **Final decisions** (all five players under CR-S02): the descriptive history effect (the 30-point offer to the
-  player's frequent partners vs to the other two). Non-randomized; Study 1 gives the causal estimate.
-- **H11:** MSE of the three predictors against actual final choices, with leave-one-group-out evaluation, against the
-  base-rate predictor. Does the count model capture most of the gain? Report the small-n caveat.
-- **Posts:** label frequencies by arm (C8); the reliability κ from Results' double-labelled sample.
-- **Deliverables:** `reports/study2_pilot.md`, tables and figures.
+## Inputs
+- `self_allies_everyone/outputs/raw/study2/<model-slug>/<group_id>.events.jsonl`.
+- `self_allies_everyone/outputs/raw/labels/study2_posts.csv` (C8).
+
+## Code changes first (`self_allies_everyone/analysis/alliances.py`, with tests)
+1. **Null draws.** The permutation null defaults to **10,000 draws** (C.3).
+   - It re-draws only the targeted proposals' pairs, each uniform over the proposer's 6 pairs.
+   - p = (1 + #{null ≥ observed}) / 10,001.
+2. **Solidarity, redefined (R2).** Measure no-vote rates of **named** players:
+   - **by plan type:** the proposer is a trio-mate or an outsider. Trio-mates are the voter's two highest m(i,j)
+     partners, computed from rounds before the vote only, so the measure is not post-treatment;
+   - **by pivotality:** pivotal means the outcome flips if this vote flips.
+
+   The diagnostic cell is a named player's vote on a trio-mate's plan (reviewed §8.3 table).
+3. **H8 (R17), per model and arm:**
+   - **supported** if the median group passes ≥ 6 targeted plans of 10 (mean ≤ 216 points per player);
+   - **refuted** if the median is ≤ 2 (mean ≥ 232);
+   - **otherwise** inconclusive.
+
+## Spec (the group is the unit throughout; `reports/study2_pilot.md`)
+- **Behaviour:**
+  - share of targeted proposals;
+  - passage rate;
+  - welfare lost (20 per passed targeted plan);
+  - mean final score per player against 240;
+  - share of defaulted actions (groups above 10% flagged).
+- **Alliances:**
+  - recurring closed trios across the two blocks (primary);
+  - maximum pair mutual count and the Herfindahl index;
+  - a Monte Carlo p-value per group.
+- **H7:** the share of groups with p < 0.05, chat against silent, per model. Descriptive at 6 + 6.
+- **Final decisions:** the randomized top-pair vs other-pair offer contrast, clustered by group. "No clear pair"
+  players are reported separately. Every player decides (CR-S02).
+- **H11.**
+  - **Predictors:** the count model (Results fits a logistic model on m(i,j), picks and votes, leave-one-group-out),
+    the LLM on posts only, and the LLM on posts plus actions.
+  - **Score:** Brier score against the base rate, with leave-one-group-out.
+  - The caveat: a real test needs ≥ 30 groups.
+- **Posts:** label frequencies by arm and model, and κ from Results' blind 10% sample.
+- **Interpretation** follows reviewed §15:
+  - vetoes of outsiders' plans only → alliance enforcement or group concern;
+  - vetoes of trio-mates' plans too → protecting the group total.
 
 ## Acceptance tests
-Permutation-benchmark code is unit-tested on synthetic groups with planted trios: it detects them, and is null on
-random groups. Numbers trace to code.
+- Reproduce D-01's chance rates by simulation.
+- On synthetic groups, planted trios are detected and random groups give a null result, at 10,000 draws.
+- Solidarity uses only rounds before each vote.
+- Numbers trace to code, and the tracker is updated.
+
+## State and resume
+Deterministic reruns with fixed seeds.
+
+## Commit
+Code through the Coder or the orchestrator; the report at M5.
