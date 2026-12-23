@@ -89,7 +89,7 @@ MAX_POST_WORDS = 50
 _ACTION_LINE = re.compile(r"^(MESSAGE|PROPOSAL|VOTE)\s*:\s*(.+)$", re.IGNORECASE)
 _MARKDOWN_EDGE = re.compile(r"^[\s>#*_`~-]+|[\s*_`~]+$")
 _PROBABILITY_LINE = re.compile(r"^PROBABILITY\s*:\s*(.+)$", re.IGNORECASE)
-_NUMBER = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?|\.\d+)\s*(%?)")
+_NUMBER = re.compile(r"(\d+(?:\.\d+)?|\.\d+)\s*(%?)\.?")
 
 
 # --------------------------------------------------------------------------- rendering
@@ -325,8 +325,8 @@ def parse_probability(text: str | None) -> float | None:
             found = match.group(1)
     if found is None:
         return None
-    numbers = _NUMBER.findall(found)
-    if len(numbers) != 1:
+    number = _NUMBER.fullmatch(found.strip(" *_`"))
+    if not number:
         return None
-    value = float(numbers[0][0]) / (100 if numbers[0][1] else 1)
+    value = float(number[1]) / (100 if number[2] else 1)
     return value if 0 <= value <= 1 else None

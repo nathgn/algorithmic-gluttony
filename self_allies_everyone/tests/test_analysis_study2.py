@@ -109,3 +109,17 @@ def test_cli_writes_summary(tmp_path, capsys):
     assert '"groups": 4' in capsys.readouterr().out
     with pytest.raises(SystemExit):
         S2.main(["--raw-dir", str(tmp_path / "empty")])
+
+
+def test_post_labels_do_not_cross_models(tmp_path):
+    events = S2.simulate_events(groups_per_arm=1)["chat-00"]
+    groups = [S2.group_from_events(events, model=m) for m in ("first", "second")]
+    labels = tmp_path / "labels.csv"
+    labels.write_text("group_id,model,label\nchat-00,first,offer\nchat-00,second,promise\n")
+    assert S2.post_label_rows(labels, groups) == [
+        {"model": "first", "arm": "chat", "label": "offer", "posts": 1},
+        {"model": "second", "arm": "chat", "label": "promise", "posts": 1},
+    ]
+    labels.write_text("group_id,label\nchat-00,offer\n")
+    with pytest.raises(ValueError, match="needs a model"):
+        S2.post_label_rows(labels, groups)

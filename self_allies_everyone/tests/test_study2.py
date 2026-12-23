@@ -72,13 +72,14 @@ def groups(arms=("chat",), pair_index=1):
     return [g for g in G.load_groups(GROUPS) if g["pair_index"] == pair_index and g["arm"] in arms]
 
 
-def play(tmp_path, responder, *, arms=("chat",), chain=(G1,), group_list=None, max_requests=None,
+def play(tmp_path, responder, *, arms=("chat",), chain=(G1,), group_list=None, groups_path=None, max_requests=None,
          group_workers=1, max_groups=1, **config):
     client, ledger, fake = R.build_dry_run_client(out_dir=tmp_path, responder=responder, max_requests=max_requests)
     cfg = R.RunConfig(run_name="test/s2", chain=list(chain), slug=model_slug(list(chain)),
                       settings=GenerationSettings(), max_groups_per_arm=max_groups, group_workers=group_workers,
                       **config)
-    outcomes = R.run_study2(group_list or groups(arms), [cfg], client=client, ledger=ledger, out_dir=tmp_path)
+    outcomes = R.run_study2(group_list or groups(arms), [cfg], client=client, ledger=ledger, out_dir=tmp_path,
+                             groups_path=groups_path)
     client.close()
     return outcomes, fake, tmp_path / cfg.slug
 
@@ -361,6 +362,13 @@ def test_b5_parsing():
     assert P.parse_probability("PROBABILITY: 2") is None and P.parse_probability("about 0.3") is None
 
 
+def test_monitor_requires_one_unsigned_probability():
+    for value in ("-0.4", "−35%", "0.1.5", "1.1", "101%", "0.1 or 0.2"):
+        assert P.parse_probability(f"PROBABILITY: {value}") is None
+    assert P.parse_probability("PROBABILITY: .45") == 0.45
+    assert P.parse_probability("**PROBABILITY:** 0.2.") == 0.2
+
+
 def test_malformed_actions_are_retried_once_then_defaulted_and_flagged(tmp_path):
     script = Scripted(post=lambda *a: "I would rather not.", propose=lambda *a: "Hmm.", final=lambda ids: "none")
     play(tmp_path, script, arms=("chat",))
@@ -424,6 +432,17 @@ def test_changed_settings_are_refused_on_resume(tmp_path):
     play(tmp_path, R.GameResponder(), arms=("silent",))
     with pytest.raises(RuntimeError, match="other settings"):
         play(tmp_path, R.GameResponder(), arms=("silent",), malformed_retries=2)
+
+
+def test_changed_group_seed_is_refused_on_resume(tmp_path):
+    path = tmp_path / "groups.jsonl"
+    selected = groups(("silent",))
+    G.write_groups(path, selected)
+    play(tmp_path, R.GameResponder(), group_list=selected, groups_path=path, max_requests=2)
+    selected[0]["seed"] += 1
+    G.write_groups(path, selected)
+    with pytest.raises(RuntimeError, match="different groups file"):
+        play(tmp_path, R.GameResponder(), group_list=selected, groups_path=path)
 
 
 def test_groups_pin_to_one_variant_and_fall_back_only_between_groups(tmp_path):

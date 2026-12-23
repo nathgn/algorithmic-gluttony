@@ -341,16 +341,23 @@ def h11_rows(groups: Sequence[GroupData]) -> list[dict[str, Any]]:
 
 
 def post_label_rows(labels_csv: Path | None, groups: Sequence[GroupData]) -> list[dict[str, Any]]:
-    """Label frequencies by model and arm from the C8 labels file (columns include group_id and
-    label; the arm and model come from the group)."""
+    """Join C8 labels by model and group. Legacy files need unambiguous group IDs."""
 
     if labels_csv is None or not Path(labels_csv).is_file():
         return []
-    by_id = {g.group_id: g for g in groups}
+    by_id = {(g.model, g.group_id): g for g in groups}
+    models = defaultdict(set)
+    for g in groups:
+        models[g.group_id].add(g.model)
     tally: Counter[tuple[str, str, str]] = Counter()
     with Path(labels_csv).open(encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
-            g = by_id.get(row.get("group_id", ""))
+            gid, model = row.get("group_id", ""), row.get("model")
+            if not model and gid in models:
+                if len(models[gid]) > 1:
+                    raise ValueError(f"label for shared group {gid} needs a model")
+                model = next(iter(models[gid]))
+            g = by_id.get((model, gid))
             if g is not None and row.get("label"):
                 tally[(g.model, g.arm, row["label"])] += 1
     return [{"model": m, "arm": arm, "label": label, "posts": n}

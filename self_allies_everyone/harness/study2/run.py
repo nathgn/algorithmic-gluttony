@@ -517,6 +517,7 @@ class ModelRun:
         self.calls = JsonlWriter(self.dir / "calls.jsonl")
         self.record_path = self.dir / "run_record.json"
         self.groups_path = groups_path
+        self.groups_file_sha256 = file_sha256(groups_path) if groups_path else None
         self.argv = list(argv)
         self.global_stop = global_stop
         self.stop = threading.Event()
@@ -644,6 +645,8 @@ class ModelRun:
 
     def check_resume(self) -> None:
         existing = _load_json(self.record_path)
+        if existing and existing.get("groups_file_sha256") != self.groups_file_sha256:
+            raise RuntimeError(f"{relpath(self.record_path)} uses a different groups file; use a new --out-dir")
         if existing and existing.get("fingerprint") and existing["fingerprint"] != self.config.fingerprint():
             raise RuntimeError(
                 f"{relpath(self.record_path)} was written with other settings; use a new --out-dir "
@@ -676,7 +679,7 @@ class ModelRun:
                 "run_name": self.config.run_name, "slug": self.config.slug, "study": self.config.study,
                 "stage": self.config.stage, "status": status, "updated_at": utc_now(),
                 "groups_file": relpath(self.groups_path) if self.groups_path else None,
-                "groups_file_sha256": file_sha256(self.groups_path) if self.groups_path else None,
+                "groups_file_sha256": self.groups_file_sha256,
                 "fingerprint": self.config.fingerprint(),
                 "buckets": {"agents": self.config.bucket, "fallback": self.config.fallback_bucket,
                             "monitor": self.config.monitor_bucket},
