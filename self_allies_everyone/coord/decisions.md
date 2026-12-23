@@ -454,3 +454,25 @@
 - For the Study 3 addendum (`sae-prereg-v1-s3`), Supervisor to include: at the released per-trajectory SD of 0.42,
   H9b's 95% interval is about ±34 points at 12 trajectories per arm and ±26 at 20, so the ±20 null bound is reachable
   only near the floor; outside the floor branch, "inconclusive" is the expected H9b result and must be stated in advance.
+
+## 2026-12-23 (Supervisor) D37 — Wave 1 handoff, quota and budget decisions
+
+- Take over the existing runs on branch `self-allies-everyone`. Keep the $25 expected and $40 worst-case ceilings
+  and every bucket stop in D24. No paid main expansion. The existing Gemini workers are waiting for the reset.
+- CR-C05. The daily limit is 500 on Flash-Lite (tier 2) and 20 on Flash Preview (tier 4). Keep D28 priority,
+  letting the existing reduced G2 pilot finish over multiple days, then its 140-request Study 4 minimum.
+  Section 6.4 limits growth beyond minima after day 10. No G2 expansion, Study 2, confirmatory core or Study 3
+  is feasible in the calendar window. Treat the reduced G2 pilot as descriptive only. Do not hold the two-provider
+  decision open for its remaining days once G1 and T1 are complete.
+- CR-C06. Option (d). Bucket B stopped at $1.6753 expected on Qwen, with 248 of 580 attempts recorded. Retain
+  all attempts and report missingness. No higher limit, change to thinking, shorter retries, or replacement pilot.
+  The incomplete pilot cannot qualify Qwen for confirmation. Keep the separately capped C and K exploratory runs.
+- Start each provider's Study 4 probe when its quota becomes available, after its pilot. Keep model settings and
+  matched sets fixed. D28 applies to Study 2's G1 monitor requests too.
+
+## 2026-12-23 (Supervisor) D38 — Study 4 option order and reporting
+
+Approved before launch following independent review (see `signoffs/S4_pack.md`). The probe uses a fixed balanced
+order, two high-first then two low-first, in place of random order. Both positions have 20 templates each and 10
+in the reduced probe. The order is constant within each template, so it cannot vary across its paired conditions.
+Report position shares. A five-point margin is descriptive for H10a and H10b, which remain exploratory.

@@ -310,3 +310,65 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
     varies far less, for example near the floor. Outside the floor branch, "inconclusive" is the expected H9b
     verdict, and the addendum should state that in advance.
   - **Study 1 pilot:** signed off, `coord/signoffs/S1_pack.md` (APPROVED; non-blocking notes only).
+
+## CR-C05 · Coder · 2026-12-23 · G2 (`gemini-3-flash-preview`) allows 20 requests a day
+- **What:** G2's 429s in the Study 1 pilot launch named these limits:
+  - `GenerateRequestsPerMinutePerProjectPerModel-FreeTier` = 5, at 20:12:29 UTC.
+  - `GenerateRequestsPerDayPerProjectPerModel-FreeTier` = **20**, at 20:13:36 UTC.
+  - Both have `quotaDimensions.model` = gemini-3-flash.
+
+  That makes G2 tier 4 (plan §6) at the bottom of the tier: the same 20 per day as the 3.7 endpoint. For comparison,
+  G1 (`gemini-3.1-flash-lite`) has had no daily 429 so far; its per-minute limit is 15, which matches the limiter.
+- **Why it matters:**
+  - **Pilot:** G2's tier-4 pilot file (320 requests; 15 done) needs about 16 days at 20 per day.
+  - **S4:** G2's tier-4 minimum, 20 templates (120 choices + 20 comprehension = 140 requests), needs 7 more days on
+    the same quota.
+  - **Calendar:** together they pass the day-10 bound in §6.4.
+  - **Running process:** the G2 run (PID 14257, `--max-daily-pauses 10`) counts pauses per sample, so it will keep
+    going at about 20 samples a day until the file is done unless it is stopped.
+  - **Completeness:** units run in sequence (`--order unit-shuffle`, 2 workers), so a stop at any time leaves
+    complete units plus at most 2 partial ones.
+- **Options:**
+  1. Run the pilot to day 10 (about 215 samples, about 27 of the 40 sets) and record the shortfall as a deviation.
+  2. Stop G2's pilot when the S4 pack is approved, give the quota to S4 (7 days), then finish the pilot.
+  3. Use G2 for S4 only and drop it from the Study 1 pilot.
+- **Coder's suggestion:** option 1 or 2. The Coder makes no change until the Supervisor decides; the run continues
+  as launched.
+- **Status:** FINAL (D37). Reviewer recommends keeping D28 priority. Supervisor retains only the tier-4 minima.
+
+## CR-C06 · Coder · 2026-12-23 · Qwen3.6 costs about 4× its per-call estimate on Study 1 choice prompts
+- **What:** the first 209 Qwen3.6 pilot samples (20:11–20:21 UTC, bucket B). Choice prompts average 3,848 output
+  tokens (90th percentile 9,794; the most was 16,384 summed over retries) and cost 0.0092 USD each. Comprehension
+  prompts average 976 tokens and 0.0021 USD.
+  - 82 of 122 choice samples needed the doubled-limit retry (4,096 → 8,192).
+  - 30 malformed re-samples were used.
+  - 8 samples are still missing: empty at 8,192 twice.
+
+  The traces do not loop: one 25k-character trace has 444 distinct lines out of 461. The model keeps re-checking the
+  table and the rules ("Let's play devil's advocate").
+- **Projection:** 340 choice and 240 comprehension requests come to about **3.6 USD** for the pilot, against bucket B
+  at 1.40 (warning at 1.12, already passed; stop at 1.68).
+  - The ledger will refuse the Qwen run at the bucket stop, at roughly 250 of 580 samples. That run records the
+    stop; G1 and free Inkling have separate runners and continue. The Coder does not work around the stop.
+  - At the same cost per call, Qwen's confirmatory core (960 choices + 80 Q1) would cost about 9 USD, against bucket
+    L at 2.40.
+  - The Study 4 and Study 2 buckets (C 1.25, K 2.50) are probably short too, but they are not measured.
+- **Options:**
+  - **(a)** Raise B and L by reallocation within the 25 USD total.
+  - **(b)** Turn Qwen's thinking off, if Tinker's Qwen template allows it. This changes the model condition, so the
+    pilot would need a rerun under the new setting.
+  - **(c)** Keep 4,096 with no length retry. About 37% of choice answers would then be missing, selected on long
+    deliberation: a bias.
+  - **(d)** Keep the pilot as whatever the bucket stop leaves (about 30 complete sets in random order). This is what
+    happens by default.
+  - **Missingness:** 8 of 122 choice answers (6.6%) are missing even at 8,192. A second doubling to 16,384 would
+    recover most of them, at more cost.
+- **Coder's suggestion:** (d) for the pilot, and a Supervisor decision between (a) and (b) before the Qwen
+  confirmatory files are built.
+- **Update, 20:22:31 UTC:** the ledger stopped the Qwen run at the bucket-B stop, as designed. The refused request
+  would have taken the bucket past 1.68: spent 1.6322 + reserved 0.0456 + 0.0114. Bucket B now stands at 1.6753
+  expected and 1.7785 worst case, because requests already in flight finished after the stop.
+  - **Recorded:** 248 of 580 samples (234 ok, 14 missing), in 18 matched sets, 16 of them complete.
+  - **Run record:** `aborted`; a resume (same command) continues if B is raised.
+  - **Other models:** G1 and free Inkling carry on.
+- **Status:** FINAL (D37). Reviewer and Supervisor select (d). No B increase or settings change.
