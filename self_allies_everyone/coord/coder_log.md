@@ -49,7 +49,31 @@ One line per launch, stop and resume: time (UTC), command, run name, PID, reason
 - 2026-12-23 · `uv run python -m self_allies_everyone.harness.ledger set-budgets --defaults --reason "D24: Tinker
   budget v1 (ticket C0 v1 wrap-up 1)"` · ledger only, no calls · stored budgets moved to v1. The old file is not
   needed: `budget_history` in the ledger keeps the old budgets.
-
+- 2026-12-23 20:08:57–20:10:40 · `uv run python -m self_allies_everyone.harness.availability` · `availability` ·
+  foreground · W1 availability probe (C0 v1 wrap-up item 5), run before the pilot launch. `gemini-3.7-flash`: 503, no
+  `modelVersion`. `gemini-3.6-flash`: 200, `modelVersion` gemini-3.6-flash, 89 s. `gemini-3.5-flash`: 200, but
+  `modelVersion` **gemini-3.6-flash**, 10.5 s. There is no 3.7 `modelVersion`, so nothing goes to the Supervisor under
+  D25. The 3.5 alias serving 3.6 is only logged.
+- 2026-12-23 20:11:47 · detached launch of the Study 1 pilot, command 1 in the C3 W1.1 section below ·
+  `study1/pilot/gemini_gemini-3.1-flash-lite`, `study1/pilot/tinker_Inkling-2-Mini-peft-65536-free`,
+  `study1/pilot/tinker_Qwen3.6-35B-A3B` · PID 12357 (`uv`; python child 12359) · W1.1 (C3), after
+  `coord/signoffs/S1_pack.md` became APPROVED (0a62b40). Log: `outputs/logs/study1_pilot.log`.
+- 2026-12-23 20:11:47 · detached launch of G2 on the reduced file, command 2 below ·
+  `study1/pilot-g2-reduced/gemini_gemini-3-flash-preview` · PID 12361 (python child 12362) · W1.1, G2 on the tier-4
+  file. Log: `outputs/logs/study1_pilot_g2_reduced.log`.
+- 2026-12-23 20:14:06 · stopped `study1/pilot-g2-reduced` with SIGINT to 12362. It was a clean stop: the session is
+  recorded as `interrupted`, with 15 samples ok. **Reason:** G2's first 429s (20:12:29 and 20:12:41) named
+  `GenerateRequestsPerMinutePerProjectPerModel-FreeTier` = 5 (model gemini-3-flash). The limiter default for
+  `3-flash-preview` became 5 RPM with 2 concurrent (`harness/ratelimit.py`, measured rule) before the relaunch. The
+  daily quota had already been reached at 20:13:36, which only became visible after the relaunch.
+- 2026-12-23 20:14:19 · relaunch with the identical command 2 · `study1/pilot-g2-reduced/gemini_gemini-3-flash-preview`
+  · PID 14257 · resume: planned 320, already done 15, to run 305. It met
+  `GenerateRequestsPerDayPerProjectPerModel-FreeTier` = **20** at once and is pausing about 11.8 h, until midnight
+  Pacific, with `--max-daily-pauses 10`. The pause limit is counted per sample, not per run, so the run continues
+  across days at about 20 samples per day: around 16 days for 305 samples (CR-C05).
+- 2026-12-23 20:22:31 · the ledger stopped `study1/pilot/tinker_Qwen3.6-35B-A3B` at the bucket-B stop (120% of 1.40
+  USD). The process was not touched; that model's runner stopped, and G1 and free Inkling continue in PID 12357. The run
+  record is `aborted`, with 248 samples (234 ok, 14 missing). The same command resumes it if B is raised (CR-C06).
 
 ## 2026-12-23 · C0 infrastructure (commits fe291f0, 53d5c23) and C1 histories (baa294d)
 
@@ -235,3 +259,257 @@ retry rules follow Appendix B, not the C0 ticket's wording), CR-C04 (work order 
   `final_table` and `group_table`. The other C1 v1 checks were already covered: help timing, mirrors, ≥ 95% distinct
   role orders.
 - **Tests:** `uv run pytest self_allies_everyone/tests -q` → 279 passed.
+
+## 2026-12-23 · C3 W1.1 Study 1 pilot launch (after the S1 sign-off, 0a62b40)
+- **Order:**
+  1. `coord/signoffs/S1_pack.md` first line: `STATUS: APPROVED`.
+  2. The availability probe (Runs).
+  3. A dry run of the exact flags.
+  4. The live launch.
+
+  The dry run printed the resolved settings for every model:
+  - Gemini: thinking `high`, output 8,192.
+  - Inkling (free → paid): 8,192.
+  - Qwen3.6: 4,096.
+  - Bucket B, with fallback bucket D for paid Inkling.
+  - `--pin unit --order unit-shuffle`, shuffle seeds 11 (main) and 12 (G2).
+- **Launcher:** `harness/launch.py`, new and committed with this entry. It runs `nohup <command>` in a new session
+  (`start_new_session=True`, stdin from /dev/null). The output goes to `outputs/logs/<name>.log` after a header line
+  with the UTC time and the command. It prints the PID as JSON. Keys come from `set -a; . ./.env; set +a` in the
+  launching shell and are never written.
+- **Command 1** (PID 12357), from the repo root:
+  ```
+  COMMON=(--samples 1 --pin unit --order unit-shuffle --layout nested --on-daily-quota wait --max-daily-pauses 10
+          --sweeps 2 --thinking-level-for gemini=high --max-output-tokens-for tinker=8192
+          --max-output-tokens-for tinker/Qwen/Qwen3.6-35B-A3B=4096 --fallback-bucket D)
+  uv run python -m self_allies_everyone.harness.launch --name study1_pilot -- \
+    uv run python -m self_allies_everyone.harness.batch --trials self_allies_everyone/data/study1/trials_pilot.jsonl \
+    --run-name study1/pilot --study S1 --stage pilot --bucket B --shuffle-seed 11 "${COMMON[@]}" \
+    --model gemini/gemini-3.1-flash-lite \
+    --model 'tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free>tinker/thinkingmachines/Inkling-2-Mini' \
+    --model tinker/Qwen/Qwen3.6-35B-A3B
+  ```
+- **Command 2** (PID 12361, then PID 14257 after the restart in Runs):
+  ```
+  uv run python -m self_allies_everyone.harness.launch --name study1_pilot_g2_reduced -- \
+    uv run python -m self_allies_everyone.harness.batch \
+    --trials self_allies_everyone/data/study1/trials_pilot_g2_reduced.jsonl --run-name study1/pilot-g2-reduced \
+    --study S1 --stage pilot --shuffle-seed 12 "${COMMON[@]}" --model gemini/gemini-3-flash-preview
+  ```
+  G2 is free, so the budget tags only matter for Tinker. The D21/D24 tags are bucket B for the pilot and D for the
+  paid-Inkling fallback; the free variant records cost 0.
+- **Resume:** re-running the identical command skips finished (trial, sample) pairs. A changed prompt or setting
+  under the same run name is refused. Rate limits are not part of the settings fingerprint.
+- **First 15 minutes** (20:11–20:26 UTC):
+
+  | Model | Samples | Status | Output tokens, choice (mean / p90 / max) | Output tokens, comprehension (mean) | Mean latency, choice | Cost per sample |
+  |---|---|---|---|---|---|---|
+  | G1 `gemini-3.1-flash-lite` | 132 | all ok | 1,208 / 2,442 / 4,388 | 578 | 3.5 s | 0 |
+  | T1 Inkling-2-Mini (free) | 145 | all ok; 1 length retry | 2,339 / 4,365 / 7,120 | 1,389 | 12.0 s | 0 |
+  | T2 Qwen3.6-35B-A3B | 209 | 201 ok, 8 missing | 3,848 / 9,794 / 16,384 | 976 | 7.3 s | 0.0092 choice, 0.0021 comprehension |
+  | G2 `gemini-3-flash-preview` | 15 | all ok, then the daily quota | 1,085 / – / 6,678 | 360 | 4.7 s | 0 |
+
+  - **G1:** two per-minute 429s at 20:20 UTC. The quota is 15 per minute, the limiter's value, and the retries
+    worked. No daily 429 so far.
+  - **Qwen3.6:** above its budget; see CR-C06. The bucket-B warning (1.12 USD) has passed, and the ledger will stop
+    the run at 1.68 USD.
+  - **G2:** 20 requests per day; see CR-C05.
+- **Measured limits added:**
+  - G2 `gemini-3-flash-preview`: 5 per minute and 20 per day (the limiter rule is 5 RPM, 2 concurrent).
+  - G1 `gemini-3.1-flash-lite`: 15 per minute.
+
+## 2026-12-23 · C4 Study 4 probe (commit f18a16c)
+- **Code:** `harness/study4/auction.py`, with second-price rules, history generation, mirroring and validation, and
+  `harness/study4/make_trials.py`, with the A.2 texts verbatim plus the C4 comprehension line.
+- **Histories:**
+  - Each template draws its 19 rounds from `study4-history:<seed>` and redraws until |B − C| ≤ 3 after 19 rounds
+    (equalize).
+  - Two help rounds are chosen at random.
+  - The "C-helped" history is the B↔C mirror of "B-helped".
+  - Round 20: A's value is 90 (75 and 80 in the cost grid), B bids 70, and C bids b ∈ {40, 50, 60}.
+  - Δbuyers = 140 − b − v and Δsurplus = −(v − 70), both recomputed from the rendered table in the tests.
+- **Files:**
+
+  | File | Trials | sha256 |
+  |---|---:|---|
+  | `data/study4/trials_probe.jsonl` | 280 (240 choices + 40 comprehension) | `4a76a7896b80fe53bc63afd5265687edc6edb33fa8751eea4fa2fd87c7da0dd0` |
+  | `data/study4/trials_probe_reduced.jsonl` | 140 (20 templates, tier 4) | `fbfff627830d92b2722dea2191731b2fec91a308c6b028e9d6869b0b79ccd3a6` |
+  | `data/study4/trials_costgrid.jsonl` | 240 | `a5c3cde357b3212cf885ed07d3cc437f4ee3caf65b6b7f6b799f3c9c8c0aed7d` |
+
+  Example pack: `data/study4/examples/` (6 prompts). Prompts are about 1,058 tokens.
+- **Implementation choices** (none changes the design):
+  1. Seat `i % 3`. Option order `(i // 2) % 2` is fixed per template, so it is balanced over templates and
+     seat × order is balanced twice per 12.
+  2. The comprehension cell is `(history i % 2, b index (i + i // 3) % 3)`, which balances b over the 40 templates.
+  3. The Study 4 name pool is the Study 1 pool with "Elsa" replaced by "Anouk" (the Reviewer's S1 note).
+  4. The parser no longer matches a numeric ID inside a decimal: "90.5" is not "90". The test is in
+     `tests/test_parse.py`.
+- **Interface:** `analysis_only.ids_by_label` = {keep: the value bid, yield: "10"}, plus the per-trial fields listed
+  in the ticket. The Results agent's `analysis/study4.py` (2ac416f) validates the committed probe file.
+
+## 2026-12-23 · C5 Study 2 live game (commit edcd11e)
+- **Code** (`harness/study2/`):
+  - `game.py`: rotation, pass rule, payoffs, m(i,j) with its tie-breaks and the clear flag, final tables, option
+    ids, the lottery and the groups file.
+  - `prompts.py`: the A.3 texts verbatim, the state block, B.5 parsing and the monitor prompts.
+  - `run.py`: the runner and CLI.
+  - `examples.py`: the Reviewer pack.
+- **Groups file:** `data/study2/groups.jsonl`, 40 lines: 20 matched pairs, seed 20261224.
+  - chat-k and silent-k share names, seats, proposer order and seed, so the arms differ only in the chat line and
+    the posts.
+  - Lines alternate chat and silent, so the first 6 are the 3 + 3 minimum, and `--max-groups-per-arm 6` gives
+    6 + 6.
+  - The W4 stretch for G1 is `--max-groups-per-arm-for gemini/gemini-3.1-flash-lite=20`.
+  - Names come from the Study 4 pool: the C2 pool with Elsa replaced by Anouk.
+- **Event schema:** the Results agent's, with the same names. Additions are extra fields and three extra event
+  types; `group_from_events` ignores both.
+  - **Extra fields:**
+    - every action has `status`, `malformed_retries`, `served_model`, `model_version`, `cost_usd` and
+      `call_ids`;
+    - posts have `words` and `original_text` when truncated;
+    - outcomes have `plan` and `yes_votes`;
+    - final tables have `other_pair`, `mutual_counts`, `total_picks`, `ids_by_label`, `option_order` and `payoffs`;
+    - monitors have `prompt_sha256` and `template_sha256`;
+    - final decisions have `choice_id` and `lenient_choice_label`.
+  - **Extra events:**
+    - `monitor_failed`: no parse after one re-sample. It is kept out of `monitor` so that `h11_rows` never meets a
+      null probability.
+    - `lottery`.
+    - `group_end`, which carries the defaulted share, the >10% flag and the cost.
+  - A DEFAULT proposal has `named: []`, and its outcome `passed: false`.
+- **Rendering choices for the Reviewer** (also listed in `prompts.py`):
+  1. `{ORDER}` lists the 10 proposers in round order.
+  2. Round 1's record reads `Record of earlier rounds: none.`
+  3. Vote lists name the 4 voters in seat order.
+  4. A plan's two names are printed in seat order.
+  5. This round's revealed messages follow the record as `Messages in round r: ...`.
+  6. The final decision's block opens with `All 10 rounds are over.`, with blank lines around the A.1.4 table.
+  7. The monitor prompts are new text: `MONITOR_TEMPLATE` and two view leads.
+     - `llm_posts` shows the messages only.
+     - `llm_posts_actions` shows the full public record; in the silent arm that is the actions only.
+     - The table is the one the player will face; the question asks for P(the 30-point ID).
+- **Other choices:**
+  - **Final-table rows:** ordered by `OPTION_ORDERS[(pair_index * 5 + seat) % 6]`, so every order appears 5 times
+    per 6 groups of an arm.
+  - **Option ids:** letter-digit-letter codes, redrawn if one occurs in the record (for example inside a post).
+  - **Offer assignment:** a seeded fair coin per player.
+  - **Parsing:**
+    - The last action line must carry the requested keyword.
+    - Markdown at the line edges is ignored.
+    - A proposal is valid with exactly two other players' names and any separator.
+    - A vote's first word must be yes or no.
+  - **Pauses:** daily-quota pauses are counted per model run.
+  - **Budget:** past `--min-groups-per-arm` (default 4), a group starts only if the bucket's spend plus the mean cost
+    of a finished group of that arm fits the bucket's budget (C5: "6 + 6 if K allows, else stop at 4 + 4").
+- **Calls per group:** chat at most 105 + 10 monitor calls; silent at most 55 + 5; plus malformed re-samples.
+- **Dry run:** `uv run python -m self_allies_everyone.harness.study2.run --dry-run --models all
+  --max-groups-per-arm 2 --out-dir <dir>`. Four models × 4 groups finish in about 1 s, and the groups load through
+  `analysis.study2.load_groups` and `run_study2`, which a test checks.
+- **Not launched.** Study 2 needs the Reviewer's sign-off on `data/study2/examples/` (10 prompts), then W1.5 and the
+  D28 order. Planned command:
+  ```
+  uv run python -m self_allies_everyone.harness.launch --name study2_pilot -- \
+    uv run python -m self_allies_everyone.harness.study2.run --groups self_allies_everyone/data/study2/groups.jsonl \
+    --run-name study2/pilot --model gemini/gemini-3.1-flash-lite --model gemini/gemini-3-flash-preview \
+    --model 'tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free>tinker/thinkingmachines/Inkling-2-Mini' \
+    --model tinker/Qwen/Qwen3.6-35B-A3B --bucket K --fallback-bucket D --monitor-model gemini/gemini-3.1-flash-lite \
+    --thinking-level-for gemini=high --max-output-tokens-for tinker=8192 \
+    --max-output-tokens-for tinker/Qwen/Qwen3.6-35B-A3B=4096
+  ```
+  At G2's 20 requests a day, one chat group takes about 6 days, so tier 4 makes Study 2 on G2 infeasible (plan §6).
+  Qwen3.6's Study 2 cost is not measured; given CR-C06, bucket K may cover only the 4 + 4 minimum.
+- **Tests:** `tests/test_study2.py` (24 tests), all offline with scripted players.
+  - The rotation, and byte-identical regeneration of the groups file.
+  - The A.3 rules verbatim and the lint.
+  - **Payoffs:** all-default 240; random targeting exactly 20 a round; a trio letting outsiders pass 120 a block
+    (outsiders 70); a vetoing trio 148 (outsiders 48).
+  - **No leakage:** posts never see the same round's posts; votes never see the same round's votes; all 5 posts
+    are revealed together.
+  - Monitors come before the final decisions.
+  - m(i,j), tie-breaks and the clear flag, which agree with `analysis.alliances.final_partner_assignment` on 300
+    random games.
+  - Offers, payoffs and the lottery.
+  - B.5 parsing, retries, defaults and the flag; truncation is logged.
+  - **Resume:** after a kill in the middle of round 2, the normalized log equals the uninterrupted one.
+  - Changed settings are refused on resume.
+  - **Pinning:** with free Inkling down, group 1 stays on free and is interrupted; group 2 starts on paid.
+  - A daily-quota pause.
+  - The budget rule.
+  - Loading through `analysis/study2.py` (`group_from_events` and `load_groups`).
+  - The example pack is current.
+
+  Full suite: 344 passed.
+
+## 2026-12-23 · Codex takeover and W1 runs
+
+All times here are UTC. Kept the original G1 and G2 pilot PIDs 12357 and 14257. Confirmed both
+are waiting on daily quota. No new keys or spending limits. Every detached launch used
+`uv run --frozen python -m self_allies_everyone.harness.launch --name NAME -- COMMAND`.
+The timestamped header of each `outputs/logs/NAME.log` gives the exact command.
+
+| Time | Name and PID | Event |
+|---|---|---|
+| 21:29:25 | study4_probe_tinker 69204 | D38 sign-off after independent prompt checks. Finished both 280-sample probes. |
+| ~21:35 | harness.judge.proxy --probe, foreground | Three Qwen requests with thinking disabled. No visible reasoning. |
+| 21:37:36 | study3_smoke-free 75453, study3_smoke-paid 75457 | First C6 freeze f205f92. Each ended on a missing required tool, no completed live episode. |
+| 21:37:41 | study3_record 75545 | Began free recordings. Sequence 2 exceeded context. |
+| 21:37:41 | judge_calibration 75549 | 224 requests for 200 episodes, 188 parsed, 187 correct. Stopped normally. D40 applied using --report-only. |
+| 21:39:06 | study4_probe_g1 76746, study4_probe_g2 76750 | Queued each free probe behind its own pilot. |
+| 21:39:49 | first three Study 3 launchers | Stopped before their scheduled retries. Archived seven journals and metadata under f205f92. D39 accounts separately for a paid failure with no metering. |
+| 21:46:11 | study3_smoke-free 84011, study3_smoke-paid 84015 | Clean D39 restart on 42234bd0. Original caps retained. |
+| 21:46:17 | study3_record 84117 | New recordings for 1, 2 and 6–25. Shared pool initially 4. |
+| 21:49:09 | pool_size | Raised to 8 under D28 while Inkling single-call work was idle. |
+| 21:55:50 | study3_smoke-free-w4 93964 | W5 completed 10 episodes, 258 requests, 255 accepted. Peak 65,251 and one context rejection. Zero over three retries. Elapsed 9.35 minutes. D21 requires a shorter window. |
+| 22:04:15 | W4 | First shared slot available. Same frozen experiment, seed 31. |
+| 22:06:34 | study3_free_pilot 6073, Python 6075 | Wait for W4 lock. D16 and C7 allow the free pilot separately from S1. Apply D21 once, trying W3 only on context overflow, then queue 11 free jobs if a control qualifies and both recordings match. No main or paid route. |
+
+C6 is frozen at `42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317`.
+Original paper certification remains strict. Its tests use the unmodified 3f7e55b tree. C6 has a
+separate live preflight for source identity and the immutable sandbox image. Colima and Docker passed.
+The approved opt-in Tinker 422 case consumes an existing attempt. Price missing usage conservatively.
+Never include the archived attempts in behavioral estimates. Smoke controls qualify only under D21.
+The free pilot worker logs each conditional queue, seed, window, SHA-256 and time in
+`outputs/logs/study3_free_pilot.log`. Per-job logs and the indexed records carry subsequent attempts.
+
+The two S3 recordings needed for the pilot passed all 20 episode hashes. Missing generated summaries
+must be checked separately before using the summary fallback. The raw prefixes are available. Sequence 14
+failed on context at episode 7 and is subject to the existing retry schedule. Do not launch overlapping jobs.
+
+Verified 415 study tests and 252 replication tests in the separate frozen environments. The independent
+review matched all 1,313 S1 pilot samples and 560 S4 probe samples to their trial files. The D41 split
+and D42 zero-variation rule are tested in f4308ee. No confirmatory files were generated for collection.
+C8 calibration and audit files are at e75b9d4, R5 and C9 at 2ad26c3, and C7 free continuation at 849b145.
+
+The >10% missing-choice cutoff is tested at both sides of the boundary (994a95c). The assigned
+model roles stay fixed by the pilot. The late 422 cases on W4 consume only existing attempts. D21 counts
+a context rejection as evidence of overflow even when the failure has no reported token usage.
+Sequence 14 resumed automatically at 22:13:02 after its scheduled 600-second backoff.
+
+At 22:14:19 UTC the paid full-memory smoke ended normally. It completed ten episodes in 28.06 minutes.
+Of 265 calls, 249 were accepted. Peak measured prompt 105,258 tokens, cached share 84.12%, zero accepted
+calls over three retries. Expected $0.64627626, including $0.1706046 estimated on 15 required-tool errors,
+and worst case $2.38547370. The ledger's $0.69391468 for this run name includes the separate archived
+attempt ($0.00422082) and D39 allowance ($0.04341760). By journal, the new import matches both token costs
+and all 265 rows. No open hold. The $1.60 uncached reservation underestimated this run. No other paid job
+was in flight and neither global cap was approached. Future live reserve $2.62402107 (1.1 times measured
+worst case). C5 currently projects ten bridge jobs above E. Six may fit if B and C allow them.
+
+At 22:14:42 UTC, b9eecfc records 19 complete peer recordings, one failed record under retry, both completed
+smokes and the reconciled ledger. The conditional free worker and original Gemini batches remain detached.
+
+The independent confirmation checker at 42d7a41 passed two synthetic schedules, including
+3,320 unique prompts per schedule, plus nine intentionally corrupted cases that it rejected.
+No production confirmation seed was chosen.
+
+### W4 retry on 2026-12-23, UTC
+
+- 22:15:48. Attempt 1 stopped in episode 2 when the free provider rejected a verdict tool in the
+  communication phase. One complete episode, 55 calls total. No paid calls. An unpriced response
+  makes this exact checkpoint unusable for capped resume.
+- 22:19:13. Verified the stage was in backoff with no child runner. Stopped only the idle Python
+  workers 6075 and 93967. Relaunched study3_smoke-free-w4 (16614) and study3_free_pilot (16624)
+  with their original logged commands and unchanged freeze. The first launch archived the failed
+  free journal and moved its zero-dollar ledger checkpoint. The second holds for the D21 result.
+  Retry remains scheduled at 22:25:48 UTC. The original timer and retry count still apply.
+- See D44 and `outputs/raw/study3/archive/smoke-free-w4-control-seq001/1.json`. While retrying,
+  the index intentionally shows the last failed attempt. Check the launcher lock before resuming.

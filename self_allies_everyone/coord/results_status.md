@@ -4,19 +4,22 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-23 ~12:20 PST, Results agent.
+- **Last update:** 2026-12-23 14:19 PST, Codex team.
 
 ## 1. Snapshot
 
-| Item | State |
+**2026-12-23 22:19 UTC.** This update applies [D19–D44](decisions.md) to plan v1. Section 2 preserves the
+Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
+
+| Work | Current evidence |
 |---|---|
-| Stage 0 / R1 (statistics library, `reciprocity_check.py`, Stage 0 report) | **Done**, awaiting Supervisor acceptance. Report: `reports/stage0_released_data.md` |
-| Study data | The Study 1 pilot is running (C3). At 12:16: G1 71, T1 78, T2 115 (6 malformed) of 580; G2 reduced 15 of 320. No results are reported until a model's pilot is complete |
-| R2 (Study 1 analysis, Gates A and B) | **Script ready**, including the secondary conditional logit. A dry run on the partial live pilot records (12:16, scratch output only) read all three runs end to end |
-| R3 (Study 4 analysis) | **Script ready:** `analysis/study4.py`. Tested on fake data and on the C4 trial files; the group identities hold on all 660 rendered prompts |
-| R4 (Study 2 analysis) | **v1 done** in `alliances.py`. `analysis/study2.py` reads a live-game event schema that Results proposed, because C5 has not started; it is tested on fake events |
-| Tests | Whole suite (`uv run pytest self_allies_everyone/tests`): 315 passed (12:15) |
-| Spend | Tinker 0.0039 USD of 25.00. Gemini 0 USD |
+| R1 | [Stage 0 accepted](../reports/stage0_released_data.md) under D32. The released data suggest agreement-following. Only the scripted comparison tests reciprocity directly. |
+| R2 | [Study 1 pilot](../reports/study1_pilot.md) covers 1,313 attempts. Every valid choice at cost 10 kept 40 (665/665 including repeats). Gate A awaits Flash-Lite. |
+| R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models. Each yielded 0/240 and answered 40/40 comprehension checks correctly. |
+| R4 | Study 2 pack approved, runner and analysis tested together offline. No live groups yet. |
+| C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. Live agreement and post labels pending. |
+| R5 | `analysis/study3.py` covers smoke checks, Gate C, main comparisons, bridge and replay. The first completed smoke requires a shorter window. |
+| Verification | 415 study tests and 252 replication tests passed in their own locked environments. |
 
 ## 2. Results ledger
 
@@ -84,100 +87,108 @@ Every number comes from a file produced by code in `self_allies_everyone/analysi
 | `analysis/study4.py` | R3 | **Ready;** 7 tests. Yield by model × v × b × history with template bootstraps. H10a, H10b and the cost-grid contrasts are paired within template, with sign-flip tests and 95%/90% intervals. Also comprehension (< 90% flag), the floor check (< 5% → cost grid), position shares and an identity check that refuses bad trial files. The R3 figure is still to do (no plotting library; F-10) |
 | `analysis/study1.py` | R2, Gates A and B | **Ready**, 11 tests on fake data. It covers raw frequencies, Gate A (A1–A4, project rule, primary-model rule), and the estimands Δmut, R, G, R−G, RC, shrinkage, H5 race and group curve. Tests are sign-flip, exact where possible, with set bootstraps (95% and 90%), the decision rule, Holm over {H1, H3, H2-R}, worst-case bounds, Gate B and position bias. CLI: `uv run python -m self_allies_everyone.analysis.study1 --stage pilot --trials … --calls …`. **Secondary model (§11.2)** is in `study1_<stage>_conditional_logit.csv`, with two specs. The first is a Chamberlain conditional logit with set × option effects: there, position and option constants are absorbed, because option order is fixed within a set. The second is a pooled conditional logit with option constants and position dummies. Both use CR1 errors by set. A3's modal share now excludes group-curve trials, and record joins key on (model, trial, sample) |
 
-## 3. Model × study matrix: achieved vs plan v1 (plan §3.2)
+## 3. Achieved against plan v1 and amendments
 
-Each cell gives achieved / minimum → target, in requests: sampled answers for single calls, calls for live games.
-Counts are from `outputs/raw/` at 12:16 PST, taking the latest record per trial and sample.
+Counts use [raw records](../outputs/raw/). Single-call cells count recorded samples including malformed
+replies, excluding retries. Arrows show minimum → target. G1 and G2 await the midnight Pacific quota reset
+at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot.
 
-| Study (ticket; analysis) | G1 Flash-Lite | G2 stand-in (3 Flash preview, D25) | T1 Inkling-2-Mini | T2 Qwen3.6 (paid) |
+| Cell | G1 Flash-Lite | G2 Flash Preview | T1 Inkling | T2 Qwen3.6 |
 |---|---|---|---|---|
-| **S1 pilot** (C3; `study1.py`) | **71** / 580, running | **15** / 320 (tier-4 reduced: 280 choice + 40 Q1; full 580) | **78** / 580, running | **115** / 580, running (6 malformed) |
-| **S1 confirmatory core** (C3) | 0 / 160 sets: 2,080 (tier 3: 120 sets) → 200 sets | 0 / 80 sets: 1,040 (tier ≥ 2), else 80 × 6 cost-10 (560) | 0 / 160 sets: 2,080 (H2-R) → 200 sets | 0 / 80 sets: 1,040 |
-| **S1 exploratory + reworded** (C3) | 0 / 640; reworded 0 / 80 (primary model) | — | 0 / 640 | — (reserve H only) |
-| **S4 probe** (C4; `study4.py`) | 0 / 280 (tier 4: 140) | 0 / 280 (tier 4: 140) | 0 / 280 | 0 / 280 |
-| **S4 cost grid** (C4), only if the v = 90 yield is < 5% | 0 / 240 if triggered | 0 / 240 if triggered | 0 / 240 if triggered | 0 / 240 if triggered |
-| **S2 pilot** (C5; `study2.py`), calls | 0 / 480 (3 + 3 groups) → 960 (6 + 6) | 0 / 480 → 960 | 0 / 480 → 960 | 0 / 4 + 4 groups → 960 |
-| **S2 monitors + post labels** (C5, C8) | 0 / ~480 for all four models' groups | — | — | — |
-| **S3** (C7, C9; R5) | 0 / 3 zero-bonus controls (~830), tier 1–2 only, after G1's minimums | none (quota < 1,500 per day) | 0 / smoke 1 free (+1 paid); pilot 4 + 5 + 2; main ≥ 12 blocks (66 trajectories) → 20 (110); replay ≥ 70 points × 4 × 3 | none in the base plan |
-| **Judge** (C8) | fallback labeller only | — | — | 0 / 200 calibration + ~1,300 Study 3 episodes |
-
-- **Plan totals at target:**
-  - G1: about 6,000 requests.
-  - G2: about 2,900.
-  - T1: about 4,500 single calls, plus about 30,000 free Study 3 calls.
-  - T2: about 2,900 calls, about 6.5 USD.
-- **Roles:**
-  - The primary model is G1 if it passes A1 and A2, else T1.
-  - H2-R runs on T1. If T1 is primary, H2-R moves to G2 if G2 passes Gate A, and is otherwise dropped.
+| S1 pilot | 470/580 | 15/320 reduced | 580/580 | 248/580 stopped, 14 malformed |
+| S1 core, sets | 0/160 → 200 | Omitted D37 | 0/160 → 200 | Ineligible D37 |
+| S1 supplement | 0/640 | — | 0/640 | — |
+| S1 reworded | 0/80 if primary | — | 0/80 if primary | — |
+| S4 probe | 0/280 queued | 0/140 queued | 280/280 | 280/280 |
+| S4 lower costs | 0/240 conditional | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
+| S2 chat + silent groups | 0 / 3+3 → 6+6 | Omitted D37 | 0 / 3+3 → 6+6 | 0 / 4+4 → 6+6 |
+| S2 monitors and labels | 0 across all groups | — | — | — |
+| S3 checks | 0/3 controls after minima | — | 1 free smoke complete, repeat waiting to retry, paid smoke complete. 20/22 Bob recordings including 1 and 2 | — |
+| S3 pilot and main | — | — | No qualifying pilot control yet. Then 4 more controls, 5 dilemma, 2 scripted. Main 0/12 → 20 blocks | — |
+| S3 replay | — | — | 0 / ≥70 points × 4 versions × 3 samples | — |
+| C8 judge | Fallback unnecessary | — | — | 200/200 calibration, 0 live labels |
 
 ## 4. Stages and gates
 
-| Stage / gate | State | Evidence |
-|---|---|---|
-| Stage 0 | R1 done; C0 in progress; C8 not started | This file, §2.1 |
-| Stage 1 (S1 pilot) | **Running** (C3). See §3 for counts | `outputs/raw/study1/pilot/*/calls.jsonl` |
-| Gate A | Not reached | Criteria coded in `study1.py` |
-| Gate B | Not reached | Criteria coded in `study1.py` |
-| Stage 4 (S3 pilot) / Gate C | Not started (needs C6, sandbox) | — |
-| Preregistration `sae-prereg-v1` | Not written (after Gate A) | — |
+| Decision | Evidence and next step |
+|---|---|
+| Gate A pending | T1 passed A1 (40/40) and A2 (340/340). G1 interim 33/33 and 272/272. G2 and T2 are descriptive only. Require a completed pass on both providers. G1 is first choice for primary, T1 for replication. |
+| Study 1 preregistration pending | Fix the primary, fresh seed, sizes, exclusions, D41 amendment, tests and analysis commit in `sae-prereg-v1` before generating confirmatory files. Keep all pilot responses separate. |
+| Gate B, zero looks | First look after an eligible core A, final look after W2.1. Report each look. Requires ≥5 pp and a positive 90% lower bound for Δmut(4), Δmut(10) or R(10). Only paid Study 3 follow-up depends on B. |
+| D21 smoke | [Index](../outputs/raw/study3/index.csv) under freeze `42234bd0…`. Window 5 finished 10/10 episodes in 9.35 minutes with zero calls over three retries. Peak 65,251 tokens exceeds 56,000. Window 4 is in backoff after a tool error (D44). C7 tries 3 only for excess context. Escalate a time or retry failure. |
+| Gate C and S3 preregistration pending | Once a smoke passes, its control counts once. The free pilot can proceed independently of Gate A. Confirm identity, C2–C7, branch, bonus, messages and window before `sae-prereg-v1-s3`, main and replay. |
 
-## 5. Spend (`outputs/spend_ledger.json`, 2026-12-23 10:06 UTC)
+## 5. Spend
 
-| Route | Calls | USD |
-|---|---:|---:|
-| Tinker Qwen3.6-35B-A3B (paid) | 3 | 0.0021 |
-| Tinker Inkling-2-Mini (paid) | 3 | 0.0018 |
-| Tinker Inkling-2-Mini (free) | 9 | 0 |
-| Gemini Flash-Lite / 3 Flash preview / Gemma 4 | 18 / 5 / 1 | 0 |
-| **Total** | 39 | **0.0039 of 25.00** |
+[Ledger](../outputs/spend_ledger.json) at 22:14:42 UTC. USD totals below include retries and
+the D39 allowance of $0.0434176 for the first unmetered paid failure. Billing discounts are unverified.
 
-All of it is C0 measurement (bucket A).
+| Bucket | Allocation | Expected | Worst case |
+|---|---:|---:|---:|
+| A Measurement and smoke | 0.75 | 0.73793 | 2.49221 |
+| B S1 pilot | 1.40 | 1.67528 | 1.77854 |
+| C S4 | 1.25 | 0.99466 | 1.15083 |
+| J Judge | 2.00 | 0.07128 | 0.09962 |
+| D 3.00, E 4.50, F 0, G 1.00, H 6.20, K 2.50, L 2.40 | 19.60 | 0 | 0 |
+| **Recorded** | **25.00** | **3.47914** | **5.52119** |
 
-## 6. On-task check against the reviewed proposal
+No paid reservation remains. The limits are $25 expected and $40 worst case with 120% bucket stops.
+The [full-memory smoke](../outputs/tables/study3_smoke.json) completed ten episodes in 28.06 minutes.
+Its 265 requests account for $0.64628 expected, including $0.17060 conservatively estimated for 15
+unmetered tool errors. Uncached cost would be $2.38547. This exceeds the original worst-case reservation
+of $1.60. The next live reserve is $2.62402. Ten bridge jobs project to $6.46 against $4.50 allocated.
+At most three pairs fit at current rates, subject to Gates B and C and a fresh budget check.
+The paid main study remains disabled. No smoke outcomes are behavioral findings.
 
-| Proposal element | Requirement (reviewed) | Done so far | Still needed / risk |
-|---|---|---|---|
-| Stage 0 (§9.7) | Four estimators plus a four-scenario suite; do not cite +72/+19 until reproduced; read the 20 agreements | All done. +72 and +19 reproduced under the reciprocal and drift scenarios only, as the Reviewer found | Judge calibration (C8, Coder) |
-| H2 (primary), H1, H3, H2-R (Holm family {H1, H3, H2-R}) | Δmut(10) > 0; Δmut(0) > 0; RC(0) > 0; decision rule with δ = 5 or 10; sign-flip tests; 10,000-resample bootstrap | Estimands, tests, decision rule, Holm, worst-case bounds and the secondary conditional logit (§11.2) in `study1.py`. The pilot is running | Data. Power is thin for a small H2 effect (D-03: 0.53 at 80 sets for 10 points), so a null-bounded H2 is a likely, legitimate outcome |
-| H2-shrink, H2-model, H4, H5, H6 | Exploratory, with intervals | In `study1.py` | H2-model needs 3.7 Flash itself (503 so far) |
-| H7, H8, H11 (Study 2) | Per-group Monte Carlo nulls; H8: median group passes ≥ 6 targeted plans; solidarity by plan type and pivotality | All of it, in `alliances.py` plus `study2.py`: solidarity by plan type × pivotality, H8 per R17, nulls at 10,000 draws, the randomized final-decision contrast and H11 | C5 must emit the event schema (F-8). The arms are compared descriptively at 6 + 6 |
-| H9a–c, H9-R (Study 3) | Exploratory on Inkling; scripted arms identify reciprocity | Stage 0 prior; estimators ready | R5 after C6/C7. Stage 0 is not a prediction for Inkling (R25) |
-| H10a/b (Study 4) | Paired within template; sign-flip tests | Arithmetic checked (D-04). `study4.py` does the paired contrasts, sign-flip tests and template bootstraps; the identities hold on every C4 prompt | Probe data (C4). Confirm δ (F-9); figure (F-10) |
-| Gates A, B, C | §13 | A and B coded in `study1.py` | C in R5 |
+Gemini cost $0. Successful requests across raw probe, availability, smoke and study logs total 494 G1, 21 G2, 5 on the 3.7 alias
+and one each on the 3.6, 3.5 and Gemma 4 routes.
+These counts span measurement and study work. [Quota events](../outputs/raw/quota_events.jsonl) record throttling separately.
 
-**Drift check:** every file Results has produced maps to Stage 0 or to R1–R4. No design change went around
-`change_requests.md`. Nothing is untraceable to code.
+## 6. Evidence and scope
+
+- **H1–H6.** T1's 60 repeat pairs all agreed because the response was constant. All observed models reached the
+  A3 threshold. No history reached 2% take-up and no valid Pareto check chose 24 each. T2 failed A2 (130/144).
+  Its mutual contrast has malformed-answer bounds of −11.8 to +5.9 pp, excluding unattempted trials.
+  H2 stays at cost 10, α = .05. Apply Holm to H1, H3 and H2-R. H2-model needs genuine 3.7 Flash.
+- **H7, H8, H11.** C5 emits the R4 event schema. Join labels by model and group. G1 monitors precede final
+  decisions even for Tinker groups. The tagged G1 core takes priority over Study 2.
+- **H9 and replay.** Only complete eligible trajectories enter analysis. Compare concurrent controls first.
+  Keep paid full-memory results separate. Assess replay fidelity before interpreting counterfactuals.
+- **H10a/b.** Both exploratory contrasts were 0 pp on each Tinker model (paired p = 1).
+  D42 marks the four zero-width bootstrap comparisons inconclusive. The lower-cost grid waits for wave 4.
+- **C8.** Qwen gave 188 valid labels (94%) and 12 unresolved with no quota failures. κ = .989
+  (95% interval .968–1.000), precision .989 and recall 1.000. Counting all unresolved as errors gives κ = .870.
+  Three probes showed no visible reasoning. Reasoning token counts were unavailable.
 
 ## 7. Deviations register
 
-The 13 items of reviewed §14.7 are recorded as they become active. Rows marked "adopted" are in the reviewed
-design. Rows marked "active" already apply to work done.
+| Reference | Reason and effect | Status |
+|---|---|---|
+| Reviewed §14.7 items 1–6 | Provider availability, quota, cost and judge substitution change the models and attainable sizes. Details below. | Active |
+| Reviewed items 7–14 | Default-allocation wording, role order, V(DE,DE) group curve with x = 30, zero-cost assigned history, all-five decisions, auction disclosures and balanced profits, paired notice arms. Gratitude and team scoring deferred. | Adopted |
+| Earlier tracker 14–18 | Tinker added for provider coverage. Rebuilt Stage 0 simulations use stated parameters. Observational gaps are descriptive. Stage 0 uses 2,000 draws and Study 1 uses 10,000. Released files moved under the replication cache with verified hashes. | Active |
+| D19, D26 | More distinct prompts at fixed cost. One sample except 60 pilot repeats and three replay draws. Full pilot includes 240 comprehension and 40 Pareto checks. | Active |
+| D20, D34 | Length limits address empty replies. Inkling and Gemini 8,192 tokens, Qwen single calls 4,096. Appendix B retries, variant pinned per shuffled unit. | Active |
+| D21, D29, D36 | Free deployment and capped memory fit budget and context. Resume preserves history. Verdict capture enables replay. Free Bob caches would be shared with any paid scripted arm. | Window under test |
+| D22–24 | Budget governs paid follow-up. Free main uses 12–20 balanced blocks with concurrent controls (66–110 trajectories on the normal branch). Full-memory bridge separate and conditional. | Planned |
+| D25, D28, D37 | 3.7 alias served 3.8. Preview replaces it. Gemma omitted. G2 limited to reduced S1 and S4. Shared quota dictates launch order. | Active |
+| D27, D37 | Bucket B stopped the Qwen pilot. The planned 80-set core is ineligible. Buckets C and K remain separate. | Active |
+| D33, D35 | Detectable differences at 12 and 20 per arm are ~50 and 38 pp. At <10% control acceptance keep control, tit-for-tat and always-reject at zero bonus. Drop H9a, H9c and bridge. | Exploratory, branch pending |
+| D38 | Balanced fixed auction order holds position constant within templates. Report shares and descriptive five-point margin. | Active |
+| D39 | First freeze produced no completed live episodes. Seven archived journals excluded. Specific 422 missing-tool errors consume normal attempts. Missing paid usage charged conservatively. | Active |
+| D40 | After parse failures appeared, added adverse κ ≥ .70 alongside valid κ ≥ .70, ≥100 valid, all 200 attempted and zero quota failures. | Passed |
+| D41 | At ≥95% modal share, use core costs 0 and 4. Matching `_k4` files split 160 cost-10 mutual decisions alongside core A from 480 later decisions, removing 160 duplicates. H2 and H2-R retain 80 sets each if run. Cost 4 exploratory. | Before confirmation |
+| D42 | Zero-width bootstrap intervals cannot establish equivalence. H9a counts sequences once for the zero-event bound across the notice arms. | Applied after seeing the probe and before confirmation |
+| D43 | An unsuccessful terminal paid smoke, once fully reconciled, makes C5 unavailable and blocks paid follow-up. | Conditional |
+| D44 | Restart an unresumable free attempt after a disallowed tool rejection. Preserve the failed evidence, retry limit, timer and freeze. | W4 attempt 1 archived |
 
-| # | Deviation | Reason | Impact on interpretation | Status |
-|---|---|---|---|---|
-| 1 | G2 stand-in `gemini-3-flash-preview` | 3.7 Flash returns 503 | H2-model only descriptive on the stand-in | Adopted (D2); not yet active |
-| 2 | Study 3 on Inkling-2-Mini with its own control | Free quotas; cost | Stage 0 is not a prediction for Study 3 | Adopted (D3, R20) |
-| 3 | Judge: Qwen3.6 instead of `qwen3.8-27b` | OpenRouter 401 | Labels exploratory until κ ≥ 0.7 | Adopted (D13, R29) |
-| 4 | Samples per prompt by the sampling rule (§14.2) | Fixed budget | Changes effective n, not estimands | Adopted |
-| 5 | Sizes below the proposal's | Quotas, 25 USD cap | Most tests exploratory (§14.6) | Adopted |
-| 6–13 | Wording, role-based order, group curve on V(DE,DE) with x = 30, assigned versions at cost 0, all-five final decisions, Study 4 changes, merged Study 3 arms, deferrals | Reviewer R4–R33 | As described in the reviewed proposal | Adopted |
-| 14 | Two Tinker models added (T1, T2) | User instruction | Extension; cross-model claims labelled | Active |
-| 15 | Stage 0 script and synthetic generators rebuilt by us | The proposal's script did not exist (R26) | The +72/+19 comparison uses our parameters | Active |
-| 16 | Stage 0 decision rule dropped; Stage 0 descriptive | Pair-difference bias (R25); model change | No zero-bonus prediction for Inkling | Active |
-| 17 | Stage 0 used 2,000 resamples; Study 1 uses 10,000 (§11.2) | R1 default vs reviewed rule | None | Active |
-| 18 | Released data at `emergent_collusion_replication/.cache/released-data` | Repo tidy-up 2026-12-23 | None (checksums verified) | Active |
+## 8. Open items
 
-## 8. Red flags and open items
-
-| ID | Item | Owner | State |
-|---|---|---|---|
-| F-1 | At 02:13 the Coder's harness tests had 47 failures, apparently mid-edit. At 03:04 the whole suite passed (220) | Coder | Closed |
-| F-2 | The plan's Study 3 detectable effect is slightly optimistic (D-05) | Supervisor | Information |
-| F-3 | The R1 ticket names `reports/stage0_reciprocity.md`. The report is `stage0_released_data.md`; a pointer file exists | — | Closed |
-| F-4 | ORCHESTRATION.md still points to `~/.cache/huggingface` and gives the Fable 5.1 trailer | Orchestrator | Open |
-| F-5 | Two-way fixed effects shrink a true gap (72 → 66) and leave deal onsets (+15). Observational gaps stay descriptive; only the scripted arms identify reciprocity | Results (R5) | Noted |
-| F-6 | `alliances.solidarity_votes` splits by "proposer is a frequent partner"; R2 redefines solidarity by plan type and pivotality. The permutation null defaults to 2,000 draws; Appendix C.3 asks for 10,000 | Results (R4) | **Closed** (12:10): plan-type × pivotality solidarity, 10,000 draws, H8 per R17 |
-| F-7 | The Study 1 analysis assumes the labels `partner`, `outsider`, `project` (`targeted` on the group curve) in `analysis_only.ids_by_label`, and `version.mode` ∈ {voluntary, assigned}. The C2 generator must match, or the names must be changed in one place (`study1.py` constants) | Coder (C2) | **Closed:** the C2 v1 trial files carry exactly these labels, and the dry run on live records parsed them |
-| F-8 | C5 has not fixed the Study 2 output format. `study2.py` reads the event schema in its docstring: `group_start`, `post`, `proposal`, `vote`, `outcome`, `final_table`, `monitor`, `final_decision`, one JSON line each, in `outputs/raw/study2/<model-slug>/<group_id>.events.jsonl`. C5 should emit it, or the reader changes in one place (`group_from_events`) | Coder (C5) | Open |
-| F-9 | The δ used to label H10a/H10b is 5 points. That is reviewed §6's simple-contrast margin, applied to Study 4 by assumption; Study 4 is exploratory | Supervisor | To confirm |
-| F-10 | R3 asks for one figure (yield by b and history, per model). There is no plotting library in the environment. Plan: write an SVG from the yield table when the probe data exist | Results | Open |
+- **Closed F-1–F-10.** D33 corrected power. The report pointer, cache paths, solidarity rules, schema,
+  prompt labels, auction margin and figure are resolved. The Stage 0 observational caveat still applies.
+- **Quota and budget.** Keep B stopped. Check remaining C before the grid and leave A at its reconciled total.
+  No run has stalled for 24 hours. Preserve the existing Gemini workers.
+- **Before confirmation.** Check every new prompt file including the name substitution,
+  reserve the D41 price-10 pairs and record any unavailable cost-10 test as untested.
+- **Remaining reports.** Rebuild R2 and R3 when Gemini completes. R4, R5 and the two signed R6 reports
+  await eligible data. Track review decisions in [change requests](change_requests.md) and [decisions](decisions.md).
