@@ -354,3 +354,42 @@ def test_measured_bridge_allowed_but_not_zero_pair_recommendation(sandbox):
     L.save_json(summary, {"experiment_code_sha256": runner.freeze,
                           "recommendation": {"bridge_pairs_if_gate_b_passes": 3}})
     assert bridge.run() and len(calls) == 7
+
+
+def test_rejected_disallowed_tool_cannot_poison_free_resume(sandbox, monkeypatch):
+    create, calls = sandbox
+    runner = create("smoke-free")
+    original = L.run_logged
+
+    def fail_once(cmd, cwd, *args, **kwargs):
+        outcome = original(cmd, cwd, *args, **kwargs)
+        if len(calls) == 1:
+            folder = cwd / runner.jobs[0]["output_dir"] / "run_demo"
+            with (folder / "llm_usage.jsonl").open("a") as stream:
+                stream.write(json.dumps({"requested_model": ROUTES["free"], "response_status": "error_non_retryable",
+                                         "error_category": "invalid_request", "cost_usd": None,
+                                         "error_message": "model called function(s) that were not allowed: submit_verdict"}) + "\n")
+            return 1, False, False
+        return outcome
+
+    monkeypatch.setattr(L, "run_logged", fail_once)
+    assert runner.run() and len(calls) == 2
+    record = json.loads(next((runner.raw / "records").glob("*.json")).read_text())
+    assert record["calls"] == 1 and record["restarts"] == 1 and record["attempts"] == 2
+    old = json.loads((runner.raw / "archive" / record["job_id"] / "1.json").read_text())
+    journal = runner.replication / old["archived_run_dir"] / "llm_usage.jsonl"
+    assert old["calls"] == 2 and digest(journal) == old["provenance"]["llm_usage_jsonl_sha256"]
+    assert runner.ledger.reconcile(journal, bucket=None)["imported"] == 0
+    assert runner.ledger.snapshot()["calls"] == 3
+
+
+def test_paid_journal_cannot_be_archived_as_free(tmp_path):
+    ledger = SpendLedger(tmp_path / "ledger.json")
+    source = tmp_path / "source"
+    source.mkdir()
+    journal = source / "llm_usage.jsonl"
+    journal.write_text(journal_line(ROUTES["paid"]))
+    ledger.reconcile(journal, bucket="A")
+    with pytest.raises(ValueError, match="free journal"):
+        ledger.archive_free_run(source, tmp_path / "other", expected_sha256=digest(journal))
+    assert journal.exists()

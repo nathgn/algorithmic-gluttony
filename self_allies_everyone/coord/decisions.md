@@ -534,3 +534,15 @@ If the paid smoke ends unsuccessfully under its existing stop and costs are reco
 unavailable. Block paid follow-up without a completed cost measurement. Pending retries and missing
 cost evidence keep C5 pending. D22 allows free work after the other gates. Never raise or move money
 to complete a smoke. D21 applies to the free smoke independently.
+
+## 2026-12-23 (Supervisor) D44 — Free deployment rejecting an out-of-phase tool
+
+During the W4 smoke the provider rejected an attempted verdict during communication and reported
+neither tokens nor price. The experiment's cost guard cannot resume such a journal. Apply D29's
+complete restart only to this specific unpriced error on an already failed, fully reconciled, free
+windowed trajectory. Preserve the original journal, hashes, ledger import and failed record. Count
+the failed attempt toward the existing retry limit and wall time. No new retry allowance. The frozen
+experiment and paid error policy stay unchanged.
+
+For D21 count a provider context rejection as an overflow even when its prompt length is unavailable.
+No control qualifies until all ten episodes finish and the time, context and retry checks pass.

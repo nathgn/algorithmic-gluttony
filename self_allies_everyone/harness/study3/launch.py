@@ -280,12 +280,43 @@ class Launcher:
         return (job["block"] <= self.min_blocks or job["block"] in self.state["started_blocks"]
                 or _now() < self.state["started"] + self.stop_after_hours * 3600)
 
+    def _archive_free_tool_failure(self, job: dict, progress: dict) -> None:
+        """D44. The frozen runner cannot resume an unpriced, rejected free tool call."""
+        if job["route"] != "free" or job["bucket"] or job["window"] < 0 or not progress["attempts"]:
+            return
+        record = _read(self.raw / "records" / (job["job_id"] + ".json"))
+        if record.get("status") != "failed" or record.get("attempts") != progress["attempts"]:
+            return
+        folder = run_dir(self.replication, job)
+        journal = folder / "llm_usage.jsonl"
+        if not journal.is_file():
+            return
+        rows = [json.loads(line) for line in journal.read_text().splitlines() if line.strip()]
+        if not rows or any(row["requested_model"] != ROUTES["free"] for row in rows):
+            return
+        last = rows[-1]
+        if (last.get("response_status") != "error_non_retryable" or last.get("error_category") != "invalid_request"
+                or "model called function(s) that were not allowed:" not in str(last.get("error_message", ""))
+                or last.get("cost_usd") is not None or last.get("cost_usd_list_rate") is not None):
+            return
+        if record["experiment_code_sha256"] != self.freeze or any(record[k] != v for k, v in job.items()):
+            raise ValueError("failed run differs from the frozen queue")
+        attempt = str(progress["restarts"] + 1)
+        destination = self.replication / "results/study3/_failed" / job["job_id"] / attempt / folder.name
+        self.ledger.archive_free_run(folder, destination,
+                                     expected_sha256=record["provenance"]["llm_usage_jsonl_sha256"])
+        save_json(self.raw / "archive" / job["job_id"] / (attempt + ".json"),
+                  dict(record, archived_run_dir=destination.relative_to(self.replication).as_posix()))
+        progress["restarts"] += 1
+        print(f"{job['job_id']} archived rejected free tool attempt under {destination}", flush=True)
+
     def _start(self, job: dict) -> dict:
         now = _now()
         self.state.setdefault("started", now)
         if job["block"] not in self.state["started_blocks"]:
             self.state["started_blocks"].append(job["block"])
         progress = self.state["jobs"].setdefault(job["job_id"], {"started": now, "attempts": 0, "restarts": 0})
+        self._archive_free_tool_failure(job, progress)
         progress.pop("retry_at", None)
         progress["attempts"] += 1
         save_json(self.path, self.state)
@@ -381,6 +412,12 @@ class Launcher:
                 print("Paid smoke closed after a terminal failure.", flush=True)
                 return False
             self._check_gates()
+            # Also recover an interrupted supervisor before entering any remaining backoff.
+            for job in pending:
+                progress = self.state["jobs"].get(job["job_id"])
+                if progress and progress.get("retry_at"):
+                    self._archive_free_tool_failure(job, progress)
+                    save_json(self.path, self.state)
             # A crash after the runner exited may have left a durable trajectory hold.
             if pending[0]["bucket"]:
                 reserved = self.ledger.snapshot()["reservations"]

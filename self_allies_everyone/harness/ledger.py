@@ -417,17 +417,48 @@ class SpendLedger:
             self._save(data)
         return change
 
-    def reconcile(self, journal: str | os.PathLike[str], *, bucket: str | None, study: str | None = None,
-                  run_name: str | None = None) -> dict[str, Any]:
-        """Import new lines of an ``llm_usage.jsonl`` journal (Tinker routes only)."""
-        from .providers import rates_for, resolve_route
-
+    def _journal_key(self, journal: Path) -> str:
         journal = Path(journal)
         key = _relpath(journal)
         if key == journal.name and not journal.resolve().is_relative_to(REPO_ROOT):
             # Outside this checkout (e.g. a relocated test run), the basename
             # alone would conflate every trajectory's llm_usage.jsonl.
             key = os.path.relpath(journal.resolve(), self.path.resolve().parent)
+        return key
+
+    def archive_free_run(self, folder: Path, destination: Path, *, expected_sha256: str) -> None:
+        """Move a closed, fully imported $0 run and keep its journal checkpoint attached."""
+        journal = folder / "llm_usage.jsonl"
+        old = self._journal_key(journal)
+        new = self._journal_key(destination / journal.name)
+        with self._locked():
+            data = self._load()
+            entry = data["imports"].get(old)
+            if not entry or new in data["imports"] or destination.exists():
+                raise ValueError("unknown source or existing archive")
+            payload = journal.read_bytes()
+            lines = payload.decode().splitlines()
+            if (hashlib.sha256(payload).hexdigest() != expected_sha256 or
+                    entry["lines_imported"] != len(lines) or
+                    entry["prefix_sha256"] != hashlib.sha256("\n".join(lines).encode()).hexdigest() or
+                    entry["expected_usd"] or entry["worst_case_usd"]):
+                raise ValueError("archive requires an intact fully reconciled free journal")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            folder.rename(destination)
+            data["imports"][new] = dict(data["imports"].pop(old), archived_from=old)
+            try:
+                self._save(data)
+            except Exception:
+                destination.rename(folder)
+                raise
+
+    def reconcile(self, journal: str | os.PathLike[str], *, bucket: str | None, study: str | None = None,
+                  run_name: str | None = None) -> dict[str, Any]:
+        """Import new lines of an ``llm_usage.jsonl`` journal (Tinker routes only)."""
+        from .providers import rates_for, resolve_route
+
+        journal = Path(journal)
+        key = self._journal_key(journal)
         lines = journal.read_text(encoding="utf-8").splitlines()
         result = {"journal": key, "lines": len(lines), "imported": 0, "skipped_non_tinker": 0,
                   "expected_usd": 0.0, "worst_case_usd": 0.0, "journal_reported_usd": 0.0}
