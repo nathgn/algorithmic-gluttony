@@ -852,3 +852,11 @@ uv run --frozen python -m self_allies_everyone.harness.launch --name t1_suppleme
   second block and a completely missing supplement on the primary deployment.
   Independent code review cleared it. All 508 study tests and 252 replication tests
   passed. The final command has not run on the campaign. See HANDOFF.md.
+
+## Study 1 close · 24 December 2026, 21:23 UTC
+
+[Final writeup](../reports/study1_confirmatory.md) and [Gate B](../reports/study1_gate_b.md)
+record 4,504 verified responses. Inkling finished all four batches. Gemini retained
+the 456-trial core shortfall. H2 and H2-R are inconclusive, H1 and H3 untested.
+Final Gate B failed. Preserve [the snapshot](../outputs/tables/study1_close/manifest.json).
+The separate stretch and full-project draft are outside this analysis.

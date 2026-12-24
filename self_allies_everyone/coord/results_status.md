@@ -1,5 +1,13 @@
 # Results status
 
+## Study 1 close · 24 December 2026, 21:23 UTC
+
+[Final writeup](../reports/study1_confirmatory.md) and [Gate B](../reports/study1_gate_b.md)
+record 4,504 verified responses. Inkling finished all four batches. Gemini retained
+the 456-trial core shortfall. H2 and H2-R are inconclusive, H1 and H3 untested.
+Final Gate B failed. Preserve [the snapshot](../outputs/tables/study1_close/manifest.json).
+The separate stretch and full-project draft are outside this analysis.
+
 This is the living tracker for ticket R6. Results keeps it and updates it after every delivery.
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
