@@ -7,7 +7,7 @@ Authorized routes (including D48):
 * ``tinker/<id>`` -- Tinker's OpenAI-compatible chat endpoint. Its models reason first:
   ``reasoning_content`` is kept for the log and the answer is read from ``content``.
 
-* Explicitly pinned OpenRouter Flash Preview routes only, charged to H.
+* Explicitly pinned OpenRouter Gemini routes only, charged to H.
 
 Any other prefix (openai/, bedrock/, deepseek/, ...) is refused, as is a
 Tinker base URL that does not point at thinkingmachines.dev, so a configuration slip
@@ -159,6 +159,7 @@ TINKER_RATES: dict[str, Rates] = {
 
 
 OPENROUTER_RATES = {
+    "google/gemini-3.1-flash-lite@google-ai-studio/flex": Rates(0.125, 0.0125, 0.75, "OpenRouter AI Studio Flex D49"),
     "google/gemini-3-flash-preview@google-ai-studio/flex": Rates(0.25, 0.025, 1.5, "OpenRouter AI Studio Flex D48"),
 }
 

@@ -270,11 +270,15 @@ class SpendLedger:
                 spent = float(self._bucket_entry(data, bucket)["expected_usd"])
                 limit = BUCKET_STOP_FRACTION * float(budgets[bucket])
                 bucket_reserved = self._reserved(data, bucket)
-                # D48. Count pending requests across workers before spending the reserve.
-                if route.startswith("openrouter/google/gemini-3-flash-preview@"):
-                    ceiling = min(2.50, float(budgets[bucket]))
-                    if bucket != "H" or spent + bucket_reserved + projected_usd > ceiling + _EPS:
-                        self._refuse(data, "D48 Flash Preview reserve exhausted or wrong bucket",
+                # D48 and D49 share H. Count in-flight reservations on each route.
+                if route.startswith("openrouter/google/gemini-"):
+                    preview = route == "openrouter/google/gemini-3-flash-preview@google-ai-studio/flex"
+                    ceiling = 2.50 if preview else 0.90  # D49 qualification only
+                    used = float(data["by_model"].get(route, {}).get("usd", 0))
+                    held = sum(r["usd"] for r in data["reservations"].values() if r["route"] == route)
+                    if (bucket != "H" or used + held + projected_usd > ceiling + _EPS
+                            or spent + bucket_reserved + projected_usd > float(budgets[bucket]) + _EPS):
+                        self._refuse(data, "Gemini Flex reserve exhausted or wrong bucket",
                                      route, bucket, projected_usd)
                 if spent + bucket_reserved + projected_usd > limit + _EPS:
                     self._refuse(data, f"bucket {bucket} stopped at 120% of {budgets[bucket]:.2f} USD: spent "

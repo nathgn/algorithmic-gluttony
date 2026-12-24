@@ -61,3 +61,21 @@ def test_pending_reservations_count_toward_preview_cap(tmp_path):
     ledger.reserve(route=ROUTE, bucket="H", projected_usd=2.49)
     with pytest.raises(SpendCapExceeded):
         ledger.reserve(route=ROUTE, bucket="H", projected_usd=.02)
+
+
+LITE = "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex"
+
+
+def test_separate_lite_qualification_limit(tmp_path):
+    ledger = SpendLedger(tmp_path / "ledger.json")
+    ledger.reserve(route=ROUTE, bucket="H", projected_usd=2.49)
+    ledger.reserve(route=LITE, bucket="H", projected_usd=.89)
+    with pytest.raises(SpendCapExceeded):
+        ledger.reserve(route=LITE, bucket="H", projected_usd=.02)
+
+
+def test_lite_confirmation_not_open(tmp_path):
+    with LLMClient(ledger=SpendLedger(tmp_path / "ledger.json"), load_dotenv=False) as client:
+        result = client.generate("Hi", model=LITE, metadata={"bucket":"H", "stage":"confirmatory"},
+                                 settings=GenerationSettings(thinking_level="high"))
+    assert result.error_type == "route_refused" and result.fatal

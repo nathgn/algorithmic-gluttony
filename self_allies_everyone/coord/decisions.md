@@ -614,3 +614,30 @@ Gate A, confirmation, expansion or Study 2. Preserve the original pilot and prob
 Limit combined charges including preflight and pending requests to $2.50 from H ($6.20).
 All prior project ceilings and bucket stops stand. No paid direct Google calls. No fallback models.
 The direct G1 and T1 pilots passed Gate A before this change. Preserve those primary routes.
+
+## D49 · 2026-12-24 08:29 UTC · Prospective Flash-Lite routing rule
+
+Before collecting any OpenRouter Flash-Lite data, fix selection by capacity, route integrity,
+comprehension, response validity and budget. The original project gate passed on the complete
+direct G1 and free T1 pilots. Preserve that record and their primary and replication model
+identities. Direct G1 is serving the Study 4 probe and has a 500/day limit. To accelerate
+the future 2,240-request Study 1 schedule, evaluate the same G1 model through Google AI Studio
+Flex only, without altering any ongoing direct G1 work. This is a change of delivery route.
+Hosted model weights cannot be independently verified.
+
+Use the full original 580-request pilot, seed 11, separate from the original records.
+Require all scheduled attempts, correct route and receipts, at least 36/40 hidden Q1 correct
+and 323/340 valid choices. Use Flex for the entire new G1 Study 1 confirmation if qualified
+and affordable. Before registration, require the greater of 2,240 and the mandatory scheduled
+call count times the observed Flex choice cost per scheduled choice, with 25% retry headroom,
+to fit remaining G1 and project budgets. Check both ledger cost columns. No selection by effect,
+choice agreement or A3. The selected deployment alone supplies its A3 rule and pilot contrasts.
+If infeasible or unqualified, keep the full original direct G1 route before confirmation.
+Do not mix providers during confirmation, even if the cap stops a run. Keep the original
+two-provider Gate A evidence and a separate route-specific frozen manifest, estimands and
+audit. Tag before generating fresh trials. Use T1 free for replication.
+
+Within H, cap this Flash-Lite qualification including preflight and holds at $0.90. Reserve
+at most $3.70 total for Flash-Lite including qualification. Do not unlock confirmation until
+the route review and registration are complete. Leave $2.50 for D48 including preflight.
+No new bucket, paid direct Google, Tinker variant change, project cap increase or fallback.

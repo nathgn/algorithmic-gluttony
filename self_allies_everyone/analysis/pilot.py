@@ -82,8 +82,9 @@ def pct(rate):
 
 
 def render(gates, summary, estimates):
-    out = ["# Study 1 pilot", "", f"**Project Gate A is {summary['status']}.** "
-           "Flash-Lite and Inkling must finish before selecting the primary model. "
+    intro = ("**Project Gate A passed.** Direct Flash-Lite and free Inkling both qualified. "
+             if summary["status"] == "pass" else f"**Project Gate A is {summary['status']}.** ")
+    out = ["# Study 1 pilot", "", intro +
            "Flash Preview has a reduced pilot, and Qwen stopped at its spend limit. "
            "Their samples count only toward descriptive results (D37).", "",
            "## What the models chose", "",
@@ -146,7 +147,7 @@ def render(gates, summary, estimates):
             "It uses pilot estimates only for contrasts unavailable in the confirmatory data (D36).", "",
             "## Recommendation", "", f"Primary model selection is **{selected}**. Models with a completed, "
             f"eligible pilot triggering the cost-4 rule include **{lower}**. The measured 500 requests per day "
-            "on Flash-Lite can support the minimum core within ten days. Flash Preview is limited to 20 per day. "
+            "on Flash-Lite can support the minimum core within ten days. Direct Flash Preview is limited to 20 per day. OpenRouter runs have separate records (D48–49). "
             "Qwen had 14 malformed replies among 144 choices and missed the 95% validity threshold. Use "
             "fresh templates after preregistration. A cost-4 effect answers a different question from the "
             "original cost-10 hypothesis. The amended design preserves 80 fresh matched pairs at cost 10 "

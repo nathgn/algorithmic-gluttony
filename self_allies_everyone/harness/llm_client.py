@@ -419,10 +419,13 @@ class LLMClient:
             chain = [resolve_route(model), *(resolve_route(m) for m in fallback_models)]
             if any(r.provider == "openrouter" for r in chain):
                 if len(chain) != 1 or meta.get("bucket") != "H":
-                    raise ValueError("D48 requires H and a single pinned route")
-                if (settings.thinking_level != "high" or settings.extra or settings.seed is not None
+                    raise ValueError("Gemini Flex requires H and a single pinned route")
+                lite = "3.1-flash-lite@" in chain[0].model_id
+                if lite and meta.get("stage") not in ("pilot", "preflight"):
+                    raise ValueError("D49 only permits Flash-Lite qualification before registration")
+                if (settings.temperature != 1 or settings.thinking_level != "high" or settings.extra or settings.seed is not None
                         or settings.include_thoughts or settings.thinking_budget is not None):
-                    raise ValueError("D48 requires high reasoning and no other model overrides")
+                    raise ValueError("Gemini Flex requires high reasoning and no other model overrides")
         except ValueError as exc:
             error = ErrorInfo("route_refused", str(exc), fatal=True)
             return self._finish(call_id, str(model), [str(m) for m in fallback_models], None, None, error,
