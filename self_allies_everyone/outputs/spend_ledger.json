@@ -60,9 +60,9 @@
       "worst_case_usd": 1.1508252149999987
     },
     "J": {
-      "calls": 527,
-      "expected_usd": 0.16312961999999992,
-      "worst_case_usd": 0.22248065999999997
+      "calls": 1034,
+      "expected_usd": 0.2506930199999997,
+      "worst_case_usd": 0.31004405999999957
     },
     "K": {
       "calls": 498,
@@ -71,6 +71,14 @@
     }
   },
   "by_model": {
+    "openrouter/qwen/qwen3.8-27b": {
+      "cached_prompt_tokens": 129050,
+      "calls": 507,
+      "output_tokens": 14696,
+      "prompt_tokens": 430837,
+      "usd": 0.08756340000000011,
+      "worst_case_usd": 0.08756340000000011
+    },
     "tinker/Qwen/Qwen3.6-35B-A3B": {
       "cached_prompt_tokens": 1319168,
       "calls": 1789,
@@ -88,10 +96,10 @@
       "worst_case_usd": 2.4652982000000008
     },
     "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
-      "cached_prompt_tokens": 473586432,
-      "calls": 21929,
-      "output_tokens": 10492988,
-      "prompt_tokens": 599139712,
+      "cached_prompt_tokens": 473697280,
+      "calls": 21998,
+      "output_tokens": 11045888,
+      "prompt_tokens": 599298469,
       "usd": 0.0,
       "worst_case_usd": 0.0
     }
@@ -100,6 +108,9 @@
     "c0/smoke/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "c0/smoke/tinker_Qwen3.6-35B-A3B": 0.003604185,
     "judge/calibration/qwen": 0.07122593999999999,
+    "judge/openrouter38/calibration": 0.038957000000000006,
+    "judge/openrouter38/probe": 3.2e-05,
+    "judge/openrouter38/study3": 0.04857440000000001,
     "judge/probe": 5.112e-05,
     "judge/study3/qwen": 0.09185256000000001,
     "main-ar-seq006": 0.0,
@@ -209,7 +220,7 @@
     "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
   },
-  "calls": 24002,
+  "calls": 24578,
   "cap_usd": 25.0,
   "created_at": "2026-12-23T19:19:35+00:00",
   "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
@@ -992,7 +1003,7 @@
     }
   },
   "ledger_version": 2,
-  "paid_calls": 2072,
+  "paid_calls": 2579,
   "refusals": [
     {
       "bucket": "B",
@@ -1017,8 +1028,8 @@
     }
   ],
   "reservations": {},
-  "total_usd": 5.10656558,
-  "updated_at": "2026-12-24T06:38:30+00:00",
+  "total_usd": 5.194128980000002,
+  "updated_at": "2026-12-24T07:39:30+00:00",
   "warnings": [
     {
       "bucket": "B",
@@ -1032,5 +1043,5 @@
     }
   ],
   "worst_case_cap_usd": 40.0,
-  "worst_case_total_usd": 7.334867660000008
+  "worst_case_total_usd": 7.42243106000001
 }
