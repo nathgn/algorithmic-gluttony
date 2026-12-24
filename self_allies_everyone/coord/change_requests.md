@@ -397,3 +397,12 @@ Format: id · author · date · what · why · status. The Reviewer rules; the S
   label still implied equivalence. D42 revises interpretation after these probes and before any
   confirmation. The raw observations, thresholds, and bootstrap estimates stay unchanged.
 - The two Study 3 dilemma arms share a sequence. Count the sequence once in the zero-event bound.
+
+## CR-C11 · Matched delivery failures in Study 3 · 2026-12-24 UTC
+
+- Two independent checks of the frozen Bob recordings found missing summary messages in 64 of
+  the 200 scheduled main episodes. Every task sequence has at least one failure. A complete-case
+  filter on trajectories would discard the whole experiment.
+- Before any main or replay calls, retain all assignments for H9b. Add a paired sensitivity for
+  episodes with delivered summaries, recording the cache digest and delivery status in the compact
+  record. See D45. No changes to the frozen replication, messages, sampling or quotas.

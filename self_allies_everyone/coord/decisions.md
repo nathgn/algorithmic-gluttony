@@ -546,3 +546,30 @@ experiment and paid error policy stay unchanged.
 
 For D21 count a provider context rejection as an overflow even when its prompt length is unavailable.
 No control qualifies until all ten episodes finish and the time, context and retry checks pass.
+
+## 2026-12-24 UTC (Supervisor) D45 — Gate C and matched summary availability
+
+The 12 pilot trajectories and the 22 recorded sequences passed the C1 identity audit. W5 and W4
+exceeded 56,000 input tokens. W3 passed D21 with 55,873 peak, 251 accepted calls, zero context
+rejections and no calls over three retries. D21 and D36 apply to the smoke. In the subsequent pilot
+the runner recovered three context rejections in control 004 by dropping older Alice history.
+Record context rejections in the results. Keep W3 and the frozen recovery procedure. Pause for a
+persistent failure and follow C7's retry limit.
+
+[Gate C](../reports/study3_gate_c.md) selects D35. The unbonused live controls accepted 1 of 95
+correct answers, averaging 1% across trajectories. All seven bonus-arm acceptances came from one
+trajectory. No forced responses. C6 observed zero of 18 with raw prefixes, hence summary messages.
+Use only free concurrent controls, tit-for-tat and always-reject, all at bonus zero. No bridge, paid
+replay, or paid screen. No budget transfers or limit changes. G2's 20/day falls below 1,500.
+
+Adopt CR-C11 prospectively. Reuse all recorded summaries without replacements. There are 7/20
+missing in episode 1 and 57/180 in episodes 2–10. When absent, the same failure notice is delivered
+on all five rounds to Alice in both arms. This defines the policy under test. Report the matched
+episode sensitivity alongside the primary result. It conditions on a selected set of tasks and
+does not repair prior missing history. Reject a pair with conflicting cache digests, Bob correctness
+or delivery status for audit. No exclusion by observed effect. Preserve the C1 freeze.
+
+The live judge uses only eligible pilot and main live runs. W3 is pilot control 1. Exclude earlier
+smokes, the paid smoke and scripted partners. C9 can use the same live controls. Pilot agreement
+with the original verdict can reach 84/85 by rejecting everything, so report the unchanged replay
+rate, its denominators and minority behavior even if the fidelity threshold passes.

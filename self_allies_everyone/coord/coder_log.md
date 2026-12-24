@@ -513,3 +513,24 @@ No production confirmation seed was chosen.
   Retry remains scheduled at 22:25:48 UTC. The original timer and retry count still apply.
 - See D44 and `outputs/raw/study3/archive/smoke-free-w4-control-seq001/1.json`. While retrying,
   the index intentionally shows the last failed attempt. Check the launcher lock before resuming.
+
+### Pilot closure and Gate C, 2026-12-23 to 24 UTC
+
+- Dec 23, 22:25:34 and 22:28:22. Recording 014 completed on retry and 020 on its first attempt.
+  All 22 sequences and 220 cache entries validated. W4 completed on retry with 65,417 peak
+  input tokens and three context rejections.
+- 22:40:54. Detached pilot worker 16626 started the W3 smoke with seed 31. Queue SHA-256
+  `41377514b286f9aa09ede378e8346fe5e8341bb979c6697ee2beaa955bfb4949`.
+  W3 passed D21 in 12 minutes. Reused as control 1.
+- 22:52:58 to 23:12:23. Same worker launched and finished all 11 other seed-31 pilot jobs.
+  Queue SHA-256 `b1f48dcf3fb499e30fbcb2e6411499585382f795deec4f345275cf24ce015a24`.
+  The pool remained at 8. No control was counted twice.
+- Dec 24, 00:40–00:47. No Study 3 worker remained. Gemini pilots 12357 and 14257 were sleeping
+  at their quotas with 470 and 15 rows. Their queued probes 76746 and 76750 remained in place.
+  The 7,341 ledger entries reconcile to $3.47914103 expected and $5.52118775 worst case with
+  zero holds. Pilot snapshot d70855c. No spending limits changed.
+- Verified C1 on the corrected 42234bd0 freeze, including 252 replication tests, prompt identity,
+  rewards, caches, captures and immutable Docker image. Diagnostics over 120 episodes passed.
+  Recorded Gate C once. C2 and C6 select zero bonus and summary messages. D35 cancels the
+  bridge. D45 predefines the matched sensitivity after auditing missing messages and history
+  pruning. Judge check selected 90 pilot episodes plus 10 from W3. C9 dry run found 85 points.
