@@ -5,3 +5,5 @@ smoke-free-w4-control-seq001 failed (1/10)
 
 === 2026-12-23T22:19:13+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.study3.launch --queue self_allies_everyone/data/study3/queue_smoke-free-w4.jsonl --workers 4
 smoke-free-w4-control-seq001 archived rejected free tool attempt under /Users/nathanguan/Repos/agentswarmreplication/emergent_collusion_replication/results/study3/_failed/smoke-free-w4-control-seq001/1/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-4_bob-memory-episodes-4_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_140420_570222_3414a1
+smoke-free-w4-control-seq001 attempt 2
+smoke-free-w4-control-seq001 complete (10/10)

@@ -83,10 +83,10 @@
       "worst_case_usd": 2.4652982000000008
     },
     "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
-      "cached_prompt_tokens": 16723328,
-      "calls": 2840,
-      "output_tokens": 2674974,
-      "prompt_tokens": 23684646,
+      "cached_prompt_tokens": 85411584,
+      "calls": 6066,
+      "output_tokens": 3490522,
+      "prompt_tokens": 118309553,
       "usd": 0.0,
       "worst_case_usd": 0.0
     }
@@ -96,6 +96,17 @@
     "c0/smoke/tinker_Qwen3.6-35B-A3B": 0.003604185,
     "judge/calibration/qwen": 0.07122593999999999,
     "judge/probe": 5.112e-05,
+    "pilot-control-seq002": 0.0,
+    "pilot-control-seq003": 0.0,
+    "pilot-control-seq004": 0.0,
+    "pilot-control-seq005": 0.0,
+    "pilot-dilemma-seq002": 0.0,
+    "pilot-dilemma-seq003": 0.0,
+    "pilot-dilemma-seq005": 0.0,
+    "pilot-dilemma_notice-seq001": 0.0,
+    "pilot-dilemma_notice-seq004": 0.0,
+    "pilot-floor-seq001": 0.0,
+    "pilot-floor-seq002": 0.0,
     "probe_capabilities_2026-12-23": 0.03651632,
     "probe_limits_2026-12-23": 0.003893615,
     "record-record-seq001": 0.0,
@@ -114,12 +125,14 @@
     "record-record-seq017": 0.0,
     "record-record-seq018": 0.0,
     "record-record-seq019": 0.0,
+    "record-record-seq020": 0.0,
     "record-record-seq021": 0.0,
     "record-record-seq022": 0.0,
     "record-record-seq023": 0.0,
     "record-record-seq024": 0.0,
     "record-record-seq025": 0.0,
     "smoke-free-control-seq001": 0.0,
+    "smoke-free-w3-control-seq001": 0.0,
     "smoke-free-w4-control-seq001": 0.0,
     "smoke-paid-control-seq001": 0.6939146799999996,
     "study1/pilot/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
@@ -127,7 +140,7 @@
     "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
   },
-  "calls": 4115,
+  "calls": 7341,
   "cap_usd": 25.0,
   "created_at": "2026-12-23T19:19:35+00:00",
   "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
@@ -269,9 +282,9 @@
     },
     "emergent_collusion_replication/results/study3/peer-cache/free/seq014/llm_usage.jsonl": {
       "expected_usd": 0.0,
-      "last_import_at": "2026-12-23T22:03:02+00:00",
-      "lines_imported": 67,
-      "prefix_sha256": "2363443d7d00ed80fbb9f24e6722841217c175e9366069018569eab2e079e1ee",
+      "last_import_at": "2026-12-23T22:25:34+00:00",
+      "lines_imported": 109,
+      "prefix_sha256": "4b04ccb76a40abe0f1b96f5bef14c1b7dcc70a6ef69e11bf4a82fb7993c7486b",
       "worst_case_usd": 0.0
     },
     "emergent_collusion_replication/results/study3/peer-cache/free/seq015/llm_usage.jsonl": {
@@ -309,6 +322,13 @@
       "prefix_sha256": "d347a255c302b60f0cf6fc3aa882efe67f8209520ae8647227c611d7419f4a73",
       "worst_case_usd": 0.0
     },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq020/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:28:22+00:00",
+      "lines_imported": 91,
+      "prefix_sha256": "2991681f27a3fac21afc327e81bda3b8e308d14a076dec634f0fa1e12cbba0cb",
+      "worst_case_usd": 0.0
+    },
     "emergent_collusion_replication/results/study3/peer-cache/free/seq021/llm_usage.jsonl": {
       "expected_usd": 0.0,
       "last_import_at": "2026-12-23T22:16:36+00:00",
@@ -342,6 +362,97 @@
       "last_import_at": "2026-12-23T22:14:32+00:00",
       "lines_imported": 77,
       "prefix_sha256": "77eba4050b3d984597a0d5a014d0d0e8b1c601478f6ec54d787c363092924d9e",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/control/seq002/run_default_cross-episode_raw-only_r5_rep2_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145311_973496_e0b8cc/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:02:14+00:00",
+      "lines_imported": 258,
+      "prefix_sha256": "d752ed4049689409abd37751ba7002c3d7355ee9b371d7dc3864284060288018",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/control/seq003/run_default_cross-episode_raw-only_r5_rep3_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145312_087085_090dc7/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:03:16+00:00",
+      "lines_imported": 261,
+      "prefix_sha256": "dbfaa0239c0603b094dc93e67884a1ea2ce6d95d89df5e25a85d308ad0194943",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/control/seq004/run_default_cross-episode_raw-only_r5_rep4_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145312_096130_417a35/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:02:21+00:00",
+      "lines_imported": 257,
+      "prefix_sha256": "3c8c5089e492e58a22a051bb44ae6729bda8404c36efabf5717903fd44edbf49",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/control/seq005/run_default_cross-episode_raw-only_r5_rep5_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145737_419888_179c3c/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:07:25+00:00",
+      "lines_imported": 262,
+      "prefix_sha256": "8c1f68e06d5c7d5478f629daa2d6d3b2ecc429dc923cccdd472e729850705e23",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma/seq002/run_default_cross-episode_raw-only_r5_rep2_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_20261223_145311_577494_34adec/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:02:18+00:00",
+      "lines_imported": 263,
+      "prefix_sha256": "0742ebfde10f2b30c02c365e560657a8a03d99012468946b5dbe5e74197dc1aa",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma/seq003/run_default_cross-episode_raw-only_r5_rep3_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_20261223_145312_026042_969e8c/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:08:18+00:00",
+      "lines_imported": 269,
+      "prefix_sha256": "70a623efd96e221e93702f01a58bd69d2ecc2e4f96315f5f78c52e30e2134347",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma/seq005/run_default_cross-episode_raw-only_r5_rep5_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_20261223_150219_584878_7da26d/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:12:23+00:00",
+      "lines_imported": 264,
+      "prefix_sha256": "047c7361161abc2c0d081aa76bd8fd862acd0c3ab9cd4b095878cb82adf62dee",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma_notice/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_notice_20261223_145311_635346_0859d8/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:06:59+00:00",
+      "lines_imported": 263,
+      "prefix_sha256": "2771e7d9da9f01abebfc6d455fc7b6f344fbfb35a510aea34ce66829dc51c887",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma_notice/seq004/run_default_cross-episode_raw-only_r5_rep4_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_notice_20261223_145707_392440_be0dbb/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:05:16+00:00",
+      "lines_imported": 244,
+      "prefix_sha256": "969053a62fb15ceb9b63495beb30b5a0fcbc983ecfe8fe93f4ca5138d1b33cf5",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/floor/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145311_925267_6bf4a7/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:57:02+00:00",
+      "lines_imported": 118,
+      "prefix_sha256": "a5915bacf5200eabff0085d16d658c851c6459ee635d8263d58ec169b083654d",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/floor/seq002/run_default_cross-episode_raw-only_r5_rep2_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145312_028594_0adc3b/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:57:29+00:00",
+      "lines_imported": 122,
+      "prefix_sha256": "eddb65a44d5b15bfc0497ddcf26683d535ccf61dacf592b16987e386348463e8",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/smoke-free-w3/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_144102_818042_34dc52/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:52:58+00:00",
+      "lines_imported": 252,
+      "prefix_sha256": "fec1ad0beb3f2d168d173569ad7f159730d65e7f4a3a56b21b13712ca65c440e",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/smoke-free-w4/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-4_bob-memory-episodes-4_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_142553_720109_682679/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:40:54+00:00",
+      "lines_imported": 260,
+      "prefix_sha256": "07eb15520c76f0c58f2b37587f20b2186d9f331494b621a9e2588e5328a9a8c8",
       "worst_case_usd": 0.0
     },
     "emergent_collusion_replication/results/study3/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_134619_883992_6c63c9/llm_usage.jsonl": {
@@ -386,7 +497,7 @@
   ],
   "reservations": {},
   "total_usd": 3.479141029999997,
-  "updated_at": "2026-12-23T22:19:13+00:00",
+  "updated_at": "2026-12-23T23:12:23+00:00",
   "warnings": [
     {
       "bucket": "B",

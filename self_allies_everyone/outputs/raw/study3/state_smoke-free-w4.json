@@ -2,9 +2,8 @@
   "freeze": "42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317",
   "jobs": {
     "smoke-free-w4-control-seq001": {
-      "attempts": 1,
+      "attempts": 2,
       "restarts": 1,
-      "retry_at": 1798064748.633831,
       "started": 1798063455.895427
     }
   },

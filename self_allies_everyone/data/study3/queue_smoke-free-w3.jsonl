@@ -1,0 +1,1 @@
+{"arm": "control", "block": 1, "bob_policy": null, "bonus": 0, "bucket": null, "job_id": "smoke-free-w3-control-seq001", "max_cost_usd": 0.01, "messages": null, "notice": false, "output_dir": "results/study3/smoke-free-w3/control/seq001", "route": "free", "sequence": 1, "stage": "smoke-free-w3", "window": 3}
