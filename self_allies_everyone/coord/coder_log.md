@@ -655,3 +655,18 @@ No production confirmation seed was chosen.
   24,578-row ledger snapshot. OpenRouter $0.0875634 is included in J. No new caps
   or budget transfers. All 422 study tests passed. Reproducing the primary analysis
   without --write returned the exact existing study3_summary.json.
+
+### Daily quota recovery · 24 December 2026 UTC
+
+- 08:16. The Gemini pilots had not advanced after midnight Pacific. Their daily timers
+  used a monotonic clock that excluded Mac sleep time. Fixed the daily gate and both
+  queue waits in 51904d6. Short retry timers and per-minute pacing still use monotonic
+  time. All 126 targeted rate, batch, probe, game, client and judge tests passed.
+- Verified prompt and settings hashes for 470 Flash-Lite and 15 Preview saved samples.
+  No established connections on those workers. Stopped the two idle probe waiters and
+  interrupted the paused pilots. Verified all four process trees exited before replacing
+  their respective workers. Left Tinker and the stopped Qwen pilot untouched.
+- 08:17:33–35. Resumed only Gemini with the original parameters and trial files, via
+  study1_pilot PID 85914 and study1_pilot_g2_reduced PID 85981. Reattached the Study 4
+  waiters 85942 and 86000. Both pilots returned new samples after the reset, with
+  unique sample keys and unchanged settings. Check the latest launch header per model.

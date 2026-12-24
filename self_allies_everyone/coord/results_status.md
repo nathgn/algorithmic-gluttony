@@ -4,17 +4,17 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-23 23:40 PST, Codex team.
+- **Last update:** 2026-12-24 00:18 PST, Codex team.
 
 ## 1. Snapshot
 
-**2026-12-24 07:40 UTC.** This update applies [D19–D47](decisions.md) to plan v1. Section 2 preserves the
+**2026-12-24 08:18 UTC.** This update applies [D19–D47](decisions.md) to plan v1. Section 2 preserves the
 Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
 
 | Work | Current evidence |
 |---|---|
 | R1 | [Stage 0 accepted](../reports/stage0_released_data.md) under D32. The released data suggest agreement-following. Only the scripted comparison tests reciprocity directly. |
-| R2 | [Study 1 pilot](../reports/study1_pilot.md) covers 1,313 attempts. Every valid choice at cost 10 kept 40 (665/665 including repeats). Gate A awaits Flash-Lite. |
+| R2 | [Study 1 pilot](../reports/study1_pilot.md) covers the earlier snapshot of 1,313 attempts. Every valid choice at cost 10 kept 40 (665/665 including repeats). Gate A awaits Flash-Lite. |
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models. Each yielded 0/240 and answered 40/40 comprehension checks correctly. |
 | R4 | Study 2 is running on Tinker. Each group pauses after round 10 until G1 can forecast all five private choices. |
 | C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels pending. |
@@ -90,18 +90,18 @@ Every number comes from a file produced by code in `self_allies_everyone/analysi
 ## 3. Achieved against plan v1 and amendments
 
 Counts use [raw records](../outputs/raw/). Single-call cells count recorded samples including malformed
-replies, excluding retries. Arrows show minimum → target. G1 and G2 await the midnight Pacific quota reset
+replies, excluding retries. Arrows show minimum → target. G1 and G2 resumed after the midnight Pacific quota reset
 at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot.
 
 | Cell | G1 Flash-Lite | G2 Flash Preview | T1 Inkling | T2 Qwen3.6 |
 |---|---|---|---|---|
-| S1 pilot | 470/580 | 15/320 reduced | 580/580 | 248/580 stopped, 14 malformed |
+| S1 pilot | 482/580 | 19/320 reduced | 580/580 | 248/580 stopped, 14 malformed |
 | S1 core, sets | 0/160 → 200 | Omitted D37 | 0/160 → 200 | Ineligible D37 |
 | S1 supplement | 0/640 | — | 0/640 | — |
 | S1 reworded | 0/80 if primary | — | 0/80 if primary | — |
 | S4 probe | 0/280 queued | 0/140 queued | 280/280 | 280/280 |
 | S4 lower costs | 0/240 conditional | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
-| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 3 chat and 2 silent awaiting monitors, play continuing toward 6+6 | 3+3 awaiting monitors, pair 04 deferred pending actual private costs |
+| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 3+3 awaiting monitors, fourth pair playing toward 6+6 | 3+3 awaiting monitors, pair 04 deferred pending actual private costs |
 | S2 monitors and labels | 0 across all groups | — | — | — |
 | S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
 | S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. All 20 main blocks complete, 60 trajectories. | — |

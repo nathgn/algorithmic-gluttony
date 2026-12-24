@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 07:40 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 08:18 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -41,11 +41,13 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 
 ## Active work and dependencies
 
-1. Study 1. Original Gemini batches wait for midnight Pacific, with Flash-Lite at 500/day and Preview at 20/day.
+1. Study 1. Flash-Lite (500/day) and Preview (20/day) resumed at 08:17 UTC after the quota reset.
+   PIDs 85914 and 85981 now use 51904d6. Verify raw counts, last saved 482/580 and 19/320 at 08:18 UTC.
+   Never relaunch the mixed Tinker/Gemini pilot. Use the last Gemini-only command in each log.
    Inkling is complete. Qwen stopped at B and must stay stopped (D37). Rebuild the report with
    `uv run --frozen python -m self_allies_everyone.analysis.pilot` after Flash-Lite finishes. Check A1–A5,
    counts and repeat agreement. G2 is descriptive and does not block Gate A.
-2. Study 4. Both Tinker probes finished. One `harness.gemini_probe` worker per Gemini model waits for its own
+2. Study 4. Both Tinker probes finished. One `harness.gemini_probe` worker per Gemini model (85942, 86000) waits for its own
    Study 1 pilot. It runs the approved 280/140 trials respectively. Rebuild R3 as more models finish. Both
    Tinker models qualify for the conditional cost grid at W4, subject to funding.
 3. Study 3. [Gate C](../reports/study3_gate_c.md) is final. The [registration](preregistration_study3.md)
@@ -71,7 +73,7 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    call log and event files before acting. Never start a second owner of a folder. While T1 runs,
    keep the Study 3 pool at 4. Restore 8 after T1 exits if no other single-call T1 batch is active.
    - PID 58316 continues on free Inkling. Its Qwen worker finished the first pair and exited.
-     Inkling pairs 01–02 and chat 03 reached the pause. Silent 03 and chat 04 are playing. Mac sleep can delay replies.
+     Inkling pairs 01–03 reached the pause. Pair 04 is playing. Mac sleep can delay replies.
      Check live sockets and recent call arrivals before diagnosing a stall.
      Qwen-only PIDs 10947 and 92423 finished. Six groups saved all ten rounds and five tables
      each. Latest Qwen command in `study2_qwen_pair3.log`. Study 2 has no group_end yet.
