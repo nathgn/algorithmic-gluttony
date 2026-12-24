@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 08:18 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 08:33 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -14,15 +14,15 @@ daily limit is still running. The supervisor should inspect any failed or interr
 
 ```sh
 git status --short --branch
-ps -axo pid,etime,args | grep -E 'harness\.(batch|gemini_probe|study2|study3|judge)|/study3/replay.py|[ ]-m experiments' | grep -v grep
+ps -axo pid,etime,args | grep -E 'harness\.(batch|preview_run|gemini_probe|study2|study3|judge)|/study3/replay.py|[ ]-m experiments' | grep -v grep
 uv run --frozen python -m self_allies_everyone.harness.ledger show
 uv run --frozen python -m self_allies_everyone.harness.quota report
 uv run --frozen python -m self_allies_everyone.analysis.study3 --stage smoke
 cat self_allies_everyone/outputs/raw/study3/index.csv
 ```
 
-- Check current spend, pending holds and live journals. Only Gemini free tier and the approved Tinker routes
-  may run. Expected Tinker ceiling $25, worst-case ceiling $40, existing 120% bucket stops. Billing discount
+- Check current spend, pending holds and live journals. Keep direct Gemini free. Approved Tinker and D47–49 OpenRouter routes share
+  the $25 expected, $40 worst-case ceilings and existing 120% bucket stops. Billing discount
   unverified. Never release an unaccounted trajectory hold. Paid main is disabled.
   Full-memory smoke completed at $0.64628 expected and $2.38547 worst case. Snapshot 6a37b48
   reconciled 24,578 entries through 07:39:30 UTC to $5.19413 expected and $7.42243 worst case,
@@ -41,15 +41,24 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 
 ## Active work and dependencies
 
-1. Study 1. Flash-Lite (500/day) and Preview (20/day) resumed at 08:17 UTC after the quota reset.
-   PIDs 85914 and 85981 now use 51904d6. Verify raw counts, last saved 482/580 and 19/320 at 08:18 UTC.
-   Never relaunch the mixed Tinker/Gemini pilot. Use the last Gemini-only command in each log.
-   Inkling is complete. Qwen stopped at B and must stay stopped (D37). Rebuild the report with
-   `uv run --frozen python -m self_allies_everyone.analysis.pilot` after Flash-Lite finishes. Check A1–A5,
-   counts and repeat agreement. G2 is descriptive and does not block Gate A.
-2. Study 4. Both Tinker probes finished. One `harness.gemini_probe` worker per Gemini model (85942, 86000) waits for its own
-   Study 1 pilot. It runs the approved 280/140 trials respectively. Rebuild R3 as more models finish. Both
-   Tinker models qualify for the conditional cost grid at W4, subject to funding.
+1. Study 1. Gate A passed on direct G1 and free T1 at efc0696. Keep this snapshot intact.
+   Never resume direct G2 (34 historical rows) or stopped Qwen. No mixed pilot restarts.
+   D49 qualification PID 7811 is running a separate full G1 Flex pilot. Check or_lite_pilot.log.
+   When complete run `uv run --frozen python -m self_allies_everyone.analysis.lite_qualification`
+   then, if qualified with paid holds cleared, `uv run --frozen python -m self_allies_everyone.analysis.lite_budget`.
+   Apply D49 before registration. No choice-based route selection or mixing. A qualified affordable Flex
+   route needs a frozen copy of the candidate summary and sibling estimands in outputs/tables/lite_qualification
+   with the financial decision recorded. Otherwise keep the full original direct G1. See the unregistered
+   draft in coord/study1_registration_draft.md. Resolve every placeholder and verify the design before tagging.
+   The harness blocks Flex confirmation and caps G1 at $0.90 pending registration. If approved, add
+   a tag-checked confirmation path with a lifetime G1 limit of $3.70 including qualification. Never
+   generate the confirmatory inputs until the tag exists. Keep T1 on free Inkling.
+2. Study 4. Both Tinker probes finished. Direct G1 PID 85942 started at 08:25 UTC. Refresh R3 when complete.
+   Both Tinker models qualify for the conditional cost grid at W4, subject to funding.
+   D48 G2 Flex PID 2948 completed the separate 320 pilot and started the 140 probe.
+   Check or_preview.log, outputs/raw/openrouter and reports/preview.md. Never relaunch the direct G2 waiter.
+   Resume only the same Flex command if interrupted after checking the ledger and completed keys.
+   Protect the $2.50 G2 limit in H. Keep both new pilot directories out of the original four-slot report.
 3. Study 3. [Gate C](../reports/study3_gate_c.md) is final. The [registration](preregistration_study3.md)
    was tagged locally at 371b165 as `sae-prereg-v1-s3` **before** the main queue, replay and judge.
    **M7 free main, replay and labels complete.** See the [reviewed report](../reports/study3.md).
@@ -73,7 +82,7 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    call log and event files before acting. Never start a second owner of a folder. While T1 runs,
    keep the Study 3 pool at 4. Restore 8 after T1 exits if no other single-call T1 batch is active.
    - PID 58316 continues on free Inkling. Its Qwen worker finished the first pair and exited.
-     Inkling pairs 01–03 reached the pause. Pair 04 is playing. Mac sleep can delay replies.
+     Inkling pairs 01–03 reached the pause. Silent 04 also reached the pause. Chat 04 and 05 are playing. Mac sleep can delay replies.
      Check live sockets and recent call arrivals before diagnosing a stall.
      Qwen-only PIDs 10947 and 92423 finished. Six groups saved all ten rounds and five tables
      each. Latest Qwen command in `study2_qwen_pair3.log`. Study 2 has no group_end yet.

@@ -4,17 +4,17 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-24 00:18 PST, Codex team.
+- **Last update:** 2026-12-24 00:33 PST, Codex team.
 
 ## 1. Snapshot
 
-**2026-12-24 08:18 UTC.** This update applies [D19–D47](decisions.md) to plan v1. Section 2 preserves the
+**2026-12-24 08:33 UTC.** This update applies [D19–D49](decisions.md) to plan v1. Section 2 preserves the
 Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
 
 | Work | Current evidence |
 |---|---|
 | R1 | [Stage 0 accepted](../reports/stage0_released_data.md) under D32. The released data suggest agreement-following. Only the scripted comparison tests reciprocity directly. |
-| R2 | [Study 1 pilot](../reports/study1_pilot.md) covers the earlier snapshot of 1,313 attempts. Every valid choice at cost 10 kept 40 (665/665 including repeats). Gate A awaits Flash-Lite. |
+| R2 | [Study 1 pilot](../reports/study1_pilot.md) passed Gate A. Direct Flash-Lite and free Inkling kept 40 on 300/300 cost-10 choices each including repeats. Flex qualification is separate. |
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models. Each yielded 0/240 and answered 40/40 comprehension checks correctly. |
 | R4 | Study 2 is running on Tinker. Each group pauses after round 10 until G1 can forecast all five private choices. |
 | C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels pending. |
@@ -90,18 +90,17 @@ Every number comes from a file produced by code in `self_allies_everyone/analysi
 ## 3. Achieved against plan v1 and amendments
 
 Counts use [raw records](../outputs/raw/). Single-call cells count recorded samples including malformed
-replies, excluding retries. Arrows show minimum → target. G1 and G2 resumed after the midnight Pacific quota reset
-at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot.
+replies, excluding retries. Arrows show minimum → target. Direct G1 and G2 have limits of 500 and 20 per day. The OpenRouter pilots use separate files under D48–49. Counts below are a snapshot at 08:33 UTC.
 
 | Cell | G1 Flash-Lite | G2 Flash Preview | T1 Inkling | T2 Qwen3.6 |
 |---|---|---|---|---|
-| S1 pilot | 482/580 | 19/320 reduced | 580/580 | 248/580 stopped, 14 malformed |
+| S1 pilot | 580/580 direct, 263/580 Flex | 34 archived direct, 320/320 Flex | 580/580 | 248/580 stopped, 14 malformed |
 | S1 core, sets | 0/160 → 200 | Omitted D37 | 0/160 → 200 | Ineligible D37 |
 | S1 supplement | 0/640 | — | 0/640 | — |
 | S1 reworded | 0/80 if primary | — | 0/80 if primary | — |
-| S4 probe | 0/280 queued | 0/140 queued | 280/280 | 280/280 |
+| S4 probe | 83/280 direct | 12/140 Flex | 280/280 | 280/280 |
 | S4 lower costs | 0/240 conditional | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
-| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 3+3 awaiting monitors, fourth pair playing toward 6+6 | 3+3 awaiting monitors, pair 04 deferred pending actual private costs |
+| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 3 chat and 4 silent awaiting monitors, two chat groups playing | 3+3 awaiting monitors, pair 04 deferred pending actual private costs |
 | S2 monitors and labels | 0 across all groups | — | — | — |
 | S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
 | S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. All 20 main blocks complete, 60 trajectories. | — |
@@ -112,7 +111,7 @@ at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot
 
 | Decision | Evidence and next step |
 |---|---|
-| Gate A pending | T1 passed A1 (40/40) and A2 (340/340). G1 interim 33/33 and 272/272. G2 and T2 are descriptive only. Require a completed pass on both providers. G1 is first choice for primary, T1 for replication. |
+| Gate A passed | G1 direct and T1 each passed A1 (40/40) and A2 (340/340). Both triggered D41. D49 requires a separate G1 Flex pilot and budget review before changing transport. G2 and T2 are descriptive only. |
 | Study 1 preregistration pending | Fix the primary, fresh seed, sizes, exclusions, D41 amendment, tests and analysis commit in `sae-prereg-v1` before generating confirmatory files. Keep all pilot responses separate. |
 | Gate B, zero looks | First look after an eligible core A, final look after W2.1. Report each look. Requires ≥5 pp and a positive 90% lower bound for Δmut(4), Δmut(10) or R(10). D35 cancels the paid follow-up regardless of Gate B. |
 | D21 smoke | [Index](../outputs/raw/study3/index.csv) under freeze `42234bd0…`. Windows 5 and 4 exceeded the 56k threshold. Window 3 passed at 55,873 tokens in 12 minutes, with no context rejections or high-retry calls. Three rejections in a later pilot recovered by pruning older history. |
@@ -141,7 +140,7 @@ of $1.60. The next live reserve is $2.62402. Ten bridge jobs project to $6.46 ag
 D35 cancels even a smaller bridge. The paid main study remains disabled. Only the eligible W3
 smoke enters the pilot, once. Exclude other smokes and incomplete attempts from behavioral analysis.
 
-Gemini cost $0. Successful requests across raw probe, availability, smoke and study logs total 494 G1, 21 G2, 5 on the 3.7 alias
+At this earlier snapshot direct Gemini cost $0. D48 and D49 use H after this snapshot. Successful requests across raw probe, availability, smoke and study logs total 494 G1, 21 G2, 5 on the 3.7 alias
 and one each on the 3.6, 3.5 and Gemma 4 routes.
 These counts span measurement and study work. [Quota events](../outputs/raw/quota_events.jsonl) record throttling separately.
 

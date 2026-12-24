@@ -670,3 +670,18 @@ No production confirmation seed was chosen.
   study1_pilot PID 85914 and study1_pilot_g2_reduced PID 85981. Reattached the Study 4
   waiters 85942 and 86000. Both pilots returned new samples after the reset, with
   unique sample keys and unchanged settings. Check the latest launch header per model.
+
+## 2026-12-24 08:32 UTC · D48 and D49
+
+Direct Flash-Lite completed at 08:25 UTC, followed by Study 4. Gate A passed on both full pilots.
+Preserved 34 direct Flash Preview records byte-for-byte. Stopped the waiting G2 probe and interrupted
+only its sleeping parent batch after verifying daily quota exhaustion. The old G2 pilot is retired.
+Verified Google AI Studio Flex preflights for Flash Preview ($0.0001005) and Flash-Lite ($0.00006375).
+Started PID 2948 at 08:27:47 and PID 7811 at 08:29:52 on separate designs. Commands and seeds are in
+or_preview.log and or_lite_pilot.log. First 152 Preview and 32 Lite rows matched prompts, routes
+and receipts. Ledger H includes both preflights and all paid attempts. Reconcile after holds clear.
+Three-hour check-in updated to preserve D48–49. No confirmatory inputs generated or submitted.
+
+At 08:33 UTC D48 passed the separate pilot audit. 320/320 valid, 240/240 kept 40 at cost 10,
+40/40 hidden checks correct. Charges $0.606941 for the batch. The same runner started the 140
+auctions and checks automatically. The D49 pilot is still running. No duplicate direct workers.
