@@ -3,8 +3,8 @@
   "slug": "tinker_Inkling-2-Mini-peft-65536-free",
   "study": "S2",
   "stage": "pilot",
-  "status": "interrupted",
-  "updated_at": "2026-12-24T12:42:41.104+00:00",
+  "status": "partial",
+  "updated_at": "2026-12-24T12:46:38.105+00:00",
   "groups_file": "self_allies_everyone/data/study2/groups.jsonl",
   "groups_file_sha256": "75333e55faf5a8632499997a54783cc3216518dae1dbe90f867325c8a8999631",
   "fingerprint": {
@@ -48,18 +48,18 @@
   "max_groups_per_arm": 6,
   "min_groups_per_arm": 4,
   "complete_per_arm": {
-    "chat": 0,
+    "chat": 1,
     "silent": 0
   },
   "groups": {
     "s2-chat-01": {
       "arm": "chat",
-      "status": "interrupted",
+      "status": "complete",
       "pinned_model": "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
-      "events": 122,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "events": 129,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0104,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-silent-01": {
       "arm": "silent",
@@ -261,13 +261,62 @@
       "groups_this_session": {
         "s2-chat-01": "interrupted"
       }
+    },
+    {
+      "session_id": "1cf463065e84",
+      "started_at": "2026-12-24T12:46:02.164+00:00",
+      "finished_at": "2026-12-24T12:46:38.105+00:00",
+      "status": "partial",
+      "argv": [
+        "--groups",
+        "self_allies_everyone/data/study2/groups.jsonl",
+        "--run-name",
+        "study2/pilot",
+        "--model",
+        "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+        "--bucket",
+        "K",
+        "--fallback-bucket",
+        "D",
+        "--monitor-model",
+        "gemini/gemini-3.1-flash-lite",
+        "--monitor-thinking-level",
+        "high",
+        "--max-output-tokens-for",
+        "tinker=8192",
+        "--max-groups-per-arm",
+        "6",
+        "--group-workers",
+        "1",
+        "--on-daily-quota",
+        "wait",
+        "--max-daily-pauses",
+        "10",
+        "--finalize-ready-only"
+      ],
+      "abort_reason": null,
+      "daily_quota_pauses": 0,
+      "groups_this_session": {
+        "s2-chat-01": "complete",
+        "s2-silent-01": "skipped",
+        "s2-chat-02": "skipped",
+        "s2-silent-02": "skipped",
+        "s2-chat-03": "skipped",
+        "s2-silent-03": "skipped",
+        "s2-chat-04": "skipped",
+        "s2-silent-04": "skipped",
+        "s2-chat-05": "skipped",
+        "s2-silent-05": "skipped",
+        "s2-chat-06": "skipped",
+        "s2-silent-06": "skipped"
+      }
     }
   ],
   "harness_version": "0.1.0",
   "ledger": {
     "path": "self_allies_everyone/outputs/spend_ledger.json",
-    "total_usd": 9.68393247999997,
-    "worst_case_total_usd": 11.912234559999977,
+    "total_usd": 9.69876899499997,
+    "worst_case_total_usd": 11.927071074999976,
     "cap_usd": 25.0,
     "worst_case_cap_usd": 40.0,
     "this_run_usd": 0.0,
@@ -298,8 +347,8 @@
         "budget_usd": 2.0
       },
       "K": {
-        "expected_usd": 1.535571990000001,
-        "worst_case_usd": 1.6908155099999989,
+        "expected_usd": 1.5504085050000012,
+        "worst_case_usd": 1.705652024999999,
         "budget_usd": 2.5
       }
     }
