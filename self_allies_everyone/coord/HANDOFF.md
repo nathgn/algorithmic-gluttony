@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 00:50 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 02:33 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -54,24 +54,17 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    and frozen summaries missing in 64/200 main episodes. Preserve both arms' matched failures.
    No retries of completed jobs and no regeneration of Bob caches. Three launches at 00:48:14 UTC
    on Dec 24, with command headers in `outputs/logs/`. Check each PID, lock and latest launch
-   before a restart. The controller can finish while an unrelated stage is running.
-   - **Main** PID 2879, `study3_main.log`. Seed-51 floor queue b1ef9ce. Only control, TFT and
-     always-reject at zero bonus. D36 requires `--workers 8 --stop-after-hours 72 --min-blocks 12`
-     on every invocation. The first 12 blocks always finish. No new blocks after the 72-hour mark
-     on Dec 27. Inspect `outputs/raw/study3/state_main.json`, failures and the per-job logs under
-     `outputs/logs/study3/`. Allow automatic retries. Never give a terminal job an extra manual
-     attempt. Keep the pool file at 8 unless running single-call T1 batches. Reduce to 4 and allow
-     outstanding jobs to drain for those batches. Restore 8 afterwards and log each change.
-   - **Free replay** PID 2883, `study3r_free.log`. Its working directory is
-     `--cwd "$PWD/emergent_collusion_replication"` on the detached launcher, before the separator.
-     Check `outputs/raw/study3r/free/{run_record.json,calls.jsonl,decisions.csv}`. The first
-     snapshot covers 85 pilot points. On later checks, after it exits, repeat the same logged
-     command against the same files when new control trajectories finish. It skips complete
-     samples, automatically throttles to one at pool 8 and never uses the paid route.
-   - **Judge** PID 2887 ended, `study3_judge.log`. All 100 eligible pilot episodes labelled, W3
-     included. Zero agreements detected, so deal-keeping is undefined. No main labels yet.
-     Repeat the same cached command on new completed live controls while J permits. Preserve
-     unresolved labels. Check calibration and label coverage before reporting deals.
+   before a restart. Updated Dec 24 at 02:33 UTC.
+   - **Main** PID 2879 finished all 60 trajectories and 20 blocks by 01:44:30 UTC. No outstanding
+     retries. Preserve the index, records, logs, four archived first attempts and ledger for M7.
+   - **Free replay** PID 2883 completed 85 pilot points. PID 41267 resumed the same files at
+     02:33:08 UTC with 418 eligible points including 333 from main controls. Check
+     `outputs/raw/study3r/free/{run_record.json,calls.jsonl,decisions.csv}` and `study3r_free.log`.
+     The logged command must run from the replication directory. Use
+     `--cwd "$PWD/emergent_collusion_replication"` before the detached launcher separator.
+   - **Judge** PID 2887 completed the 100 pilot labels. PID 41271 started at 02:33:08 UTC
+     using the existing cache for all pilot labels and judging 200 main control episodes in J.
+     Check `study3_judge.log` and verify live label counts and charges after it exits.
    - Once C7, C8 and C9 are complete, audit all records and exclusions and run
      `uv run --frozen python -m self_allies_everyone.analysis.study3 --stage main --write`.
      Include D45 coverage, history pruning, original-accept replay results, and D42 limits.

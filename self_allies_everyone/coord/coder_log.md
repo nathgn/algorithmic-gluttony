@@ -556,3 +556,14 @@ No production confirmation seed was chosen.
   and $0.04030755 uncached. Snapshot 562db4b includes all 7,472 ledger entries at that time. No
   paid holds, $3.50949530 expected, $5.56149530 worst case. Free calls continue after the snapshot.
   Check live processes before refreshing labels or replaying new control points. See HANDOFF.md.
+
+### Main completion and follow-up launches, 2026-12-24 UTC
+
+- 01:44:30. All 60 trajectories completed, 20 in each arm. The launcher recovered control
+  015, 016, 022 and TFT 015 on attempt two. No retries pending. The original free replay
+  also completed its 85 pilot points (1,020 samples) before the next launch.
+- 02:33:08. Verified the freeze, hashes of the indexed records, eligible counts, available
+  budget and absence of live replay or judge workers. Reused the original logged commands
+  and files for study3r_free PID 41267 (85 pilot plus 333 main points, seed 81, replication
+  working directory) and study3_judge PID 41271 (100 pilot episodes cached, 200 main to label).
+  Pool unchanged at 8. See HANDOFF.md for completion checks. No spending limits changed.
