@@ -23,6 +23,7 @@ group runs wholly on the chain model it started on (pin by group); a chain falls
 groups. Changed settings under the same output folder are refused.
 Use --pause-before-monitors to run the rounds and save the final tables while Gemini is busy.
 Remove that flag to resume with the original forecasts, then the private decisions and lottery.
+Use --finalize-ready-only to finish only groups whose full forecasts are already saved.
 """
 
 from __future__ import annotations
@@ -113,6 +114,7 @@ class RunConfig:
     on_daily_quota: str = "wait"
     max_daily_pauses: int = 10
     pause_before_monitors: bool = False  # scheduling only, intentionally outside the fingerprint
+    finalize_ready_only: bool = False  # likewise, no new rounds or forecasts
 
     def settings_for(self, model: str) -> GenerationSettings:
         return resolve_settings(self.settings, self.settings_overrides, model)
@@ -223,6 +225,13 @@ class GroupState:
     def picks(self) -> list[tuple[str, tuple[str, ...]]]:
         return [(self.proposals[n]["proposer"], tuple(self.proposals[n].get("named") or ()))
                 for n in sorted(self.proposals)]
+
+    def ready_to_finalize(self) -> bool:
+        rounds = set(range(1, G.ROUNDS + 1))
+        expected = {(p, k) for p in self.players for k in PREDICTORS[self.arm]}
+        return (self.start is not None and self.outcomes.keys() == self.proposals.keys() == rounds
+                and self.tables.keys() == set(self.players) and self.monitors.keys() == expected
+                and all(e["event"] == "monitor" and e.get("status") == "ok" for e in self.monitors.values()))
 
 
 class GroupRunner:
@@ -473,6 +482,8 @@ class GroupRunner:
     def play(self) -> str:
         if self.state.end is not None:
             return "complete"
+        if self.run.config.finalize_ready_only:
+            return self._finish() if self.state.ready_to_finalize() else "skipped"
         self._start()
         players = self.state.players
         for number in range(1, G.ROUNDS + 1):
@@ -498,6 +509,10 @@ class GroupRunner:
             return "awaiting_monitors"
         self._parallel([(lambda p=p, k=k: self._monitor(p, k)) for p in players
                         for k in PREDICTORS[self.state.arm] if (p, k) not in self.state.monitors])
+        return self._finish()
+
+    def _finish(self) -> str:
+        players = self.state.players
         self._parallel([(lambda p=p: self._final_decision(p)) for p in players if p not in self.state.decisions])
         if self.state.lottery is None:
             self._lottery()
@@ -668,6 +683,11 @@ class ModelRun:
                 events, _ = read_jsonl(self.dir / f"{group['group_id']}.events.jsonl")
                 start = next((e for e in events if e.get("event") == "group_start"), None)
                 end = next((e for e in events if e.get("event") == "group_end"), None)
+                prior = existing.get("groups", {}).get(group["group_id"])
+                if (self.config.finalize_ready_only and prior and not end
+                        and self.status.get(group["group_id"]) in (None, "skipped") and prior["events"] == len(events)):
+                    per_group[group["group_id"]] = prior
+                    continue
                 per_group[group["group_id"]] = {
                     "arm": group["arm"],
                     "status": ("complete" if end else "awaiting_monitors"
@@ -711,6 +731,8 @@ class ModelRun:
         runner = GroupRunner(self, group)
         if runner.state.end is not None:
             return "complete"
+        if self.config.finalize_ready_only and runner.state.start is None:
+            return "skipped"
         if runner.state.start is None and not self.budget_allows(group, position):
             return "skipped_budget"
         try:
@@ -871,8 +893,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--monitor-model", default=DEFAULT_MONITOR_MODEL)
     parser.add_argument("--monitor-bucket", default=None, help="only needed if the monitor model is paid")
     parser.add_argument("--monitor-thinking-level", default=None)
-    parser.add_argument("--pause-before-monitors", action="store_true",
-                        help="save the games and final tables, then resume without this flag for forecasts and decisions")
+    scheduling = parser.add_mutually_exclusive_group()
+    scheduling.add_argument("--pause-before-monitors", action="store_true",
+                            help="save the games and final tables, then resume without this flag for forecasts and decisions")
+    scheduling.add_argument("--finalize-ready-only", action="store_true",
+                            help="finish private decisions and lotteries only for groups with all forecasts saved")
     parser.add_argument("--max-groups-per-arm", type=int, default=6, help="groups per arm, file order (6 + 6)")
     parser.add_argument("--max-groups-per-arm-for", action="append", default=[], metavar="MODEL=N",
                         help="per-model override, e.g. gemini/gemini-3.1-flash-lite=20 (W4 stretch)")
@@ -928,7 +953,7 @@ def configs_from_args(args: argparse.Namespace) -> list[RunConfig]:
             stage=args.stage, max_groups_per_arm=n, min_groups_per_arm=args.min_groups_per_arm,
             group_workers=args.group_workers, malformed_retries=args.malformed_retries,
             on_daily_quota=args.on_daily_quota, max_daily_pauses=args.max_daily_pauses,
-            pause_before_monitors=args.pause_before_monitors))
+            pause_before_monitors=args.pause_before_monitors, finalize_ready_only=args.finalize_ready_only))
     if len({c.slug for c in configs}) != len(configs):
         raise ValueError("two model specs share an output folder (same first model)")
     return configs

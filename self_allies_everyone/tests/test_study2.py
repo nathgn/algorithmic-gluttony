@@ -458,6 +458,52 @@ def test_tinker_rounds_then_gemini_forecasts_preserve_both_arms(tmp_path):
             i for i, e in enumerate(log) if e["event"] == "final_decision")
 
 
+def test_finalize_ready_only_skips_unstarted_waiting_and_partial_panels(tmp_path):
+    args = ["--dry-run", "--model", FREE, "--quiet", "--group-workers", "1"]
+    whole, split = tmp_path / "whole", tmp_path / "split"
+    assert R.main([*args, "--max-groups-per-arm", "2", "--out-dir", str(whole)]) == 0
+    cmd = [*args, "--max-groups-per-arm", "2", "--out-dir", str(split)]
+    assert R.main([*cmd, "--pause-before-monitors"]) == 0
+    folder = split / model_slug([FREE])
+    previous = json.loads((folder / "run_record.json").read_text())
+    calls_before = read_jsonl(folder / "calls.jsonl")[0]
+    # Interrupted at three different points. The second silent group is still waiting.
+    for gid, forecasts, decisions in [("s2-chat-01", 10, 0), ("s2-silent-01", 5, 2), ("s2-chat-02", 9, 0)]:
+        original = events(whole / folder.name, gid)
+        with (folder / f"{gid}.events.jsonl").open("a") as stream:
+            for kind, limit in (("monitor", forecasts), ("final_decision", decisions)):
+                for event in [e for e in original if e["event"] == kind][:limit]:
+                    stream.write(json.dumps(event) + "\n")
+    skipped = {gid: events(folder, gid) for gid in ("s2-chat-02", "s2-silent-02")}
+    for _ in range(2):
+        assert R.main([*cmd, "--max-groups-per-arm", "3", "--finalize-ready-only"]) == 0
+        record = json.loads((folder / "run_record.json").read_text())
+        assert record["fingerprint"] == previous["fingerprint"] and record["status"] == "partial"
+        assert record["groups"]["s2-silent-02"] == previous["groups"]["s2-silent-02"]
+        assert record["complete_per_arm"] == {"chat": 1, "silent": 1}
+        for gid, original in skipped.items():
+            assert events(folder, gid) == original
+        for arm in G.ARMS:
+            assert not (folder / f"s2-{arm}-03.events.jsonl").exists()
+            gid = f"s2-{arm}-01"
+            assert R.normalized_events(events(folder, gid)) == R.normalized_events(events(whole / folder.name, gid))
+        calls = read_jsonl(folder / "calls.jsonl")[0][len(calls_before):]
+        assert all(c["action"] == "final_decision" and c["call"]["served_model"] == FREE for c in calls)
+        assert Counter(c["group_id"] for c in calls if not c["call"]["metadata"]["malformed_retry"]) == {
+            "s2-chat-01": 5, "s2-silent-01": 3}
+    with pytest.raises(SystemExit):
+        R.main([*cmd, "--finalize-ready-only", "--pause-before-monitors"])
+
+
+def test_finalize_ready_only_requires_successful_forecasts(tmp_path):
+    out, _, folder = play(tmp_path, Scripted(monitor="bad"), arms=("silent",), max_requests=20)
+    log = events(folder, "s2-silent-01")
+    assert out[0]["status"] == "aborted" and sum(e["event"] == "monitor_failed" for e in log) == 5
+    responder = Scripted()
+    play(tmp_path, responder, arms=("silent",), finalize_ready_only=True)
+    assert not responder.requests and events(folder, "s2-silent-01") == log
+
+
 def test_changed_settings_are_refused_on_resume(tmp_path):
     play(tmp_path, R.GameResponder(), arms=("silent",))
     with pytest.raises(RuntimeError, match="other settings"):
