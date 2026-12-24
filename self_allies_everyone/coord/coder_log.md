@@ -696,3 +696,23 @@ The full Flex qualification passed A1 and A2. The mandatory forecast including 2
 is $2.860839265 versus $3.216461875 remaining in the G1 allocation in both columns. Select
 Flex G1 under D49. The original gate stays unchanged. Free T1 replicates. Both require D41.
 The permanent registered summary and sibling estimates are in db1b48f. No fresh files yet.
+
+## 2026-12-24 09:43 UTC · Fresh templates after registration
+
+Local tag sae-prereg-v1 at 002031c preceded generation with seed 2026122401. Both independent
+checks passed with 3,320 distinct IDs and prompts per schedule including stretch files.
+Repeated block permutations in sets 46, 101 and 195 were retained. No overlap with pilot prompts.
+Use only the suffixed D41 schedule and the registered subset. No core C in confirmation.
+
+| Design | Trials | SHA-256 |
+|---|---:|---|
+| trials_conf_core_a.jsonl | 1040 | f6ef1a843c010dc17fc045e2ea07bc9c6b4dc345b678794640233aa95e5185e8 |
+| trials_conf_core_a_k4.jsonl | 1040 | 03578f2c93549f5cb9625f6fcdc5eceb2db80b00a02d39a2c2d5bd3a260446cb |
+| trials_conf_core_b.jsonl | 1040 | 27d7cab532e3948051abb924fd223f37d682495727cc43e0d051af3f95fef3fb |
+| trials_conf_core_b_k4.jsonl | 1040 | 49b16b1e2afcdeb1da43c7243c33077985852646f4c91231ecd9fddb15d7b31d |
+| trials_conf_core_c.jsonl | 520 | e6abc6e3023f73cea66b5f1ad70647b13c0ccebf347f78c593ac6e711bcb634d |
+| trials_conf_core_c_k4.jsonl | 520 | 30db33024dc7096badee3980d9024a162f03abb22a9b7a8ae722fbe97de61e49 |
+| trials_conf_exploratory.jsonl | 640 | 285f30032aa92e9970a3d8c7d9a280f6b8ee37e9b8df8f79fbb20e65f4a8fc4b |
+| trials_conf_k10_pairs_k4.jsonl | 160 | 7f67c78e7b50cc2ea2146801ae8b216b9e768043d0f502b7c8659fd2607c20bf |
+| trials_conf_exploratory_k4.jsonl | 480 | 92490d56f24d90a11a89c09694e291960b053efaf6a571786e5f6c3347eab86b |
+| trials_conf_reworded.jsonl | 80 | b26070688e47f3c9f0308b8960a835b701f9e6083931db3adf12109ef57539bd |
