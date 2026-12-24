@@ -101,7 +101,7 @@ at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot
 | S1 reworded | 0/80 if primary | — | 0/80 if primary | — |
 | S4 probe | 0/280 queued | 0/140 queued | 280/280 | 280/280 |
 | S4 lower costs | 0/240 conditional | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
-| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 6+6 rounds underway | 1+1 rounds underway, 4+4 minimum subject to K |
+| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 6+6 rounds underway | First pair awaiting monitors, second pair underway, 4+4 minimum subject to K |
 | S2 monitors and labels | 0 across all groups | — | — | — |
 | S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
 | S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. All 20 main blocks complete, 60 trajectories. | — |

@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 02:56 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 03:04 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -73,7 +73,11 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    launched 02:55:36 UTC. Check `outputs/logs/study2_tinker_rounds.log`, each run record,
    call log and event files before acting. Never start a second owner of a folder. While T1 runs,
    keep the Study 3 pool at 4. Restore 8 after T1 exits if no other single-call T1 batch is active.
-   - The logged command runs all 12 free Inkling groups and the first matched pair on Qwen.
+   - PID 58316 continues on free Inkling. Its Qwen worker finished the first pair and exited.
+     The Qwen-only follow-up PID 10947 launched 03:04:10 UTC to stage the second pair. Use
+     `study2_qwen_pair2.log` for Qwen and `study2_tinker_rounds.log` with only the free
+     Inkling model for T1. Check both launches and keep existing per-model fingerprints.
+     The first Qwen pair cost $0.49836 expected, $0.55076 worst case before the final decisions.
      `partial` with `awaiting_monitors` means all ten rounds and five final tables are saved.
      Interrupted rounds resume in place with the same command and flags. Keep Inkling free-only
      on this run. For a single model repeat just its own --model flag and retain its settings.

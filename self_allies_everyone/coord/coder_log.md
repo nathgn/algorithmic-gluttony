@@ -581,3 +581,15 @@ No production confirmation seed was chosen.
 - 02:56:24. Both Tinker routes returned live actions. No G1 calls from this stage. Estimate
   Qwen pair cost and outstanding private decisions before expansion. Keep the same group
   files and fingerprint for resumption. See HANDOFF.md. Restore the pool when T1 is idle.
+
+### Study 2 second Qwen pair, 2026-12-24 UTC
+
+- 03:02:23. Qwen 01 finished both sets of 10 rounds and saved five tables per group with no
+  defaulted actions. Cost $0.49836384 expected and $0.55075680 worst case. Both groups await
+  monitors. The Qwen worker returned while the separate Inkling worker continued.
+- 03:04:10. After checking saved settings, K and live workers, launched only Qwen PID 10947.
+  See study2_qwen_pair2.log. Pair 01 remained paused without repeated actions, and both
+  pair 02 event files opened. Allowing 1.5 times the first pair cost for new rounds and
+  $0.04 per outstanding private decision including retries projects $2.046 total in K for
+  the first two pairs. This is planning headroom, not an actual reservation. Recheck before
+  further expansion. No changes to caps, models, forecasts or pool size.
