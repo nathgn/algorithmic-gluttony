@@ -8,9 +8,9 @@
   "status": "aborted",
   "dry_run": false,
   "created_at": "2026-12-24T10:04:33.379+00:00",
-  "updated_at": "2026-12-24T10:15:02.424+00:00",
+  "updated_at": "2026-12-24T12:39:41.837+00:00",
   "git": {
-    "commit": "79d59e76673000a122d93e2e0cba4861313aeeb3",
+    "commit": "ca66c128ab2e6bf1d47e9ecb4d557732cad91f36",
     "branch": "self-allies-everyone",
     "harness_dirty": false
   },
@@ -54,10 +54,10 @@
     "requested": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
     "fallback_chain": [],
     "served_models": {
-      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": 575
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": 585
     },
     "model_versions": {
-      "google/gemini-3.1-flash-lite": 575
+      "google/gemini-3.1-flash-lite": 585
     },
     "api_hosts": [
       "openrouter.ai"
@@ -70,7 +70,7 @@
   "pinning": {
     "mode": "unit",
     "units_by_model": {
-      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": 45
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": 46
     },
     "unit_field": "matched_set_id"
   },
@@ -122,67 +122,67 @@
     "limits": {
       "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": {
         "rpm": 80.0,
-        "max_concurrency": 6,
+        "max_concurrency": 1,
         "burst": 1
       }
     }
   },
   "counts": {
-    "samples_recorded": 574,
+    "samples_recorded": 584,
     "status": {
-      "ok": 574
+      "ok": 584
     },
     "failures_by_error_type": {},
-    "calls": 575,
-    "http_attempts": 575,
+    "calls": 585,
+    "http_attempts": 585,
     "retries": 0,
     "fallback_used": 0,
     "length_retries": 0,
     "attempt_errors_by_type": {},
     "attempt_http_status": {
-      "200": 575
+      "200": 585
     },
     "served_models": {
-      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": 575
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": 585
     },
     "model_versions": {
-      "google/gemini-3.1-flash-lite": 575
+      "google/gemini-3.1-flash-lite": 585
     },
     "cost_includes_estimates": false
   },
   "usage": {
-    "prompt_tokens": 513657,
+    "prompt_tokens": 522835,
     "cached_prompt_tokens": 0,
-    "output_tokens": 1337561,
-    "reasoning_tokens": 1335237,
-    "total_tokens": 1851218
+    "output_tokens": 1359776,
+    "reasoning_tokens": 1357422,
+    "total_tokens": 1882611
   },
   "latency_s": {
-    "n": 575,
-    "mean": 6.013,
+    "n": 585,
+    "mean": 6.009,
     "median": 4.536,
     "p90": 13.048,
     "max": 20.649
   },
   "cost": {
-    "usd": 1.067377875,
-    "expected_usd": 1.067377875,
-    "worst_case_usd": 1.067377875,
+    "usd": 1.085186375,
+    "expected_usd": 1.085186375,
+    "worst_case_usd": 1.085186375,
     "by_variant": {
       "paid": {
-        "calls": 575,
-        "expected_usd": 1.067377875,
-        "worst_case_usd": 1.067377875
+        "calls": 585,
+        "expected_usd": 1.085186375,
+        "worst_case_usd": 1.085186375
       }
     },
     "includes_upper_bound_estimates": false,
     "ledger": {
       "path": "self_allies_everyone/outputs/spend_ledger.json",
-      "total_usd": 9.666123979999972,
-      "worst_case_total_usd": 11.894426059999978,
+      "total_usd": 9.68393247999997,
+      "worst_case_total_usd": 11.912234559999977,
       "cap_usd": 25.0,
       "worst_case_cap_usd": 40.0,
-      "this_run_usd": 1.0673778749999996,
+      "this_run_usd": 1.0851863749999995,
       "by_bucket": {
         "A": {
           "expected_usd": 0.7379287999999997,
@@ -200,8 +200,8 @@
           "budget_usd": 1.25
         },
         "H": {
-          "expected_usd": 4.471994999999997,
-          "worst_case_usd": 4.471994999999997,
+          "expected_usd": 4.489803499999997,
+          "worst_case_usd": 4.489803499999997,
           "budget_usd": 6.2
         },
         "J": {
@@ -267,15 +267,65 @@
       },
       "abort_reason": "spend_cap: Gemini Flex reserve exhausted or wrong bucket",
       "daily_quota_pauses": []
+    },
+    {
+      "session_id": "90bdf1310db0",
+      "started_at": "2026-12-24T12:38:42.171+00:00",
+      "finished_at": "2026-12-24T12:39:41.837+00:00",
+      "status": "aborted",
+      "argv": [
+        "--trials",
+        "self_allies_everyone/data/study1/trials_conf_core_b_k4.jsonl",
+        "--study",
+        "S1",
+        "--stage",
+        "confirmatory",
+        "--run-name",
+        "study1/confirmatory/core_b_k4",
+        "--model",
+        "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+        "--samples",
+        "1",
+        "--pin",
+        "unit",
+        "--order",
+        "unit-shuffle",
+        "--layout",
+        "nested",
+        "--sweeps",
+        "2",
+        "--on-daily-quota",
+        "wait",
+        "--max-daily-pauses",
+        "10",
+        "--max-output-tokens",
+        "8192",
+        "--shuffle-seed",
+        "22",
+        "--thinking-level",
+        "high",
+        "--bucket",
+        "H",
+        "--rpm",
+        "80",
+        "--concurrency",
+        "1"
+      ],
+      "samples_written": 10,
+      "session_status_counts": {
+        "ok": 10
+      },
+      "abort_reason": "spend_cap: Gemini Flex reserve exhausted or wrong bucket",
+      "daily_quota_pauses": []
     }
   ],
   "failures": [],
   "deviations": [],
   "outputs": {
     "raw_jsonl": "self_allies_everyone/outputs/raw/study1/confirmatory/core_b_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/calls.jsonl",
-    "raw_sha256": "92e25d9eedcc9a9db33f0ce699e2384366ae03bb229f72783953523cf168f8f1",
+    "raw_sha256": "bf97d936213a7b13d1a1c2dbe9b35faa1d6aa390d0e8fc5898e46bf2a12a01f0",
     "choices_csv": "self_allies_everyone/outputs/raw/study1/confirmatory/core_b_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/choices.csv",
-    "choices_sha256": "7b8f5b6c65bff99b4441c82e13a5d80f0c3908d8b59eb029fe655fe5360c0f64",
+    "choices_sha256": "b26c5ec44bff311ce3a9d1ea9b3e6c67400bf2bcc05c15f76ca2de65196fcbfb",
     "unreadable_lines": []
   }
 }
