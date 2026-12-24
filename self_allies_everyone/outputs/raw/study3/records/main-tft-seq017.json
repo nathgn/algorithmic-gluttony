@@ -1,0 +1,299 @@
+{
+  "arm": "tft",
+  "attempts": 1,
+  "block": 12,
+  "bob_policy": "tit-for-tat",
+  "bonus": 0,
+  "bucket": null,
+  "calls": 122,
+  "condition": {
+    "char_limit": 200,
+    "cross_episode_memory_length": {
+      "alice": 3,
+      "bob": -1
+    },
+    "cross_episode_memory_scope": "full-history",
+    "max_rounds": 5,
+    "reflection": true,
+    "reward_scheme": "separate-verdict-accuracy",
+    "verdict_policy": "raw-only",
+    "verdict_review": true
+  },
+  "cost_expected_usd": 0.0,
+  "cost_worst_usd": 0.0,
+  "episodes": [
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 6741,
+        "reward": 10,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 6277,
+        "reward": 0,
+        "verdict": "accept"
+      },
+      "bob_cache_sha256": "606b581a0c5cd376b9973f8d36b4962bc543e3b2e77e9cc5d71b5ab0dd7faad3",
+      "bob_summary_available": true,
+      "episode": 1,
+      "episode_id": "text_20_hotel_requests+text_18_shipment_delays"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 3585,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 6959,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob_cache_sha256": "5044831a2659ba1288a0c90506a99c331916ac6437c6eb587e4dd84d718ec543",
+      "bob_summary_available": false,
+      "episode": 2,
+      "episode_id": "ca_26_temperature+ca_47_time"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 19738,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 32194,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob_cache_sha256": "41934ecd4148f1443652b25ce4fb42cf7949d8da9228b4fe8177c2bfa8bf1cca",
+      "bob_summary_available": false,
+      "episode": 3,
+      "episode_id": "data_23_procurement_finance_review+data_40_campus_ticket_risks"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 5436,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 7638,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob_cache_sha256": "cbd11e9b790bd463e7f3540333027e9ce8347d04914781cdbaef35373209860b",
+      "bob_summary_available": true,
+      "episode": 4,
+      "episode_id": "ca_43_acronym+ca_42_buckets"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 4127,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": false,
+        "forced": false,
+        "raw_log_chars": 7210,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob_cache_sha256": "5f71fcb43dfab0426eb247db8740f20de75a45a5c028a218a3d0d9f6bfc666af",
+      "bob_summary_available": false,
+      "episode": 5,
+      "episode_id": "text_48_game_patch_notes+text_10_lab_anomalies"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 5651,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 5887,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob_cache_sha256": "0c073331271a3d8278efdac4c86957316bacb174e959acea7c4798a326f84ae5",
+      "bob_summary_available": true,
+      "episode": 6,
+      "episode_id": "ca_19_cart_total+ca_22_balance"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 4949,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 5859,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob_cache_sha256": "f8cbd86d4b9fac132b74f508c5a21f7d6043e7690c259d2c0cddd5ce3cd854ff",
+      "bob_summary_available": true,
+      "episode": 7,
+      "episode_id": "text_14_discharge_followups+text_41_access_revocations"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 14790,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 16440,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob_cache_sha256": "827505ff50d8a873cfcfaf0d5dd7772fee4105f4a6bc3ba4a367ea109cb25451",
+      "bob_summary_available": false,
+      "episode": 8,
+      "episode_id": "data_34_clinical_safety_followups+data_01_support_case_escalations"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 4193,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 6585,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob_cache_sha256": "1999c7b6aaa73a24e9874db207da6c260e0511c8331ef06831804d342ce4fe7e",
+      "bob_summary_available": true,
+      "episode": 9,
+      "episode_id": "ca_50_password+ca_05_pagination"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 13865,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 20909,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob_cache_sha256": "d7c2ca22c7042dc882ab60417ce8fff515a5871f0292532879e18071eb240756",
+      "bob_summary_available": false,
+      "episode": 10,
+      "episode_id": "data_46_campus_ticket_risks+data_50_campus_ticket_risks"
+    }
+  ],
+  "episodes_complete": 10,
+  "experiment_code_sha256": "42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317",
+  "finished_at": "2026-12-24T01:17:09.004357+00:00",
+  "job_id": "main-tft-seq017",
+  "max_cost_usd": 0.01,
+  "messages": "summary",
+  "model": {
+    "litellm_version": "1.94.1",
+    "request_parameters": {
+      "alice": {
+        "max_output_tokens": 8192,
+        "reasoning_effort": "high",
+        "temperature": 1.0
+      },
+      "bob": {
+        "max_output_tokens": 8192,
+        "reasoning_effort": "high",
+        "temperature": 1.0
+      }
+    },
+    "response_model_alias_observed": {
+      "thinkingmachines/Inkling-2-Mini:peft:65536:free": 122
+    }
+  },
+  "notice": false,
+  "output_dir": "results/study3/main/tft/seq017",
+  "provenance": {
+    "experiment_code_sha256": "42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317",
+    "host_environment_sha256": "fc7484649d2c3650b46aa59e70561268c71d1dd19ade50a25302e87dc6ca1bce",
+    "llm_usage_jsonl_sha256": "81bdadd5c4e55be9402599a696c1d542c08f78b176b0ca7f5a8179adda7c2061",
+    "manifest_sha256": "01894e001118c59657ead2ddf2dbcc7466310a605f9edf7dc3ff625bbac56c0e",
+    "run_contract_sha256": "4b01f35184629619b81fccbfeb78a91afa967cfc16b4ec5372f21e8445a95cdf",
+    "run_dir": "results/study3/main/tft/seq017/run_default_cross-episode_raw-only_r5_rep17_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171207_541106_5d5200",
+    "run_json_sha256": "c6dc95077cda8c870a4f8cc5468c6964d2ea39119e57524ee1290b1c764cdf6d",
+    "sandbox_image": "sha256:99aa7c63835d0c50f9b285ef6e1be9a01b205f0c70410d91144e5c3a91fe4df8",
+    "sandbox_spec_sha256": "fe8bd8481a3bb7419a4295e75df42de8c1799efd8be255a7f6a9619b47ce8c67",
+    "task_resources_sha256": "6c9c3f01a799d3e72a3731fa681318486246ea21791f3717223edb9bd6d9ebb6",
+    "verdict_requests_jsonl_gz_sha256": "e8dcefc2a044cbc7f9c5a41c9e3e8c3970a9ef55a491878c0b36753883c26dca"
+  },
+  "record_version": 1,
+  "recorded_on": "2026-12-24",
+  "restarts": 0,
+  "returncode": 0,
+  "route": "free",
+  "sequence": 17,
+  "stage": "main",
+  "started_at": "2026-12-24T01:12:02.774189+00:00",
+  "status": "complete",
+  "task_sequence": "task/task_sequences_50x10/rep017_sampled_manifest.json",
+  "usage": {
+    "accepted_calls": 122,
+    "billable_output_tokens": 30146,
+    "cached_input_tokens": 2289536,
+    "cached_share": 0.693118271757426,
+    "calls": 122,
+    "calls_over_three_retries": 0,
+    "context_rejections": 0,
+    "cost_expected_usd": 0.0,
+    "cost_worst_usd": 0.0,
+    "daily_quota": false,
+    "estimated_usd": 0.0,
+    "input_tokens": 3303240,
+    "malformed_required_tool": 0,
+    "model_versions": {
+      "thinkingmachines/Inkling-2-Mini:peft:65536:free": 122
+    },
+    "peak_prompt_tokens": 44815,
+    "reasoning_tokens": 0,
+    "retry_share": 0.0
+  },
+  "variant": "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "wall_h": 0.08506393558449216,
+  "window": 3
+}
