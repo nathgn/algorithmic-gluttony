@@ -314,3 +314,64 @@ WARNING: bucket B passed 80% of its 1.40 USD budget (1.1217 USD spent)
 [study1/pilot/tinker_Inkling-2-Mini-peft-65536-free] 575/580 ok=575 requests=1474 elapsed=2198s
 [study1/pilot/tinker_Inkling-2-Mini-peft-65536-free] 579/580 ok=579 requests=1474 elapsed=2219s
 [study1/pilot/tinker_Inkling-2-Mini-peft-65536-free] 580/580 ok=580 requests=1474 elapsed=2221s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 471/580 ok=470 requests=1474 elapsed=36927s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 475/580 ok=470 requests=1474 elapsed=36927s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 500/580 ok=470 requests=1474 elapsed=36927s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 525/580 ok=470 requests=1474 elapsed=36927s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 550/580 ok=470 requests=1474 elapsed=36927s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 575/580 ok=470 requests=1474 elapsed=36927s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 580/580 ok=470 requests=1474 elapsed=36927s
+interrupted; re-run the same command to resume
+
+=== 2026-12-24T08:17:33+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.batch --trials self_allies_everyone/data/study1/trials_pilot.jsonl --run-name study1/pilot --study S1 --stage pilot --bucket B --shuffle-seed 11 --samples 1 --pin unit --order unit-shuffle --layout nested --on-daily-quota wait --max-daily-pauses 10 --sweeps 2 --thinking-level-for gemini=high --max-output-tokens-for tinker=8192 --max-output-tokens-for tinker/Qwen/Qwen3.6-35B-A3B=4096 --fallback-bucket D --model gemini/gemini-3.1-flash-lite
+[study1/pilot/gemini_gemini-3.1-flash-lite] planned=580 already_done=470 to_run=110 chain=gemini/gemini-3.1-flash-lite pin=unit
+[study1/pilot/gemini_gemini-3.1-flash-lite] 1/110 ok=1 requests=4 elapsed=4s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 6/110 ok=6 requests=10 elapsed=24s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 9/110 ok=9 requests=13 elapsed=43s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 15/110 ok=15 requests=18 elapsed=62s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 20/110 ok=20 requests=23 elapsed=79s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 24/110 ok=24 requests=27 elapsed=97s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 25/110 ok=25 requests=29 elapsed=97s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 28/110 ok=28 requests=32 elapsed=115s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 32/110 ok=32 requests=36 elapsed=135s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 37/110 ok=37 requests=40 elapsed=150s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 42/110 ok=42 requests=46 elapsed=168s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 46/110 ok=46 requests=50 elapsed=208s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 49/110 ok=49 requests=54 elapsed=226s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 50/110 ok=50 requests=55 elapsed=230s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 53/110 ok=53 requests=60 elapsed=248s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 58/110 ok=58 requests=64 elapsed=266s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 62/110 ok=62 requests=68 elapsed=283s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 66/110 ok=66 requests=72 elapsed=302s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 70/110 ok=70 requests=76 elapsed=318s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 74/110 ok=74 requests=80 elapsed=333s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 75/110 ok=75 requests=83 elapsed=338s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 79/110 ok=79 requests=87 elapsed=355s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 82/110 ok=82 requests=89 elapsed=370s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 88/110 ok=88 requests=95 elapsed=392s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 93/110 ok=93 requests=100 elapsed=409s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 97/110 ok=97 requests=104 elapsed=424s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 100/110 ok=100 requests=107 elapsed=436s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 103/110 ok=103 requests=110 elapsed=451s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 108/110 ok=108 requests=114 elapsed=470s
+[study1/pilot/gemini_gemini-3.1-flash-lite] 110/110 ok=110 requests=114 elapsed=476s
+[
+  {
+    "run_name": "study1/pilot/gemini_gemini-3.1-flash-lite",
+    "chain": [
+      "gemini/gemini-3.1-flash-lite"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/study1/pilot/gemini_gemini-3.1-flash-lite/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/study1/pilot/gemini_gemini-3.1-flash-lite/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/study1/pilot/gemini_gemini-3.1-flash-lite/choices.csv",
+    "status": "complete",
+    "planned": 580,
+    "written_this_session": 110,
+    "status_counts": {
+      "ok": 580
+    },
+    "cost_usd": 0.0,
+    "worst_case_cost_usd": 0.0,
+    "abort_reason": null
+  }
+]

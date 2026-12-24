@@ -1,12 +1,14 @@
 {
   "models_passing": [
+    "gemini/gemini-3.1-flash-lite",
     "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
   ],
-  "project_passes": false,
-  "primary_model": null,
-  "replication_model": null,
-  "status": "pending",
+  "project_passes": true,
+  "primary_model": "gemini/gemini-3.1-flash-lite",
+  "replication_model": "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "status": "pass",
   "cost4": [
+    "gemini/gemini-3.1-flash-lite",
     "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
   ]
 }

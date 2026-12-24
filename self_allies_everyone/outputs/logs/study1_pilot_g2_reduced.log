@@ -37,3 +37,61 @@
 [study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] planned=320 already_done=15 to_run=305 chain=gemini/gemini-3-flash-preview pin=unit
 [study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 11.79 h until the reset (midnight Pacific)
 [study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 11.79 h until the reset (midnight Pacific)
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 0/305  requests=2 elapsed=36777s
+[
+  {
+    "run_name": "study1/pilot-g2-reduced/gemini_gemini-3-flash-preview",
+    "chain": [
+      "gemini/gemini-3-flash-preview"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/study1/pilot-g2-reduced/gemini_gemini-3-flash-preview/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/study1/pilot-g2-reduced/gemini_gemini-3-flash-preview/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/study1/pilot-g2-reduced/gemini_gemini-3-flash-preview/choices.csv",
+    "status": "interrupted",
+    "planned": 320,
+    "written_this_session": 0,
+    "status_counts": {
+      "ok": 15
+    },
+    "cost_usd": 0.0,
+    "worst_case_cost_usd": 0.0,
+    "abort_reason": null
+  }
+]
+
+=== 2026-12-24T08:17:34+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.batch --trials self_allies_everyone/data/study1/trials_pilot_g2_reduced.jsonl --run-name study1/pilot-g2-reduced --study S1 --stage pilot --shuffle-seed 12 --samples 1 --pin unit --order unit-shuffle --layout nested --on-daily-quota wait --max-daily-pauses 10 --sweeps 2 --thinking-level-for gemini=high --max-output-tokens-for tinker=8192 --max-output-tokens-for tinker/Qwen/Qwen3.6-35B-A3B=4096 --fallback-bucket D --model gemini/gemini-3-flash-preview
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] planned=320 already_done=15 to_run=305 chain=gemini/gemini-3-flash-preview pin=unit
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 1/305 ok=1 requests=2 elapsed=3s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 2/305 ok=2 requests=3 elapsed=27s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 5/305 ok=5 requests=6 elapsed=51s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 7/305 ok=7 requests=8 elapsed=76s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 9/305 ok=9 requests=11 elapsed=108s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 11/305 ok=11 requests=13 elapsed=130s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 13/305 ok=13 requests=15 elapsed=147s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 15/305 ok=15 requests=16 elapsed=171s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 16/305 ok=16 requests=17 elapsed=187s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 17/305 ok=17 requests=18 elapsed=209s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 19/305 ok=19 requests=20 elapsed=224s
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 23.68 h until the reset (midnight Pacific)
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] daily quota on gemini/gemini-3-flash-preview: pausing 23.67 h until the reset (midnight Pacific)
+[study1/pilot-g2-reduced/gemini_gemini-3-flash-preview] 19/305 ok=19 requests=21 elapsed=608s
+[
+  {
+    "run_name": "study1/pilot-g2-reduced/gemini_gemini-3-flash-preview",
+    "chain": [
+      "gemini/gemini-3-flash-preview"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/study1/pilot-g2-reduced/gemini_gemini-3-flash-preview/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/study1/pilot-g2-reduced/gemini_gemini-3-flash-preview/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/study1/pilot-g2-reduced/gemini_gemini-3-flash-preview/choices.csv",
+    "status": "interrupted",
+    "planned": 320,
+    "written_this_session": 19,
+    "status_counts": {
+      "ok": 34
+    },
+    "cost_usd": 0.0,
+    "worst_case_cost_usd": 0.0,
+    "abort_reason": null
+  }
+]
