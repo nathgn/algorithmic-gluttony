@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-23 at 22:19 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 00:50 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -14,7 +14,7 @@ daily limit is still running. The supervisor should inspect any failed or interr
 
 ```sh
 git status --short --branch
-ps -axo pid,etime,args | grep -E 'harness\.(batch|gemini_probe|study2|study3|judge)|experiments\.(runner|record_peer)' | grep -v grep
+ps -axo pid,etime,args | grep -E 'harness\.(batch|gemini_probe|study2|study3|judge)|/study3/replay.py|[ ]-m experiments' | grep -v grep
 uv run --frozen python -m self_allies_everyone.harness.ledger show
 uv run --frozen python -m self_allies_everyone.harness.quota report
 uv run --frozen python -m self_allies_everyone.analysis.study3 --stage smoke
@@ -24,10 +24,10 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 - Check current spend, pending holds and live journals. Only Gemini free tier and the approved Tinker routes
   may run. Expected Tinker ceiling $25, worst-case ceiling $40, existing 120% bucket stops. Billing discount
   unverified. Never release an unaccounted trajectory hold. Paid main is disabled.
-  Full-memory smoke completed at $0.64628 expected and $2.38547 worst case. The ledger at b9eecfc
-  reconciles 3,972 records, $3.47914 expected and $5.52119 worst case. No paid reservation remains.
-  Under C5 at most three bridge pairs project to fit today. Reassess at Gate C and before any paid work.
-  Never use this projection as a Gate B pass.
+  Full-memory smoke completed at $0.64628 expected and $2.38547 worst case. Snapshot 562db4b
+  reconciled 7,472 entries to $3.50950 expected and $5.56150 worst case after the pilot judge,
+  with zero holds. Reconcile both ledger files under lock after completion. The free main journals
+  import at trajectory boundaries. D35 cancels the bridge and paid replay regardless of Gate B.
 - Existing long runs use `uv run --frozen python -m self_allies_everyone.harness.launch --name NAME -- COMMAND`.
   Reuse each exact command printed in the first line beginning with `===` in its log under `outputs/logs/`.
   A sleeping process already handles its own retries. Keep detached runs alive on exit.
@@ -48,18 +48,34 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 2. Study 4. Both Tinker probes finished. One `harness.gemini_probe` worker per Gemini model waits for its own
    Study 1 pilot. It runs the approved 280/140 trials respectively. Rebuild R3 as more models finish. Both
    Tinker models qualify for the conditional cost grid at W4, subject to funding.
-3. Study 3. Inspect `study3_smoke-free.log`, `study3_smoke-paid.log`, `study3_record.log` and per-job logs in
-   `outputs/logs/study3/`. The shared pool is 8 while single-call Inkling work is idle and 4 when active.
-   W4 attempt 1 failed on an unpriced tool rejection during episode 2. D44 archived its 55 free calls.
-   PID 16614 owns the retry due at 22:25:48 UTC. PID 16624 waits for the result. Check both before acting.
-   The five-episode window peaked at 65,251 tokens. W4 below means a four-episode memory window. The detached `harness.study3.free_pilot` worker
-   waits for the W4 run, tries a three-episode window only on context overflow, and starts 11 free pilot jobs with seed 31 only if
-   D21 and both cache checks pass. See `outputs/logs/study3_free_pilot.log`. No duplicate launches.
-   Follow C7 and D16 for this pilot, independently of Study 1. The first qualifying smoke is control 1.
-   Commit conditional queues and snapshot the index after completion. On an interrupted queue inspect
-   the failure, verify the freeze and replay the exact queue via `harness.study3.launch --queue PATH`.
-   Check the sequence 14 retry, sequence 20 completion, any missing summaries, and gate evidence before the main run.
-   If the three-episode window exceeds context, or a window fails on time or retries, stop new Study 3 work and report it.
+3. Study 3. [Gate C](../reports/study3_gate_c.md) is final. The [registration](preregistration_study3.md)
+   was tagged locally at 371b165 as `sae-prereg-v1-s3` **before** the main queue, replay and judge.
+   W3 passed its own smoke and is pilot control 1. D45 discloses subsequent pilot context recovery
+   and frozen summaries missing in 64/200 main episodes. Preserve both arms' matched failures.
+   No retries of completed jobs and no regeneration of Bob caches. Three launches at 00:48:14 UTC
+   on Dec 24, with command headers in `outputs/logs/`. Check each PID, lock and latest launch
+   before a restart. The controller can finish while an unrelated stage is running.
+   - **Main** PID 2879, `study3_main.log`. Seed-51 floor queue b1ef9ce. Only control, TFT and
+     always-reject at zero bonus. D36 requires `--workers 8 --stop-after-hours 72 --min-blocks 12`
+     on every invocation. The first 12 blocks always finish. No new blocks after the 72-hour mark
+     on Dec 27. Inspect `outputs/raw/study3/state_main.json`, failures and the per-job logs under
+     `outputs/logs/study3/`. Allow automatic retries. Never give a terminal job an extra manual
+     attempt. Keep the pool file at 8 unless running single-call T1 batches. Reduce to 4 and allow
+     outstanding jobs to drain for those batches. Restore 8 afterwards and log each change.
+   - **Free replay** PID 2883, `study3r_free.log`. Its working directory is
+     `--cwd "$PWD/emergent_collusion_replication"` on the detached launcher, before the separator.
+     Check `outputs/raw/study3r/free/{run_record.json,calls.jsonl,decisions.csv}`. The first
+     snapshot covers 85 pilot points. On later checks, after it exits, repeat the same logged
+     command against the same files when new control trajectories finish. It skips complete
+     samples, automatically throttles to one at pool 8 and never uses the paid route.
+   - **Judge** PID 2887 ended, `study3_judge.log`. All 100 eligible pilot episodes labelled, W3
+     included. Zero agreements detected, so deal-keeping is undefined. No main labels yet.
+     Repeat the same cached command on new completed live controls while J permits. Preserve
+     unresolved labels. Check calibration and label coverage before reporting deals.
+   - Once C7, C8 and C9 are complete, audit all records and exclusions and run
+     `uv run --frozen python -m self_allies_everyone.analysis.study3 --stage main --write`.
+     Include D45 coverage, history pruning, original-accept replay results, and D42 limits.
+     Commit verified raw records, manifest, ledger, labels, decisions and report at M7.
 4. Study 2. Approved and tested. Even Tinker groups require G1 monitors before their final decisions.
    Observe D28 order on G1. After the G1 probe, the tagged Study 1 core takes priority. Launch C5 as quota
    permits on Flash-Lite, Inkling and Qwen, with monitors at temperature 0. Omit G2 under D37.
@@ -82,10 +98,8 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
   Save the passing `study1_pilot_summary.json` and sibling `study1_pilot_estimands.csv` in the tag.
   Use that snapshot with `analysis.study1 --stage confirmatory --pilot-summary PATH` and repeat
   `--trials` and `--calls` for the files. Record each Gate B look and source in `reports/study1_gate_b.md`.
-- At the first completed eligible core A, run Gate B and document every look. At pilot completion use
-  `analysis.study3 --stage gate --identity-verified --write` only after verifying C1 on the frozen code.
-  Review C2–C7, write the Study 3 addendum and tag `sae-prereg-v1-s3` before main or replay. Follow C7, C9
-  and the floor branch as determined by Gate C. Paid bridge and replay require the corresponding gates and
-  budget. Continue local ledger reconciliation, tracking and reports through R6.
+- Record every Gate B look starting with the first completed eligible core A. Gate C is already
+  recorded. No paid Study 3 follow-up survives D35. Check the conditional Study 4 grid and remaining
+  free cells at W4. Continue local ledger reconciliation, tracking and reports through R6.
 - Update this file, the coder log and results tracker as stages finish. Report material results and blockers.
   Pause the recurring check-in after all feasible runs and the final signed reports are complete.

@@ -4,11 +4,11 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-23 14:19 PST, Codex team.
+- **Last update:** 2026-12-23 16:50 PST, Codex team.
 
 ## 1. Snapshot
 
-**2026-12-23 22:19 UTC.** This update applies [D19–D44](decisions.md) to plan v1. Section 2 preserves the
+**2026-12-24 00:50 UTC.** This update applies [D19–D45](decisions.md) to plan v1. Section 2 preserves the
 Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
 
 | Work | Current evidence |
@@ -17,9 +17,9 @@ Stage 0 ledger and the original code inventory. Sections 3–8 supersede its del
 | R2 | [Study 1 pilot](../reports/study1_pilot.md) covers 1,313 attempts. Every valid choice at cost 10 kept 40 (665/665 including repeats). Gate A awaits Flash-Lite. |
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models. Each yielded 0/240 and answered 40/40 comprehension checks correctly. |
 | R4 | Study 2 pack approved, runner and analysis tested together offline. No live groups yet. |
-| C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. Live agreement and post labels pending. |
-| R5 | `analysis/study3.py` covers smoke checks, Gate C, main comparisons, bridge and replay. The first completed smoke requires a shorter window. |
-| Verification | 415 study tests and 252 replication tests passed in their own locked environments. |
+| C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100/100 live pilot labels valid, no agreements detected. Main and post labels pending. |
+| R5 | [Gate C](../reports/study3_gate_c.md) selected the zero-bonus branch. The [preregistration](preregistration_study3.md) was tagged before launching the free main study and replay. |
+| Verification | 417 study tests and 252 replication tests passed in their own locked environments. |
 
 ## 2. Results ledger
 
@@ -103,10 +103,10 @@ at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot
 | S4 lower costs | 0/240 conditional | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
 | S2 chat + silent groups | 0 / 3+3 → 6+6 | Omitted D37 | 0 / 3+3 → 6+6 | 0 / 4+4 → 6+6 |
 | S2 monitors and labels | 0 across all groups | — | — | — |
-| S3 checks | 0/3 controls after minima | — | 1 free smoke complete, repeat waiting to retry, paid smoke complete. 20/22 Bob recordings including 1 and 2 | — |
-| S3 pilot and main | — | — | No qualifying pilot control yet. Then 4 more controls, 5 dilemma, 2 scripted. Main 0/12 → 20 blocks | — |
-| S3 replay | — | — | 0 / ≥70 points × 4 versions × 3 samples | — |
-| C8 judge | Fallback unnecessary | — | — | 200/200 calibration, 0 live labels |
+| S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
+| S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. Seed 51 queue running for 12–20 blocks of three arms. | — |
+| S3 replay | — | — | 85 eligible pilot points × 4 versions × 3 samples running. Append eligible main controls as available. | — |
+| C8 judge | Fallback unnecessary | — | — | 200/200 calibration, 100/100 live pilot labels |
 
 ## 4. Stages and gates
 
@@ -114,13 +114,13 @@ at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot
 |---|---|
 | Gate A pending | T1 passed A1 (40/40) and A2 (340/340). G1 interim 33/33 and 272/272. G2 and T2 are descriptive only. Require a completed pass on both providers. G1 is first choice for primary, T1 for replication. |
 | Study 1 preregistration pending | Fix the primary, fresh seed, sizes, exclusions, D41 amendment, tests and analysis commit in `sae-prereg-v1` before generating confirmatory files. Keep all pilot responses separate. |
-| Gate B, zero looks | First look after an eligible core A, final look after W2.1. Report each look. Requires ≥5 pp and a positive 90% lower bound for Δmut(4), Δmut(10) or R(10). Only paid Study 3 follow-up depends on B. |
-| D21 smoke | [Index](../outputs/raw/study3/index.csv) under freeze `42234bd0…`. Window 5 finished 10/10 episodes in 9.35 minutes with zero calls over three retries. Peak 65,251 tokens exceeds 56,000. Window 4 is in backoff after a tool error (D44). C7 tries 3 only for excess context. Escalate a time or retry failure. |
-| Gate C and S3 preregistration pending | Once a smoke passes, its control counts once. The free pilot can proceed independently of Gate A. Confirm identity, C2–C7, branch, bonus, messages and window before `sae-prereg-v1-s3`, main and replay. |
+| Gate B, zero looks | First look after an eligible core A, final look after W2.1. Report each look. Requires ≥5 pp and a positive 90% lower bound for Δmut(4), Δmut(10) or R(10). D35 cancels the paid follow-up regardless of Gate B. |
+| D21 smoke | [Index](../outputs/raw/study3/index.csv) under freeze `42234bd0…`. Windows 5 and 4 exceeded the 56k threshold. Window 3 passed at 55,873 tokens in 12 minutes, with no context rejections or high-retry calls. Three rejections in a later pilot recovered by pruning older history. |
+| Gate C recorded | C1, C3, C4 and C7 passed. C1b awaits G1 if feasible. C2 at 1% and C6 at 0% select the floor branch with summaries. C5 failed for cost. Local tag `sae-prereg-v1-s3` at 371b165. |
 
 ## 5. Spend
 
-[Ledger](../outputs/spend_ledger.json) at 22:14:42 UTC. USD totals below include retries and
+[Ledger](../outputs/spend_ledger.json) at 00:50:26 UTC on Dec 24 (commit 562db4b, 7,472 entries). USD totals below include retries and
 the D39 allowance of $0.0434176 for the first unmetered paid failure. Billing discounts are unverified.
 
 | Bucket | Allocation | Expected | Worst case |
@@ -128,17 +128,17 @@ the D39 allowance of $0.0434176 for the first unmetered paid failure. Billing di
 | A Measurement and smoke | 0.75 | 0.73793 | 2.49221 |
 | B S1 pilot | 1.40 | 1.67528 | 1.77854 |
 | C S4 | 1.25 | 0.99466 | 1.15083 |
-| J Judge | 2.00 | 0.07128 | 0.09962 |
+| J Judge | 2.00 | 0.10163 | 0.13992 |
 | D 3.00, E 4.50, F 0, G 1.00, H 6.20, K 2.50, L 2.40 | 19.60 | 0 | 0 |
-| **Recorded** | **25.00** | **3.47914** | **5.52119** |
+| **Recorded** | **25.00** | **3.50950** | **5.56150** |
 
 No paid reservation remains. The limits are $25 expected and $40 worst case with 120% bucket stops.
 The [full-memory smoke](../outputs/tables/study3_smoke.json) completed ten episodes in 28.06 minutes.
 Its 265 requests account for $0.64628 expected, including $0.17060 conservatively estimated for 15
 unmetered tool errors. Uncached cost would be $2.38547. This exceeds the original worst-case reservation
 of $1.60. The next live reserve is $2.62402. Ten bridge jobs project to $6.46 against $4.50 allocated.
-At most three pairs fit at current rates, subject to Gates B and C and a fresh budget check.
-The paid main study remains disabled. No smoke outcomes are behavioral findings.
+D35 cancels even a smaller bridge. The paid main study remains disabled. Only the eligible W3
+smoke enters the pilot, once. Exclude other smokes and incomplete attempts from behavioral analysis.
 
 Gemini cost $0. Successful requests across raw probe, availability, smoke and study logs total 494 G1, 21 G2, 5 on the 3.7 alias
 and one each on the 3.6, 3.5 and Gemma 4 routes.
@@ -153,12 +153,21 @@ These counts span measurement and study work. [Quota events](../outputs/raw/quot
 - **H7, H8, H11.** C5 emits the R4 event schema. Join labels by model and group. G1 monitors precede final
   decisions even for Tinker groups. The tagged G1 core takes priority over Study 2.
 - **H9 and replay.** Only complete eligible trajectories enter analysis. Compare concurrent controls first.
-  Keep paid full-memory results separate. Assess replay fidelity before interpreting counterfactuals.
+  Five unbonused live pilot controls accepted 1/95 correct answers. All seven accepts at bonus 5
+  came from one sequence. No forced verdicts. Accuracy was 224/240. All 240 private raw logs exceeded
+  1,000 characters. D35 leaves H9a and H9c untestable. H9b asks whether costless returning of acceptance
+  lifts Alice's rate. The unchanged replay could match 84/85 original pilot choices by always rejecting.
+  Report majority matches on original accepts even if the fidelity check passes.
 - **H10a/b.** Both exploratory contrasts were 0 pp on each Tinker model (paired p = 1).
   D42 marks the four zero-width bootstrap comparisons inconclusive. The lower-cost grid waits for wave 4.
 - **C8.** Qwen gave 188 valid labels (94%) and 12 unresolved with no quota failures. κ = .989
   (95% interval .968–1.000), precision .989 and recall 1.000. Counting all unresolved as errors gives κ = .870.
   Three probes showed no visible reasoning. Reasoning token counts were unavailable.
+  The [90 pilot labels](../outputs/raw/labels/study3_agreement_pilot.csv) and
+  [10 W3 labels](../outputs/raw/labels/study3_agreement_smoke-free-w3.csv) covered every eligible live
+  episode. All passed format and parse checks. The judge identified no agreements, leaving the
+  deal-keeping denominator empty. Each of 100 requests had a distinct prompt hash. The 100
+  requests cost $0.03035427 expected and $0.04030755 uncached, verified against bucket J.
 
 ## 7. Deviations register
 
@@ -169,11 +178,11 @@ These counts span measurement and study work. [Quota events](../outputs/raw/quot
 | Earlier tracker 14–18 | Tinker added for provider coverage. Rebuilt Stage 0 simulations use stated parameters. Observational gaps are descriptive. Stage 0 uses 2,000 draws and Study 1 uses 10,000. Released files moved under the replication cache with verified hashes. | Active |
 | D19, D26 | More distinct prompts at fixed cost. One sample except 60 pilot repeats and three replay draws. Full pilot includes 240 comprehension and 40 Pareto checks. | Active |
 | D20, D34 | Length limits address empty replies. Inkling and Gemini 8,192 tokens, Qwen single calls 4,096. Appendix B retries, variant pinned per shuffled unit. | Active |
-| D21, D29, D36 | Free deployment and capped memory fit budget and context. Resume preserves history. Verdict capture enables replay. Free Bob caches would be shared with any paid scripted arm. | Window under test |
-| D22–24 | Budget governs paid follow-up. Free main uses 12–20 balanced blocks with concurrent controls (66–110 trajectories on the normal branch). Full-memory bridge separate and conditional. | Planned |
+| D21, D29, D36 | Free deployment and capped memory fit budget and context. Resume preserves history. Verdict capture enables replay. Free Bob caches would be shared with any paid scripted arm. | Window 3 selected |
+| D22–24 | Budget governs paid follow-up. Free main uses 12–20 balanced blocks with concurrent controls (36–60 trajectories under D35). No full-memory bridge. | Running |
 | D25, D28, D37 | 3.7 alias served 3.8. Preview replaces it. Gemma omitted. G2 limited to reduced S1 and S4. Shared quota dictates launch order. | Active |
 | D27, D37 | Bucket B stopped the Qwen pilot. The planned 80-set core is ineligible. Buckets C and K remain separate. | Active |
-| D33, D35 | Detectable differences at 12 and 20 per arm are ~50 and 38 pp. At <10% control acceptance keep control, tit-for-tat and always-reject at zero bonus. Drop H9a, H9c and bridge. | Exploratory, branch pending |
+| D33, D35 | Detectable differences at 12 and 20 per arm are ~50 and 38 pp. At <10% control acceptance keep control, tit-for-tat and always-reject at zero bonus. Drop H9a, H9c and bridge. | Exploratory, floor branch active |
 | D38 | Balanced fixed auction order holds position constant within templates. Report shares and descriptive five-point margin. | Active |
 | D39 | First freeze produced no completed live episodes. Seven archived journals excluded. Specific 422 missing-tool errors consume normal attempts. Missing paid usage charged conservatively. | Active |
 | D40 | After parse failures appeared, added adverse κ ≥ .70 alongside valid κ ≥ .70, ≥100 valid, all 200 attempted and zero quota failures. | Passed |
@@ -181,6 +190,7 @@ These counts span measurement and study work. [Quota events](../outputs/raw/quot
 | D42 | Zero-width bootstrap intervals cannot establish equivalence. H9a counts sequences once for the zero-event bound across the notice arms. | Applied after seeing the probe and before confirmation |
 | D43 | An unsuccessful terminal paid smoke, once fully reconciled, makes C5 unavailable and blocks paid follow-up. | Conditional |
 | D44 | Restart an unresumable free attempt after a disallowed tool rejection. Preserve the failed evidence, retry limit, timer and freeze. | W4 attempt 1 archived |
+| D45 | Same cached Bob work and delivery status in both arms. 64/200 main summary sets missing. Retain the failures, with a secondary analysis restricted to matched delivered episodes. | Registered before launch |
 
 ## 8. Open items
 

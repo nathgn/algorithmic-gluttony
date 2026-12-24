@@ -534,3 +534,25 @@ No production confirmation seed was chosen.
   Recorded Gate C once. C2 and C6 select zero bonus and summary messages. D35 cancels the
   bridge. D45 predefines the matched sensitivity after auditing missing messages and history
   pruning. Judge check selected 90 pilot episodes plus 10 from W3. C9 dry run found 85 points.
+
+### Study 3 registration and launches, 2026-12-24 UTC
+
+- C8 selector ca9b55e and analysis c564e9a passed the 417-test study suite. Preregistered in
+  371b165 with local annotated tag `sae-prereg-v1-s3`. Confirmed its target before generating
+  queue b1ef9ce. Dry-run validation found 60 distinct free trajectories, seed 51, 20 blocks of
+  control, TFT and AR, W3 and zero bonus with no notice. The scripted pairs share their caches.
+  Queue SHA-256 `562c75cb825c1580b41f35d46cf3de2b828b5ab55e336b550766bac932bbf1f3`.
+- 00:48:14. After checking for live jobs and output overlap, launched the following detached
+  workers. Exact argument lists are at the top of the corresponding logs in `outputs/logs/`.
+  - `study3_main` PID 2879. Docker preflight passed. Eight workers, 72 h cutoff for new blocks
+    beyond the first 12. First eight journals are active. Shared pool unchanged at 8.
+  - `study3r_free` PID 2883. Working directory `emergent_collusion_replication`. Free seed-81
+    run for 85 pilot points with three samples per condition. Pool size 8 limits concurrency to
+    one. The replication environment passed its lock check. First two full points recorded.
+  - `study3_judge` PID 2887. Three Qwen workers on J. Finished by 00:50:07. W3 control 1 and
+    nine live pilot trajectories produced 100 valid labels for 100 distinct prompts, zero positive.
+    No retries. No labels bought for ineligible smokes or scripted arms.
+- 00:50:26. Reconciled all 100 new judge calls by ID against the ledger. Added $0.03035427 expected
+  and $0.04030755 uncached. Snapshot 562db4b includes all 7,472 ledger entries at that time. No
+  paid holds, $3.50949530 expected, $5.56149530 worst case. Free calls continue after the snapshot.
+  Check live processes before refreshing labels or replaying new control points. See HANDOFF.md.
