@@ -35,7 +35,6 @@ import random
 import re
 import sys
 import threading
-import time
 import uuid
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
@@ -567,7 +566,7 @@ class ModelRun:
     def _wait_daily(self, model: str) -> None:
         gate = self.client.gate(model)
         with self._pause_lock:
-            now = self.client.clock.monotonic()
+            now = self.client.clock.wall_time()
             if now >= self._resume_at:
                 if self.config.on_daily_quota != "wait" or self.pauses >= self.config.max_daily_pauses:
                     self.abort(f"quota_daily on {model} (pauses used: {self.pauses})")
@@ -580,9 +579,9 @@ class ModelRun:
         if isinstance(self.client.clock, FakeClock):
             self.client.clock.sleep(wait)
             return
-        deadline = time.monotonic() + wait
+        deadline = now + wait
         while not self.stopped():
-            remaining = deadline - time.monotonic()
+            remaining = deadline - self.client.clock.wall_time()
             if remaining <= 0:
                 return
             self.stop.wait(min(5.0, remaining))

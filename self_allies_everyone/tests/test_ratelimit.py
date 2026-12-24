@@ -15,6 +15,23 @@ from self_allies_everyone.harness.ratelimit import (
 )
 
 
+def test_daily_gate_expires_during_host_sleep(monkeypatch):
+    clock = FakeClock()
+    wall = 1700000000.
+    monkeypatch.setattr(clock, "wall_time", lambda: wall)
+    gate = ModelGate("gemini", ModelLimits(None, 1), clock)
+    gate.trip(3600, "quota_daily")
+    gate.trip(5, "rate_limited")
+    assert gate.open_reason == "quota_daily" and gate.remaining_s() == 3600
+    wall += 3601
+    assert not gate.is_open()
+    gate.trip(10, "rate_limited")
+    wall += 3600
+    assert gate.remaining_s() == 10
+    clock.advance(10)
+    assert not gate.is_open()
+
+
 def test_pacing_spaces_starts_evenly():
     clock = FakeClock()
     limiter = RateLimiter(60, clock=clock)  # one start per second

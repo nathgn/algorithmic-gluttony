@@ -30,6 +30,10 @@ class Clock:
     def monotonic(self) -> float:
         return time.monotonic()
 
+    def wall_time(self) -> float:
+        """Calendar quotas expire even while the host is suspended."""
+        return time.time()
+
     def sleep(self, seconds: float) -> None:
         if seconds > 0:
             time.sleep(seconds)
@@ -46,6 +50,9 @@ class FakeClock(Clock):
     def monotonic(self) -> float:
         with self._lock:
             return self._now
+
+    def wall_time(self) -> float:
+        return self.monotonic()
 
     def sleep(self, seconds: float) -> None:
         with self._lock:
@@ -183,16 +190,22 @@ class ModelGate:
             self._semaphore.release()
 
     def is_open(self) -> bool:
-        return self._clock.monotonic() < self.open_until
+        return self.remaining_s() > 0
+
+    def _now(self, reason: str | None) -> float:
+        return self._clock.wall_time() if reason == "quota_daily" else self._clock.monotonic()
 
     def remaining_s(self) -> float:
         """Seconds until a tripped circuit closes again (0 when closed)."""
-        return max(0.0, self.open_until - self._clock.monotonic())
+        with self._lock:
+            return max(0.0, self.open_until - self._now(self.open_reason))
 
     def trip(self, cooldown_s: float, reason: str) -> None:
         with self._lock:
-            self.open_until = max(self.open_until, self._clock.monotonic() + cooldown_s)
-            self.open_reason = reason
+            # Never compare absolute timestamps from different clocks.
+            if self.open_until - self._now(self.open_reason) <= cooldown_s:
+                self.open_until = self._now(reason) + cooldown_s
+                self.open_reason = reason
             self.trips += 1
 
     def reset(self) -> None:

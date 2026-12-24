@@ -632,9 +632,9 @@ class _Run:
         if isinstance(clock, FakeClock):
             clock.sleep(seconds)
             return
-        deadline = time.monotonic() + seconds
+        deadline = clock.wall_time() + seconds
         while not self._stopped():
-            remaining = deadline - time.monotonic()
+            remaining = deadline - clock.wall_time()
             if remaining <= 0:
                 break
             self.stop.wait(min(5.0, remaining))
