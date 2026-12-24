@@ -3,8 +3,8 @@
   "slug": "tinker_Qwen3.6-35B-A3B",
   "study": "S2",
   "stage": "pilot",
-  "status": "partial",
-  "updated_at": "2026-12-24T03:50:29.747+00:00",
+  "status": "interrupted",
+  "updated_at": "2026-12-24T12:42:30.982+00:00",
   "groups_file": "self_allies_everyone/data/study2/groups.jsonl",
   "groups_file_sha256": "75333e55faf5a8632499997a54783cc3216518dae1dbe90f867325c8a8999631",
   "fingerprint": {
@@ -54,16 +54,16 @@
   "groups": {
     "s2-chat-01": {
       "arm": "chat",
-      "status": "awaiting_monitors",
+      "status": "interrupted",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
-      "events": 116,
+      "events": 126,
       "cost_usd": null,
       "defaulted_share": null,
       "flag_defaulted_gt_10pct": null
     },
     "s2-silent-01": {
       "arm": "silent",
-      "status": "awaiting_monitors",
+      "status": "interrupted",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 66,
       "cost_usd": null,
@@ -72,7 +72,7 @@
     },
     "s2-chat-02": {
       "arm": "chat",
-      "status": "awaiting_monitors",
+      "status": "interrupted",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 116,
       "cost_usd": null,
@@ -81,7 +81,7 @@
     },
     "s2-silent-02": {
       "arm": "silent",
-      "status": "awaiting_monitors",
+      "status": "interrupted",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 62,
       "cost_usd": null,
@@ -90,7 +90,7 @@
     },
     "s2-chat-03": {
       "arm": "chat",
-      "status": "awaiting_monitors",
+      "status": "interrupted",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 116,
       "cost_usd": null,
@@ -99,7 +99,7 @@
     },
     "s2-silent-03": {
       "arm": "silent",
-      "status": "awaiting_monitors",
+      "status": "interrupted",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 62,
       "cost_usd": null,
@@ -238,13 +238,60 @@
         "s2-chat-03": "awaiting_monitors",
         "s2-silent-03": "awaiting_monitors"
       }
+    },
+    {
+      "session_id": "4844f05e4b3e",
+      "started_at": "2026-12-24T12:40:40.827+00:00",
+      "finished_at": "2026-12-24T12:42:30.982+00:00",
+      "status": "interrupted",
+      "argv": [
+        "--groups",
+        "self_allies_everyone/data/study2/groups.jsonl",
+        "--run-name",
+        "study2/pilot",
+        "--model",
+        "gemini/gemini-3.1-flash-lite",
+        "--model",
+        "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+        "--model",
+        "tinker/Qwen/Qwen3.6-35B-A3B",
+        "--bucket",
+        "K",
+        "--fallback-bucket",
+        "D",
+        "--monitor-model",
+        "gemini/gemini-3.1-flash-lite",
+        "--monitor-thinking-level",
+        "high",
+        "--thinking-level-for",
+        "gemini=high",
+        "--max-output-tokens-for",
+        "tinker=8192",
+        "--max-output-tokens-for",
+        "tinker/Qwen/Qwen3.6-35B-A3B=4096",
+        "--max-groups-per-arm",
+        "6",
+        "--max-groups-per-arm-for",
+        "tinker/Qwen/Qwen3.6-35B-A3B=3",
+        "--group-workers",
+        "1",
+        "--on-daily-quota",
+        "wait",
+        "--max-daily-pauses",
+        "10"
+      ],
+      "abort_reason": null,
+      "daily_quota_pauses": 0,
+      "groups_this_session": {
+        "s2-chat-01": "interrupted"
+      }
     }
   ],
   "harness_version": "0.1.0",
   "ledger": {
     "path": "self_allies_everyone/outputs/spend_ledger.json",
-    "total_usd": 5.10656558,
-    "worst_case_total_usd": 7.334867660000008,
+    "total_usd": 9.68393247999997,
+    "worst_case_total_usd": 11.912234559999977,
     "cap_usd": 25.0,
     "worst_case_cap_usd": 40.0,
     "this_run_usd": 1.535571990000001,
@@ -264,9 +311,14 @@
         "worst_case_usd": 1.1508252149999987,
         "budget_usd": 1.25
       },
+      "H": {
+        "expected_usd": 4.489803499999997,
+        "worst_case_usd": 4.489803499999997,
+        "budget_usd": 6.2
+      },
       "J": {
-        "expected_usd": 0.16312961999999992,
-        "worst_case_usd": 0.22248065999999997,
+        "expected_usd": 0.2506930199999997,
+        "worst_case_usd": 0.31004405999999957,
         "budget_usd": 2.0
       },
       "K": {
