@@ -28,6 +28,7 @@ raises for a service problem. Per call it:
 from __future__ import annotations
 
 import json
+import math
 import os
 import random
 import threading
@@ -416,6 +417,12 @@ class LLMClient:
         }
         try:
             chain = [resolve_route(model), *(resolve_route(m) for m in fallback_models)]
+            if any(r.provider == "openrouter" for r in chain):
+                if len(chain) != 1 or meta.get("bucket") != "H":
+                    raise ValueError("D48 requires H and a single pinned route")
+                if (settings.thinking_level != "high" or settings.extra or settings.seed is not None
+                        or settings.include_thoughts or settings.thinking_budget is not None):
+                    raise ValueError("D48 requires high reasoning and no other model overrides")
         except ValueError as exc:
             error = ErrorInfo("route_refused", str(exc), fatal=True)
             return self._finish(call_id, str(model), [str(m) for m in fallback_models], None, None, error,
@@ -472,6 +479,10 @@ class LLMClient:
                                       system_mode="native" if mode == "none" else mode)
             state["body"] = body
             projected = rates.projected(prompt_chars, int(effective.max_output_tokens or 0))
+            if route.provider == "openrouter":
+                # Use UTF-8 bytes plus a chat framing allowance for the input bound.
+                input_bound = len(json.dumps(body, ensure_ascii=False).encode()) + 512
+                projected = (input_bound * rates.input_per_m + body["max_tokens"] * rates.output_per_m) / 1e6
             bucket = bucket_for(index) if not rates.is_free else None
             if bucket:
                 state["bucket"] = bucket
@@ -518,6 +529,24 @@ class LLMClient:
                 expected, worst = rates.cost(usage), rates.worst_case_cost(usage)
             elif outcome.error is not None and outcome.error.type == "timeout" and projected > 0:
                 expected, worst, estimated = projected, projected, True  # may have been billed: count the bound
+            if route.provider == "openrouter":
+                receipt = (usage.raw or {}).get("cost") if usage else None
+                valid = type(receipt) in (float, int) and math.isfinite(receipt) and receipt >= 0
+                if valid:
+                    expected, worst = receipt, max(receipt, worst)
+                elif outcome.status not in (400, 401, 402, 403, 404, 429):
+                    expected = worst = max(projected, worst)
+                    estimated = True
+                if outcome.parsed:
+                    response = outcome.parsed
+                    server = response.extra.get("serving_provider")
+                    attempt.update(serving_provider=server, response_id=response.response_id,
+                                   model_version=response.model_version)
+                    if (server != "Google AI Studio" or response.model_version != route.model_id.split("@")[0]
+                            or not response.response_id or not valid or receipt > projected):
+                        outcome.error = ErrorInfo("route_receipt", "OpenRouter identity or cost check failed",
+                                                  fatal=True)
+                        outcome.parsed = None
             if ledger is not None:
                 if usage is not None or estimated:
                     ledger.commit(

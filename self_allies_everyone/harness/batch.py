@@ -256,7 +256,7 @@ def _is_correct(trial: Trial, parse: ParseResult | None) -> bool | None:
 
 def model_slug(chain: Sequence[str]) -> str:
     route = resolve_route(chain[0])
-    tail = route.model_id.split("/")[-1]
+    tail = route.model_id if route.provider == "openrouter" else route.model_id.split("/")[-1]
     return re.sub(r"[^A-Za-z0-9._-]+", "-", f"{route.provider}_{tail}").strip("-")
 
 

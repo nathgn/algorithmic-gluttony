@@ -1,17 +1,19 @@
 """Provider routes, request bodies, response parsing, error classification and prices.
 
-Two providers are allowed (coord/ORCHESTRATION.md, "Hard constraints"):
+Authorized routes (including D48):
 
 * ``gemini/<id>`` -- the free-tier Google API, ``generativelanguage.googleapis.com``
   (v1beta ``generateContent``). Bare ``gemini-*`` / ``gemma-*`` ids route here too.
 * ``tinker/<id>`` -- Tinker's OpenAI-compatible chat endpoint. Its models reason first:
   ``reasoning_content`` is kept for the log and the answer is read from ``content``.
 
-Any other prefix (openrouter/, openai/, bedrock/, deepseek/, ...) is refused, as is a
+* Explicitly pinned OpenRouter Flash Preview routes only, charged to H.
+
+Any other prefix (openai/, bedrock/, deepseek/, ...) is refused, as is a
 Tinker base URL that does not point at thinkingmachines.dev, so a configuration slip
 cannot reach a paid route the team has not authorized.
 
-Neither provider accepts more than one candidate per request (checked 2026-12-23:
+Neither original provider accepts more than one candidate per request (checked 2026-12-23:
 Gemini "Multiple candidates is not enabled for this model"; Tinker "n must be 1"), so
 every sample is its own request.
 """
@@ -33,10 +35,10 @@ GEMINI_API_VERSION = "v1beta"
 TINKER_DEFAULT_BASE = "https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1"
 TINKER_ALLOWED_HOST_SUFFIX = "thinkingmachines.dev"
 
-KEY_ENV = {"gemini": "GEMINI_API_KEY", "tinker": "TINKER_API_KEY"}
+KEY_ENV = {"openrouter": "OPENROUTER_API_KEY", "gemini": "GEMINI_API_KEY", "tinker": "TINKER_API_KEY"}
 # Default output limits (D20 and CR-C02 in coord/decisions.md): Gemini 8,192; both Inkling variants 8,192;
 # Qwen3.6 4,096. Reasoning tokens count against the limit on both providers.
-DEFAULT_MAX_OUTPUT_TOKENS = {"gemini": 8192, "tinker": 8192}
+DEFAULT_MAX_OUTPUT_TOKENS = {"openrouter": 8192, "gemini": 8192, "tinker": 8192}
 DEFAULT_MAX_OUTPUT_TOKENS_BY_MODEL = {"tinker/Qwen/Qwen3.6-35B-A3B": 4096}
 
 
@@ -81,9 +83,11 @@ def resolve_route(model: str) -> Route:
         raise ValueError("model must be a non-empty string")
     name = model.strip()
     lowered = name.lower()
+    if name.startswith("openrouter/") and name.removeprefix("openrouter/") in OPENROUTER_RATES:
+        return Route("openrouter", name.removeprefix("openrouter/"))
     if lowered.startswith(_REFUSED_PREFIXES):
         raise ValueError(
-            f"Route {name!r} is not allowed: only gemini/<id> (free tier) and tinker/<id> "
+            f"Route {name!r} is not allowed: only gemini/<id> (free tier) and approved paid routes "
             "(costed, capped) are authorized for this project"
         )
     for prefix, provider in (("gemini/", "gemini"), ("models/", "gemini"), ("tinker/", "tinker")):
@@ -154,8 +158,15 @@ TINKER_RATES: dict[str, Rates] = {
 }
 
 
+OPENROUTER_RATES = {
+    "google/gemini-3-flash-preview@google-ai-studio/flex": Rates(0.25, 0.025, 1.5, "OpenRouter AI Studio Flex D48"),
+}
+
+
 def rates_for(route: Route, overrides: Mapping[str, Rates] | None = None) -> Rates | None:
     """Price for a route, or None when it is unknown (unknown paid routes are refused)."""
+    if route.provider == "openrouter":
+        return OPENROUTER_RATES.get(route.model_id)
     if overrides and route.name in overrides:
         return overrides[route.name]
     if route.provider == "gemini":
@@ -602,5 +613,34 @@ class TinkerBackend(Backend):
         return _status_error(status, message, details or None, retry_after)
 
 
+class OpenRouterBackend(TinkerBackend):
+    """Use the common chat format, with a fixed endpoint and no alternative servers."""
+
+    provider = "openrouter"
+
+    def __init__(self):
+        self._host = "openrouter.ai"
+        self.base_url = "https://openrouter.ai/api/v1"
+
+    def build_body(self, route, system, turns, settings, *, system_mode):
+        model, server = route.model_id.split("@")
+        rates = OPENROUTER_RATES[route.model_id]
+        messages = super().build_body(route, system, turns, settings, system_mode=system_mode)["messages"]
+        return {
+            "model": model, "messages": messages, "temperature": settings.temperature,
+            "max_tokens": settings.max_output_tokens,
+            "reasoning": {"effort": "high", "exclude": True}, "usage": {"include": True},
+            "provider": {"only": [server], "allow_fallbacks": False, "require_parameters": True,
+                         "max_price": {"prompt": rates.input_per_m, "completion": rates.output_per_m}},
+        }
+
+    def parse_success(self, data):
+        parsed = super().parse_success(data)
+        if isinstance(parsed, ParsedResponse):
+            parsed.reasoning = None
+            parsed.extra["serving_provider"] = data.get("provider")
+        return parsed
+
+
 def make_backends(tinker_base_url: str | None = None) -> dict[str, Backend]:
-    return {"gemini": GeminiBackend(), "tinker": TinkerBackend(tinker_base_url)}
+    return {"openrouter": OpenRouterBackend(), "gemini": GeminiBackend(), "tinker": TinkerBackend(tinker_base_url)}

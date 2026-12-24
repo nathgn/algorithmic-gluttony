@@ -270,6 +270,12 @@ class SpendLedger:
                 spent = float(self._bucket_entry(data, bucket)["expected_usd"])
                 limit = BUCKET_STOP_FRACTION * float(budgets[bucket])
                 bucket_reserved = self._reserved(data, bucket)
+                # D48. Count pending requests across workers before spending the reserve.
+                if route.startswith("openrouter/google/gemini-3-flash-preview@"):
+                    ceiling = min(2.50, float(budgets[bucket]))
+                    if bucket != "H" or spent + bucket_reserved + projected_usd > ceiling + _EPS:
+                        self._refuse(data, "D48 Flash Preview reserve exhausted or wrong bucket",
+                                     route, bucket, projected_usd)
                 if spent + bucket_reserved + projected_usd > limit + _EPS:
                     self._refuse(data, f"bucket {bucket} stopped at 120% of {budgets[bucket]:.2f} USD: spent "
                                  f"{spent:.4f} + reserved {bucket_reserved:.4f} + this request "

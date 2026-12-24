@@ -601,3 +601,16 @@ Qwen3.6 labels stay fixed. This is a post-results sensitivity check. No new agen
 private reflections, optional relaxation study or paid Gemini substitution is needed.
 Count OpenRouter charges within J and the existing project ceilings with an extra $1 limit
 for this audit. Account for each call using provider receipts. Stop on ambiguous costs.
+
+## D48 · 2026-12-24 08:27 UTC · Flash Preview through OpenRouter
+
+Nathan asked to use OpenRouter or Tinker for quota-limited work. Direct G2 exhausted its 20/day
+allowance with 34 of 320 saved. Retain those rows as an interrupted historical sample. Run the
+entire unchanged 320 pilot and 140 probe once in separate directories on OpenRouter with Google AI
+Studio Flex only. One preflight passed with a $0.0001005 receipt. Require the same model ID,
+temperature 1, high reasoning, 8192 initial limit and original retry policy. Record the different
+transport and do not pool providers, infer weight identity or use these descriptive data for
+Gate A, confirmation, expansion or Study 2. Preserve the original pilot and probe seeds 12 and 43.
+Limit combined charges including preflight and pending requests to $2.50 from H ($6.20).
+All prior project ceilings and bucket stops stand. No paid direct Google calls. No fallback models.
+The direct G1 and T1 pilots passed Gate A before this change. Preserve those primary routes.
