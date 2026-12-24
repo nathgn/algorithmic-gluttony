@@ -42,7 +42,7 @@ import httpx
 
 from . import HARNESS_VERSION
 from . import quota as _quota
-from .ledger import DEFAULT_CAP_USD, DEFAULT_LEDGER_PATH, SpendCapExceeded, SpendLedger
+from .ledger import DEFAULT_CAP_USD, DEFAULT_LEDGER_PATH, LITE_FLEX, SpendCapExceeded, SpendLedger, lite_registered
 from .providers import (
     default_max_output_tokens,
     KEY_ENV,
@@ -420,8 +420,11 @@ class LLMClient:
             if any(r.provider == "openrouter" for r in chain):
                 if len(chain) != 1 or meta.get("bucket") != "H":
                     raise ValueError("Gemini Flex requires H and a single pinned route")
-                lite = "3.1-flash-lite@" in chain[0].model_id
-                if lite and meta.get("stage") not in ("pilot", "preflight"):
+                stage = meta.get("stage")
+                if stage == "confirmatory":
+                    if chain[0].name != LITE_FLEX or meta.get("study") != "S1" or not lite_registered():
+                        raise ValueError("D49 requires the tagged Study 1 registration and approved Flex summary")
+                elif chain[0].name == LITE_FLEX and stage not in ("pilot", "preflight"):
                     raise ValueError("D49 only permits Flash-Lite qualification before registration")
                 if (settings.temperature != 1 or settings.thinking_level != "high" or settings.extra or settings.seed is not None
                         or settings.include_thoughts or settings.thinking_budget is not None):
@@ -502,7 +505,7 @@ class LLMClient:
                     return fail(route, error)
                 try:
                     reservation = ledger.reserve(route=route.name, projected_usd=projected, run_name=ledger_run,
-                                                 bucket=bucket)
+                                                 bucket=bucket, stage=meta.get("stage"))
                 except SpendCapExceeded as exc:
                     error = ErrorInfo("spend_cap", str(exc), fatal=True)
                     state["attempts"].append({**attempt, "error_type": error.type, "error": error.message})

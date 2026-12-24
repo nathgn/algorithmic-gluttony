@@ -40,6 +40,7 @@ import hashlib
 import json
 import math
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -54,6 +55,8 @@ REPO_ROOT = PROJECT_ROOT.parent
 DEFAULT_LEDGER_PATH = PROJECT_ROOT / "outputs" / "spend_ledger.json"
 DEFAULT_CAP_USD = 25.0
 DEFAULT_WORST_CASE_CAP_USD = 40.0
+LITE_FLEX = "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex"
+PREVIEW_FLEX = "openrouter/google/gemini-3-flash-preview@google-ai-studio/flex"
 # Tinker budget v1 (coord/decisions.md D24). Stored in the ledger file on first use; change the stored copy
 # with `ledger set-budgets` (which keeps a history). A 0.00 bucket refuses every paid call tagged with it.
 DEFAULT_BUCKET_BUDGETS_USD = {
@@ -67,6 +70,26 @@ _EPS = 1e-12
 
 class SpendCapExceeded(RuntimeError):
     """A paid request would take the ledger (or a bucket) past its limit."""
+
+
+def lite_registered() -> bool:
+    """D49. Read the local tag and bind the two working files to its exact contents."""
+    paths = ("coord/preregistration_study1.md", "outputs/tables/registered_lite/study1_pilot_summary.json")
+    try:
+        for name in paths:
+            spec = f"refs/tags/sae-prereg-v1:self_allies_everyone/{name}"
+            tagged = subprocess.run(["git", "cat-file", "blob", spec], cwd=REPO_ROOT,
+                                    env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+                                    capture_output=True, check=True, timeout=5).stdout
+            if not tagged.strip() or (PROJECT_ROOT / name).read_bytes() != tagged:
+                return False
+        summary = json.loads(tagged)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+    return (isinstance(summary, dict) and summary.get("status") == "pass"
+            and summary.get("candidate_only") is False
+            and summary.get("financial_review_required_before_preregistration") is False
+            and summary.get("primary_model") == LITE_FLEX)
 
 
 def _utc_now() -> str:
@@ -236,7 +259,8 @@ class SpendLedger:
     # ------------------------------------------------------------------ API
 
     def reserve(self, *, route: str, projected_usd: float, run_name: str | None = None,
-                bucket: str | None = None, trajectory_worst_usd: float | None = None) -> str | None:
+                bucket: str | None = None, trajectory_worst_usd: float | None = None,
+                stage: str | None = None) -> str | None:
         """Reserve a request, or a named trajectory held until explicitly released."""
         projected_worst = projected_usd if trajectory_worst_usd is None else trajectory_worst_usd
         if not math.isfinite(projected_usd) or not math.isfinite(projected_worst) or projected_worst < projected_usd:
@@ -245,6 +269,9 @@ class SpendLedger:
             raise ValueError("trajectory reservations require a unique run name")
         if projected_usd <= 0:
             return None
+        # Recheck on each paid attempt, including retries. Keep Git outside the ledger lock.
+        if route == LITE_FLEX and stage == "confirmatory" and not lite_registered():
+            raise SpendCapExceeded("D49 requires a matching registered Flex pilot and Study 1 tag")
         with self._locked():
             data = self._load()
             self._drop_stale(data)
@@ -260,7 +287,7 @@ class SpendLedger:
                 self._refuse(data, f"worst-case cap {self.worst_case_cap_usd:.2f} USD (no cache discount): spent "
                              f"{worst:.4f} + reserved {worst_reserved:.4f} + this request {projected_worst:.4f} would "
                              "exceed it", route, bucket, projected_worst)
-            if bucket is None and self.require_bucket:
+            if bucket is None and (self.require_bucket or route in (LITE_FLEX, PREVIEW_FLEX)):
                 self._refuse(data, "paid request without a bucket tag", route, bucket, projected_usd)
             if bucket is not None:
                 budgets = data["bucket_budgets_usd"]
@@ -272,11 +299,18 @@ class SpendLedger:
                 bucket_reserved = self._reserved(data, bucket)
                 # D48 and D49 share H. Count in-flight reservations on each route.
                 if route.startswith("openrouter/google/gemini-"):
-                    preview = route == "openrouter/google/gemini-3-flash-preview@google-ai-studio/flex"
-                    ceiling = 2.50 if preview else 0.90  # D49 qualification only
-                    used = float(data["by_model"].get(route, {}).get("usd", 0))
-                    held = sum(r["usd"] for r in data["reservations"].values() if r["route"] == route)
-                    if (bucket != "H" or used + held + projected_usd > ceiling + _EPS
+                    if route == LITE_FLEX and stage in (None, "preflight", "pilot", "confirmatory"):
+                        ceiling = 3.70 if stage == "confirmatory" else 0.90
+                    elif route == PREVIEW_FLEX and stage != "confirmatory":
+                        ceiling = 2.50
+                    else:
+                        self._refuse(data, "Unapproved Gemini Flex route or stage", route, bucket, projected_usd)
+                    model = data["by_model"].get(route, {})
+                    held = [r for r in data["reservations"].values() if r["route"] == route]
+                    route_expected = model.get("usd", 0) + sum(r["usd"] for r in held) + projected_usd
+                    route_worst = (model.get("worst_case_usd", model.get("usd", 0)) + projected_worst
+                                   + sum(r.get("worst_case_usd", r["usd"]) for r in held))
+                    if (bucket != "H" or max(route_expected, route_worst) > ceiling + _EPS
                             or spent + bucket_reserved + projected_usd > float(budgets[bucket]) + _EPS):
                         self._refuse(data, "Gemini Flex reserve exhausted or wrong bucket",
                                      route, bucket, projected_usd)
