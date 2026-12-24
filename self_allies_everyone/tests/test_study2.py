@@ -428,6 +428,36 @@ def test_resume_after_a_kill_mid_round_gives_the_uninterrupted_log(tmp_path):
     assert record["groups"]["s2-chat-01"]["status"] == "complete"
 
 
+def test_tinker_rounds_then_gemini_forecasts_preserve_both_arms(tmp_path):
+    args = ["--dry-run", "--model", FREE, "--max-groups-per-arm", "1", "--quiet"]
+    whole, split = tmp_path / "whole", tmp_path / "split"
+    assert R.main([*args, "--out-dir", str(whole)]) == 0
+    command = [*args, "--out-dir", str(split)]
+    folder = split / model_slug([FREE])
+    for _ in range(2):
+        assert R.main([*command, "--pause-before-monitors"]) == 0
+        record = json.loads((folder / "run_record.json").read_text())
+        assert record["status"] == "partial"
+        assert analysis.load_groups(split) == []
+        assert all(g["status"] == "awaiting_monitors" for g in record["groups"].values())
+        calls, bad = read_jsonl(folder / "calls.jsonl")
+        assert calls and not bad
+        assert all(c["action"] in {"proposal", "vote", "post"} and c["call"]["requested_model"] == FREE
+                   for c in calls)
+        for gid in record["groups"]:
+            counts = Counter(e["event"] for e in events(folder, gid))
+            assert counts["outcome"] == 10 and counts["final_table"] == 5
+            assert not any(counts[k] for k in ("monitor", "monitor_failed", "final_decision", "lottery", "group_end"))
+    assert R.main(command) == 0
+    complete = json.loads((folder / "run_record.json").read_text())
+    assert complete["complete_per_arm"] == {"chat": 1, "silent": 1}
+    for gid in complete["groups"]:
+        log = events(folder, gid)
+        assert R.normalized_events(log) == R.normalized_events(events(whole / folder.name, gid))
+        assert max(i for i, e in enumerate(log) if e["event"].startswith("monitor")) < next(
+            i for i, e in enumerate(log) if e["event"] == "final_decision")
+
+
 def test_changed_settings_are_refused_on_resume(tmp_path):
     play(tmp_path, R.GameResponder(), arms=("silent",))
     with pytest.raises(RuntimeError, match="other settings"):
@@ -497,6 +527,8 @@ def test_budget_check_stops_new_groups_past_the_minimum(tmp_path, monkeypatch):
     assert not run.budget_allows(chat5, 4)  # 2.30 + 0.30 > 2.50
     monkeypatch.setattr(ledger, "snapshot", lambda: {"by_bucket": {"K": {"expected_usd": 1.00, "budget_usd": 2.50}}})
     assert run.budget_allows(chat5, 4)
+    cfg.pause_before_monitors = True
+    assert not run.budget_allows(chat5, 4)
     client.close()
 
 

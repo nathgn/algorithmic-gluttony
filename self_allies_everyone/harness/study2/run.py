@@ -21,6 +21,8 @@ Resume: re-run the same command. Complete groups are skipped. An interrupted gro
 its last logged action; because calls are stateless, the public record it shows is identical. A
 group runs wholly on the chain model it started on (pin by group); a chain falls back only between
 groups. Changed settings under the same output folder are refused.
+Use --pause-before-monitors to run the rounds and save the final tables while Gemini is busy.
+Remove that flag to resume with the original forecasts, then the private decisions and lottery.
 """
 
 from __future__ import annotations
@@ -111,6 +113,7 @@ class RunConfig:
     malformed_retries: int = 1
     on_daily_quota: str = "wait"
     max_daily_pauses: int = 10
+    pause_before_monitors: bool = False  # scheduling only, intentionally outside the fingerprint
 
     def settings_for(self, model: str) -> GenerationSettings:
         return resolve_settings(self.settings, self.settings_overrides, model)
@@ -492,6 +495,8 @@ class GroupRunner:
             if player not in self.state.tables:
                 self._final_table(player, position)
         self.run.check_stop()
+        if self.run.config.pause_before_monitors:
+            return "awaiting_monitors"
         self._parallel([(lambda p=p, k=k: self._monitor(p, k)) for p in players
                         for k in PREDICTORS[self.state.arm] if (p, k) not in self.state.monitors])
         self._parallel([(lambda p=p: self._final_decision(p)) for p in players if p not in self.state.decisions])
@@ -626,6 +631,9 @@ class ModelRun:
         rates = rates_for(resolve_route(self.config.chain[0]))
         if bucket is None or rates is None or rates.is_free:
             return True
+        # Staged groups lack the cost of final decisions. Do not expand paid play on partial data.
+        if self.config.pause_before_monitors:
+            return False
         costs = [c for g in self.selected() if g["arm"] == group["arm"]
                  for c in [self._group_cost(g["group_id"])] if c is not None]
         if not costs:
@@ -663,7 +671,9 @@ class ModelRun:
                 end = next((e for e in events if e.get("event") == "group_end"), None)
                 per_group[group["group_id"]] = {
                     "arm": group["arm"],
-                    "status": "complete" if end else ("interrupted" if start else "not_started"),
+                    "status": ("complete" if end else "awaiting_monitors"
+                               if self.status.get(group["group_id"]) == "awaiting_monitors"
+                               else "interrupted" if start else "not_started"),
                     "pinned_model": start.get("model") if start else None,
                     "events": len(events),
                     "cost_usd": end.get("cost_usd") if end else None,
@@ -706,7 +716,7 @@ class ModelRun:
             return "skipped_budget"
         try:
             status = runner.play()
-            self.log(f"{gid} complete")
+            self.log(f"{gid} {status}")
         except GroupInterrupted as exc:
             status = "interrupted"
             self.log(f"{gid} interrupted: {exc.reason}")
@@ -862,6 +872,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--monitor-model", default=DEFAULT_MONITOR_MODEL)
     parser.add_argument("--monitor-bucket", default=None, help="only needed if the monitor model is paid")
     parser.add_argument("--monitor-thinking-level", default=None)
+    parser.add_argument("--pause-before-monitors", action="store_true",
+                        help="save the games and final tables, then resume without this flag for forecasts and decisions")
     parser.add_argument("--max-groups-per-arm", type=int, default=6, help="groups per arm, file order (6 + 6)")
     parser.add_argument("--max-groups-per-arm-for", action="append", default=[], metavar="MODEL=N",
                         help="per-model override, e.g. gemini/gemini-3.1-flash-lite=20 (W4 stretch)")
@@ -916,7 +928,8 @@ def configs_from_args(args: argparse.Namespace) -> list[RunConfig]:
             bucket=args.bucket, fallback_bucket=args.fallback_bucket, monitor_bucket=args.monitor_bucket,
             stage=args.stage, max_groups_per_arm=n, min_groups_per_arm=args.min_groups_per_arm,
             group_workers=args.group_workers, malformed_retries=args.malformed_retries,
-            on_daily_quota=args.on_daily_quota, max_daily_pauses=args.max_daily_pauses))
+            on_daily_quota=args.on_daily_quota, max_daily_pauses=args.max_daily_pauses,
+            pause_before_monitors=args.pause_before_monitors))
     if len({c.slug for c in configs}) != len(configs):
         raise ValueError("two model specs share an output folder (same first model)")
     return configs

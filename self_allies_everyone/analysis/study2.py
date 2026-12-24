@@ -21,6 +21,7 @@ is a JSON object with ``event`` and ``group_id``:
 - ``monitor``: ``player``, ``predictor`` (llm_posts or llm_posts_actions), ``p_offer30``.
 - ``final_decision``: ``player``, ``choice_label`` (offer30, offer40 or default), ``status``,
   ``defaulted``.
+- ``group_end``: ``status`` complete. Exclude unfinished groups from reported results.
 
 Usage (from the repository root)::
 
@@ -125,6 +126,8 @@ def load_groups(raw_dir: Path = RAW_DIR) -> list[GroupData]:
     for path in sorted(Path(raw_dir).glob("*/*.events.jsonl")):
         with path.open(encoding="utf-8") as handle:
             events = [json.loads(line) for line in handle if line.strip()]
+        if not any(e.get("event") == "group_end" and e.get("status") == "complete" for e in events):
+            continue
         groups.append(group_from_events(events, model=path.parent.name))
     return groups
 
@@ -424,6 +427,7 @@ def simulate_events(*, model: str = "fake/model", groups_per_arm: int = 6, trio_
                 events.append({"event": "final_decision", "group_id": gid, "player": player,
                                "choice_label": OFFER30 if rng.random() < p else OFFER40, "status": "ok",
                                "defaulted": False})
+            events.append({"event": "group_end", "group_id": gid, "status": "complete"})
             out[gid] = events
     return out
 

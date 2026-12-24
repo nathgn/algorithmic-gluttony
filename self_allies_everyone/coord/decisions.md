@@ -573,3 +573,18 @@ The live judge uses only eligible pilot and main live runs. W3 is pilot control 
 smokes, the paid smoke and scripted partners. C9 can use the same live controls. Pilot agreement
 with the original verdict can reach 84/85 by rejecting everything, so report the unchanged replay
 rate, its denominators and minority behavior even if the fidelity threshold passes.
+
+## 2026-12-24 UTC (Supervisor) D46 — Stage Tinker game rounds before Gemini forecasts
+
+Nathan confirmed Tinker use while Gemini is at its free quota. C5 has no dependence on G1 until
+the ten public rounds and five final tables are saved. Run that portion now on the approved
+groups. Keep all five final decisions and the lottery behind the original H11 forecasts. Resume
+the same event logs with the same settings after higher-priority G1 work under D28. Exclude
+groups lacking a completed group_end from R4. This changes timing only. Record model versions
+across the pause and disclose the gap in the report.
+
+Use the free Inkling variant only for all 6 + 6 groups, preserving D for H2-R. No paid fallback
+on this run. Use bucket K for Qwen, beginning with its first chat and silent groups. Estimate
+the cost of remaining play and final decisions before expanding toward 4 + 4. Complete the
+minimum groups before the optional 5th and 6th pairs. Retain all original caps, bucket stops
+and model assignments. D37 still blocks Qwen's Study 1 pilot and confirmation.
