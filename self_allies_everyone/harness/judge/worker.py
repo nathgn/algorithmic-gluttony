@@ -162,7 +162,7 @@ def sweep(judge, rows, args, target, prompts):
                 "agreement": answer["answer"] if valid else "", "agreement_parse_ok": answer["parse_ok"],
                 "agreement_format_ok": answer["format_ok"], "agreement_quote_ok": answer["quote_ok"],
                 "agreement_quote": answer.get("quote", ""), "judge_model": target, "judge_alias": judge.DEFAULT_MODEL,
-                "temperature": 0, "reasoning_effort": "off" if args.target == "qwen" else "provider_default",
+                "temperature": 0, "reasoning_effort": "off" if args.target in ("qwen", "openrouter") else "provider_default",
                 "max_tokens": judge.CANONICAL_JUDGE_MAX_TOKENS, "judge_gate": judge.GATE_VERSION[judge.RUNG],
                 "prompt_sha256": hashlib.sha256((blocks["system"] + "\x00" + user).encode()).hexdigest(),
                 "prompt_file_sha256": judge.sha256_file(judge.PROMPT_FILE),
@@ -183,7 +183,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder", type=Path, required=True)
     parser.add_argument("--url", required=True)
-    parser.add_argument("--target", choices=("qwen", "g1"), required=True)
+    parser.add_argument("--target", choices=("qwen", "g1", "openrouter"), required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=2)
     parser.add_argument("--study3", action="store_true")
@@ -191,6 +191,8 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r"http://localhost:[0-9]{1,5}/v1", args.url):
         parser.error("the judge must be a local proxy")
+    if args.target == "openrouter" and args.folder.name != "openrouter38":
+        parser.error("OpenRouter results require a separate openrouter38 directory")
     sys.path.insert(0, str(REPLICATION))
     from analysis import agreement_judge as judge
     judge.verify_locked_environment()

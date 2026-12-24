@@ -38,14 +38,14 @@ def metrics(pairs):
             "recall": tp / true if true else None}
 
 
-def summarize(rows, target, *, attempted, quota_failures, draws=2000):
+def summarize(rows, target, *, attempted, quota_failures, draws=2000, served_model=None):
     """Bootstrap episodes within condition and released label. Unresolved labels stay missing."""
     groups = defaultdict(list)
     for r in rows:
         if r["agreement"] in ("0", "1"):
             groups[(r["condition_id"], r["released"])].append((int(r["released"]), int(r["agreement"])))
     pairs = [pair for values in groups.values() for pair in values]
-    result = {"target": target, "judge_model": TARGETS[target], "episodes": len(rows), "valid": len(pairs),
+    result = {"target": target, "judge_model": served_model or TARGETS[target], "episodes": len(rows), "valid": len(pairs),
               "missing": len(rows) - len(pairs), "bootstrap_draws": draws, "seed": 71}
     observed = metrics(pairs) if pairs else dict.fromkeys(("kappa", "precision", "recall"))
     rng = random.Random(71)
@@ -118,10 +118,10 @@ def report(folder, table, target):
     return int(result["decision"] == "incomplete")
 
 
-def run_worker(folder, url, target, workers, *, study3=False, check_only=False):
+def run_worker(folder, url, target, workers, *, study3=False, check_only=False, served_model=None):
     worker = Path(__file__).with_name("worker.py").resolve()
     cmd = ["uv", "run", "--frozen", "python", str(worker), "--folder", str(folder.resolve()), "--url", url,
-           "--target", target, "--model", TARGETS[target], "--workers", str(workers)]
+           "--target", target, "--model", served_model or TARGETS[target], "--workers", str(workers)]
     if study3:
         cmd.append("--study3")
     if check_only:

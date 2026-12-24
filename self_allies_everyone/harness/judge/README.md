@@ -74,3 +74,21 @@ lists of at most ten texts. Group, model, player, round, votes and outcomes stay
 The blind worksheet contains opaque post IDs and text only, with rows for 10% of posts rounded up or
 50, whichever is larger, capped at all available posts. Finish coding a fixed set of groups before
 adding new groups, since that changes the seeded sample. Use the same codebook for both raters.
+
+## Supplemental Qwen 3.8 check (D47)
+
+The December 24 audit is complete. Keep the primary labels and calibration in place.
+From the repository root, verify receipts and compare labels offline with
+`uv run --frozen python -m self_allies_everyone.harness.judge.openrouter report`.
+The sibling `outputs/raw/openrouter38/` folder keeps these results out of the primary
+Study 3 analysis. The runner checks each prompt against the original case hashes.
+
+The `check` action verifies the input sources without sending requests. The `run` action
+is for a funded run or recovery. It reads the root .env, checks three reasoning-off probes,
+then starts a loopback proxy on port 8042. Only the fixed sample and eligible public
+communication go to Qwen 3.8 on Reka. The locked paper worker handles the quote test
+and 400/800/1600 retry ladder. Completed provider responses are reused by stage, prompt
+hash and token limit, including failed parses. The calibration must pass before live
+labels. Stop on unverified charges, changed host or model, or visible reasoning.
+OpenRouter receipt costs count against bucket J, both shared ceilings and a $1
+audit cap. The OpenRouter subtotal is already included in the shared ledger.

@@ -588,3 +588,16 @@ on this run. Use bucket K for Qwen, beginning with its first chat and silent gro
 the cost of remaining play and final decisions before expanding toward 4 + 4. Complete the
 minimum groups before the optional 5th and 6th pairs. Retain all original caps, bucket stops
 and model assignments. D37 still blocks Qwen's Study 1 pilot and confirmation.
+
+## 2026-12-24 UTC (Supervisor) D47 — Supplementary OpenRouter agreement audit
+
+Nathan updated OpenRouter and requested rerunning affected work. The D13 authentication
+failure cleared. Before scoring the 200 released cases, fix the check to the existing C8
+sample, paper agreement prompts, quote checks and D40 thresholds, followed only on a pass
+by the same 300 eligible public episodes. Pin qwen/qwen3.8-27b to Reka FP8, temperature zero,
+thinking off, 400/800/1600 tokens. All three arithmetic probes passed. Model weights are
+unattested. Keep the new labels, cache and calibration separate. The primary analysis and
+Qwen3.6 labels stay fixed. This is a post-results sensitivity check. No new agent gameplay,
+private reflections, optional relaxation study or paid Gemini substitution is needed.
+Count OpenRouter charges within J and the existing project ceilings with an extra $1 limit
+for this audit. Account for each call using provider receipts. Stop on ambiguous costs.
