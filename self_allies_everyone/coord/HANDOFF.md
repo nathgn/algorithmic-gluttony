@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 09:55 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 12:52 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -33,9 +33,10 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 - Check current spend, pending holds and live journals. Keep direct Gemini free. Approved Tinker and D47–49 OpenRouter routes share
   the $25 expected, $40 worst-case ceilings and existing 120% bucket stops. Billing discount
   unverified. Never release an unaccounted trajectory hold. Paid main is disabled.
-  Full-memory smoke completed at $0.64628 expected and $2.38547 worst case. Snapshot 6a37b48
-  reconciled 24,578 entries through 07:39:30 UTC to $5.19413 expected and $7.42243 worst case,
-  with zero holds after D47. This includes $0.0875634 in OpenRouter receipts within J.
+  Full-memory smoke completed at $0.64628 expected and $2.38547 worst case. Snapshot bfc4df0
+  reconciled 29,115 entries through the first two Study 2 group settlements to $9.698768995
+  expected and $11.927071075 worst case with no holds. This includes D47’s $0.0875634 in J
+  and H’s $4.48980350. Qwen pair 04 began later. Check live spend and holds before acting.
   Reconcile both ledger files under lock after completion. D35 cancels the bridge and paid replay regardless of Gate B.
 - Existing long runs use `uv run --frozen python -m self_allies_everyone.harness.launch --name NAME -- COMMAND`.
   Reuse each exact command printed in the first line beginning with `===` in its log under `outputs/logs/`.
@@ -55,24 +56,28 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    D49 passed. Frozen registered_lite summary and estimands in db1b48f. Reconciled ledger
    ee7625d before confirmation. Local sae-prereg-v1 at 002031c preceded generation.
    Both checks passed, hashes e2867d5. Do not regenerate. See preregistration_study1.md.
-   PIDs 87316 G1 Flex and 87320 free T1 started at 09:43:15. Check core_g1.log, core_t1.log
-   and outputs/raw/study1/confirmatory/*/*/run_record.json. Each harness.core_run owns
-   its 160 k10 pairs, 1040 core A and 1040 core B automatically. No alternative route or
-   limit change. H lifetime G1 maximum $3.70 includes qualification. Before resuming after
-   a failure verify exact keys, routes and charges. Never start another worker on live folders.
-   At 09:55 UTC both price-10 files were verified complete, 160/160 each, both core A runs active.
-   D49 cost risk. The first 390 core A calls cost $0.719542 (180 at zero, 210 at four).
-   Extrapolation with preflight, qualification and the price-10 file gives $4.48 total G1 vs $3.70
-   capped. Keep the registered ceiling. Check actual spend and reservations before any recovery.
-   Never switch routes or backfill missing trials. If incomplete, state exact coverage and mark
-   affected tests untested under the registration. Do not let a permanent G1 stop stall T1 or Study 2.
-   The first finished core A triggers a locked Gate B snapshot in outputs/tables/gate_b_first
-   and reports/study1_gate_b.md. Verify the snapshot and coverage at the next check.
+   Both models completed all 160 price-10 choices. Each kept 40 every time. See the
+   [cost audit and findings](../reports/study1_flex.md) and [first Gate B look](../reports/study1_gate_b.md).
+   - G1 is permanently budget-stopped. Core A complete. Core B ended at 584/1,040 after
+     one serial resume. D49 total $3.69525325 including pilot. The remaining $0.00474675
+     cannot reserve any registered trial. Do not resume or switch. Leave 456 missing.
+     No G1 supplement, rewording or stretch. H’s other funds are unavailable to D49.
+   - PID 87320 free Inkling owns its core A then B. At 12:50 UTC 553 core A answers
+     were logged including malformed responses. Check outputs/logs/core_t1.log and
+     outputs/raw/study1/confirmatory/*/*/run_record.json against raw calls. T1 starts
+     the next mandatory block automatically. Keep T1 free with no model fallback.
+     If interrupted after checking process and keys, resume harness.core_run t1 only.
+     The existing Gate B report prevents a duplicate first look. On completing B, check
+     eligibility and run the tagged 480 T1 exploratory prompts with seed 123, preserving
+     the registered model, settings, unit shuffle, nesting and logs. No T1 rewording.
+   - First Gate B at 10:04:33 UTC failed. Keep outputs/tables/gate_b_first immutable.
+     Source correction a60cbe2 adds the contemporaneous T1 observations, 1,396 responses
+     total. Use outputs/tables/gate_b_coverage for that look. All six estimates zero.
+     Do not treat the first-look hypothesis table as final. Final look after W2.1.
 2. Study 4. All four auction probes finished. R3 refreshed at 09:43 UTC. No probe restarts.
    Direct G1 and both Tinker models qualify for the conditional cost grid at W4, subject to funding.
    D48 G2 Flex finished all 320 pilot and 140 probe rows. Report verified, do not restart.
    Check or_preview.log, outputs/raw/openrouter and reports/preview.md. Never relaunch the direct G2 waiter.
-   Resume only the same Flex command if interrupted after checking the ledger and completed keys.
    Protect the $2.50 G2 limit in H. Keep both new pilot directories out of the original four-slot report.
 3. Study 3. [Gate C](../reports/study3_gate_c.md) is final. The [registration](preregistration_study3.md)
    was tagged locally at 371b165 as `sae-prereg-v1-s3` **before** the main queue, replay and judge.
@@ -92,36 +97,50 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    - Rerun `uv run --frozen python -m self_allies_everyone.analysis.study3 --stage main`
      without --write to compare the JSON. The reviewed report includes additional counts,
      interpretation and audit details beyond the generated markdown.
-4. Study 2. D46 staged the Tinker games after C5 approval and before G1 forecasts. PID 58316
-   launched 02:55:36 UTC. Check `outputs/logs/study2_tinker_rounds.log`, each run record,
-   call log and event files before acting. Never start a second owner of a folder. While T1 runs,
-   keep the Study 3 pool at 4. Restore 8 after T1 exits if no other single-call T1 batch is active.
-   - PID 58316 continues on free Inkling. Its Qwen worker finished the first pair and exited.
-     Inkling pairs 01–03 reached the pause. Pair 04 also reached the pause. Chat 05 paused. Silent 05 and chat 06 are playing. Mac sleep can delay replies.
-     Check live sockets and recent call arrivals before diagnosing a stall.
-     Qwen-only PIDs 10947 and 92423 finished. Six groups saved all ten rounds and five tables
-     each. Latest Qwen command in `study2_qwen_pair3.log`. Study 2 has no group_end yet.
-     Keep both fingerprints. Use only the free Inkling model for any Inkling restart.
-   - **Defer Qwen pair 04 until G1 forecasts allow actual private costs to be measured.**
-     K spent $1.53557 expected and $1.69082 worst across three pairs. Mean rounds cost
-     $0.51186 per pair. A fourth at the mean plus 40 private decisions at $0.013 projects
-     $2.56743 against $2.50 allocated. Complete 01–03 first when eligible. Recheck remaining
-     K, retries and global headroom including the ten new private decisions before adding 04.
-     Keep --pause-before-monitors until G1 is eligible. Do not assume future final calls are
-     already reserved. Only consider optional groups 5–6 after completing the minimum in full.
-   - When G1 has capacity after its Study 4 probe and tagged Study 1 core under D28, run the
-     G1 Study 2 groups and resume Tinker groups **without** --pause-before-monitors, using the
-     identical monitor settings (Flash-Lite high, temperature 0). Check forecasts precede all
-     final decisions. Exclude unfinished groups from analysis. Omit G2 per D37.
-5. The C8 judge passed D40. Reuse its cache. Run live labels only for completed eligible trajectories.
-   See [judge instructions](../harness/judge/README.md) for offline report refresh and blinded post labels.
+4. Study 2. D46. **Two groups settled** at dba4f24, T1 and Qwen chat-01. No completed
+   silent comparison yet. [Verified timing and outcomes](../outputs/tables/interim_first_groups.csv).
+   Both models passed nine targeted plans in ten rounds. All five players on each chose 40.
+   The remaining groups are pending. No H7, H8 or H11 finding yet.
+   - Check outputs/logs/study2_g1.log and study2_qwen_pair4.log. PID 5742 runs **direct
+     free G1 only**, chat 01 through three rounds plus part of round four. Two free-tier daily
+     429s at 12:51 UTC. The worker is sleeping until about 08:02 UTC on Dec 25. Keep it alive.
+     A 180-second timeout recovered automatically. Read quota events, sessions and
+     active sockets before diagnosing a stall. G1 targets 6 + 6, minimum 3 + 3.
+     The earlier combined PID 686 checkpointed intentionally because the H11 panels
+     competed with direct rounds. Its KeyboardInterrupt is accounted for. Do not relaunch it.
+   - T1 has all 12 groups through 10 rounds and five tables each. Eleven await forecasts.
+     Qwen had six staged groups before pair 04. PID 13654 is running pair 04 public
+     rounds only. Check its status, all eight groups and charges when it exits. Preserve
+     the original fingerprints and chat-01 settlements. K was $1.550408505 expected and
+     $1.705652025 worst before 04. Five actual private decisions cost $0.014836515.
+     Including outstanding finals, the measured projection for all four pairs was $2.16612,
+     or $2.49003 with the largest observed pair and $0.010 per final call. See coder_log.
+     Recheck remaining K and holds before further paid work. No optional groups until
+     all four pairs finish and costs support expansion. Never raise a limit.
+   - After G1 gameplay capacity under D28, resume the waiting Tinker forecasts, finals
+     and lotteries. Use the same T1 and Qwen commands as study2_inkling_ready.log and
+     study2_qwen_ready.log with **--finalize-ready-only removed** and Qwen’s group count
+     changed from 3 to 4 after the staging check. Keep the original group file, same
+     fingerprints, G1 monitor at high thinking and temperature 0, T1 free only, T2 on K. No duplicate
+     Gemini clients. Use one shared C5 run for the Tinker models if both need monitors.
+     Do not restart a worker that is waiting for quota. If fully forecast groups are left
+     on a stopped route, --finalize-ready-only can settle them without new G1 calls.
+     All H11 predictions must precede finals. Never replace forecasts after choices.
+     Exclude unfinished groups. Report the D46 interval and model versions.
+5. C8. Study 3 labels complete. After freezing all completed Study 2 pilot groups,
+   follow [judge instructions](../harness/judge/README.md). Create the seeded blind worksheet
+   once, use an independent reviewer and the G1 temperature-zero label batches, then
+   calculate agreement and join R4. The worksheet sample changes if groups are added.
 
 ## Later stages
 
 - Use outputs/tables/registered_lite/study1_pilot_summary.json with analysis.study1
   --stage confirmatory --pilot-summary PATH and repeated --trials and --calls. Never pool
-  pilot data. Mains end after core B. Check D28 priorities and remaining budgets before the
-  separate 480 exploratory and G1-only 80 reworded requests. No core C in confirmation.
+  pilot data. Write raw CLI output to a separate diagnostics directory. It does not handle
+  the missing-file rule by itself. Use analysis.registered_verdicts.registered_verdicts
+  with the tagged summary, complete planned files and deduplicated responses for final
+  test rows and coverage. H1 and H3 are untested, with their Holm slots retained.
+  Check the >10% attempted missing-choice rule separately per model. No core C in confirmation.
 - Record every Gate B look starting with the first completed eligible core A. Gate C is already
   recorded. No paid Study 3 follow-up survives D35. Check the conditional Study 4 grid and remaining
   free cells at W4. Continue local ledger reconciliation, tracking and reports through R6.

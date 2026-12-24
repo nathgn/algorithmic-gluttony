@@ -736,3 +736,60 @@ with Stage 0. Scripts analysis.persistence and analysis.interim_checks run offli
 Verified 61 focused tests and browser checks of all four conditions and both sort orders.
 D49 spending risk is logged in HANDOFF.md. No ceiling or plan changes.
 The private LessWrong draft is scheduled after completion per Nathan's instruction.
+
+### 2026-12-24 12:49 UTC · D46 decision before Qwen pair 04
+
+Direct G1 now owns the Study 2 gameplay quota. When the two already forecast chat-01
+groups settled, K had used $1.550408505. The first five actual Qwen final decisions cost
+$0.014836515 total, with a maximum of $0.00354384. The earlier estimate used Study 1 costs.
+The remaining 25 private decisions on 01–03 await higher-priority Gemini work. D46 now
+allows the public rounds of pair 04 to proceed while those forecasts wait. This is the
+last pair in the funded minimum. No extra Gemini calls, optional groups or higher cap.
+
+With 35 private decisions outstanding including the new pair, the mean public pair plus
+the measured private mean projects $2.16612144. Using the largest observed public pair
+($0.58961961) and $0.010 per decision (over twice the most expensive observed private
+call) projects $2.490028115 against $2.50. These are planning projections. Transport
+failures and resamples could cost more. Keep every per-call reservation and the hard
+stop. Fingerprint, six event files, five settled decisions, K total and both global
+ceilings checked before launch. Only Qwen on K, 4 + 4 with --pause-before-monitors.
+
+### 2026-12-24 12:50 UTC · First core, first two private settlements and open work
+
+- The first Gate B snapshot at 10:04:33 UTC used only G1. Preserve it in ca66c12.
+  Offline reconstruction a60cbe2 adds T1's 160 price-10 and 36 core A responses from
+  that timestamp. All six contrasts remain zero. This is a source correction to one
+  look. The W2.1 close is still pending. The earlier auto-generated interim classifications
+  do not implement the missing-file rule. Apply analysis.registered_verdicts at close.
+- The G1 core B concurrent runner stopped after 574 valid items. A single-worker
+  recovery on the original fingerprint completed 10 more under D49. It exited at
+  12:39:41 UTC. The balance is $0.00474675, below even the $0.006144 output-only
+  reservation. Final B coverage 584/1,040. All 2,825 H response IDs plus two preflights
+  reconciled. D48 spent $0.79455025 and D49 $3.69525325, identical in both columns.
+  Keep the 456 unattempted G1 rows missing. No G1 supplement, rewording or extension.
+  591f3f4 preserves the final raw record. See reports/study1_flex.md for the price
+  contrast, descriptive history decomposition and missing-choice ranges.
+- D46 saved all 18 initial Tinker group histories (12 Inkling, 6 Qwen). No finals
+  before the forecasts. C5 resumed at 12:40:40 with one group worker per deployment.
+  Parallel H11 calls competed with direct G1 rounds, so the supervisor checkpointed
+  the combined job with a graceful interrupt. The KeyboardInterrupt in study2_live.log
+  is intentional. Verified all 26 successful free calls and event IDs, including six
+  direct G1 game actions and two complete ten-prediction panels. No lost calls. Direct
+  G1 resumed on the same fingerprint alone, PID 5742, at 12:43:01.
+- 43ae7e4 added --finalize-ready-only for staged groups that already have valid
+  complete forecasts. This flag cannot request forecasts or public actions. Both chat-01
+  groups settled under it (dba4f24) with 5/5 offer40 choices each and valid lotteries.
+  All predictor calls finished before the first private call in each group. One
+  timeout on direct G1 recovered. No additional model routes. R4 now agrees with C5
+  and Appendix B.5 on counting public actions only in the default rate (fae8ed6).
+  Snapshot bfc4df0 at the first two settlements reconciled 29,115 entries to
+  $9.698768995 expected, $11.927071075 worst, zero holds. See analysis.first_groups.
+- Qwen 04 launched 12:49:09 UTC, PID 13654, two workers for the public rounds, preserving
+  all prior outcomes and the pre-forecast pause. No new direct G1 consumer. T1 continues
+  in core A. Verified 491 study tests, including regressions on the Holm family,
+  incomplete forecast panels, default denominators and ranges for missing choices.
+- 12:51:45 and 12:51:48 UTC. Direct Flash-Lite returned daily free-tier 429s at the
+  500 limit. G1 has three completed rounds and two more votes recorded for round four.
+  Worker 5742 handles retry after 08:02 UTC Dec 25. Keep it alive and avoid concurrent
+  Gemini work. Independent review checked the new Study 1 and Study 2 descriptive counts.
+  The crossed histories identify changes in choice patterns, with motives unresolved.
