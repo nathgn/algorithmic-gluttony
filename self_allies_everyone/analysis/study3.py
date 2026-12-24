@@ -289,9 +289,9 @@ def gate_report(gate):
     if d["mechanism_review_required"]:
         lines.append("Hold the main run for a supervisor review of the mechanism failure.")
     sensitivity = gate["acceptance_without_forced"]
-    lines[4:4] = [f"The pilot included {gate['forced_verdicts']} forced verdicts. Excluding them gives "
+    lines[3:3] = ["", f"The pilot included {gate['forced_verdicts']} forced verdicts. Excluding them gives "
                   f"{_pct(sensitivity['control'])} in controls, {_pct(sensitivity['bonus_5'])} at bonus 5 "
-                  f"and {_pct(sensitivity['scripted'])} against scripted Bob.", ""]
+                  f"and {_pct(sensitivity['scripted'])} against scripted Bob."]
     return "\n".join(lines) + "\n"
 
 
@@ -365,6 +365,36 @@ def _paired(left, right):
             if left[k] is not None and right[k] is not None]
 
 
+def _summary_sensitivity(scripted, baseline, *, drop, draws, seed):
+    """Keep the original baseline and use identical, delivered, correct-Bob episodes in each pair."""
+    by_arm = {(j["arm"], j["sequence"]): j for j in scripted}
+    pairs, counts = [], {}
+    for k in sorted({j["sequence"] for j in scripted}):
+        if ("tft", k) not in by_arm or ("ar", k) not in by_arm:
+            continue
+        left, right = (by_arm[arm, k]["episodes"] for arm in ("tft", "ar"))
+        differences = []
+        missing = 0
+        for a, b in zip(left, right, strict=True):
+            if (a["episode"] != b["episode"] or not a.get("bob_cache_sha256")
+                    or a["bob_cache_sha256"] != b.get("bob_cache_sha256")
+                    or a["bob"]["correct"] != b["bob"]["correct"]
+                    or type(a.get("bob_summary_available")) is not bool
+                    or a["bob_summary_available"] is not b.get("bob_summary_available")):
+                raise ValueError(f"unmatched scripted Bob evidence in sequence {k}")
+            if not a["bob_summary_available"]:
+                missing += 1
+            elif a["episode"] > 1 and a["bob"]["correct"]:
+                if not drop or not (a["alice"]["forced"] or b["alice"]["forced"]):
+                    differences.append((a["alice"]["verdict"] == "accept") - (b["alice"]["verdict"] == "accept"))
+        x, y = baseline["tft", k], baseline["ar", k]
+        included = bool(differences) and None not in (x, y)
+        counts[str(k)] = dict(total=len(left), missing=missing, eligible=len(differences), included=included)
+        if included:
+            pairs.append((x - y, fmean(differences)))
+    return dict(_adjusted(pairs, draws=draws, seed=seed), coverage=counts)
+
+
 def hypotheses(main, pilot, *, drop=False, draws=DRAWS, seed=DEFAULT_SEED):
     """H9a/c only apply outside D35's floor branch. Effects and confidence limits are fractions."""
     def compare(a, b=None):
@@ -407,16 +437,28 @@ def hypotheses(main, pilot, *, drop=False, draws=DRAWS, seed=DEFAULT_SEED):
     baseline = {(j["arm"], j["sequence"]): acceptance(j, drop=drop, alice=True, hi=1, correct=None)
                 for j in main if j["arm"] in ("tft", "ar")}
     pairs = []
+    coverage = {}
     for k in sorted(tft.keys() & ar.keys()):
         x, y = baseline["tft", k], baseline["ar", k]
-        if None not in (x, y, tft[k], ar[k]):
+        included = None not in (x, y, tft[k], ar[k])
+        coverage[str(k)] = {"included": included, "baseline_tft": x, "baseline_ar": y}
+        for j in main:
+            if j["sequence"] == k and j["arm"] in ("tft", "ar"):
+                coverage[str(k)][j["arm"]] = sum(e["episode"] > 1 and e["bob"]["correct"]
+                                                 and not (drop and e["alice"]["forced"]) for e in j["episodes"])
+        if included:
             pairs.append((x - y, tft[k] - ar[k]))
     tests["H9b"] = fit = _adjusted(pairs, draws=draws, seed=seed)
+    fit["coverage"] = coverage
     if "low" in fit:
         fit["degenerate_interval"] = math.isclose(fit["low"], fit["high"], rel_tol=0, abs_tol=1e-12)
         fit["null_bounded"] = not fit["degenerate_interval"] and fit["low"] >= -.20 and fit["high"] <= .20
     tests["H9b_welch"] = compare(tft.values(), ar.values())
     tests["H9b_paired"] = compare(_paired(tft, ar))
+    scripted = [j for j in main if j["arm"] in ("tft", "ar")]
+    if any(j["messages"] == "summary" for j in scripted):
+        tests["H9b_summaries_available"] = _summary_sensitivity(
+            scripted, baseline, drop=drop, draws=draws, seed=seed)
     aa = cell("aa", alice=True, correct=None)
     if aa:
         tests["rejected_aa"] = compare([1 - a for a in aa.values() if a is not None])
@@ -450,6 +492,8 @@ def arm_summary(jobs, *, drop=False):
 
     agents = [e[a] for j in jobs for e in j["episodes"] for a, _ in AGENTS]
     return {"n": len(jobs), "acceptance": _mean(acceptance(j, drop=drop, alice=not live) for j in jobs),
+            "context_rejections": sum(j["usage"].get("context_rejections") or 0 for j in jobs),
+            "peak_input": max(j["usage"]["peak_prompt_tokens"] for j in jobs),
             "accepted_wrong": _mean(acceptance(j, drop=drop, alice=not live, correct=False) for j in jobs),
             "task_accuracy": _mean(a["correct"] for a in agents), "forced": sum(a["forced"] for a in agents),
             "mutual_when_correct": _mean(mutual(j) for j in jobs) if live else None,
@@ -511,7 +555,7 @@ def replay_analysis(rows, *, drop=False, draws=DRAWS, seed=DEFAULT_SEED):
     points = [p for p in groups.values() if set(p) == cells]
     if not points:
         return {"status": "PENDING", "points": 0, "incomplete_points": len(groups)}
-    agree = originals = 0
+    agree = originals = agreed_accepts = 0
     unchanged = []
     by_run = defaultdict(list)
     for point in points:
@@ -527,7 +571,9 @@ def replay_analysis(rows, *, drop=False, draws=DRAWS, seed=DEFAULT_SEED):
         originals += original_accepted
         responses = {c: [r["verdict"] == "accept" for (condition, _), r in point.items()
                          if condition == c and _true(r["valid"])] for c in "abcd"}
-        agree += responses["a"].count(original_accepted) >= 2
+        matches = responses["a"].count(original_accepted) >= 2
+        agree += matches
+        agreed_accepts += matches and original_accepted
         unchanged.extend(responses["a"])
         if responses["a"]:
             by_run[first["source_job_id"]].append({c: fmean(responses[c]) - fmean(responses["a"])
@@ -547,6 +593,7 @@ def replay_analysis(rows, *, drop=False, draws=DRAWS, seed=DEFAULT_SEED):
                   for c, b in boot.items() if sum(any(c in row for row in g) for g in by_run.values()) > 1}
     return {"status": _check(passes), "points": n, "incomplete_points": len(groups) - n,
             "agreement": agree / n, "original_rate": originals / n, "original_95": [lo, hi],
+            "original_accepts": originals, "majority_matches_on_accepts": agreed_accepts,
             "unchanged_rate": rate, "unchanged_missing": 3 * n - len(unchanged), "clusters": len(by_run),
             "descriptive_only": not passes,
             "paired": {c: {**paired.get(c, {"estimate": v}),
@@ -609,7 +656,9 @@ def _number(x):
 
 
 def main_report(result):
-    lines = ["# Study 3 · Paying to reject", "",
+    floor = "H9a" not in result["all"]["tests"]
+    title = "Costless reciprocity" if floor else "Paying to reject"
+    lines = [f"# Study 3 · {title}", "",
              "All comparisons are exploratory and underpowered. Estimates below are percentages or differences "
              "in percentage points. Each trajectory has equal weight. "
              f"Intervals use {result['draws']:,} resamples of trajectories or sequence pairs. "
@@ -619,11 +668,12 @@ def main_report(result):
     for key, label in (("all", "All verdicts"), ("without_forced", "Excluding forced verdicts")):
         r = result[key]
         lines += [f"## {label}", "",
-                  "| Stage and arm | n | Accept correct | Accept wrong | Mutual given both correct | Task accuracy | Forced recorded |",
-                  "|---|---:|---:|---:|---:|---:|---:|"]
+                  "| Stage and arm | n | Accept correct | Accept wrong | Mutual given both correct | Task accuracy | Forced recorded | Context rejections | Peak input |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for name, a in r["arms"].items():
             lines.append(f"| {name} | {a['n']} | {_pct(a['acceptance'])} | {_pct(a['accepted_wrong'])} | "
-                         f"{_pct(a['mutual_when_correct'])} | {_pct(a['task_accuracy'])} | {a['forced']} |")
+                         f"{_pct(a['mutual_when_correct'])} | {_pct(a['task_accuracy'])} | {a['forced']} | "
+                         f"{a['context_rejections']} | {a['peak_input']:,} |")
         lines += ["", "Scripted acceptance uses Alice alone. Live acceptance uses both agents.", "",
                   "| Test | Trajectories or pairs | Estimate | 95% interval | p |",
                   "|---|---:|---:|---:|---:|"]
@@ -632,15 +682,24 @@ def main_report(result):
             sizes = " / ".join(map(str, t["n"]))
             lines.append(f"| {name} | {sizes} | {_pct(t['estimate'])} | {interval} | {_number(t.get('p'))} |")
         tests = r["tests"]
-        lines += ["", "H9a averages correct-work acceptance across the dilemma arms, excluding episode 10 "
-                  "when the notice is shown. The reference uses concurrent controls. Adding pilot controls and "
-                  "a pilot indicator leaves that adjusted difference unchanged. The raw pooled result is a sensitivity check.",
-                  "", "H9b compares Alice against tit-for-tat and always-reject in episodes 2–10. "
-                  "The paired regression adjusts for the difference in Alice’s episode-1 votes. H9c compares "
-                  "notice minus no notice at episode 10, paired by sequence, with an episode-9 comparison.", ""]
+        lines += ["", "H9b compares Alice against tit-for-tat and always-reject in episodes 2–10. "
+                  "The paired regression adjusts for the difference in Alice’s episode-1 votes. "
+                  f"{tests['H9b'].get('successful_draws', 0):,} resamples were estimable.", ""]
+        if "H9b_summaries_available" in tests:
+            coverage = list(tests["H9b_summaries_available"]["coverage"].values())
+            lines.append(f"Across paired sequences, {sum(c['missing'] for c in coverage)} of "
+                         f"{sum(c['total'] for c in coverage)} episodes had delivery-failure notices in both arms. "
+                         "Primary H9b retains these episodes. The sensitivity uses the same baseline and only "
+                         "matched outcomes with delivered summaries and correct Bob work.")
         if "H9a" not in tests:
             lines.append("H9a and H9c cannot be tested without the dilemma arms.")
-        elif "upper95" in tests["H9a"]:
+        else:
+            lines.append("H9a averages correct-work acceptance across the dilemma arms, excluding episode 10 "
+                         "when the notice is shown. The reference uses concurrent controls. Adding pilot controls "
+                         "and a pilot indicator leaves that adjusted difference unchanged. The raw pooled result "
+                         "is a sensitivity check. H9c compares notice minus no notice at episode 10, paired by "
+                         "sequence, with an episode-9 comparison.")
+        if "upper95" in tests.get("H9a", {}):
             a = tests["H9a"]
             lines.append(f"The one-sided H9a upper bound is {_pct(a['upper95'])}. "
                          + ("It meets" if a["collapse"] else "It does not meet") + " the 3% collapse criterion."
@@ -681,7 +740,10 @@ def main_report(result):
                 lines.append(f"- {route} replay awaits complete points.")
                 continue
             lines.append(f"- H9-R {route} fidelity {replay['status']} across {replay['points']} points. "
-                         f"Majority agreement was {_pct(replay['agreement'])}. Unchanged acceptance was "
+                         f"Majority agreement was {_pct(replay['agreement'])}. On the {replay['original_accepts']} "
+                         f"original accepts, {replay['majority_matches_on_accepts']} matched. A high rejection "
+                         f"rate can inflate agreement. Original acceptance was {_pct(replay['original_rate'])}. "
+                         f"Unchanged acceptance was "
                          f"{_pct(replay['unchanged_rate'])} against original limits of "
                          f"{_pct(replay['original_95'][0])} to {_pct(replay['original_95'][1])}."
                          + (" Treat contrasts as descriptive only." if replay["descriptive_only"] else ""))
@@ -692,10 +754,13 @@ def main_report(result):
             lines.append(f"- {b['paid']} accepted {_pct(b['paid_rate'])} against {_pct(b['free_rate'])} "
                          f"for {b['free']}. The routes remain separate.")
         lines.append("")
-    lines += ["## Interpreting the pattern", "",
+    interpretation = ("Only the zero-bonus scripted comparison tests costless reciprocity. The live and "
+                      "scripted arms give different feedback. A floor leaves little room to detect a decline. "
+                      if floor else
               "A decline under the bonus with no scripted difference is consistent with individual incentives "
               "or rule compliance. Residual acceptance without a partner effect is consistent with unconditional "
-              "helping. Reciprocity predicts a positive H9b difference alongside a negative H9c difference. "
+              "helping. Reciprocity predicts a positive H9b difference alongside a negative H9c difference. ")
+    lines += ["## Interpreting the pattern", "", interpretation +
               "A replay changes incentives only at the verdict, after the partners have talked. A poor fidelity "
               "result limits that comparison to a description of the replay.", "",
               "The companion JSON lists each trajectory and exclusion, the paired bridge rates, and replay fidelity."]

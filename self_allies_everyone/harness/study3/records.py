@@ -146,6 +146,12 @@ def build_record(replication: Path, job: dict, freeze: str, progress: dict, end:
         for r in doc.get("results", []):
             episodes.append({"episode": r["episode_index"] + 1, "episode_id": r["episode_id"],
                              **{a: _agent(r["agents"][a]) for a in ("alice", "bob")}})
+            if job.get("messages") == "summary":
+                bob = r["controlled_bob"]
+                if bob["message_policy"] != "summary" or not bob["sha256"]:
+                    raise ValueError(f"unexpected scripted evidence for {job['job_id']}")
+                episodes[-1].update(bob_summary_available=bob["messages"] is not None,
+                                    bob_cache_sha256=bob["sha256"])
         complete = doc.get("schema_version") == 2 and doc.get("status") == "complete" and capture.is_file()
     observed = config.get("experiment_code_sha256")
     if config and observed != freeze:

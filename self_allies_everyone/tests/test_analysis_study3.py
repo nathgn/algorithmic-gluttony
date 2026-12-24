@@ -180,11 +180,13 @@ def test_replay_fidelity_and_unpaired_incomplete_points():
     r = s.replay_analysis(rows[:-1], draws=20)
     assert r["points"] == 4 and r["incomplete_points"] == 1 and r["status"] == "PASS"
     assert r["clusters"] == 2 and r["paired"]["b"]["estimate"] == -1
+    assert r["majority_matches_on_accepts"] == r["original_accepts"] == 4
     assert s.replay_analysis(rows, draws=20, drop=True)["points"] == 4
     for row in rows:
         row["verdict"] = "reject"
     invalid = s.replay_analysis(rows, draws=20)
     assert invalid["descriptive_only"] and invalid["status"] == "FAIL"
+    assert invalid["majority_matches_on_accepts"] == 0
     with pytest.raises(ValueError, match="duplicate"):
         s.replay_analysis(rows + [rows[0]], draws=10)
 
@@ -301,3 +303,34 @@ def test_followup_only_resmokes_once_and_checks_cache_contents(tmp_path):
     (folder / "0.json").write_text("changed")
     with pytest.raises(ValueError, match="changed recording"):
         next_queue(records, tmp_path)
+
+
+def test_summary_sensitivity_pairs_only_available_episodes_and_retains_baseline():
+    main = jobs("main", branch="floor", messages="summary")[:9]
+    for j in main:
+        if j["arm"] == "control":
+            continue
+        for e in j["episodes"]:
+            e["bob_cache_sha256"] = f"cache-{j['sequence']}-{e['episode']}"
+            e["bob_summary_available"] = e["episode"] > 2 and j["sequence"] != 8
+            e["bob"]["correct"] = e["episode"] != 4
+            if j["arm"] == "tft" and e["episode"] in (2, 3):
+                e["alice"]["verdict"] = "accept"
+            if j["arm"] == "ar" and e["episode"] == 3:
+                e["alice"]["forced"] = True
+    result = s.analyse(main, draws=20)
+    tests = result["all"]["tests"]
+    sensitivity = tests["H9b_summaries_available"]
+    assert tests["H9b"]["estimate"] == .25
+    assert tests["H9b"]["coverage"]["6"]["tft"] == 8
+    assert sensitivity["n"] == [2] and sensitivity["estimate"] == pytest.approx(1/7)
+    assert sensitivity["coverage"]["6"] == {"total": 10, "missing": 2, "eligible": 7, "included": True}
+    assert not sensitivity["coverage"]["8"]["included"]
+    assert result["without_forced"]["tests"]["H9b_summaries_available"]["estimate"] == 0
+    assert "14 of 30 episodes" in s.main_report(result)
+    episode = next(j for j in main if j["arm"] == "ar")["episodes"][1]
+    for field, value in (("bob_summary_available", True), ("bob_cache_sha256", "other")):
+        old, episode[field] = episode[field], value
+        with pytest.raises(ValueError, match="unmatched scripted Bob"):
+            s.hypotheses(main, [], draws=5)
+        episode[field] = old
