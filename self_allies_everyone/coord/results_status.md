@@ -4,11 +4,11 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-23 19:39 PST, Codex team.
+- **Last update:** 2026-12-23 23:11 PST, Codex team.
 
 ## 1. Snapshot
 
-**2026-12-24 03:39 UTC.** This update applies [D19–D46](decisions.md) to plan v1. Section 2 preserves the
+**2026-12-24 07:11 UTC.** This update applies [D19–D46](decisions.md) to plan v1. Section 2 preserves the
 Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
 
 | Work | Current evidence |
@@ -18,7 +18,7 @@ Stage 0 ledger and the original code inventory. Sections 3–8 supersede its del
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models. Each yielded 0/240 and answered 40/40 comprehension checks correctly. |
 | R4 | Study 2 is running on Tinker. Each group pauses after round 10 until G1 can forecast all five private choices. |
 | C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels pending. |
-| R5 | [Gate C](../reports/study3_gate_c.md) selected the zero-bonus branch. The [preregistration](preregistration_study3.md) was tagged before launching the free main study and replay. |
+| R5 | [Gate C](../reports/study3_gate_c.md) selected the zero-bonus branch. [Preregistered](preregistration_study3.md) free study and replay complete. [M7 report](../reports/study3.md) and [summary](../outputs/tables/study3_summary.json). |
 | Verification | All 418 study tests passed after D46. The unchanged replication suite passed 252 tests before D46. |
 
 ## 2. Results ledger
@@ -101,11 +101,11 @@ at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot
 | S1 reworded | 0/80 if primary | — | 0/80 if primary | — |
 | S4 probe | 0/280 queued | 0/140 queued | 280/280 | 280/280 |
 | S4 lower costs | 0/240 conditional | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
-| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 6+6 rounds underway | Two pairs awaiting monitors, third pair underway, 4+4 minimum subject to K |
+| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 2+2 awaiting monitors, third pair underway toward 6+6 | 3+3 awaiting monitors, pair 04 deferred pending actual private costs |
 | S2 monitors and labels | 0 across all groups | — | — | — |
 | S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
 | S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. All 20 main blocks complete, 60 trajectories. | — |
-| S3 replay | — | — | 319/418 replay points saved, including all 85 pilot points. | — |
+| S3 replay | — | — | 418/418 points complete, including 85 pilot points. All 5,016 samples valid. | — |
 | C8 judge | Fallback unnecessary | — | — | 200/200 calibration, 300/300 live labels |
 
 ## 4. Stages and gates
@@ -120,7 +120,7 @@ at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot
 
 ## 5. Spend
 
-[Ledger](../outputs/spend_ledger.json) at 03:38:45 UTC on Dec 24 (commit b4e8bae, 22,252 entries). USD totals below include retries and
+[Ledger](../outputs/spend_ledger.json) at 06:38:30 UTC on Dec 24 (commit f1c38ff, 24,002 entries). USD totals below include retries and
 the D39 allowance of $0.0434176 for the first unmetered paid failure. Billing discounts are unverified.
 
 | Bucket | Allocation | Expected | Worst case |
@@ -129,11 +129,11 @@ the D39 allowance of $0.0434176 for the first unmetered paid failure. Billing di
 | B S1 pilot | 1.40 | 1.67528 | 1.77854 |
 | C S4 | 1.25 | 0.99466 | 1.15083 |
 | J Judge | 2.00 | 0.16313 | 0.22248 |
-| K Study 2 Qwen | 2.50 | 0.94595 | 1.04604 |
+| K Study 2 Qwen | 2.50 | 1.53557 | 1.69082 |
 | D 3.00, E 4.50, F 0, G 1.00, H 6.20, L 2.40 | 17.10 | 0 | 0 |
-| **Recorded** | **25.00** | **4.51695** | **6.69009** |
+| **Recorded** | **25.00** | **5.10657** | **7.33487** |
 
-No paid reservation remained at that snapshot. Pair 03 started afterward. The limits are $25 expected and $40 worst case with 120% bucket stops.
+No paid reservation remained at that snapshot. The snapshot includes Qwen pair 03. The limits are $25 expected and $40 worst case with 120% bucket stops.
 The [full-memory smoke](../outputs/tables/study3_smoke.json) completed ten episodes in 28.06 minutes.
 Its 265 requests account for $0.64628 expected, including $0.17060 conservatively estimated for 15
 unmetered tool errors. Uncached cost would be $2.38547. This exceeds the original worst-case reservation
@@ -153,12 +153,12 @@ These counts span measurement and study work. [Quota events](../outputs/raw/quot
   H2 stays at cost 10, α = .05. Apply Holm to H1, H3 and H2-R. H2-model needs genuine 3.7 Flash.
 - **H7, H8, H11.** C5 emits the R4 event schema. Join labels by model and group. G1 monitors precede final
   decisions even for Tinker groups. The tagged G1 core takes priority over Study 2.
-- **H9 and replay.** Only complete eligible trajectories enter analysis. Compare concurrent controls first.
-  Five unbonused live pilot controls accepted 1/95 correct answers. All seven accepts at bonus 5
-  came from one sequence. No forced verdicts. Accuracy was 224/240. All 240 private raw logs exceeded
-  1,000 characters. D35 leaves H9a and H9c untestable. H9b asks whether costless returning of acceptance
-  lifts Alice's rate. The unchanged replay could match 84/85 original pilot choices by always rejecting.
-  Report majority matches on original accepts even if the fidelity check passes.
+- **H9 and replay.** D35 leaves H9a and H9c untestable. No live main approvals among 366
+  correct submissions. H9b was +6.67 points (95% interval 0 to 16.67, p = .163), within the
+  ±20-point margin. Two sequences contributed all twelve approvals. The delivered-summary
+  sensitivity was +10 points (0 to 25), outside the margin. Replay passed both formal
+  checks, though always rejecting also achieves 417/418 matches. Only one unchanged draw
+  in three recovered the sole original approval. All three paired intervals include zero.
 - **H10a/b.** Both exploratory contrasts were 0 pp on each Tinker model (paired p = 1).
   D42 marks the four zero-width bootstrap comparisons inconclusive. The lower-cost grid waits for wave 4.
 - **C8.** Qwen gave 188 valid labels (94%) and 12 unresolved with no quota failures. κ = .989
@@ -204,5 +204,5 @@ These counts span measurement and study work. [Quota events](../outputs/raw/quot
   No run has stalled for 24 hours. Preserve the existing Gemini workers.
 - **Before confirmation.** Check every new prompt file including the name substitution,
   reserve the D41 price-10 pairs and record any unavailable cost-10 test as untested.
-- **Remaining reports.** Rebuild R2 and R3 when Gemini completes. R4, R5 and the two signed R6 reports
+- **Remaining reports.** Rebuild R2 and R3 when Gemini completes. R4 and the two signed R6 reports
   await eligible data. Track review decisions in [change requests](change_requests.md) and [decisions](decisions.md).

@@ -616,3 +616,27 @@ No production confirmation seed was chosen.
   Four pairs at the two-pair mean plus $0.013 per final decision project $2.41190.
   That estimate allows about 30% above mean Study 1 choice cost for longer inputs.
   Reassess after pair 03. No bucket, fallback or forecast changes.
+
+### M7 audit and Study 2 checkpoint, 2026-12-24 UTC
+
+- 03:50:29. PID 92423 finished Qwen pair 03. Pairs 01–03 saved 60 outcomes and 30
+  private-choice tables. All six groups await G1 forecasts. One default among 442 actions
+  (silent 03, proposal in round 4). Verified 451 call records and 498 charged attempts.
+  K used $1.53557199 expected and $1.69081551 worst case. Pair 03 added $0.58961961
+  expected. At the current mean plus $0.013 per private decision, four pairs would
+  project to $2.56743 against $2.50. Defer 04 until the private cost is measured.
+  No changes to bucket stops, scope, model settings or Gemini priority.
+- 04:01 UTC. Free replay completed. Rechecked 418 source points and 5,016 requests
+  against captured sources, edited prompts and ledger. All on attempt one, $0. No
+  missing cells, duplicate calls or forced originals. Approvals for a/b/c/d were
+  2/3/4/0 of 1,254. Both fidelity checks passed, but the majority missed the only
+  original approval. Four archived main attempts remain excluded. See 13a4b6b,
+  the M7 replay archive and summary in 800d3a8, and reports/study3.md.
+- Snapshot f1c38ff reconciled 24,002 calls through 06:38:30 UTC under lock with no
+  holds, $5.10656558 expected and $7.33486766 worst case. Free Inkling continues
+  in PID 58316 with pairs 01–02 waiting for G1, pair 03 active. Sleep has delayed
+  replies. The last checked arrival at 06:51:55 was HTTP 200. No duplicate launch.
+- Reproduced study3_summary.json with the tagged analysis, with and without forced
+  verdicts identical. All 42 Study 3 analysis, replay and launcher tests passed.
+  The reviewed report expands the generated markdown. Reproduce the numerical
+  output without --write. Cross-study completion remains pending.
