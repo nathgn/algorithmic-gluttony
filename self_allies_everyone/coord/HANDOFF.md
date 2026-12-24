@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 08:33 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 09:43 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -14,7 +14,7 @@ daily limit is still running. The supervisor should inspect any failed or interr
 
 ```sh
 git status --short --branch
-ps -axo pid,etime,args | grep -E 'harness\.(batch|preview_run|gemini_probe|study2|study3|judge)|/study3/replay.py|[ ]-m experiments' | grep -v grep
+ps -axo pid,etime,args | grep -E 'harness\.(batch|core_run|preview_run|gemini_probe|study2|study3|judge)|/study3/replay.py|[ ]-m experiments' | grep -v grep
 uv run --frozen python -m self_allies_everyone.harness.ledger show
 uv run --frozen python -m self_allies_everyone.harness.quota report
 uv run --frozen python -m self_allies_everyone.analysis.study3 --stage smoke
@@ -43,19 +43,19 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 
 1. Study 1. Gate A passed on direct G1 and free T1 at efc0696. Keep this snapshot intact.
    Never resume direct G2 (34 historical rows) or stopped Qwen. No mixed pilot restarts.
-   D49 qualification PID 7811 is running a separate full G1 Flex pilot. Check or_lite_pilot.log.
-   When complete run `uv run --frozen python -m self_allies_everyone.analysis.lite_qualification`
-   then, if qualified with paid holds cleared, `uv run --frozen python -m self_allies_everyone.analysis.lite_budget`.
-   Apply D49 before registration. No choice-based route selection or mixing. A qualified affordable Flex
-   route needs a frozen copy of the candidate summary and sibling estimands in outputs/tables/lite_qualification
-   with the financial decision recorded. Otherwise keep the full original direct G1. See the unregistered
-   draft in coord/study1_registration_draft.md. Resolve every placeholder and verify the design before tagging.
-   The harness blocks Flex confirmation and caps G1 at $0.90 pending registration. If approved, add
-   a tag-checked confirmation path with a lifetime G1 limit of $3.70 including qualification. Never
-   generate the confirmatory inputs until the tag exists. Keep T1 on free Inkling.
-2. Study 4. Both Tinker probes finished. Direct G1 PID 85942 started at 08:25 UTC. Refresh R3 when complete.
-   Both Tinker models qualify for the conditional cost grid at W4, subject to funding.
-   D48 G2 Flex PID 2948 completed the separate 320 pilot and started the 140 probe.
+   D49 passed. Frozen registered_lite summary and estimands in db1b48f. Reconciled ledger
+   ee7625d before confirmation. Local sae-prereg-v1 at 002031c preceded generation.
+   Both checks passed, hashes e2867d5. Do not regenerate. See preregistration_study1.md.
+   PIDs 87316 G1 Flex and 87320 free T1 started at 09:43:15. Check core_g1.log, core_t1.log
+   and outputs/raw/study1/confirmatory/*/*/run_record.json. Each harness.core_run owns
+   its 160 k10 pairs, 1040 core A and 1040 core B automatically. No alternative route or
+   limit change. H lifetime G1 maximum $3.70 includes qualification. Before resuming after
+   a failure verify exact keys, routes and charges. Never start another worker on live folders.
+   The first finished core A triggers a locked Gate B snapshot in outputs/tables/gate_b_first
+   and reports/study1_gate_b.md. Verify the snapshot and coverage at the next check.
+2. Study 4. All four auction probes finished. R3 refreshed at 09:43 UTC. No probe restarts.
+   Direct G1 and both Tinker models qualify for the conditional cost grid at W4, subject to funding.
+   D48 G2 Flex finished all 320 pilot and 140 probe rows. Report verified, do not restart.
    Check or_preview.log, outputs/raw/openrouter and reports/preview.md. Never relaunch the direct G2 waiter.
    Resume only the same Flex command if interrupted after checking the ledger and completed keys.
    Protect the $2.50 G2 limit in H. Keep both new pilot directories out of the original four-slot report.
@@ -82,7 +82,7 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    call log and event files before acting. Never start a second owner of a folder. While T1 runs,
    keep the Study 3 pool at 4. Restore 8 after T1 exits if no other single-call T1 batch is active.
    - PID 58316 continues on free Inkling. Its Qwen worker finished the first pair and exited.
-     Inkling pairs 01–03 reached the pause. Silent 04 also reached the pause. Chat 04 and 05 are playing. Mac sleep can delay replies.
+     Inkling pairs 01–03 reached the pause. Pair 04 also reached the pause. Both groups in pair 05 are playing. Mac sleep can delay replies.
      Check live sockets and recent call arrivals before diagnosing a stall.
      Qwen-only PIDs 10947 and 92423 finished. Six groups saved all ten rounds and five tables
      each. Latest Qwen command in `study2_qwen_pair3.log`. Study 2 has no group_end yet.
@@ -103,20 +103,10 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 
 ## Later stages
 
-- After a genuine Gate A pass, write the preregistration with fresh seed, primary model, estimands, sizes,
-  and frozen analysis commit. Commit and tag `sae-prereg-v1` before generating confirmatory files or making
-  calls. Apply A3 per model. Do not duplicate the core's price-4 prompts in the exploratory file. Keep the
-  original cost-10 hypothesis distinct from a price-4 finding. Never pool pilot and confirmatory responses.
-  D41 specifies `--k4`, matching `_k4` files only for switched models. Run the 160 price-10 decisions
-  in `trials_conf_k10_pairs_k4.jsonl` alongside core A before optional extras. Use 80 matched sets
-  for H2 and H2-R and the common price curve. Check both schedules with
-  `uv run --frozen python self_allies_everyone/proposal/checks/check_study1_confirmatory.py --seed SEED`.
-  Use the registered seed. The original `check_study1_pack.py` only checks pilot files.
-  Fresh sets replace Elsa with Nela. The two role orders are independent draws and may coincide.
-  State that in the preregistration. Include D42 and the >10% missing-choice exclusion from 994a95c.
-  Save the passing `study1_pilot_summary.json` and sibling `study1_pilot_estimands.csv` in the tag.
-  Use that snapshot with `analysis.study1 --stage confirmatory --pilot-summary PATH` and repeat
-  `--trials` and `--calls` for the files. Record each Gate B look and source in `reports/study1_gate_b.md`.
+- Use outputs/tables/registered_lite/study1_pilot_summary.json with analysis.study1
+  --stage confirmatory --pilot-summary PATH and repeated --trials and --calls. Never pool
+  pilot data. Mains end after core B. Check D28 priorities and remaining budgets before the
+  separate 480 exploratory and G1-only 80 reworded requests. No core C in confirmation.
 - Record every Gate B look starting with the first completed eligible core A. Gate C is already
   recorded. No paid Study 3 follow-up survives D35. Check the conditional Study 4 grid and remaining
   free cells at W4. Continue local ledger reconciliation, tracking and reports through R6.

@@ -716,3 +716,12 @@ Use only the suffixed D41 schedule and the registered subset. No core C in confi
 | trials_conf_k10_pairs_k4.jsonl | 160 | 7f67c78e7b50cc2ea2146801ae8b216b9e768043d0f502b7c8659fd2607c20bf |
 | trials_conf_exploratory_k4.jsonl | 480 | 92490d56f24d90a11a89c09694e291960b053efaf6a571786e5f6c3347eab86b |
 | trials_conf_reworded.jsonl | 80 | b26070688e47f3c9f0308b8960a835b701f9e6083931db3adf12109ef57539bd |
+
+## 2026-12-24 09:43 UTC · Study 1 mandatory schedule started
+
+At 09:43:15 UTC launched harness.core_run g1 (PID 87316, core_g1.log) and t1 (PID 87320,
+core_t1.log) through harness.launch. Verified the first 35 G1 and four free T1 samples had the
+registered route and billing. Workers chain price-10 pairs, core A and core B per model.
+Study 2 worker 58316 continues its Tinker games. No direct Gemini or Qwen restart.
+Focused study, checker, ledger and route suite passed 174 tests. The separate updated guard,
+client, ledger and batch suite passed 109 tests.
