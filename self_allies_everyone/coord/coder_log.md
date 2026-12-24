@@ -685,3 +685,14 @@ Three-hour check-in updated to preserve D48–49. No confirmatory inputs generat
 At 08:33 UTC D48 passed the separate pilot audit. 320/320 valid, 240/240 kept 40 at cost 10,
 40/40 hidden checks correct. Charges $0.606941 for the batch. The same runner started the 140
 auctions and checks automatically. The D49 pilot is still running. No duplicate direct workers.
+
+## 2026-12-24 09:42 UTC · D49 financial and identity review
+
+All 1,040 Flex responses across three batches had distinct receipt IDs, the expected model and
+Google AI Studio server. Each exact billed amount matched a non-estimated H ledger entry.
+Two preflight entries account for the rest of H. Reconciled 26,040 records in ee7625d with no
+holds at $6.472217355 expected and $8.700519435 uncached. H spent $1.278088375.
+The full Flex qualification passed A1 and A2. The mandatory forecast including 25% headroom
+is $2.860839265 versus $3.216461875 remaining in the G1 allocation in both columns. Select
+Flex G1 under D49. The original gate stays unchanged. Free T1 replicates. Both require D41.
+The permanent registered summary and sibling estimates are in db1b48f. No fresh files yet.
