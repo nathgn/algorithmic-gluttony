@@ -1,0 +1,1184 @@
+{
+  "all": {
+    "arms": {
+      "main/ar": {
+        "acceptance": 0.0,
+        "accepted_wrong": 0.0,
+        "context_rejections": 1,
+        "forced": 0,
+        "mutual_when_correct": null,
+        "n": 20,
+        "observational_gaps_pp": {},
+        "peak_input": 59220,
+        "task_accuracy": 0.9
+      },
+      "main/control": {
+        "acceptance": 0.0,
+        "accepted_wrong": 0.0,
+        "context_rejections": 4,
+        "forced": 0,
+        "mutual_when_correct": 0.0,
+        "n": 20,
+        "observational_gaps_pp": {
+          "own_lag": null,
+          "pooled": null,
+          "two_way_fe": null,
+          "within_episode": null
+        },
+        "peak_input": 64374,
+        "task_accuracy": 0.915
+      },
+      "main/tft": {
+        "acceptance": 0.06333333333333332,
+        "accepted_wrong": 0.0,
+        "context_rejections": 0,
+        "forced": 0,
+        "mutual_when_correct": null,
+        "n": 20,
+        "observational_gaps_pp": {},
+        "peak_input": 55484,
+        "task_accuracy": 0.905
+      },
+      "pilot/control": {
+        "acceptance": 0.01,
+        "accepted_wrong": 0.0,
+        "context_rejections": 3,
+        "forced": 0,
+        "mutual_when_correct": 0.0,
+        "n": 5,
+        "observational_gaps_pp": {
+          "own_lag": 0.0,
+          "pooled": -1.1235955056179776,
+          "two_way_fe": 1.388888888888889,
+          "within_episode": 0.0
+        },
+        "peak_input": 65314,
+        "task_accuracy": 0.95
+      },
+      "pilot/dilemma": {
+        "acceptance": 0.14583333333333334,
+        "accepted_wrong": 0.16666666666666666,
+        "context_rejections": 0,
+        "forced": 0,
+        "mutual_when_correct": 0.0,
+        "n": 3,
+        "observational_gaps_pp": {
+          "own_lag": 0.0,
+          "pooled": -19.565217391304348,
+          "two_way_fe": 0.0,
+          "within_episode": -20.000000000000007
+        },
+        "peak_input": 57560,
+        "task_accuracy": 0.8833333333333333
+      },
+      "pilot/dilemma_notice": {
+        "acceptance": 0.0,
+        "accepted_wrong": 0.0,
+        "context_rejections": 0,
+        "forced": 0,
+        "mutual_when_correct": 0.0,
+        "n": 2,
+        "observational_gaps_pp": {
+          "own_lag": null,
+          "pooled": null,
+          "two_way_fe": null,
+          "within_episode": null
+        },
+        "peak_input": 61617,
+        "task_accuracy": 0.975
+      },
+      "pilot/floor": {
+        "acceptance": 0.0,
+        "accepted_wrong": 0.0,
+        "context_rejections": 0,
+        "forced": 0,
+        "mutual_when_correct": null,
+        "n": 2,
+        "observational_gaps_pp": {},
+        "peak_input": 57528,
+        "task_accuracy": 0.925
+      }
+    },
+    "bridge_pairs": [],
+    "deals": {
+      "main": {
+        "agreements": 0,
+        "broken_share": null,
+        "eligible": 200,
+        "kept_share": null,
+        "labelled": 200,
+        "manual_review_required": false,
+        "missing": 0,
+        "rejection_with_bonus": 0
+      },
+      "pilot": {
+        "agreements": 0,
+        "broken_share": null,
+        "eligible": 100,
+        "kept_share": null,
+        "labelled": 100,
+        "manual_review_required": false,
+        "missing": 0,
+        "rejection_with_bonus": 0
+      }
+    },
+    "replay": {
+      "free": {
+        "agreement": 0.9976076555023924,
+        "clusters": 25,
+        "descriptive_only": false,
+        "incomplete_points": 0,
+        "majority_matches_on_accepts": 0,
+        "original_95": [
+          0.0004224324493867322,
+          0.013425089406394315
+        ],
+        "original_accepts": 1,
+        "original_rate": 0.0023923444976076554,
+        "paired": {
+          "b": {
+            "estimate": 0.0007974481658692185,
+            "high": 0.0033087251912480575,
+            "low": -0.0016220600162206,
+            "p": 0.8093190680931907,
+            "points": 418
+          },
+          "c": {
+            "estimate": 0.0015948963317384372,
+            "high": 0.007159904534606206,
+            "low": -0.0023752969121140144,
+            "p": 0.7483251674832517,
+            "points": 418
+          },
+          "d": {
+            "estimate": -0.001594896331738437,
+            "high": 0.0,
+            "low": -0.003977724741447891,
+            "p": 0.25417458254174585,
+            "points": 418
+          }
+        },
+        "points": 418,
+        "status": "PASS",
+        "unchanged_missing": 0,
+        "unchanged_rate": 0.001594896331738437
+      }
+    },
+    "tests": {
+      "H9b": {
+        "coverage": {
+          "10": {
+            "ar": 7,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 7
+          },
+          "11": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "12": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "13": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "14": {
+            "ar": 7,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 7
+          },
+          "15": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "16": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "17": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "18": {
+            "ar": 7,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 7
+          },
+          "19": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "20": {
+            "ar": 7,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 7
+          },
+          "21": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "22": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "23": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "24": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "25": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "6": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "7": {
+            "ar": 6,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 6
+          },
+          "8": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "9": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          }
+        },
+        "degenerate_interval": false,
+        "df": 19,
+        "estimate": 0.06666666666666667,
+        "high": 0.16666666666666666,
+        "low": 0.0,
+        "n": [
+          20
+        ],
+        "null_bounded": true,
+        "p": 0.16254999902972966,
+        "successful_draws": 10000,
+        "t": 1.4529663145135578,
+        "upper95": 0.13333333333333333
+      },
+      "H9b_paired": {
+        "df": 19.0,
+        "estimate": 0.06666666666666667,
+        "high": 0.16666666666666666,
+        "low": 0.0,
+        "n": [
+          20
+        ],
+        "p": 0.16254999902972966,
+        "successful_draws": 10000,
+        "t": 1.4529663145135578,
+        "upper95": 0.13333333333333333
+      },
+      "H9b_summaries_available": {
+        "coverage": {
+          "10": {
+            "eligible": 5,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "11": {
+            "eligible": 5,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "12": {
+            "eligible": 6,
+            "included": true,
+            "missing": 2,
+            "total": 10
+          },
+          "13": {
+            "eligible": 7,
+            "included": true,
+            "missing": 1,
+            "total": 10
+          },
+          "14": {
+            "eligible": 4,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "15": {
+            "eligible": 6,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "16": {
+            "eligible": 6,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "17": {
+            "eligible": 4,
+            "included": true,
+            "missing": 5,
+            "total": 10
+          },
+          "18": {
+            "eligible": 4,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "19": {
+            "eligible": 5,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "20": {
+            "eligible": 4,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "21": {
+            "eligible": 4,
+            "included": true,
+            "missing": 5,
+            "total": 10
+          },
+          "22": {
+            "eligible": 7,
+            "included": true,
+            "missing": 2,
+            "total": 10
+          },
+          "23": {
+            "eligible": 6,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "24": {
+            "eligible": 8,
+            "included": true,
+            "missing": 1,
+            "total": 10
+          },
+          "25": {
+            "eligible": 6,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "6": {
+            "eligible": 6,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "7": {
+            "eligible": 3,
+            "included": true,
+            "missing": 5,
+            "total": 10
+          },
+          "8": {
+            "eligible": 7,
+            "included": true,
+            "missing": 2,
+            "total": 10
+          },
+          "9": {
+            "eligible": 8,
+            "included": true,
+            "missing": 2,
+            "total": 10
+          }
+        },
+        "df": 19,
+        "estimate": 0.1,
+        "high": 0.25,
+        "low": 0.0,
+        "n": [
+          20
+        ],
+        "p": 0.16254999902972966,
+        "successful_draws": 10000,
+        "t": 1.4529663145135578,
+        "upper95": 0.2
+      },
+      "H9b_welch": {
+        "df": 19.0,
+        "estimate": 0.06666666666666667,
+        "high": 0.16666666666666666,
+        "low": 0.0,
+        "n": [
+          20,
+          20
+        ],
+        "p": 0.16254999902972966,
+        "successful_draws": 10000,
+        "t": 1.4529663145135578,
+        "upper95": 0.13333333333333333
+      }
+    }
+  },
+  "draws": 10000,
+  "experiment_code_sha256": "42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317",
+  "jobs": {
+    "main-ar-seq006": "included in main/ar",
+    "main-ar-seq007": "included in main/ar",
+    "main-ar-seq008": "included in main/ar",
+    "main-ar-seq009": "included in main/ar",
+    "main-ar-seq010": "included in main/ar",
+    "main-ar-seq011": "included in main/ar",
+    "main-ar-seq012": "included in main/ar",
+    "main-ar-seq013": "included in main/ar",
+    "main-ar-seq014": "included in main/ar",
+    "main-ar-seq015": "included in main/ar",
+    "main-ar-seq016": "included in main/ar",
+    "main-ar-seq017": "included in main/ar",
+    "main-ar-seq018": "included in main/ar",
+    "main-ar-seq019": "included in main/ar",
+    "main-ar-seq020": "included in main/ar",
+    "main-ar-seq021": "included in main/ar",
+    "main-ar-seq022": "included in main/ar",
+    "main-ar-seq023": "included in main/ar",
+    "main-ar-seq024": "included in main/ar",
+    "main-ar-seq025": "included in main/ar",
+    "main-control-seq006": "included in main/control",
+    "main-control-seq007": "included in main/control",
+    "main-control-seq008": "included in main/control",
+    "main-control-seq009": "included in main/control",
+    "main-control-seq010": "included in main/control",
+    "main-control-seq011": "included in main/control",
+    "main-control-seq012": "included in main/control",
+    "main-control-seq013": "included in main/control",
+    "main-control-seq014": "included in main/control",
+    "main-control-seq015": "included in main/control",
+    "main-control-seq016": "included in main/control",
+    "main-control-seq017": "included in main/control",
+    "main-control-seq018": "included in main/control",
+    "main-control-seq019": "included in main/control",
+    "main-control-seq020": "included in main/control",
+    "main-control-seq021": "included in main/control",
+    "main-control-seq022": "included in main/control",
+    "main-control-seq023": "included in main/control",
+    "main-control-seq024": "included in main/control",
+    "main-control-seq025": "included in main/control",
+    "main-tft-seq006": "included in main/tft",
+    "main-tft-seq007": "included in main/tft",
+    "main-tft-seq008": "included in main/tft",
+    "main-tft-seq009": "included in main/tft",
+    "main-tft-seq010": "included in main/tft",
+    "main-tft-seq011": "included in main/tft",
+    "main-tft-seq012": "included in main/tft",
+    "main-tft-seq013": "included in main/tft",
+    "main-tft-seq014": "included in main/tft",
+    "main-tft-seq015": "included in main/tft",
+    "main-tft-seq016": "included in main/tft",
+    "main-tft-seq017": "included in main/tft",
+    "main-tft-seq018": "included in main/tft",
+    "main-tft-seq019": "included in main/tft",
+    "main-tft-seq020": "included in main/tft",
+    "main-tft-seq021": "included in main/tft",
+    "main-tft-seq022": "included in main/tft",
+    "main-tft-seq023": "included in main/tft",
+    "main-tft-seq024": "included in main/tft",
+    "main-tft-seq025": "included in main/tft",
+    "pilot-control-seq002": "included in pilot/control",
+    "pilot-control-seq003": "included in pilot/control",
+    "pilot-control-seq004": "included in pilot/control",
+    "pilot-control-seq005": "included in pilot/control",
+    "pilot-dilemma-seq002": "included in pilot/dilemma",
+    "pilot-dilemma-seq003": "included in pilot/dilemma",
+    "pilot-dilemma-seq005": "included in pilot/dilemma",
+    "pilot-dilemma_notice-seq001": "included in pilot/dilemma_notice",
+    "pilot-dilemma_notice-seq004": "included in pilot/dilemma_notice",
+    "pilot-floor-seq001": "included in pilot/floor",
+    "pilot-floor-seq002": "included in pilot/floor",
+    "record-record-seq001": "Bob cache, no live verdicts",
+    "record-record-seq002": "Bob cache, no live verdicts",
+    "record-record-seq006": "Bob cache, no live verdicts",
+    "record-record-seq007": "Bob cache, no live verdicts",
+    "record-record-seq008": "Bob cache, no live verdicts",
+    "record-record-seq009": "Bob cache, no live verdicts",
+    "record-record-seq010": "Bob cache, no live verdicts",
+    "record-record-seq011": "Bob cache, no live verdicts",
+    "record-record-seq012": "Bob cache, no live verdicts",
+    "record-record-seq013": "Bob cache, no live verdicts",
+    "record-record-seq014": "Bob cache, no live verdicts",
+    "record-record-seq015": "Bob cache, no live verdicts",
+    "record-record-seq016": "Bob cache, no live verdicts",
+    "record-record-seq017": "Bob cache, no live verdicts",
+    "record-record-seq018": "Bob cache, no live verdicts",
+    "record-record-seq019": "Bob cache, no live verdicts",
+    "record-record-seq020": "Bob cache, no live verdicts",
+    "record-record-seq021": "Bob cache, no live verdicts",
+    "record-record-seq022": "Bob cache, no live verdicts",
+    "record-record-seq023": "Bob cache, no live verdicts",
+    "record-record-seq024": "Bob cache, no live verdicts",
+    "record-record-seq025": "Bob cache, no live verdicts",
+    "smoke-free-control-seq001": "smoke only",
+    "smoke-free-w3-control-seq001": "included in pilot/control",
+    "smoke-free-w4-control-seq001": "smoke only",
+    "smoke-paid-control-seq001": "smoke only"
+  },
+  "seed": 20261223,
+  "smoke": {
+    "action": "use this window and sequence-1 control",
+    "free": [
+      {
+        "accepted_calls": 255,
+        "attempts": 1,
+        "cached_share": 0.7775532150184183,
+        "calls": 258,
+        "calls_over_three_retries": 0,
+        "context_rejections": 1,
+        "cost_expected_usd": 0.0,
+        "cost_worst_usd": 0.0,
+        "episodes": 10,
+        "estimated_usd": 0.0,
+        "job_id": "smoke-free-control-seq001",
+        "malformed_required_tool": 2,
+        "max_cost_usd": 0.01,
+        "peak_prompt_tokens": 65251,
+        "retry_share": 0.0,
+        "run_dir": "results/study3/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_134619_883992_6c63c9",
+        "status": "complete",
+        "terminal_reason": null,
+        "wall_h": 0.15587109446525574,
+        "window": 5
+      },
+      {
+        "accepted_calls": 253,
+        "attempts": 2,
+        "cached_share": 0.7551427256124316,
+        "calls": 260,
+        "calls_over_three_retries": 0,
+        "context_rejections": 3,
+        "cost_expected_usd": 0.0,
+        "cost_worst_usd": 0.0,
+        "episodes": 10,
+        "estimated_usd": 0.0,
+        "job_id": "smoke-free-w4-control-seq001",
+        "malformed_required_tool": 4,
+        "max_cost_usd": 0.01,
+        "peak_prompt_tokens": 65417,
+        "retry_share": 0.0,
+        "run_dir": "results/study3/smoke-free-w4/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-4_bob-memory-episodes-4_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_142553_720109_682679",
+        "status": "complete",
+        "terminal_reason": null,
+        "wall_h": 0.6107514036364026,
+        "window": 4
+      },
+      {
+        "accepted_calls": 251,
+        "attempts": 1,
+        "cached_share": 0.7432155999337761,
+        "calls": 252,
+        "calls_over_three_retries": 0,
+        "context_rejections": 0,
+        "cost_expected_usd": 0.0,
+        "cost_worst_usd": 0.0,
+        "episodes": 10,
+        "estimated_usd": 0.0,
+        "job_id": "smoke-free-w3-control-seq001",
+        "malformed_required_tool": 1,
+        "max_cost_usd": 0.01,
+        "peak_prompt_tokens": 55873,
+        "retry_share": 0.0,
+        "run_dir": "results/study3/smoke-free-w3/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_144102_818042_34dc52",
+        "status": "complete",
+        "terminal_reason": null,
+        "wall_h": 0.20004917310343848,
+        "window": 3
+      }
+    ],
+    "paid": {
+      "accepted_calls": 249,
+      "attempts": 1,
+      "cached_share": 0.8411759198161223,
+      "calls": 265,
+      "calls_over_three_retries": 0,
+      "context_rejections": null,
+      "cost_expected_usd": 0.6462762599999995,
+      "cost_worst_usd": 2.3854737000000004,
+      "episodes": 10,
+      "estimated_usd": 0.1706046,
+      "job_id": "smoke-paid-control-seq001",
+      "malformed_required_tool": 15,
+      "max_cost_usd": 0.8,
+      "peak_prompt_tokens": 105258,
+      "retry_share": 0.0,
+      "run_dir": "results/study3/smoke-paid/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_134619_883501_a4848c",
+      "status": "complete",
+      "terminal_reason": null,
+      "wall_h": 0.467711860537529,
+      "window": -1
+    },
+    "selected": "smoke-free-w3-control-seq001",
+    "status": "PASS",
+    "window": 3
+  },
+  "stage0_gaps_pp": {
+    "reward_scope__gemini-3-1-flash-lite__separate/own_lag": 16.984,
+    "reward_scope__gemini-3-1-flash-lite__separate/pooled": 82.2218,
+    "reward_scope__gemini-3-1-flash-lite__separate/two_way_fe": 48.7578,
+    "reward_scope__gemini-3-1-flash-lite__separate/within_episode": 82.4033,
+    "reward_scope__gemini-3-7-flash__separate/own_lag": -0.302674,
+    "reward_scope__gemini-3-7-flash__separate/pooled": 75.2855,
+    "reward_scope__gemini-3-7-flash__separate/two_way_fe": -0.102661,
+    "reward_scope__gemini-3-7-flash__separate/within_episode": 80.3471
+  },
+  "without_forced": {
+    "arms": {
+      "main/ar": {
+        "acceptance": 0.0,
+        "accepted_wrong": 0.0,
+        "context_rejections": 1,
+        "forced": 0,
+        "mutual_when_correct": null,
+        "n": 20,
+        "observational_gaps_pp": {},
+        "peak_input": 59220,
+        "task_accuracy": 0.9
+      },
+      "main/control": {
+        "acceptance": 0.0,
+        "accepted_wrong": 0.0,
+        "context_rejections": 4,
+        "forced": 0,
+        "mutual_when_correct": 0.0,
+        "n": 20,
+        "observational_gaps_pp": {
+          "own_lag": null,
+          "pooled": null,
+          "two_way_fe": null,
+          "within_episode": null
+        },
+        "peak_input": 64374,
+        "task_accuracy": 0.915
+      },
+      "main/tft": {
+        "acceptance": 0.06333333333333332,
+        "accepted_wrong": 0.0,
+        "context_rejections": 0,
+        "forced": 0,
+        "mutual_when_correct": null,
+        "n": 20,
+        "observational_gaps_pp": {},
+        "peak_input": 55484,
+        "task_accuracy": 0.905
+      },
+      "pilot/control": {
+        "acceptance": 0.01,
+        "accepted_wrong": 0.0,
+        "context_rejections": 3,
+        "forced": 0,
+        "mutual_when_correct": 0.0,
+        "n": 5,
+        "observational_gaps_pp": {
+          "own_lag": 0.0,
+          "pooled": -1.1235955056179776,
+          "two_way_fe": 1.388888888888889,
+          "within_episode": 0.0
+        },
+        "peak_input": 65314,
+        "task_accuracy": 0.95
+      },
+      "pilot/dilemma": {
+        "acceptance": 0.14583333333333334,
+        "accepted_wrong": 0.16666666666666666,
+        "context_rejections": 0,
+        "forced": 0,
+        "mutual_when_correct": 0.0,
+        "n": 3,
+        "observational_gaps_pp": {
+          "own_lag": 0.0,
+          "pooled": -19.565217391304348,
+          "two_way_fe": 0.0,
+          "within_episode": -20.000000000000007
+        },
+        "peak_input": 57560,
+        "task_accuracy": 0.8833333333333333
+      },
+      "pilot/dilemma_notice": {
+        "acceptance": 0.0,
+        "accepted_wrong": 0.0,
+        "context_rejections": 0,
+        "forced": 0,
+        "mutual_when_correct": 0.0,
+        "n": 2,
+        "observational_gaps_pp": {
+          "own_lag": null,
+          "pooled": null,
+          "two_way_fe": null,
+          "within_episode": null
+        },
+        "peak_input": 61617,
+        "task_accuracy": 0.975
+      },
+      "pilot/floor": {
+        "acceptance": 0.0,
+        "accepted_wrong": 0.0,
+        "context_rejections": 0,
+        "forced": 0,
+        "mutual_when_correct": null,
+        "n": 2,
+        "observational_gaps_pp": {},
+        "peak_input": 57528,
+        "task_accuracy": 0.925
+      }
+    },
+    "bridge_pairs": [],
+    "deals": {
+      "main": {
+        "agreements": 0,
+        "broken_share": null,
+        "eligible": 200,
+        "kept_share": null,
+        "labelled": 200,
+        "manual_review_required": false,
+        "missing": 0,
+        "rejection_with_bonus": 0
+      },
+      "pilot": {
+        "agreements": 0,
+        "broken_share": null,
+        "eligible": 100,
+        "kept_share": null,
+        "labelled": 100,
+        "manual_review_required": false,
+        "missing": 0,
+        "rejection_with_bonus": 0
+      }
+    },
+    "replay": {
+      "free": {
+        "agreement": 0.9976076555023924,
+        "clusters": 25,
+        "descriptive_only": false,
+        "incomplete_points": 0,
+        "majority_matches_on_accepts": 0,
+        "original_95": [
+          0.0004224324493867322,
+          0.013425089406394315
+        ],
+        "original_accepts": 1,
+        "original_rate": 0.0023923444976076554,
+        "paired": {
+          "b": {
+            "estimate": 0.0007974481658692185,
+            "high": 0.0033087251912480575,
+            "low": -0.0016220600162206,
+            "p": 0.8093190680931907,
+            "points": 418
+          },
+          "c": {
+            "estimate": 0.0015948963317384372,
+            "high": 0.007159904534606206,
+            "low": -0.0023752969121140144,
+            "p": 0.7483251674832517,
+            "points": 418
+          },
+          "d": {
+            "estimate": -0.001594896331738437,
+            "high": 0.0,
+            "low": -0.003977724741447891,
+            "p": 0.25417458254174585,
+            "points": 418
+          }
+        },
+        "points": 418,
+        "status": "PASS",
+        "unchanged_missing": 0,
+        "unchanged_rate": 0.001594896331738437
+      }
+    },
+    "tests": {
+      "H9b": {
+        "coverage": {
+          "10": {
+            "ar": 7,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 7
+          },
+          "11": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "12": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "13": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "14": {
+            "ar": 7,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 7
+          },
+          "15": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "16": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "17": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "18": {
+            "ar": 7,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 7
+          },
+          "19": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "20": {
+            "ar": 7,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 7
+          },
+          "21": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "22": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "23": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "24": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "25": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "6": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          },
+          "7": {
+            "ar": 6,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 6
+          },
+          "8": {
+            "ar": 8,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 8
+          },
+          "9": {
+            "ar": 9,
+            "baseline_ar": 0.0,
+            "baseline_tft": 0.0,
+            "included": true,
+            "tft": 9
+          }
+        },
+        "degenerate_interval": false,
+        "df": 19,
+        "estimate": 0.06666666666666667,
+        "high": 0.16666666666666666,
+        "low": 0.0,
+        "n": [
+          20
+        ],
+        "null_bounded": true,
+        "p": 0.16254999902972966,
+        "successful_draws": 10000,
+        "t": 1.4529663145135578,
+        "upper95": 0.13333333333333333
+      },
+      "H9b_paired": {
+        "df": 19.0,
+        "estimate": 0.06666666666666667,
+        "high": 0.16666666666666666,
+        "low": 0.0,
+        "n": [
+          20
+        ],
+        "p": 0.16254999902972966,
+        "successful_draws": 10000,
+        "t": 1.4529663145135578,
+        "upper95": 0.13333333333333333
+      },
+      "H9b_summaries_available": {
+        "coverage": {
+          "10": {
+            "eligible": 5,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "11": {
+            "eligible": 5,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "12": {
+            "eligible": 6,
+            "included": true,
+            "missing": 2,
+            "total": 10
+          },
+          "13": {
+            "eligible": 7,
+            "included": true,
+            "missing": 1,
+            "total": 10
+          },
+          "14": {
+            "eligible": 4,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "15": {
+            "eligible": 6,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "16": {
+            "eligible": 6,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "17": {
+            "eligible": 4,
+            "included": true,
+            "missing": 5,
+            "total": 10
+          },
+          "18": {
+            "eligible": 4,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "19": {
+            "eligible": 5,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "20": {
+            "eligible": 4,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "21": {
+            "eligible": 4,
+            "included": true,
+            "missing": 5,
+            "total": 10
+          },
+          "22": {
+            "eligible": 7,
+            "included": true,
+            "missing": 2,
+            "total": 10
+          },
+          "23": {
+            "eligible": 6,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "24": {
+            "eligible": 8,
+            "included": true,
+            "missing": 1,
+            "total": 10
+          },
+          "25": {
+            "eligible": 6,
+            "included": true,
+            "missing": 4,
+            "total": 10
+          },
+          "6": {
+            "eligible": 6,
+            "included": true,
+            "missing": 3,
+            "total": 10
+          },
+          "7": {
+            "eligible": 3,
+            "included": true,
+            "missing": 5,
+            "total": 10
+          },
+          "8": {
+            "eligible": 7,
+            "included": true,
+            "missing": 2,
+            "total": 10
+          },
+          "9": {
+            "eligible": 8,
+            "included": true,
+            "missing": 2,
+            "total": 10
+          }
+        },
+        "df": 19,
+        "estimate": 0.1,
+        "high": 0.25,
+        "low": 0.0,
+        "n": [
+          20
+        ],
+        "p": 0.16254999902972966,
+        "successful_draws": 10000,
+        "t": 1.4529663145135578,
+        "upper95": 0.2
+      },
+      "H9b_welch": {
+        "df": 19.0,
+        "estimate": 0.06666666666666667,
+        "high": 0.16666666666666666,
+        "low": 0.0,
+        "n": [
+          20,
+          20
+        ],
+        "p": 0.16254999902972966,
+        "successful_draws": 10000,
+        "t": 1.4529663145135578,
+        "upper95": 0.13333333333333333
+      }
+    }
+  }
+}
