@@ -830,3 +830,25 @@ uv run --frozen python -m self_allies_everyone.harness.launch --name t1_suppleme
   incomplete core. No other route, model or budget change. Verified the rendered
   descriptive figure, 499 study tests and 252 replication tests. The final Gate B
   look, experiment completion alert and private draft all remain pending.
+
+## 2026-12-24 18:53 UTC · Offline Study 1 reporting checks
+
+- Inkling core B had 706 unique final sample keys at 18:52 UTC. Verified seed 122,
+  design and prompt hashes, settings, free route and zero charges. There were 685 valid
+  records and 21 malformed. The supplement still waits on the core lock. Study 2
+  remains at the scheduled Gemini pause. No dispatch, restart or new gate evaluation.
+  All 31,189 ledger records reconciled to $10.189779775 expected and $12.466419775
+  worst case, with no holds. Verified the 97 completed Study 3 index records.
+- Prepared analysis.study1_close for the final W2.1 checkpoint. It locks out live
+  workers and refuses partial Inkling data or an existing snapshot. It verifies the
+  original inputs and D49 stop, runs the tagged CLI in isolation and applies the
+  registered missing-file rule. The output distinguishes unattempted and malformed
+  answers and restricts each contrast to sets scheduled for every required cell.
+  In particular, shrinkage is scheduled for only 80 sets. Shared cells count once.
+- The team added visible-parse sensitivity, checks for unidentified price-10 logit
+  fits and descriptive figures. Verified parsing against the two finished price-10
+  and core A files per deployment without recomputing the gate. Tested the final
+  workflow with synthetic answers, including a positive mock gate, a missing
+  second block and a completely missing supplement on the primary deployment.
+  Independent code review cleared it. All 508 study tests and 252 replication tests
+  passed. The final command has not run on the campaign. See HANDOFF.md.

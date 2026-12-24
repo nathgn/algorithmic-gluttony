@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 15:49 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 18:53 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -66,7 +66,8 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
      after the registered retries. All 33 were ties. Never rerun completed malformed samples.
      [First block comparison](../reports/interim_evidence_20261224.md) and
      [shared-set figure](../outputs/figures/study1_first_block.svg) are descriptive only.
-     No new Gate B look. PID 87320 free Inkling is in core B, 91/1,040 by 15:49 UTC.
+     No new Gate B look. PID 87320 free Inkling is in core B. At 18:52 UTC we
+     verified 706/1,040 distinct keys including 21 malformed answers, all free.
      Check outputs/logs/core_t1.log and raw status before any recovery.
    - **A single supplement worker is already queued.** PID 60338 started 15:48:35 UTC,
      outputs/logs/t1_supplement.log, implementation 45afc09. It owns t1_supplement.lock
@@ -145,15 +146,20 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 
 ## Later stages
 
-- Use outputs/tables/registered_lite/study1_pilot_summary.json with analysis.study1
-  --stage confirmatory --pilot-summary PATH and repeated --trials and --calls. Never pool
-  pilot data. Write raw CLI output to a separate diagnostics directory. It does not handle
-  the missing-file rule by itself. Use analysis.registered_verdicts.registered_verdicts
-  with the tagged summary, complete planned files and deduplicated responses for final
-  test rows and coverage. H1 and H3 are untested, with their Holm slots retained.
-  Check the >10% attempted missing-choice rule separately per model. No core C in confirmation.
-- Record the final Gate B look only at W2.1 close, including the T1 supplement. Gate C is already
-  recorded. No paid Study 3 follow-up survives D35. Check the conditional Study 4 grid and remaining
-  free cells at W4. Continue local ledger reconciliation, tracking and reports through R6.
+- **Only after W2.1 closes** verify T1 finished all four files including the 480-item
+  supplement and both workers exited. If outputs/tables/study1_close is absent, run
+  `uv run --frozen python -m self_allies_everyone.analysis.study1_close` once at repo root.
+  This checks the D49 stop, hashes, tag and frozen pilot sources, runs the tagged
+  confirmatory CLI privately and applies the registered coverage and verdict rules.
+  H1 and H3 are untested, with their Holm slots retained. Price-10 R uses each
+  deployment’s own pilot only for Gate B. Keep the original gate snapshots unchanged.
+  Record the manifest timestamp and all six rows in reports/study1_gate_b.md,
+  copy the two SVGs to outputs/figures and write reports/study1_confirmatory.md.
+  Preserve any existing final snapshot. Investigate discrepancies before rerunning.
+- At W4 after final Gate B, check free T1 stretch first (trials_conf_core_c_k4.jsonl,
+  520 items on sets 161–200, separate exploratory output). Keep it out of the gate
+  and confirmation. Then check the conditional Study 4 grid. Log distinct shuffle
+  seeds before dispatch. Honor D28 and the Gemini calendar rule. Gate C is already
+  recorded. No paid Study 3 follow-up survives D35. Continue reconciliation through R6.
 - Update this file, the coder log and results tracker as stages finish. Report material results and blockers.
   Pause the recurring check-in after all feasible runs, signed reports and the reviewed local LessWrong draft are complete.

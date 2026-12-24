@@ -4,7 +4,7 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-24 07:49 PST, Codex team.
+- **Last update:** 2026-12-24 10:53 PST, Codex team.
 
 ## 1. Snapshot
 
@@ -21,18 +21,18 @@ voluntary selection over assignment was +52.5 points on Flash-Lite and +11.5 on 
 The latter spans −5 to +20 points across the full 80 if missing answers vary freely.
 
 
-**2026-12-24 15:49 UTC.** This update applies [D19–D49](decisions.md) to plan v1. Section 2 preserves the
+**2026-12-24 18:53 UTC.** This update applies [D19–D49](decisions.md) to plan v1. Section 2 preserves the
 Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
 
 | Work | Current evidence |
 |---|---|
 | R1 | [Stage 0 accepted](../reports/stage0_released_data.md) under D32. The released data suggest agreement-following. Only the scripted comparison tests reciprocity directly. |
-| R2 | [Study 1 pilot](../reports/study1_pilot.md) passed Gate A. Direct Flash-Lite and free Inkling kept 40 on 300/300 cost-10 choices each including repeats. Flex qualification is separate. The two registered models finished the price-10 files. Each kept 40 on 160/160 decisions including all 80 direct conflicts. Flex stopped at 1,784/2,240. Inkling completed core A and moved to B. The 480-item supplement is queued. |
+| R2 | [Study 1 pilot](../reports/study1_pilot.md) passed Gate A. Direct Flash-Lite and free Inkling kept 40 on 300/300 cost-10 choices each including repeats. Flex qualification is separate. The two registered models finished the price-10 files. Each kept 40 on 160/160 decisions including all 80 direct conflicts. Flex stopped at 1,784/2,240. Inkling completed core A. Core B reached 706/1,040 at 18:52 UTC. The 480-item supplement is queued. |
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models and Flash-Lite. Each yielded 0/240 and answered 40/40 comprehension checks correctly. [Flash Preview](../reports/preview.md) yielded 0/120 with 20/20 correct. |
 | R4 | [First two groups](../outputs/tables/interim_first_groups.csv) settled after 20 forecasts. Both passed nine targeted plans. All ten players kept 40. All 20 Tinker groups finished public play. The other 18 await forecasts and decisions. Direct G1 paused at its daily limit during round four. |
 | C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels pending. |
 | R5 | [Gate C](../reports/study3_gate_c.md) selected the zero-bonus branch. [Preregistered](preregistration_study3.md) free study and replay complete. [M7 report](../reports/study3.md) and [summary](../outputs/tables/study3_summary.json). |
-| Verification | All 499 study tests and all 252 replication tests passed on December 24 after the first-block analysis. |
+| Verification | All 508 study tests and all 252 replication tests passed on December 24. The final Study 1 reporting workflow passed synthetic checks. The second gate look is pending. |
 
 ## 2. Results ledger
 
@@ -225,7 +225,7 @@ reservation. H’s remaining funds cannot backfill the incomplete core.
 - **Quota and budget.** Keep B stopped. Check remaining C before the grid and leave A at its reconciled total.
   No run has stalled for 24 hours. Preserve the existing Gemini workers.
 - **Registered tests.** Both price-10 files complete. Keep the archived first look and the corrected
-  coverage separate. Report final verdicts through analysis.registered_verdicts with the missing-file rule.
+  coverage separate. Use analysis.study1_close at W2.1 close for the registered verdicts and missing-file rule.
 - **Remaining reports.** Close R2 after T1 and the final gate. Update R3 after W4 decisions.
   R4 needs the completed groups and post labels. R6 and the private draft wait for the last
   feasible study and group. Track review decisions in [change requests](change_requests.md) and [decisions](decisions.md).
