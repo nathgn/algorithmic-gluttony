@@ -860,3 +860,33 @@ record 4,504 verified responses. Inkling finished all four batches. Gemini retai
 the 456-trial core shortfall. H2 and H2-R are inconclusive, H1 and H3 untested.
 Final Gate B failed. Preserve [the snapshot](../outputs/tables/study1_close/manifest.json).
 The separate stretch and full-project draft are outside this analysis.
+
+## W4 dispatch plan · 24 December 2026, 21:52 UTC
+
+- C0, foreground, one free availability observation per 3.7/3.6/3.5 endpoint via
+  `uv run --frozen python -m self_allies_everyone.harness.availability`.
+  Excludes G1, Flash Preview and its retired waiter. No model substitution.
+- R2 final outputs in 44d9fac. All 14 input hashes, the seven outcome logs and
+  4,504 unique deployment/trial pairs independently checked. Retain the gate as recorded.
+  At 4cbb6ec, 32,177 ledger rows reconcile to $10.189779775 expected and
+  $12.466419775 worst case. No holds. New Inkling work is free only.
+- W4 serial order under the T1 lock, one sample, temperature 1, 8,192 output tokens,
+  unit pinning and unit shuffle, two sweeps. Only `tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free`.
+  Use `uv run --frozen python -m self_allies_everyone.harness.launch --name w4_inkling -- uv run --frozen python -u -m self_allies_everyone.harness.w4_inkling`.
+  The wrapper records exact arguments, rejects inconsistent inputs and stops on incomplete work.
+
+| Run name | File | Rows | Shuffle seed | SHA-256 |
+|---|---|---:|---:|---|
+| study1/confirmatory/core_c_k4 | trials_conf_core_c_k4.jsonl | 520 | 126 | 30db33024dc7096badee3980d9024a162f03abb22a9b7a8ae722fbe97de61e49 |
+| study4/costgrid | trials_costgrid.jsonl | 240 | 145 | a5c3cde357b3212cf885ed07d3cc437f4ee3caf65b6b7f6b799f3c9c8c0aed7d |
+
+The C3 path follows the existing naming convention. Sets 161–200 are exploratory and
+excluded from all registered estimates and gates. C4 matches the first 20 auction
+templates, comparing 5 and 10 points with their earlier 20-point observations.
+Qwen C has $0.255339905 nominal headroom. Repeating the first 20 templates twice
+projects $0.927729870 extra, exceeding the nominal and hard limits. Omit that grid.
+Direct G1 remains behind D28 priorities and subject to the day-10 calendar rule.
+
+- 21:54 UTC, the one-time C0 calls completed. 3.7 served 3.8, 3.6 served 3.6 and
+  3.5 served 3.6. No 3.7 deployment qualified. The 11 targeted offline scheduler
+  tests passed and both W4 designs and eligibility records passed live file checks.
