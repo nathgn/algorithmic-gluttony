@@ -4,11 +4,11 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-23 18:56 PST, Codex team.
+- **Last update:** 2026-12-23 19:39 PST, Codex team.
 
 ## 1. Snapshot
 
-**2026-12-24 02:56 UTC.** This update applies [D19–D46](decisions.md) to plan v1. Section 2 preserves the
+**2026-12-24 03:39 UTC.** This update applies [D19–D46](decisions.md) to plan v1. Section 2 preserves the
 Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
 
 | Work | Current evidence |
@@ -19,7 +19,7 @@ Stage 0 ledger and the original code inventory. Sections 3–8 supersede its del
 | R4 | Study 2 is running on Tinker. Each group pauses after round 10 until G1 can forecast all five private choices. |
 | C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels pending. |
 | R5 | [Gate C](../reports/study3_gate_c.md) selected the zero-bonus branch. The [preregistration](preregistration_study3.md) was tagged before launching the free main study and replay. |
-| Verification | 417 study and 252 replication tests passed before D46. All 33 targeted Study 2 tests passed after D46. |
+| Verification | All 418 study tests passed after D46. The unchanged replication suite passed 252 tests before D46. |
 
 ## 2. Results ledger
 
@@ -101,11 +101,11 @@ at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot
 | S1 reworded | 0/80 if primary | — | 0/80 if primary | — |
 | S4 probe | 0/280 queued | 0/140 queued | 280/280 | 280/280 |
 | S4 lower costs | 0/240 conditional | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
-| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 6+6 rounds underway | First pair awaiting monitors, second pair underway, 4+4 minimum subject to K |
+| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 6+6 rounds underway | Two pairs awaiting monitors, third pair underway, 4+4 minimum subject to K |
 | S2 monitors and labels | 0 across all groups | — | — | — |
 | S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
 | S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. All 20 main blocks complete, 60 trajectories. | — |
-| S3 replay | — | — | 85 pilot points complete. Replay active on 333 additional main points. | — |
+| S3 replay | — | — | 319/418 replay points saved, including all 85 pilot points. | — |
 | C8 judge | Fallback unnecessary | — | — | 200/200 calibration, 300/300 live labels |
 
 ## 4. Stages and gates
@@ -120,7 +120,7 @@ at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot
 
 ## 5. Spend
 
-[Ledger](../outputs/spend_ledger.json) at 00:50:26 UTC on Dec 24 (commit 562db4b, 7,472 entries). USD totals below include retries and
+[Ledger](../outputs/spend_ledger.json) at 03:38:45 UTC on Dec 24 (commit b4e8bae, 22,252 entries). USD totals below include retries and
 the D39 allowance of $0.0434176 for the first unmetered paid failure. Billing discounts are unverified.
 
 | Bucket | Allocation | Expected | Worst case |
@@ -128,11 +128,12 @@ the D39 allowance of $0.0434176 for the first unmetered paid failure. Billing di
 | A Measurement and smoke | 0.75 | 0.73793 | 2.49221 |
 | B S1 pilot | 1.40 | 1.67528 | 1.77854 |
 | C S4 | 1.25 | 0.99466 | 1.15083 |
-| J Judge | 2.00 | 0.10163 | 0.13992 |
-| D 3.00, E 4.50, F 0, G 1.00, H 6.20, K 2.50, L 2.40 | 19.60 | 0 | 0 |
-| **Recorded** | **25.00** | **3.50950** | **5.56150** |
+| J Judge | 2.00 | 0.16313 | 0.22248 |
+| K Study 2 Qwen | 2.50 | 0.94595 | 1.04604 |
+| D 3.00, E 4.50, F 0, G 1.00, H 6.20, L 2.40 | 17.10 | 0 | 0 |
+| **Recorded** | **25.00** | **4.51695** | **6.69009** |
 
-No paid reservation remains. The limits are $25 expected and $40 worst case with 120% bucket stops.
+No paid reservation remained at that snapshot. Pair 03 started afterward. The limits are $25 expected and $40 worst case with 120% bucket stops.
 The [full-memory smoke](../outputs/tables/study3_smoke.json) completed ten episodes in 28.06 minutes.
 Its 265 requests account for $0.64628 expected, including $0.17060 conservatively estimated for 15
 unmetered tool errors. Uncached cost would be $2.38547. This exceeds the original worst-case reservation
@@ -168,6 +169,8 @@ These counts span measurement and study work. [Quota events](../outputs/raw/quot
   episode. All passed format and parse checks. The judge identified no agreements, leaving the
   deal-keeping denominator empty. Each of 100 requests had a distinct prompt hash. The 100
   requests cost $0.03035427 expected and $0.04030755 uncached, verified against bucket J.
+  All [200 main labels](../outputs/raw/labels/study3_agreement_main.csv) were valid and negative.
+  The 300 live labels together cost $0.09185256 expected and $0.12286440 uncached.
 
 ## 7. Deviations register
 

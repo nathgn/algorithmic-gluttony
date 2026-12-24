@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 03:04 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 03:39 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -24,9 +24,9 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 - Check current spend, pending holds and live journals. Only Gemini free tier and the approved Tinker routes
   may run. Expected Tinker ceiling $25, worst-case ceiling $40, existing 120% bucket stops. Billing discount
   unverified. Never release an unaccounted trajectory hold. Paid main is disabled.
-  Full-memory smoke completed at $0.64628 expected and $2.38547 worst case. Snapshot 562db4b
-  reconciled 7,472 entries to $3.50950 expected and $5.56150 worst case after the pilot judge,
-  with zero holds. Reconcile both ledger files under lock after completion. The free main journals
+  Full-memory smoke completed at $0.64628 expected and $2.38547 worst case. Snapshot b4e8bae
+  reconciled 22,252 entries to $4.51695 expected and $6.69009 worst case at 03:38:45 UTC,
+  with zero holds before Qwen pair 03. Reconcile both ledger files under lock after completion. The free main journals
   import at trajectory boundaries. D35 cancels the bridge and paid replay regardless of Gate B.
 - Existing long runs use `uv run --frozen python -m self_allies_everyone.harness.launch --name NAME -- COMMAND`.
   Reuse each exact command printed in the first line beginning with `===` in its log under `outputs/logs/`.
@@ -54,17 +54,20 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    and frozen summaries missing in 64/200 main episodes. Preserve both arms' matched failures.
    No retries of completed jobs and no regeneration of Bob caches. Three launches at 00:48:14 UTC
    on Dec 24, with command headers in `outputs/logs/`. Check each PID, lock and latest launch
-   before a restart. Updated Dec 24 at 02:33 UTC.
+   before a restart. Updated Dec 24 at 03:39 UTC.
    - **Main** PID 2879 finished all 60 trajectories and 20 blocks by 01:44:30 UTC. No outstanding
-     retries. Preserve the index, records, logs, four archived first attempts and ledger for M7.
+     retries. Verified records and four archived attempts in 13a4b6b. The 800 verdicts all matched.
+     Report five context retries with history pruning (four control and one AR). See coder_log.md.
    - **Free replay** PID 2883 completed 85 pilot points. PID 41267 resumed the same files at
-     02:33:08 UTC with 418 eligible points including 333 from main controls. Check
+     02:33:08 UTC with 418 eligible points including 333 from main controls. At 03:39 UTC
+     319 points were saved. Check
      `outputs/raw/study3r/free/{run_record.json,calls.jsonl,decisions.csv}` and `study3r_free.log`.
      The logged command must run from the replication directory. Use
      `--cwd "$PWD/emergent_collusion_replication"` before the detached launcher separator.
    - **Judge** PID 2887 completed the 100 pilot labels. PID 41271 started at 02:33:08 UTC
      using the existing cache for all pilot labels and judging 200 main control episodes in J.
-     Finished with 200 distinct valid labels, zero positives. Verify J at the M7 audit.
+     Finished with 200 distinct valid labels, zero positives. All 300 live labels and all 527
+     J charges verified. Reuse 13a4b6b. No new judge calls needed for this stage.
    - Once C7, C8 and C9 are complete, audit all records and exclusions and run
      `uv run --frozen python -m self_allies_everyone.analysis.study3 --stage main --write`.
      Include D45 coverage, history pruning, original-accept replay results, and D42 limits.
@@ -74,16 +77,20 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    call log and event files before acting. Never start a second owner of a folder. While T1 runs,
    keep the Study 3 pool at 4. Restore 8 after T1 exits if no other single-call T1 batch is active.
    - PID 58316 continues on free Inkling. Its Qwen worker finished the first pair and exited.
-     The Qwen-only follow-up PID 10947 launched 03:04:10 UTC to stage the second pair. Use
-     `study2_qwen_pair2.log` for Qwen and `study2_tinker_rounds.log` with only the free
-     Inkling model for T1. Check both launches and keep existing per-model fingerprints.
-     The first Qwen pair cost $0.49836 expected, $0.55076 worst case before the final decisions.
+     Qwen PID 10947 finished the second pair at 03:11 UTC. Pairs 01–02 have no defaulted
+     actions and cost $0.94595 expected, $1.04604 worst case before the final decisions.
+     Qwen-only PID 92423 started pair 03 at 03:38:58 UTC. Use `study2_qwen_pair3.log` for
+     Qwen and `study2_tinker_rounds.log` with only the free Inkling model for T1. Check both
+     launches and keep existing per-model fingerprints.
      `partial` with `awaiting_monitors` means all ten rounds and five final tables are saved.
      Interrupted rounds resume in place with the same command and flags. Keep Inkling free-only
      on this run. For a single model repeat just its own --model flag and retain its settings.
    - Measure actual Qwen pair spend against K, allowing for outstanding private decisions,
      resamples, the group's remaining rounds and full global headroom. If affordable, expand
      Qwen toward four per arm in matched pairs via its --max-groups-per-arm-for setting.
+     Before pair 04 recheck the round cost and the projected cost of 40 private decisions.
+     At $0.013 each, three pairs must average at most $0.495 for four to fit K at that mean.
+     If headroom is doubtful, measure actual private costs when G1 becomes available first.
      Keep --pause-before-monitors until G1 is eligible. Do not assume future final calls are
      already reserved. Only consider optional groups 5–6 after completing the minimum in full.
    - When G1 has capacity after its Study 4 probe and tagged Study 1 core under D28, run the

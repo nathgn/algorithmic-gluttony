@@ -593,3 +593,26 @@ No production confirmation seed was chosen.
   $0.04 per outstanding private decision including retries projects $2.046 total in K for
   the first two pairs. This is planning headroom, not an actual reservation. Recheck before
   further expansion. No changes to caps, models, forecasts or pool size.
+
+### Study 3 record audit and Study 2 third Qwen pair, 2026-12-24 UTC
+
+- Verified the 60 main trajectories, 800 verdict captures, 220 Bob cache entries, and
+  200 paired scripted episodes. No forced verdicts. Five context rejections required one
+  memory block each to be pruned before retrying communication. Bob in control 014 had
+  one, Bob in control 016 had three, and Alice in AR 014 had one. No TFT pruning.
+  The four archived attempts account for 182 calls and three excluded episodes. The
+  completed main trajectories account for 10,141 calls. Both totals reconciled at $0.
+- Rechecked 300 live labels against prompts and hashes. All were valid, none identified
+  explicit agreements. All 527 J ledger records reconciled. Main records, archives and
+  labels in 13a4b6b. Free replay 41267 still active at 319/418 points as of 03:39 UTC.
+- 03:11:10. Qwen pair 02 reached the forecast pause. Across both pairs, 296 actions,
+  299 provider call records, 322 billed attempts and zero defaults. Four groups each
+  saved ten outcomes and five tables. The incremental cost was $0.44758854 expected.
+  Snapshot b4e8bae covers both pairs and the ledger under lock through 03:38:45 UTC.
+- 03:38:58. Launched only Qwen pair 03, PID 92423. The prior four groups stayed paused.
+  Both new event streams show actions. The larger measured pair ($0.49836) plus $0.0334
+  per outstanding decision (rounded 95th percentile of 144 Study 1 choice costs) for 30
+  decisions projects $2.44632 including past K spend. This is planning headroom only.
+  Four pairs at the two-pair mean plus $0.013 per final decision project $2.41190.
+  That estimate allows about 30% above mean Study 1 choice cost for longer inputs.
+  Reassess after pair 03. No bucket, fallback or forecast changes.
