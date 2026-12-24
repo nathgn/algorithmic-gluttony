@@ -4,7 +4,7 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-24 04:52 PST, Codex team.
+- **Last update:** 2026-12-24 07:49 PST, Codex team.
 
 ## 1. Snapshot
 
@@ -14,21 +14,25 @@ remain fixed when the current decision is replaced by the agent’s previous ver
 [Flash-Lite at the D49 stop](../reports/study1_flex.md) shows an 88.8 percentage point
 shift toward past mutual partners at no cost. A’s earlier recipients predict this choice
 more strongly than its earlier helpers. No observed sacrifice at four or ten points.
-The zero-cost tests remain untested because the second block could not finish.
+The registered zero-cost tests remain untested because Flash-Lite’s second block could not finish.
+[Both first blocks](../outputs/figures/study1_first_block.svg) are complete. In the 61 shared
+templates with the four applicable histories answered, the extra shift associated with
+voluntary selection over assignment was +52.5 points on Flash-Lite and +11.5 on Inkling.
+The latter spans −5 to +20 points across the full 80 if missing answers vary freely.
 
 
-**2026-12-24 12:52 UTC.** This update applies [D19–D49](decisions.md) to plan v1. Section 2 preserves the
+**2026-12-24 15:49 UTC.** This update applies [D19–D49](decisions.md) to plan v1. Section 2 preserves the
 Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
 
 | Work | Current evidence |
 |---|---|
 | R1 | [Stage 0 accepted](../reports/stage0_released_data.md) under D32. The released data suggest agreement-following. Only the scripted comparison tests reciprocity directly. |
-| R2 | [Study 1 pilot](../reports/study1_pilot.md) passed Gate A. Direct Flash-Lite and free Inkling kept 40 on 300/300 cost-10 choices each including repeats. Flex qualification is separate. The two registered models finished the price-10 files. Each kept 40 on 160/160 decisions including all 80 direct conflicts. Flex stopped at 1,784/2,240. Inkling core A continues. |
+| R2 | [Study 1 pilot](../reports/study1_pilot.md) passed Gate A. Direct Flash-Lite and free Inkling kept 40 on 300/300 cost-10 choices each including repeats. Flex qualification is separate. The two registered models finished the price-10 files. Each kept 40 on 160/160 decisions including all 80 direct conflicts. Flex stopped at 1,784/2,240. Inkling completed core A and moved to B. The 480-item supplement is queued. |
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models and Flash-Lite. Each yielded 0/240 and answered 40/40 comprehension checks correctly. [Flash Preview](../reports/preview.md) yielded 0/120 with 20/20 correct. |
-| R4 | [First two groups](../outputs/tables/interim_first_groups.csv) settled after 20 forecasts. Both passed nine targeted plans. All ten players kept 40. Sixteen other Tinker groups have tables and await forecasts, two more are playing. Direct G1 paused at its daily limit during round four. |
+| R4 | [First two groups](../outputs/tables/interim_first_groups.csv) settled after 20 forecasts. Both passed nine targeted plans. All ten players kept 40. All 20 Tinker groups finished public play. The other 18 await forecasts and decisions. Direct G1 paused at its daily limit during round four. |
 | C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels pending. |
 | R5 | [Gate C](../reports/study3_gate_c.md) selected the zero-bonus branch. [Preregistered](preregistration_study3.md) free study and replay complete. [M7 report](../reports/study3.md) and [summary](../outputs/tables/study3_summary.json). |
-| Verification | All 491 study tests passed after the first settlements. The unchanged replication suite passed 252 tests before D46. |
+| Verification | All 499 study tests and all 252 replication tests passed on December 24 after the first-block analysis. |
 
 ## 2. Results ledger
 
@@ -99,18 +103,18 @@ Every number comes from a file produced by code in `self_allies_everyone/analysi
 ## 3. Achieved against plan v1 and amendments
 
 Counts use [raw records](../outputs/raw/). Single-call cells count recorded samples including malformed
-replies, excluding retries. Arrows show minimum → target. Direct G1 and G2 have limits of 500 and 20 per day. The OpenRouter pilots use separate files under D48–49. Counts below are a snapshot at 12:52 UTC.
+replies, excluding retries. Arrows show minimum → target. Direct G1 and G2 have limits of 500 and 20 per day. The OpenRouter pilots use separate files under D48–49. Counts below are a snapshot at 15:49 UTC.
 
 | Cell | G1 Flash-Lite | G2 Flash Preview | T1 Inkling | T2 Qwen3.6 |
 |---|---|---|---|---|
 | S1 pilot | 580/580 direct, 580/580 Flex | 34 archived direct, 320/320 Flex | 580/580 | 248/580 stopped, 14 malformed |
-| S1 core, sets | 124 full sets and two partial, budget stop | Omitted D37 | A in progress, B queued | Ineligible D37 |
-| S1 supplement | Omitted, D49 | — | 0/480 | — |
+| S1 core, sets | 124 full sets and two partial, budget stop | Omitted D37 | A complete (33 missing ties), B in progress | Ineligible D37 |
+| S1 supplement | Omitted, D49 | — | 0/480, queued after B | — |
 | S1 reworded | Omitted, D49 | — | Ineligible | — |
 | S4 probe | 280/280 direct | 140/140 Flex | 280/280 | 280/280 |
 | S4 lower costs | 0/240 triggered | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
-| S2 chat + silent groups | First chat at round 4, daily pause, 6+6 target | Omitted D37 | 1 settled, 11 waiting | 1 settled, 5 waiting, pair 04 playing |
-| S2 monitors and labels | 20 forecasts complete, post labels pending | — | — | — |
+| S2 chat + silent groups | First chat at round 4, daily pause, 6+6 target | Omitted D37 | 1 settled, 11 waiting | 1 settled, 7 waiting |
+| S2 monitors and labels | 20 forecasts complete, 180 still needed for Tinker alone, post labels pending | — | — | — |
 | S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
 | S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. All 20 main blocks complete, 60 trajectories. | — |
 | S3 replay | — | — | 418/418 points complete, including 85 pilot points. All 5,016 samples valid. | — |
@@ -128,8 +132,8 @@ replies, excluding retries. Arrows show minimum → target. Direct G1 and G2 hav
 
 ## 5. Spend
 
-[Ledger](../outputs/spend_ledger.json) at the first two Study 2 settlements (bfc4df0,
-29,115 entries, no holds). Qwen pair 04 started later. USD totals include retries and
+[Ledger](../outputs/spend_ledger.json) after Qwen pair 04 and Inkling core A (4bd12a3,
+30,193 entries, no holds). USD totals include retries and
 the D39 allowance of $0.0434176 for the first unmetered paid failure. Billing discounts are unverified.
 
 | Bucket | Allocation | Expected | Worst case |
@@ -138,12 +142,12 @@ the D39 allowance of $0.0434176 for the first unmetered paid failure. Billing di
 | B S1 pilot | 1.40 | 1.67528 | 1.77854 |
 | C S4 | 1.25 | 0.99466 | 1.15083 |
 | J Judge | 2.00 | 0.25069 | 0.31004 |
-| K Study 2 Qwen | 2.50 | 1.55041 | 1.70565 |
+| K Study 2 Qwen | 2.50 | 2.04142 | 2.24500 |
 | H Flex preflights and runs | 6.20 | 4.48980 | 4.48980 |
 | D 3.00, E 4.50, F 0, G 1.00, L 2.40 | 10.90 | 0 | 0 |
-| **Recorded** | **25.00** | **9.69877** | **11.92707** |
+| **Recorded** | **25.00** | **10.18978** | **12.46642** |
 
-No paid reservation remained at that snapshot. The snapshot includes all three Qwen pairs' public rounds, the first five private calls and $0.0875634 in OpenRouter receipts in J. The limits are $25 expected and $40 worst case with 120% bucket stops.
+No paid reservation remained at that snapshot. The snapshot includes all four Qwen pairs’ public rounds, the first five private calls and $0.0875634 in OpenRouter receipts in J. The limits are $25 expected and $40 worst case with 120% bucket stops.
 The [full-memory smoke](../outputs/tables/study3_smoke.json) completed ten episodes in 28.06 minutes.
 Its 265 requests account for $0.64628 expected, including $0.17060 conservatively estimated for 15
 unmetered tool errors. Uncached cost would be $2.38547. This exceeds the original worst-case reservation

@@ -1,0 +1,11 @@
+model,contrast,complete,dropped,positive,negative,pp,minimum_pp,maximum_pp,"V(BC,BC)","V(DE,DE)",AS(BC),AS(DE),"V(DE,BC)","V(BC,DE)"
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,mut_k0,80,0,68,0,85.0,85.0,85.0,73,5,,,,
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,assigned_k0,80,0,26,3,28.75,28.75,28.75,,,51,28,,
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,RC_k0,80,0,44,2,56.25,56.25,56.25,73,5,51,28,,
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,R_k0,80,0,13,8,3.75,3.75,3.75,73,5,,,75,13
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,G_k0,80,0,75,0,81.25,81.25,81.25,73,5,,,75,13
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,mut_k0,74,6,52,0,70.27027027027027,63.75,71.25,59,7,,,,
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,assigned_k0,66,14,42,0,63.63636363636363,51.25,68.75,,,54,12,,
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,RC_k0,61,19,17,10,11.475409836065573,-5.0,20.0,50,5,49,11,,
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,R_k0,62,18,11,12,-0.8064516129032258,-6.875,5.0,51,6,,,54,8
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,G_k0,62,18,57,0,73.38709677419355,62.5,74.375,51,6,,,54,8

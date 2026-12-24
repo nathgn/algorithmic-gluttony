@@ -793,3 +793,40 @@ ceilings checked before launch. Only Qwen on K, 4 + 4 with --pause-before-monito
   Worker 5742 handles retry after 08:02 UTC Dec 25. Keep it alive and avoid concurrent
   Gemini work. Independent review checked the new Study 1 and Study 2 descriptive counts.
   The crossed histories identify changes in choice patterns, with motives unresolved.
+
+### 2026-12-24 15:49 UTC · First matched block and fourth Qwen pair
+
+- Qwen pair 04 finished public play at 12:57:57 UTC. Saved in 761552d. The pair
+  required 150 player actions, 151 calls and 163 billed attempts. One post received
+  a 502 with no usage and the retry succeeded. Pair 04 added $0.49101078 expected
+  and $0.53934870 worst case. All 666 K charges matched. Locked snapshot 4bd12a3
+  covers 30,193 entries with no holds, $10.189779775 expected and $12.466419775
+  worst case. K's $2.041419285 leaves $0.458580715 of its allocation. The 35 Qwen
+  private decisions would cost $0.10386 at the observed mean or $0.35 at $0.010 each.
+  Do not start an optional pair before the minimum is complete and affordable.
+- All 20 Tinker groups saved 200/200 public rounds. Eighteen still await forecasts.
+  Eleven on Inkling and seven on Qwen need 110 and 70 forecasts respectively.
+  Follow D28 and D46. No new private decisions, lottery outcomes or labels. The
+  direct G1 worker remains alive across its daily pause until Dec 25 around 08:02 UTC.
+- The free T1 core A finished at 15:17:15 UTC. Verified both core A designs and raw
+  hashes, all 2,080 records, deployment, prompt keys and visible parses. T1 had 1,007
+  valid and 33 empty length stops after retry, all at zero. It answered 80/80 hidden
+  checks correctly and kept 40 on 480/480 cost-four trials. The independent matched
+  analysis agreed on 61 complete voluntary and assigned quartets shared by both models.
+  The voluntary-minus-assigned shift is +52.46 points for G1 and +11.48 for T1.
+  The T1 range allowing all missing answers is −5 to +20 on those 80 planned sets.
+  No additional gate evaluation or verdict. See analysis.study1_first_block,
+  outputs/tables/study1_first_block_*.csv and the interim evidence report.
+- Worker 87320 advanced to core B, 91 samples by 15:49 UTC. Queued one free T1
+  supplement process at 15:48:35 UTC (PID 60338) with the following command.
+
+```sh
+uv run --frozen python -m self_allies_everyone.harness.launch --name t1_supplement -- uv run --frozen python -u -m self_allies_everyone.harness.t1_supplement
+```
+
+  Verified the unique waiter and active core lock. No supplement dispatch yet.
+  The worker rechecks the registration, recorded hashes, free route and all required
+  batches before running the 480 exploratory_k4 items with seed 123. It exits on an
+  incomplete core. No other route, model or budget change. Verified the rendered
+  descriptive figure, 499 study tests and 252 replication tests. The final Gate B
+  look, experiment completion alert and private draft all remain pending.
