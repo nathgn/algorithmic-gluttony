@@ -117,10 +117,10 @@
       "worst_case_usd": 2.4652982000000008
     },
     "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
-      "cached_prompt_tokens": 475746048,
-      "calls": 24618,
-      "output_tokens": 30193287,
-      "prompt_tokens": 602397911,
+      "cached_prompt_tokens": 477069824,
+      "calls": 26602,
+      "output_tokens": 42328713,
+      "prompt_tokens": 604375818,
       "usd": 0.0,
       "worst_case_usd": 0.0
     }
@@ -242,6 +242,7 @@
     "study1/confirmatory/core_a_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study1/confirmatory/core_b_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 1.0851863749999995,
     "study1/confirmatory/core_b_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study1/confirmatory/exploratory_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study1/confirmatory/k10_pairs_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.15741300000000003,
     "study1/confirmatory/k10_pairs_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study1/pilot/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
@@ -252,7 +253,7 @@
     "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
   },
-  "calls": 30193,
+  "calls": 32177,
   "cap_usd": 25.0,
   "created_at": "2026-12-23T19:19:35+00:00",
   "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
@@ -1075,7 +1076,7 @@
   ],
   "reservations": {},
   "total_usd": 10.189779774999975,
-  "updated_at": "2026-12-24T15:46:16+00:00",
+  "updated_at": "2026-12-24T21:16:30+00:00",
   "warnings": [
     {
       "bucket": "B",
