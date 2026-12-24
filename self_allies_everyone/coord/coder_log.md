@@ -725,3 +725,14 @@ registered route and billing. Workers chain price-10 pairs, core A and core B pe
 Study 2 worker 58316 continues its Tinker games. No direct Gemini or Qwen restart.
 Focused study, checker, ledger and route suite passed 174 tests. The separate updated guard,
 client, ledger and batch suite passed 109 tests.
+
+## 2026-12-24 09:55 UTC · Interim analysis
+
+Audited both completed D41 price-10 files. Each deployment returned all 160 valid samples
+on 80 fresh matched sets. Both core A files remain in progress. No early Gate B look.
+The descriptive persistence check independently recomputes all four released episode gaps,
+compares them to repeating the previous verdict on fixed histories and verifies agreement
+with Stage 0. Scripts analysis.persistence and analysis.interim_checks run offline.
+Verified 61 focused tests and browser checks of all four conditions and both sort orders.
+D49 spending risk is logged in HANDOFF.md. No ceiling or plan changes.
+The private LessWrong draft is scheduled after completion per Nathan's instruction.

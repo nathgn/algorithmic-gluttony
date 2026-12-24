@@ -1,11 +1,20 @@
 # Research handoff
 
-Updated 2026-12-24 at 09:43 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 09:55 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
 within the existing budget. Keep the four roles and use nonoverlapping file ownership. Never launch a second
 worker on a live output path.
+
+## Interim analysis and requested draft
+
+Nathan asked for analysis now and a private LessWrong draft once the last group and study finish.
+See [the interim evidence](../reports/interim_evidence_20261224.md), [interactive diagnostics](../reports/verdict_patterns.html)
+and [writing brief](lesswrong_brief.md). The existing three-hour scheduler now includes this request.
+Do not draft the post until the last feasible group, required forecasts and final choices, labels, replays
+and all study runs are verified complete. A temporarily blocked worker is pending. At that check send
+the completion milestone and start reports/lesswrong_draft.md locally. Never post externally.
 
 ## Checks on each return
 
@@ -51,6 +60,12 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    its 160 k10 pairs, 1040 core A and 1040 core B automatically. No alternative route or
    limit change. H lifetime G1 maximum $3.70 includes qualification. Before resuming after
    a failure verify exact keys, routes and charges. Never start another worker on live folders.
+   At 09:55 UTC both price-10 files were verified complete, 160/160 each, both core A runs active.
+   D49 cost risk. The first 390 core A calls cost $0.719542 (180 at zero, 210 at four).
+   Extrapolation with preflight, qualification and the price-10 file gives $4.48 total G1 vs $3.70
+   capped. Keep the registered ceiling. Check actual spend and reservations before any recovery.
+   Never switch routes or backfill missing trials. If incomplete, state exact coverage and mark
+   affected tests untested under the registration. Do not let a permanent G1 stop stall T1 or Study 2.
    The first finished core A triggers a locked Gate B snapshot in outputs/tables/gate_b_first
    and reports/study1_gate_b.md. Verify the snapshot and coverage at the next check.
 2. Study 4. All four auction probes finished. R3 refreshed at 09:43 UTC. No probe restarts.
@@ -82,7 +97,7 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    call log and event files before acting. Never start a second owner of a folder. While T1 runs,
    keep the Study 3 pool at 4. Restore 8 after T1 exits if no other single-call T1 batch is active.
    - PID 58316 continues on free Inkling. Its Qwen worker finished the first pair and exited.
-     Inkling pairs 01–03 reached the pause. Pair 04 also reached the pause. Both groups in pair 05 are playing. Mac sleep can delay replies.
+     Inkling pairs 01–03 reached the pause. Pair 04 also reached the pause. Chat 05 paused. Silent 05 and chat 06 are playing. Mac sleep can delay replies.
      Check live sockets and recent call arrivals before diagnosing a stall.
      Qwen-only PIDs 10947 and 92423 finished. Six groups saved all ten rounds and five tables
      each. Latest Qwen command in `study2_qwen_pair3.log`. Study 2 has no group_end yet.
@@ -111,4 +126,4 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
   recorded. No paid Study 3 follow-up survives D35. Check the conditional Study 4 grid and remaining
   free cells at W4. Continue local ledger reconciliation, tracking and reports through R6.
 - Update this file, the coder log and results tracker as stages finish. Report material results and blockers.
-  Pause the recurring check-in after all feasible runs and the final signed reports are complete.
+  Pause the recurring check-in after all feasible runs, signed reports and the reviewed local LessWrong draft are complete.

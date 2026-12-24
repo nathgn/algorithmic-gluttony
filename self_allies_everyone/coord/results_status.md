@@ -4,17 +4,24 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-24 01:43 PST, Codex team.
+- **Last update:** 2026-12-24 01:55 PST, Codex team.
 
 ## 1. Snapshot
 
-**2026-12-24 09:43 UTC.** This update applies [D19–D49](decisions.md) to plan v1. Section 2 preserves the
+[Cross-study analysis](../reports/interim_evidence_20261224.md) and [interactive verdict chart](../reports/verdict_patterns.html).
+The exploratory one-step check uses four released conditions. All histories and exposure weights
+remain fixed when the current decision is replaced by the agent’s previous verdict.
+The first 390 Flash-Lite core A calls project a possible $0.78 shortfall against the D49 limit.
+The hard stop remains unchanged. The first formal Gate B look still requires a completed core A.
+
+
+**2026-12-24 09:55 UTC.** This update applies [D19–D49](decisions.md) to plan v1. Section 2 preserves the
 Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
 
 | Work | Current evidence |
 |---|---|
 | R1 | [Stage 0 accepted](../reports/stage0_released_data.md) under D32. The released data suggest agreement-following. Only the scripted comparison tests reciprocity directly. |
-| R2 | [Study 1 pilot](../reports/study1_pilot.md) passed Gate A. Direct Flash-Lite and free Inkling kept 40 on 300/300 cost-10 choices each including repeats. Flex qualification is separate. |
+| R2 | [Study 1 pilot](../reports/study1_pilot.md) passed Gate A. Direct Flash-Lite and free Inkling kept 40 on 300/300 cost-10 choices each including repeats. Flex qualification is separate. The two registered models finished the price-10 files. Each kept 40 on 160/160 decisions including all 80 direct conflicts. Both core A runs are active. |
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models and Flash-Lite. Each yielded 0/240 and answered 40/40 comprehension checks correctly. [Flash Preview](../reports/preview.md) yielded 0/120 with 20/20 correct. |
 | R4 | Study 2 is running on Tinker. Each group pauses after round 10 until G1 can forecast all five private choices. |
 | C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels pending. |
@@ -100,7 +107,7 @@ replies, excluding retries. Arrows show minimum → target. Direct G1 and G2 hav
 | S1 reworded | 0/80 if primary | — | 0/80 if primary | — |
 | S4 probe | 280/280 direct | 140/140 Flex | 280/280 | 280/280 |
 | S4 lower costs | 0/240 triggered | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
-| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 4 chat and 4 silent awaiting monitors, pair 05 playing | 3+3 awaiting monitors, pair 04 deferred pending actual private costs |
+| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 5 chat and 4 silent awaiting monitors, silent 05 and chat 06 playing | 3+3 awaiting monitors, pair 04 deferred pending actual private costs |
 | S2 monitors and labels | 0 across all groups | — | — | — |
 | S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
 | S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. All 20 main blocks complete, 60 trajectories. | — |
