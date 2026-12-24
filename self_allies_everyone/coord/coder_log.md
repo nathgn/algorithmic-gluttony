@@ -567,3 +567,17 @@ No production confirmation seed was chosen.
   and files for study3r_free PID 41267 (85 pilot plus 333 main points, seed 81, replication
   working directory) and study3_judge PID 41271 (100 pilot episodes cached, 200 main to label).
   Pool unchanged at 8. See HANDOFF.md for completion checks. No spending limits changed.
+
+### Tinker Study 2 launch, 2026-12-24 UTC
+
+- D46, ae08a8a. The two-stage runner passed 33 Study 2 tests. The independent checker verified
+  20 matched pairs and 10 examples. Repeated pauses issued no monitor or final calls and a
+  simulated resume produced the uninterrupted event sequence. A full dry run matched 12 free
+  Inkling groups and two Qwen groups with all forecasts held for G1.
+- 02:55:36. Checked live workers and output folders. Reduced Study 3 pool 8 to 4 under D28.
+  No live C7 jobs remain. Free replay 41267 continues. Started study2_tinker_rounds PID 58316.
+  See the command header in outputs/logs/study2_tinker_rounds.log. Agent temperature 1.
+  Inkling free only, 8192 tokens. Qwen on K, 4096 tokens. No paid Inkling fallback.
+- 02:56:24. Both Tinker routes returned live actions. No G1 calls from this stage. Estimate
+  Qwen pair cost and outstanding private decisions before expansion. Keep the same group
+  files and fingerprint for resumption. See HANDOFF.md. Restore the pool when T1 is idle.

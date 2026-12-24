@@ -4,11 +4,11 @@ This is the living tracker for ticket R6. Results keeps it and updates it after 
 
 - **Reference design:** `coord/01_reviewed_proposal.md`.
 - **Plan:** `coord/02_execution_plan.md` (v1, commit 1279dd1).
-- **Last update:** 2026-12-23 16:50 PST, Codex team.
+- **Last update:** 2026-12-23 18:56 PST, Codex team.
 
 ## 1. Snapshot
 
-**2026-12-24 00:50 UTC.** This update applies [D19–D45](decisions.md) to plan v1. Section 2 preserves the
+**2026-12-24 02:56 UTC.** This update applies [D19–D46](decisions.md) to plan v1. Section 2 preserves the
 Stage 0 ledger and the original code inventory. Sections 3–8 supersede its delivery notes.
 
 | Work | Current evidence |
@@ -16,10 +16,10 @@ Stage 0 ledger and the original code inventory. Sections 3–8 supersede its del
 | R1 | [Stage 0 accepted](../reports/stage0_released_data.md) under D32. The released data suggest agreement-following. Only the scripted comparison tests reciprocity directly. |
 | R2 | [Study 1 pilot](../reports/study1_pilot.md) covers 1,313 attempts. Every valid choice at cost 10 kept 40 (665/665 including repeats). Gate A awaits Flash-Lite. |
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models. Each yielded 0/240 and answered 40/40 comprehension checks correctly. |
-| R4 | Study 2 pack approved, runner and analysis tested together offline. No live groups yet. |
-| C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100/100 live pilot labels valid, no agreements detected. Main and post labels pending. |
+| R4 | Study 2 is running on Tinker. Each group pauses after round 10 until G1 can forecast all five private choices. |
+| C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels pending. |
 | R5 | [Gate C](../reports/study3_gate_c.md) selected the zero-bonus branch. The [preregistration](preregistration_study3.md) was tagged before launching the free main study and replay. |
-| Verification | 417 study tests and 252 replication tests passed in their own locked environments. |
+| Verification | 417 study and 252 replication tests passed before D46. All 33 targeted Study 2 tests passed after D46. |
 
 ## 2. Results ledger
 
@@ -101,12 +101,12 @@ at 500/day (tier 2) and 20/day (tier 4). Each Gemini probe follows its own pilot
 | S1 reworded | 0/80 if primary | — | 0/80 if primary | — |
 | S4 probe | 0/280 queued | 0/140 queued | 280/280 | 280/280 |
 | S4 lower costs | 0/240 conditional | No expansion | 0/240 triggered | 0/240 triggered, budget limited |
-| S2 chat + silent groups | 0 / 3+3 → 6+6 | Omitted D37 | 0 / 3+3 → 6+6 | 0 / 4+4 → 6+6 |
+| S2 chat + silent groups | Queued, 3+3 → 6+6 | Omitted D37 | 6+6 rounds underway | 1+1 rounds underway, 4+4 minimum subject to K |
 | S2 monitors and labels | 0 across all groups | — | — | — |
 | S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
-| S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. Seed 51 queue running for 12–20 blocks of three arms. | — |
-| S3 replay | — | — | 85 eligible pilot points × 4 versions × 3 samples running. Append eligible main controls as available. | — |
-| C8 judge | Fallback unnecessary | — | — | 200/200 calibration, 100/100 live pilot labels |
+| S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. All 20 main blocks complete, 60 trajectories. | — |
+| S3 replay | — | — | 85 pilot points complete. Replay active on 333 additional main points. | — |
+| C8 judge | Fallback unnecessary | — | — | 200/200 calibration, 300/300 live labels |
 
 ## 4. Stages and gates
 
@@ -191,6 +191,7 @@ These counts span measurement and study work. [Quota events](../outputs/raw/quot
 | D43 | An unsuccessful terminal paid smoke, once fully reconciled, makes C5 unavailable and blocks paid follow-up. | Conditional |
 | D44 | Restart an unresumable free attempt after a disallowed tool rejection. Preserve the failed evidence, retry limit, timer and freeze. | W4 attempt 1 archived |
 | D45 | Same cached Bob work and delivery status in both arms. 64/200 main summary sets missing. Retain the failures, with a secondary analysis restricted to matched delivered episodes. | Registered before launch |
+| D46 | Tinker groups play ten public rounds now. Gemini forecasts precede each private decision when quota permits. Free Inkling only, Qwen on K. Record model versions over the pause. | Active |
 
 ## 8. Open items
 

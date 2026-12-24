@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 02:33 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 02:56 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -64,14 +64,28 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
      `--cwd "$PWD/emergent_collusion_replication"` before the detached launcher separator.
    - **Judge** PID 2887 completed the 100 pilot labels. PID 41271 started at 02:33:08 UTC
      using the existing cache for all pilot labels and judging 200 main control episodes in J.
-     Check `study3_judge.log` and verify live label counts and charges after it exits.
+     Finished with 200 distinct valid labels, zero positives. Verify J at the M7 audit.
    - Once C7, C8 and C9 are complete, audit all records and exclusions and run
      `uv run --frozen python -m self_allies_everyone.analysis.study3 --stage main --write`.
      Include D45 coverage, history pruning, original-accept replay results, and D42 limits.
      Commit verified raw records, manifest, ledger, labels, decisions and report at M7.
-4. Study 2. Approved and tested. Even Tinker groups require G1 monitors before their final decisions.
-   Observe D28 order on G1. After the G1 probe, the tagged Study 1 core takes priority. Launch C5 as quota
-   permits on Flash-Lite, Inkling and Qwen, with monitors at temperature 0. Omit G2 under D37.
+4. Study 2. D46 staged the Tinker games after C5 approval and before G1 forecasts. PID 58316
+   launched 02:55:36 UTC. Check `outputs/logs/study2_tinker_rounds.log`, each run record,
+   call log and event files before acting. Never start a second owner of a folder. While T1 runs,
+   keep the Study 3 pool at 4. Restore 8 after T1 exits if no other single-call T1 batch is active.
+   - The logged command runs all 12 free Inkling groups and the first matched pair on Qwen.
+     `partial` with `awaiting_monitors` means all ten rounds and five final tables are saved.
+     Interrupted rounds resume in place with the same command and flags. Keep Inkling free-only
+     on this run. For a single model repeat just its own --model flag and retain its settings.
+   - Measure actual Qwen pair spend against K, allowing for outstanding private decisions,
+     resamples, the group's remaining rounds and full global headroom. If affordable, expand
+     Qwen toward four per arm in matched pairs via its --max-groups-per-arm-for setting.
+     Keep --pause-before-monitors until G1 is eligible. Do not assume future final calls are
+     already reserved. Only consider optional groups 5–6 after completing the minimum in full.
+   - When G1 has capacity after its Study 4 probe and tagged Study 1 core under D28, run the
+     G1 Study 2 groups and resume Tinker groups **without** --pause-before-monitors, using the
+     identical monitor settings (Flash-Lite high, temperature 0). Check forecasts precede all
+     final decisions. Exclude unfinished groups from analysis. Omit G2 per D37.
 5. The C8 judge passed D40. Reuse its cache. Run live labels only for completed eligible trajectories.
    See [judge instructions](../harness/judge/README.md) for offline report refresh and blinded post labels.
 
