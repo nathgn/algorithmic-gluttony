@@ -1,0 +1,8 @@
+
+=== 2026-12-24T00:48:14+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.judge.calibrate --study3 --workers 3
+Verified 20 transcripts from two SHA-256 checked traces
+study3_agreement_pilot: 90 episodes
+25/90 judged, 25 requests this session
+50/90 judged, 50 requests this session
+75/90 judged, 75 requests this session
+study3_agreement_smoke-free-w3: 10 episodes

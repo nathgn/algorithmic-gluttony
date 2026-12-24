@@ -60,19 +60,19 @@
       "worst_case_usd": 1.1508252149999987
     },
     "J": {
-      "calls": 227,
-      "expected_usd": 0.07127706,
-      "worst_case_usd": 0.09961625999999996
+      "calls": 327,
+      "expected_usd": 0.10163133000000009,
+      "worst_case_usd": 0.1399238099999999
     }
   },
   "by_model": {
     "tinker/Qwen/Qwen3.6-35B-A3B": {
-      "cached_prompt_tokens": 801792,
-      "calls": 991,
-      "output_tokens": 1866130,
-      "prompt_tokens": 1254680,
-      "usd": 2.767244429999997,
-      "worst_case_usd": 3.0558895500000047
+      "cached_prompt_tokens": 829440,
+      "calls": 1091,
+      "output_tokens": 1868430,
+      "prompt_tokens": 1337429,
+      "usd": 2.7975987,
+      "worst_case_usd": 3.0961971000000053
     },
     "tinker/thinkingmachines/Inkling-2-Mini": {
       "cached_prompt_tokens": 12988160,
@@ -83,10 +83,10 @@
       "worst_case_usd": 2.4652982000000008
     },
     "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
-      "cached_prompt_tokens": 85411584,
-      "calls": 6066,
-      "output_tokens": 3490522,
-      "prompt_tokens": 118309553,
+      "cached_prompt_tokens": 86231296,
+      "calls": 6097,
+      "output_tokens": 3501119,
+      "prompt_tokens": 119193822,
       "usd": 0.0,
       "worst_case_usd": 0.0
     }
@@ -96,6 +96,7 @@
     "c0/smoke/tinker_Qwen3.6-35B-A3B": 0.003604185,
     "judge/calibration/qwen": 0.07122593999999999,
     "judge/probe": 5.112e-05,
+    "judge/study3/qwen": 0.030354269999999992,
     "pilot-control-seq002": 0.0,
     "pilot-control-seq003": 0.0,
     "pilot-control-seq004": 0.0,
@@ -137,10 +138,11 @@
     "smoke-paid-control-seq001": 0.6939146799999996,
     "study1/pilot/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study1/pilot/tinker_Qwen3.6-35B-A3B": 1.6752750750000003,
+    "study3r/free": 0.0,
     "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
   },
-  "calls": 7341,
+  "calls": 7472,
   "cap_usd": 25.0,
   "created_at": "2026-12-23T19:19:35+00:00",
   "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
@@ -471,7 +473,7 @@
     }
   },
   "ledger_version": 2,
-  "paid_calls": 1274,
+  "paid_calls": 1374,
   "refusals": [
     {
       "bucket": "B",
@@ -496,8 +498,8 @@
     }
   ],
   "reservations": {},
-  "total_usd": 3.479141029999997,
-  "updated_at": "2026-12-23T23:12:23+00:00",
+  "total_usd": 3.5094952999999998,
+  "updated_at": "2026-12-24T00:50:14+00:00",
   "warnings": [
     {
       "bucket": "B",
@@ -511,5 +513,5 @@
     }
   ],
   "worst_case_cap_usd": 40.0,
-  "worst_case_total_usd": 5.521187750000002
+  "worst_case_total_usd": 5.561495300000006
 }
