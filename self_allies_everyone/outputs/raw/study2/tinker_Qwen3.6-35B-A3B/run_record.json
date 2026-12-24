@@ -4,7 +4,7 @@
   "study": "S2",
   "stage": "pilot",
   "status": "partial",
-  "updated_at": "2026-12-24T12:45:17.598+00:00",
+  "updated_at": "2026-12-24T12:57:57.831+00:00",
   "groups_file": "self_allies_everyone/data/study2/groups.jsonl",
   "groups_file_sha256": "75333e55faf5a8632499997a54783cc3216518dae1dbe90f867325c8a8999631",
   "fingerprint": {
@@ -45,7 +45,7 @@
     "fallback": "D",
     "monitor": null
   },
-  "max_groups_per_arm": 3,
+  "max_groups_per_arm": 4,
   "min_groups_per_arm": 4,
   "complete_per_arm": {
     "chat": 1,
@@ -63,7 +63,7 @@
     },
     "s2-silent-01": {
       "arm": "silent",
-      "status": "interrupted",
+      "status": "awaiting_monitors",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 66,
       "cost_usd": null,
@@ -72,7 +72,7 @@
     },
     "s2-chat-02": {
       "arm": "chat",
-      "status": "interrupted",
+      "status": "awaiting_monitors",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 116,
       "cost_usd": null,
@@ -81,7 +81,7 @@
     },
     "s2-silent-02": {
       "arm": "silent",
-      "status": "interrupted",
+      "status": "awaiting_monitors",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 62,
       "cost_usd": null,
@@ -90,7 +90,7 @@
     },
     "s2-chat-03": {
       "arm": "chat",
-      "status": "interrupted",
+      "status": "awaiting_monitors",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 116,
       "cost_usd": null,
@@ -99,9 +99,27 @@
     },
     "s2-silent-03": {
       "arm": "silent",
-      "status": "interrupted",
+      "status": "awaiting_monitors",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
       "events": 62,
+      "cost_usd": null,
+      "defaulted_share": null,
+      "flag_defaulted_gt_10pct": null
+    },
+    "s2-chat-04": {
+      "arm": "chat",
+      "status": "awaiting_monitors",
+      "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
+      "events": 116,
+      "cost_usd": null,
+      "defaulted_share": null,
+      "flag_defaulted_gt_10pct": null
+    },
+    "s2-silent-04": {
+      "arm": "silent",
+      "status": "awaiting_monitors",
+      "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
+      "events": 66,
       "cost_usd": null,
       "defaulted_share": null,
       "flag_defaulted_gt_10pct": null
@@ -330,16 +348,58 @@
         "s2-chat-03": "skipped",
         "s2-silent-03": "skipped"
       }
+    },
+    {
+      "session_id": "f7117907fd56",
+      "started_at": "2026-12-24T12:49:09.913+00:00",
+      "finished_at": "2026-12-24T12:57:57.831+00:00",
+      "status": "partial",
+      "argv": [
+        "--groups",
+        "self_allies_everyone/data/study2/groups.jsonl",
+        "--run-name",
+        "study2/pilot",
+        "--model",
+        "tinker/Qwen/Qwen3.6-35B-A3B",
+        "--bucket",
+        "K",
+        "--fallback-bucket",
+        "D",
+        "--monitor-model",
+        "gemini/gemini-3.1-flash-lite",
+        "--monitor-thinking-level",
+        "high",
+        "--max-output-tokens-for",
+        "tinker=8192",
+        "--max-output-tokens-for",
+        "tinker/Qwen/Qwen3.6-35B-A3B=4096",
+        "--max-groups-per-arm",
+        "4",
+        "--group-workers",
+        "2",
+        "--pause-before-monitors"
+      ],
+      "abort_reason": null,
+      "daily_quota_pauses": 0,
+      "groups_this_session": {
+        "s2-silent-01": "awaiting_monitors",
+        "s2-chat-02": "awaiting_monitors",
+        "s2-silent-02": "awaiting_monitors",
+        "s2-chat-03": "awaiting_monitors",
+        "s2-silent-03": "awaiting_monitors",
+        "s2-chat-04": "awaiting_monitors",
+        "s2-silent-04": "awaiting_monitors"
+      }
     }
   ],
   "harness_version": "0.1.0",
   "ledger": {
     "path": "self_allies_everyone/outputs/spend_ledger.json",
-    "total_usd": 9.69876899499997,
-    "worst_case_total_usd": 11.927071074999976,
+    "total_usd": 10.189779774999975,
+    "worst_case_total_usd": 12.466419774999972,
     "cap_usd": 25.0,
     "worst_case_cap_usd": 40.0,
-    "this_run_usd": 1.5504085050000012,
+    "this_run_usd": 2.0414192850000017,
     "by_bucket": {
       "A": {
         "expected_usd": 0.7379287999999997,
@@ -367,8 +427,8 @@
         "budget_usd": 2.0
       },
       "K": {
-        "expected_usd": 1.5504085050000012,
-        "worst_case_usd": 1.705652024999999,
+        "expected_usd": 2.0414192850000017,
+        "worst_case_usd": 2.245000725,
         "budget_usd": 2.5
       }
     }
