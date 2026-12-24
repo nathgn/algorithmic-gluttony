@@ -26,7 +26,9 @@ The orchestrator (main Claude session) relays messages between agents.
 ## Hard constraints discovered on 2026-12-23
 
 - **Gemini spend is zero.** `GEMINI_API_KEY` is free tier (direct Google API, `generativelanguage.googleapis.com`).
-  The OpenRouter key returns 401 "User not found". Do **not** use Bedrock, DeepSeek, OpenAI or OpenRouter.
+  The 23 December OpenRouter authentication failure was resolved on 24 December UTC.
+  Nathan authorized reruns via OpenRouter. The supplemental D47 agreement check is complete.
+  Keep Gemini free and other routes unchanged. Do **not** use Bedrock, DeepSeek or OpenAI.
 - **Tinker is authorized (user request, 2026-12-23: "can u test on tinker too").** Session spending cap for all Tinker
   calls together: **25 USD**. Every Tinker call must be costed from its usage and the rates below, written to the call
   log, and added to a persistent ledger (`outputs/spend_ledger.json`); the client must refuse new paid calls once the

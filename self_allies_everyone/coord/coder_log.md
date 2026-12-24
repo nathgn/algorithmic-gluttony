@@ -640,3 +640,18 @@ No production confirmation seed was chosen.
   verdicts identical. All 42 Study 3 analysis, replay and launcher tests passed.
   The reviewed report expands the generated markdown. Reproduce the numerical
   output without --write. Cross-study completion remains pending.
+
+### OpenRouter agreement rerun · 24 December 2026 UTC
+
+- D47 followed Nathan's update. Root and replication configuration agreed, authentication
+  succeeded, and Reka served Qwen 3.8 27B with thinking disabled. Each of 507 receipts
+  had a distinct generation ID, zero reasoning tokens and an HTTP 200 response.
+- Reused the paper adapter and C8 inputs with a separate cache. Three probes cost
+  $0.000032. Two hundred reference cases required 204 calls ($0.038957). The 198
+  valid labels gave κ .960, worst-case .940, meeting D40. Two positives were unresolved
+  after three attempts each. The live sweep cost $0.0485744 and returned 300 valid
+  negatives, matching all 300 original labels. No trajectories or replays repeated.
+- 9856350 contains the runner and safeguards, 6a37b48 the independent results and
+  24,578-row ledger snapshot. OpenRouter $0.0875634 is included in J. No new caps
+  or budget transfers. All 422 study tests passed. Reproducing the primary analysis
+  without --write returned the exact existing study3_summary.json.

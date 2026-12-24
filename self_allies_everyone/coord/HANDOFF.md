@@ -1,6 +1,6 @@
 # Research handoff
 
-Updated 2026-12-24 at 07:11 UTC. This is a live campaign on `self-allies-everyone`.
+Updated 2026-12-24 at 07:40 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -24,9 +24,10 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
 - Check current spend, pending holds and live journals. Only Gemini free tier and the approved Tinker routes
   may run. Expected Tinker ceiling $25, worst-case ceiling $40, existing 120% bucket stops. Billing discount
   unverified. Never release an unaccounted trajectory hold. Paid main is disabled.
-  Full-memory smoke completed at $0.64628 expected and $2.38547 worst case. Snapshot f1c38ff
-  reconciled 24,002 entries through 06:38:30 UTC to $5.10657 expected and $7.33487 worst case,
-  with zero holds after Qwen pair 03. Reconcile both ledger files under lock after completion. D35 cancels the bridge and paid replay regardless of Gate B.
+  Full-memory smoke completed at $0.64628 expected and $2.38547 worst case. Snapshot 6a37b48
+  reconciled 24,578 entries through 07:39:30 UTC to $5.19413 expected and $7.42243 worst case,
+  with zero holds after D47. This includes $0.0875634 in OpenRouter receipts within J.
+  Reconcile both ledger files under lock after completion. D35 cancels the bridge and paid replay regardless of Gate B.
 - Existing long runs use `uv run --frozen python -m self_allies_everyone.harness.launch --name NAME -- COMMAND`.
   Reuse each exact command printed in the first line beginning with `===` in its log under `outputs/logs/`.
   A sleeping process already handles its own retries. Keep detached runs alive on exit.
@@ -54,7 +55,10 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    - 60/60 main trajectories in 20 blocks, four earlier attempts archived. Records in 13a4b6b.
      All 800 verdicts matched. Five communication retries pruned one history block each.
      D45 retains paired failures on 64/200 episode positions. All 300 agreement labels passed
-     the audit, with zero agreements. No further judge work on these records.
+     the audit, with zero agreements. D47 separately verified the result with Qwen 3.8
+     on OpenRouter, 300/300 identical decisions. No further judge work on these records.
+     Keep outputs/raw/openrouter38 separate from primary labels. Use only the offline
+     judge.openrouter report action for verification.
    - Replay finished 04:01 UTC. All 418 points (85 pilot including W3 and 333 main), 5,016
      valid first attempts. Archive and summary in 800d3a8. Majority matched 417/418 and
      missed the only approval. D35 cancels paid extensions. Conditional G1 controls remain
@@ -67,7 +71,7 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    call log and event files before acting. Never start a second owner of a folder. While T1 runs,
    keep the Study 3 pool at 4. Restore 8 after T1 exits if no other single-call T1 batch is active.
    - PID 58316 continues on free Inkling. Its Qwen worker finished the first pair and exited.
-     Inkling pairs 01–02 reached the pause. Pair 03 is playing. Mac sleep can delay replies.
+     Inkling pairs 01–02 and chat 03 reached the pause. Silent 03 and chat 04 are playing. Mac sleep can delay replies.
      Check live sockets and recent call arrivals before diagnosing a stall.
      Qwen-only PIDs 10947 and 92423 finished. Six groups saved all ten rounds and five tables
      each. Latest Qwen command in `study2_qwen_pair3.log`. Study 2 has no group_end yet.
