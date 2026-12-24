@@ -60,9 +60,9 @@
       "worst_case_usd": 1.1508252149999987
     },
     "H": {
-      "calls": 1042,
-      "expected_usd": 1.2780883749999976,
-      "worst_case_usd": 1.2780883749999976
+      "calls": 2827,
+      "expected_usd": 4.489803499999997,
+      "worst_case_usd": 4.489803499999997
     },
     "J": {
       "calls": 1034,
@@ -86,11 +86,11 @@
     },
     "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": {
       "cached_prompt_tokens": 0,
-      "calls": 581,
-      "output_tokens": 558253,
-      "prompt_tokens": 518787,
-      "usd": 0.4835381250000003,
-      "worst_case_usd": 0.4835381250000003
+      "calls": 2366,
+      "output_tokens": 4571921,
+      "prompt_tokens": 2130500,
+      "usd": 3.6952532500000004,
+      "worst_case_usd": 3.6952532500000004
     },
     "openrouter/qwen/qwen3.8-27b": {
       "cached_prompt_tokens": 129050,
@@ -117,10 +117,10 @@
       "worst_case_usd": 2.4652982000000008
     },
     "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
-      "cached_prompt_tokens": 474180480,
-      "calls": 22418,
-      "output_tokens": 14334813,
-      "prompt_tokens": 600010854,
+      "cached_prompt_tokens": 475112192,
+      "calls": 23659,
+      "output_tokens": 22900490,
+      "prompt_tokens": 601453661,
       "usd": 0.0,
       "worst_case_usd": 0.0
     }
@@ -238,6 +238,11 @@
     "smoke-free-w3-control-seq001": 0.0,
     "smoke-free-w4-control-seq001": 0.0,
     "smoke-paid-control-seq001": 0.6939146799999996,
+    "study1/confirmatory/core_a_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 1.9691157500000005,
+    "study1/confirmatory/core_a_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study1/confirmatory/core_b_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 1.0851863749999995,
+    "study1/confirmatory/k10_pairs_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.15741300000000003,
+    "study1/confirmatory/k10_pairs_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study1/pilot/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study1/pilot/tinker_Qwen3.6-35B-A3B": 1.6752750750000003,
     "study2/pilot/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
@@ -246,7 +251,7 @@
     "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
   },
-  "calls": 26040,
+  "calls": 29066,
   "cap_usd": 25.0,
   "created_at": "2026-12-23T19:19:35+00:00",
   "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
@@ -1029,7 +1034,7 @@
     }
   },
   "ledger_version": 2,
-  "paid_calls": 3621,
+  "paid_calls": 5406,
   "refusals": [
     {
       "bucket": "B",
@@ -1051,11 +1056,25 @@
       "reason": "bucket B stopped at 120% of 1.40 USD: spent 1.6322 + reserved 0.0456 + this request 0.0114 would exceed 1.6800",
       "route": "tinker/Qwen/Qwen3.6-35B-A3B",
       "ts": "2026-12-23T20:22:11+00:00"
+    },
+    {
+      "bucket": "H",
+      "projected_usd": 0.006531,
+      "reason": "Gemini Flex reserve exhausted or wrong bucket",
+      "route": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+      "ts": "2026-12-24T10:14:54+00:00"
+    },
+    {
+      "bucket": "H",
+      "projected_usd": 0.006533125,
+      "reason": "Gemini Flex reserve exhausted or wrong bucket",
+      "route": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+      "ts": "2026-12-24T12:39:41+00:00"
     }
   ],
   "reservations": {},
-  "total_usd": 6.47221735499999,
-  "updated_at": "2026-12-24T09:40:57+00:00",
+  "total_usd": 9.68393247999997,
+  "updated_at": "2026-12-24T12:40:35+00:00",
   "warnings": [
     {
       "bucket": "B",
@@ -1069,5 +1088,5 @@
     }
   ],
   "worst_case_cap_usd": 40.0,
-  "worst_case_total_usd": 8.700519435
+  "worst_case_total_usd": 11.912234559999977
 }
