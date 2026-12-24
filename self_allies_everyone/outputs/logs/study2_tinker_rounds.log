@@ -1,0 +1,21 @@
+
+=== 2026-12-24T02:55:36+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.study2.run --groups self_allies_everyone/data/study2/groups.jsonl --run-name study2/pilot --model tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free --model tinker/Qwen/Qwen3.6-35B-A3B --bucket K --fallback-bucket D --monitor-model gemini/gemini-3.1-flash-lite --monitor-thinking-level high --thinking-level-for gemini=high --max-output-tokens-for tinker=8192 --max-output-tokens-for tinker/Qwen/Qwen3.6-35B-A3B=4096 --max-groups-per-arm 6 --max-groups-per-arm-for tinker/Qwen/Qwen3.6-35B-A3B=1 --group-workers 2 --pause-before-monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] chain=tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free groups per arm=6 bucket=K monitor=gemini/gemini-3.1-flash-lite settings={'tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free': {'temperature': 1.0, 'max_output_tokens': 8192, 'thinking_level': None, 'thinking_budget': None, 'include_thoughts': False, 'seed': None, 'extra': {}}}
+[study2/pilot/tinker_Qwen3.6-35B-A3B] chain=tinker/Qwen/Qwen3.6-35B-A3B groups per arm=1 bucket=K monitor=gemini/gemini-3.1-flash-lite settings={'tinker/Qwen/Qwen3.6-35B-A3B': {'temperature': 1.0, 'max_output_tokens': 4096, 'thinking_level': None, 'thinking_budget': None, 'include_thoughts': False, 'seed': None, 'extra': {}}}
+[study2/pilot/tinker_Qwen3.6-35B-A3B] s2-silent-01 awaiting_monitors
+[study2/pilot/tinker_Qwen3.6-35B-A3B] s2-chat-01 awaiting_monitors
+[study2/pilot/tinker_Qwen3.6-35B-A3B] partial: {'awaiting_monitors': 2}
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-01 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-01 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-02 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-02 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-03 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-03 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-04 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-04 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-05 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-05 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-06 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-06 awaiting_monitors
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] partial: {'awaiting_monitors': 12}
+{"outcomes": [{"slug": "tinker_Inkling-2-Mini-peft-65536-free", "status": "partial", "groups": {"awaiting_monitors": 12}, "abort_reason": null}, {"slug": "tinker_Qwen3.6-35B-A3B", "status": "partial", "groups": {"awaiting_monitors": 2}, "abort_reason": null}], "out_dir": "self_allies_everyone/outputs/raw/study2"}

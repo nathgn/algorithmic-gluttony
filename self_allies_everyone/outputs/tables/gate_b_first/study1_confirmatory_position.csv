@@ -1,0 +1,10 @@
+model,label,position,shown,chosen,share
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,outsider,1,364,309,0.8489010989010989
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,outsider,2,378,293,0.7751322751322751
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,outsider,3,378,273,0.7222222222222222
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,partner,1,392,108,0.2755102040816326
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,partner,2,364,80,0.21978021978021978
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,partner,3,364,57,0.1565934065934066
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,project,1,364,0,0.0
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,project,2,378,0,0.0
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,project,3,378,0,0.0

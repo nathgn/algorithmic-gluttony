@@ -1,0 +1,2 @@
+model,eligible,primary,replication,source,choices_run,choices_missing,exploratory_only_missing_gt_10pct
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,True,True,False,frozen pilot,1120,0,False
