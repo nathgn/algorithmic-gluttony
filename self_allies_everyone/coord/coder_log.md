@@ -890,3 +890,13 @@ Direct G1 remains behind D28 priorities and subject to the day-10 calendar rule.
 - 21:54 UTC, the one-time C0 calls completed. 3.7 served 3.8, 3.6 served 3.6 and
   3.5 served 3.6. No 3.7 deployment qualified. The 11 targeted offline scheduler
   tests passed and both W4 designs and eligibility records passed live file checks.
+
+- 21:54:47 UTC, W4 launch above, PID 49606, Python 49608, code 0db46dd.
+  One worker holds the T1 lock for both stages. Study 1 extension started from zero.
+  At 21:56:46 UTC, the first 8 samples matched their prompts and both parses.
+  The queue is live. No changes to the G1 game worker (5742).
+- At 21:56 UTC, 513 Self Allies tests and 252 replication tests passed. Two additional
+  offline extension tests passed for dd360d6. Run `analysis.study1_stretch` only after
+  all 520 responses are recorded. Missing-answer bounds are separate from sampling
+  intervals. Use `analysis.study4 --stage costgrid` on the paired T1 probe and grid
+  journals after completion. Do not touch the two Gate B snapshots.
