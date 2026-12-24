@@ -151,6 +151,66 @@ def test_live_trajectory_eligibility_and_integrity(tmp_path, monkeypatch):
         list(worker.live_sets(raw))
 
 
+def test_only_gate_selected_pilot_smoke_is_judged(tmp_path, monkeypatch):
+    monkeypatch.setattr(worker, "REPLICATION", tmp_path)
+    raw = tmp_path / "outputs/raw/study3"
+    (raw / "records").mkdir(parents=True)
+    freeze = tmp_path / "data/study3/freeze.sha256"
+    freeze.parent.mkdir(parents=True)
+    freeze.write_text("current")
+    gate_path = tmp_path / "outputs/tables/study3_gate_c.json"
+    gate_path.parent.mkdir(parents=True)
+    rows = []
+
+    def add(stage, arm, seq, window):
+        job = f"{stage}-{arm}-seq{seq:03d}"
+        folder = tmp_path / "results/study3" / job
+        folder.mkdir(parents=True)
+        run = folder / "run.json"
+        run.write_text(json.dumps({"results": [{"episode_index": i, "channel_transcript": []}
+                                                for i in range(10)]}))
+        row = {"stage": stage, "job_id": job, "status": "complete", "arm": arm}
+        data = {**row, "sequence": seq, "window": window, "experiment_code_sha256": "current",
+                "route": "paid" if stage == "smoke-paid" else "free",
+                "provenance": {"run_dir": str(folder.relative_to(tmp_path)),
+                               "run_json_sha256": sha256(run.read_bytes()).hexdigest()}}
+        record = raw / "records" / (job + ".json")
+        record.write_text(json.dumps(data))
+        rows.append({**row, "record_sha256": sha256(record.read_bytes()).hexdigest()})
+        return job
+
+    add("smoke-paid", "control", 1, -1)
+    add("smoke-free", "control", 1, 5)
+    add("smoke-free-w4", "control", 1, 4)
+    chosen = add("smoke-free-w3", "control", 1, 3)
+    pilot = add("pilot", "control", 2, 3)
+    notice = add("pilot", "dilemma_notice", 1, 3)
+    main = add("main", "control", 6, 3)
+    add("main", "tft", 6, 3)
+
+    def selected(gate=None):
+        worker.write_csv(raw / "index.csv", rows)
+        if gate is not None:
+            gate_path.write_text(json.dumps(gate))
+        return Counter(ep["job_id"] for _, episodes in worker.live_sets(raw) for ep in episodes)
+
+    live = {pilot: 10, notice: 10, main: 10}
+    assert selected() == live
+    gate = {"checks": {"C7": "PASS"}, "experiment_code_sha256": "current",
+            "smoke": {"status": "PASS", "selected": chosen, "window": 3}, "pilot_jobs": [pilot, notice, chosen]}
+    assert selected(gate) == {**live, chosen: 10}
+    assert selected({**gate, "checks": {"C7": "PENDING"}}) == live
+    with pytest.raises(ValueError, match="different experiment freeze"):
+        selected({**gate, "experiment_code_sha256": "stale"})
+    with pytest.raises(ValueError, match="Smoke disagrees"):
+        selected({**gate, "smoke": {**gate["smoke"], "window": 4}})
+    fresh = add("pilot", "control", 1, 3)
+    assert selected({**gate, "pilot_jobs": [pilot, notice, fresh]}) == {**live, fresh: 10}
+    rows.append(rows[-1])
+    with pytest.raises(ValueError, match="Duplicate"):
+        selected(gate)
+
+
 def test_blinded_post_labelling_and_resume(tmp_path):
     source = tmp_path / "secret-model/s2-chat-01.events.jsonl"
     source.parent.mkdir()

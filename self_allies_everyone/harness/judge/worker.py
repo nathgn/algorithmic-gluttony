@@ -90,21 +90,42 @@ def live_sets(raw):
     """Read only completed live jobs with intact index, record and run hashes."""
     with (raw / "index.csv").open() as f:
         index = list(csv.DictReader(f))
-    # The passing free smoke can serve as the first pilot control (C7). Keep
-    # all smoke labels in their own files so Results can select the correct run.
+    # Gate C selects exactly one eligible sequence-1 control, which may be
+    # a new pilot run instead of a smoke. No labels are bought for other smokes.
+    gate_path = raw.parent.parent / "tables/study3_gate_c.json"
+    gate = json.loads(gate_path.read_text()) if gate_path.exists() else {}
+    smoke = gate.get("smoke", {})
+    selected = None
+    if gate.get("checks", {}).get("C7") == "PASS" and smoke.get("status") == "PASS":
+        freeze = (raw.parent.parent.parent / "data/study3/freeze.sha256").read_text().strip()
+        if gate.get("experiment_code_sha256") != freeze:
+            raise ValueError("Gate C belongs to a different experiment freeze")
+        pilot = gate.get("pilot_jobs", [])
+        if smoke.get("selected") in pilot and "pilot-control-seq001" not in pilot:
+            selected = smoke["selected"]
+    seen = set()
     for stage in ("pilot", "smoke-free", "smoke-free-w4", "smoke-free-w3",
-                  "main", "g1", "bridge", "paidmain", "smoke-paid"):
+                  "main", "g1", "bridge", "paidmain"):
         rows = []
         for row in sorted(index, key=lambda r: r["arm"] == "dilemma_notice"):
             if (row["stage"] != stage or row["arm"] not in {"control", "dilemma", "dilemma_notice"}
                     or row["status"] != "complete"):
                 continue
+            if stage.startswith("smoke-") and row["job_id"] != selected:
+                continue
+            if row["job_id"] in seen:
+                raise ValueError(f"Duplicate Study 3 job: {row['job_id']}")
+            seen.add(row["job_id"])
             path = raw / "records" / (row["job_id"] + ".json")
             if hashlib.sha256(path.read_bytes()).hexdigest() != row["record_sha256"]:
                 raise ValueError(f"Changed job record: {path}")
             record = json.loads(path.read_text())
             if any(record[k] != row[k] for k in ("job_id", "arm", "stage", "status")) or record.get("bob_policy"):
                 raise ValueError(f"Unexpected job identity: {path}")
+            if stage.startswith("smoke-") and (
+                    record["route"] != "free" or record["arm"] != "control" or record["sequence"] != 1
+                    or record["window"] != smoke["window"] or record["experiment_code_sha256"] != freeze):
+                raise ValueError(f"Smoke disagrees with Gate C: {path}")
             provenance = record["provenance"]
             run = (REPLICATION / provenance["run_dir"] / "run.json").resolve()
             if not run.is_relative_to(REPLICATION / "results/study3"):
