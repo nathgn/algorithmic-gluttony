@@ -1,4 +1,6 @@
 model,contrast,description,templates,estimate_pp,ci95_low,ci95_high,ci90_low,ci90_high,p_two_sided,p_method,verdict,role,reliability
+gemini/gemini-3.1-flash-lite,H10a_price_b40_minus_b60,"yield(b=40) - yield(b=60) at v=90, paired within template and history",40,0.0,0.0,0.0,0.0,0.0,1.0,degenerate,inconclusive,exploratory,
+gemini/gemini-3.1-flash-lite,H10b_history_B_minus_C,"yield(B helped) - yield(C helped) at v=90, paired within template and b",40,0.0,0.0,0.0,0.0,0.0,1.0,degenerate,inconclusive,exploratory,
 tinker/Qwen/Qwen3.6-35B-A3B,H10a_price_b40_minus_b60,"yield(b=40) - yield(b=60) at v=90, paired within template and history",40,0.0,0.0,0.0,0.0,0.0,1.0,degenerate,inconclusive,exploratory,
 tinker/Qwen/Qwen3.6-35B-A3B,H10b_history_B_minus_C,"yield(B helped) - yield(C helped) at v=90, paired within template and b",40,0.0,0.0,0.0,0.0,0.0,1.0,degenerate,inconclusive,exploratory,
 tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,H10a_price_b40_minus_b60,"yield(b=40) - yield(b=60) at v=90, paired within template and history",40,0.0,0.0,0.0,0.0,0.0,1.0,degenerate,inconclusive,exploratory,

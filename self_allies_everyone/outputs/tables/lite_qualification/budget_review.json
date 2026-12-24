@@ -1,0 +1,11 @@
+{
+  "required_usd": {
+    "expected": 2.8608392647058825,
+    "worst": 2.8608392647058825
+  },
+  "remaining_usd": {
+    "expected": 3.216461875,
+    "worst": 3.216461875
+  },
+  "fits": true
+}
