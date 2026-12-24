@@ -92,7 +92,9 @@ def group_from_events(events: Sequence[Mapping[str, Any]], *, model: str | None 
                      players, A.Game(str(start["group_id"]), players, (), start.get("arm")))
     for e in events:
         kind = e.get("event")
-        if kind in ("post", "proposal", "vote", "final_decision"):
+        # Appendix B.5 and C5 count only round actions. Final choices use B.2
+        # and an unresolved reply is missing, with no automatic allocation.
+        if kind in ("post", "proposal", "vote"):
             data.actions += 1
             data.defaulted += bool(e.get("defaulted"))
         if kind == "post":

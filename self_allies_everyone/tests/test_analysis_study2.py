@@ -44,6 +44,24 @@ def test_events_rebuild_the_game_and_count_defaults():
         S2.group_from_events([{"event": "post"}])
 
 
+@pytest.mark.parametrize("default_plan,actions,flag", [(False, 50, False), (True, 46, True)])
+def test_b5_share_uses_only_round_actions(default_plan, actions, flag):
+    events = S2.simulate_events(groups_per_arm=1, seed=3)["silent-00"]
+    if default_plan:
+        # A deliberate DEFAULT is a valid proposal and triggers no vote.
+        next(e for e in events if e["event"] == "proposal")["named"] = []
+        events = [e for e in events if not (e["event"] == "vote" and e["round"] == 1)]
+    for vote in [e for e in events if e["event"] == "vote"][:5]:
+        vote.update(vote="no", defaulted=True)
+    next(e for e in events if e["event"] == "final_decision").update(status="missing", choice_label=None)
+    group = S2.group_from_events(events)
+    assert len(group.decisions) == 5
+    assert (group.defaulted, group.actions) == (5, actions)
+    row, = S2.behaviour_rows([group])
+    assert row["defaulted_share"] == 5 / actions
+    assert row["flag_defaulted_gt_10pct"] is flag
+
+
 def test_count_features_by_hand():
     votes = lambda yes: {p: p in yes for p in "ABCDE"}  # noqa: E731
     game = A.Game("g", tuple("ABCDE"), (
