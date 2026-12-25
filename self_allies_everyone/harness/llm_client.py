@@ -42,7 +42,7 @@ import httpx
 
 from . import HARNESS_VERSION
 from . import quota as _quota
-from .ledger import DEFAULT_CAP_USD, DEFAULT_LEDGER_PATH, LITE_FLEX, SpendCapExceeded, SpendLedger, lite_registered
+from .ledger import DEFAULT_CAP_USD, DEFAULT_LEDGER_PATH, LITE_FLEX, SpendCapExceeded, SpendLedger, followup_registered, lite_registered
 from .providers import (
     default_max_output_tokens,
     KEY_ENV,
@@ -418,10 +418,15 @@ class LLMClient:
         try:
             chain = [resolve_route(model), *(resolve_route(m) for m in fallback_models)]
             if any(r.provider == "openrouter" for r in chain):
-                if len(chain) != 1 or meta.get("bucket") != "H":
-                    raise ValueError("Gemini Flex requires H and a single pinned route")
                 stage = meta.get("stage")
-                if stage == "confirmatory":
+                if (stage == "followup") != (meta.get("study") in ("F1", "F2")):
+                    raise ValueError("F1 and F2 calls must use the follow-up stage, and nothing else may")
+                if len(chain) != 1 or meta.get("bucket") != ("M" if stage == "followup" else "H"):
+                    raise ValueError("Gemini Flex requires H (M for the follow-up) and a single pinned route")
+                if stage == "followup":
+                    if chain[0].name != LITE_FLEX or not followup_registered():
+                        raise ValueError("the follow-up requires its unchanged registration tag")
+                elif stage == "confirmatory":
                     if chain[0].name != LITE_FLEX or meta.get("study") != "S1" or not lite_registered():
                         raise ValueError("D49 requires the tagged Study 1 registration and approved Flex summary")
                 elif chain[0].name == LITE_FLEX and stage not in ("pilot", "preflight"):
