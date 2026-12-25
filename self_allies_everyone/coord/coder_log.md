@@ -900,3 +900,31 @@ Direct G1 remains behind D28 priorities and subject to the day-10 calendar rule.
   all 520 responses are recorded. Missing-answer bounds are separate from sampling
   intervals. Use `analysis.study4 --stage costgrid` on the paired T1 probe and grid
   journals after completion. Do not touch the two Gate B snapshots.
+
+## Final batch · 25 December 2026 UTC
+
+The December 24 16:04 Pacific cutoff supersedes the earlier expansion schedule.
+No additional experiments or model labels. Preserve the separate direct player and
+exclude it from all results and completion criteria. The two independent file checks
+confirmed 20 Tinker groups, 200 public rounds, 100 final tables and two settlements.
+Each silent group needs five forecasts. Each chat group needs ten. This corrects
+the earlier 180 outstanding estimate to 130. No forecast values enter the results.
+
+At 00:54:56 UTC the command below launched PID 972, Python 973 (4d665a0).
+One locked worker, no model calls until the 08:02 UTC daily reset at the earliest.
+The worker rechecks the fixed group file, both fingerprints, original journal hashes,
+outstanding keys, limits and holds before dispatch. Check the process and log before
+considering recovery. Existing 20-retry backoff and ten daily pauses remain in force.
+
+```sh
+uv run --frozen python -m self_allies_everyone.harness.launch --name tinker_settlement -- uv run --frozen python -u -m self_allies_everyone.harness.study2.settle --dispatch
+```
+
+An offline transport test on temporary copies exercised exactly 130 forecast slots
+and 90 decisions, with 18 lotteries and no public actions. The campaign files were
+not used as output. The cutoff filter initially broke a generic four-player-model
+fixture. The loader now isolates the offline test from the live cohort and suppresses
+operational forecasts in the report (8076219). All 42 targeted tests passed.
+At 00:56:16 UTC the live ledger reconciled 32,895 entries to $10.189779775 expected,
+$12.466419775 worst case, zero holds. W4 had 465 unique free samples (8 malformed).
+The auction grid remains queued behind Core C. No completion announcement yet.

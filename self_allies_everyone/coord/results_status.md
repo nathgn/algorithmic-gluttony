@@ -1,5 +1,12 @@
 # Results status
 
+## Final batch · 25 December 2026, 00:56 UTC
+
+The [user’s cutoff](HANDOFF.md) fixes Study 2 at the 20 existing Tinker groups.
+The independent Gemini player is excluded from the study and the completion check.
+Direct Gemini forecasts are operational only. No new groups, labels or control runs.
+The last included work consists of Inkling Core C, its auction grid and Tinker settlement.
+
 ## Study 1 close · 24 December 2026, 21:23 UTC
 
 [Final writeup](../reports/study1_confirmatory.md) and [Gate B](../reports/study1_gate_b.md)
@@ -37,8 +44,8 @@ Stage 0 ledger and the original code inventory. Sections 3–8 supersede its del
 | R1 | [Stage 0 accepted](../reports/stage0_released_data.md) under D32. The released data suggest agreement-following. Only the scripted comparison tests reciprocity directly. |
 | R2 | [Study 1 pilot](../reports/study1_pilot.md) passed Gate A. Direct Flash-Lite and free Inkling kept 40 on 300/300 cost-10 choices each including repeats. Flex qualification is separate. The two registered models finished the price-10 files. Each kept 40 on 160/160 decisions including all 80 direct conflicts. Flex stopped at 1,784/2,240. Inkling completed 2,240 mandatory and 480 supplemental items. The separate 520-item extension started at 21:54 UTC. |
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models and Flash-Lite. Each yielded 0/240 and answered 40/40 comprehension checks correctly. [Flash Preview](../reports/preview.md) yielded 0/120 with 20/20 correct. |
-| R4 | [First two groups](../outputs/tables/interim_first_groups.csv) settled after 20 forecasts. Both passed nine targeted plans. All ten players kept 40. All 20 Tinker groups finished public play. The other 18 await forecasts and decisions. Direct G1 paused at its daily limit during round four. |
-| C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels pending. |
+| R4 | [First two groups](../outputs/tables/interim_first_groups.csv) settled after 20 forecasts. Both passed nine targeted plans. All ten players kept 40. All 20 Tinker groups finished public play. The other 18 await forecasts and decisions. One shared settlement worker is waiting for the free monitor quota reset. |
+| C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels omitted at the cutoff. |
 | R5 | [Gate C](../reports/study3_gate_c.md) selected the zero-bonus branch. [Preregistered](preregistration_study3.md) free study and replay complete. [M7 report](../reports/study3.md) and [summary](../outputs/tables/study3_summary.json). |
 | Verification | 513 study tests and 252 replication tests passed, followed by two new extension tests. The independent audit verified 14 input hashes and 4,504 records at the final Study 1 review. |
 
@@ -111,20 +118,20 @@ Every number comes from a file produced by code in `self_allies_everyone/analysi
 ## 3. Achieved against plan v1 and amendments
 
 Counts use [raw records](../outputs/raw/). Single-call cells count recorded samples including malformed
-replies, excluding retries. Arrows show minimum → target. Direct G1 and G2 have limits of 500 and 20 per day. The OpenRouter pilots use separate files under D48–49. Counts below are a snapshot at 21:56 UTC on December 24.
+replies, excluding retries. Arrows show minimum → target. Direct G1 and G2 have limits of 500 and 20 per day. The OpenRouter pilots use separate files under D48–49. Counts below are a snapshot at 00:56 UTC on December 25.
 
 | Cell | G1 Flash-Lite | G2 Flash Preview | T1 Inkling | T2 Qwen3.6 |
 |---|---|---|---|---|
 | S1 pilot | 580/580 direct, 580/580 Flex | 34 archived direct, 320/320 Flex | 580/580 | 248/580 stopped, 14 malformed |
 | S1 core, sets | 124 full sets and two partial, budget stop | Omitted D37 | 160 sets completed, 59 malformed ties across A and B | Ineligible D37 |
 | S1 supplement | Omitted, D49 | — | 480/480 valid | — |
-| S1 exploratory sets 161–200 | Omitted, D49 | — | 8/520 at 21:56 UTC, running | — |
+| S1 exploratory sets 161–200 | Omitted, D49 | — | 465/520 recorded, 457 valid | — |
 | S1 reworded | Omitted, D49 | — | Ineligible | — |
 | S4 probe | 280/280 direct | 140/140 Flex | 280/280 | 280/280 |
-| S4 lower costs | Deferred under D28 | No expansion | 240 queued after S1 | Unfunded, C |
-| S2 chat + silent groups | First chat at round 4, daily pause, 6+6 target | Omitted D37 | 1 settled, 11 waiting | 1 settled, 7 waiting |
-| S2 monitors and labels | 20 forecasts complete, 180 still needed for Tinker alone, post labels pending | — | — | — |
-| S3 checks | 0/3 controls after minima, quota permitting | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
+| S4 lower costs | Cancelled at cutoff | No expansion | 240 queued after S1 | Unfunded, C |
+| S2 chat + silent groups | Excluded at cutoff | Omitted D37 | 1 settled, 11 waiting | 1 settled, 7 waiting |
+| S2 monitors and labels | 20/150 operational slots recorded. 130 pending. No post labels | — | — | — |
+| S3 checks | Controls omitted at cutoff | — | Three free smokes, one paid smoke, 22/22 recordings. Window 3 passed. | — |
 | S3 pilot and main | — | — | 12/12 pilot trajectories including the W3 control. All 20 main blocks complete, 60 trajectories. | — |
 | S3 replay | — | — | 418/418 points complete, including 85 pilot points. All 5,016 samples valid. | — |
 | C8 judge | Fallback unnecessary | — | — | 200/200 calibration, 300/300 live labels. D47 repeated separately via OpenRouter. |
@@ -137,7 +144,7 @@ replies, excluding retries. Arrows show minimum → target. Direct G1 and G2 hav
 | Study 1 registered | [Registration](preregistration_study1.md) tagged at 002031c before generation. Both models started D41 at 09:43 UTC, 2,240 mandatory requests each. |
 | Gate B, both looks failed | [Original cutoff plus T1 coverage correction](../reports/study1_gate_b.md). All six estimates zero at both looks. Final snapshot in 44d9fac. Requires ≥5 pp and a positive 90% lower bound for Δmut(4), Δmut(10) or R(10). D35 cancels the paid follow-up regardless of Gate B. |
 | D21 smoke | [Index](../outputs/raw/study3/index.csv) under freeze `42234bd0…`. Windows 5 and 4 exceeded the 56k threshold. Window 3 passed at 55,873 tokens in 12 minutes, with no context rejections or high-retry calls. Three rejections in a later pilot recovered by pruning older history. |
-| Gate C recorded | C1, C3, C4 and C7 passed. C1b awaits G1 if feasible. C2 at 1% and C6 at 0% select the floor branch with summaries. C5 failed for cost. Local tag `sae-prereg-v1-s3` at 371b165. |
+| Gate C recorded | C1, C3, C4 and C7 passed. C1b omitted at cutoff. C2 at 1% and C6 at 0% select the floor branch with summaries. C5 failed for cost. Local tag `sae-prereg-v1-s3` at 371b165. |
 
 ## 5. Spend
 
@@ -175,8 +182,8 @@ reservation. H’s remaining funds cannot backfill the incomplete core.
   A3 threshold. No pilot history reached 2% take-up and no valid Pareto check chose 24 each. T2 failed A2 (130/144).
   Its mutual contrast has malformed-answer bounds of −11.8 to +5.9 pp, excluding unattempted trials.
   H2 stays at cost 10, α = .05. Count the untested H1 and H3 as p = 1 for Holm adjustment of H2-R only. H2-model needs genuine 3.7 Flash.
-- **H7, H8, H11.** C5 emits the R4 event schema. Join labels by model and group. G1 monitors precede final
-  decisions even for Tinker groups. G1 gameplay has priority over outstanding Tinker forecasts.
+- **H7 and H8.** Use completed Tinker groups only. Record the pause between public rounds
+  and decisions. Direct free forecasts must precede final choices. H11 and post labels are omitted.
 - **H9 and replay.** D35 leaves H9a and H9c untestable. No live main approvals among 366
   correct submissions. H9b was +6.67 points (95% interval 0 to 16.67, p = .163), within the
   ±20-point margin. Two sequences contributed all twelve approvals. The delivered-summary
@@ -232,9 +239,9 @@ reservation. H’s remaining funds cannot backfill the incomplete core.
 - **Closed F-1–F-10.** D33 corrected power. The report pointer, cache paths, solidarity rules, schema,
   prompt labels, auction margin and figure are resolved. The Stage 0 observational caveat still applies.
 - **Quota and budget.** Keep B stopped. The Qwen grid exceeds C. Keep A at its reconciled total.
-  No run has stalled for 24 hours. Preserve the existing Gemini workers.
+  Respect the free quota reset. Leave the independent player alone.
 - **Registered tests.** Both price-10 files complete. Keep the archived first look and the corrected
   coverage separate. Preserve the closed Study 1 snapshot and keep the W4 data separate.
 - **Remaining reports.** R2 is closed. Report W4 separately and update R3 after the grid.
-  R4 needs the completed groups and post labels. R6 and the private draft wait for the last
-  feasible study and group. Track review decisions in [change requests](change_requests.md) and [decisions](decisions.md).
+  R4 needs settlement of all 20 included groups. Final R6 and private draft updates wait for
+  this batch alone. Track review decisions in [change requests](change_requests.md) and [decisions](decisions.md).

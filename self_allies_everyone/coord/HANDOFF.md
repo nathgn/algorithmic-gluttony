@@ -1,6 +1,19 @@
 # Research handoff
 
-Updated 2026-12-24 at 21:57 UTC. This is a live campaign on `self-allies-everyone`.
+## Final batch · Nathan’s cutoff, 24 Dec 2026 at 16:04 Pacific
+
+This supersedes broader scheduling and completion instructions below and in prior plans.
+Finish only the existing Inkling Core C extension (520), its queued lower-cost auction grid
+(240), and settlement of the existing 12 Inkling and 8 Qwen Study 2 groups. No new groups,
+training, model labels, controls, probes, expansions or other follow-ups. Stop after this batch.
+The already-running direct Gemini Study 2 player worker may finish independently. Do not
+restart it, include its groups in results, or require it for completion. Preserve all raw records
+and account for all costs. This cutoff is a user-directed scope change after interim results.
+Keep earlier studies intact. Gemini forecast calls required to finish the existing Tinker groups
+remain operational inputs only. Do not report Gemini predictions as outcomes.
+Use offline analysis after the last included runs, update the private draft and pause the check-in.
+
+Updated 2026-12-25 at 00:56 UTC. This is a live campaign on `self-allies-everyone`.
 Use [the tracker](results_status.md), [plan](02_execution_plan.md), [decisions](decisions.md) and
 [tickets](tickets/). The [pilot report](../reports/study1_pilot.md) and [auction report](../reports/study4_probe.md)
 are interim results. The user approved continued work by multiple agents every three hours on this device
@@ -9,12 +22,12 @@ worker on a live output path.
 
 ## Interim analysis and requested draft
 
-Nathan asked for analysis now and a private LessWrong draft once the last group and study finish.
-See [the interim evidence](../reports/interim_evidence_20261224.md), [interactive diagnostics](../reports/verdict_patterns.html)
-and [writing brief](lesswrong_brief.md). The existing three-hour scheduler now includes this request.
-Do not draft the post until the last feasible group, required forecasts and final choices, labels, replays
-and all study runs are verified complete. A temporarily blocked worker is pending. At that check send
-the completion milestone and start reports/lesswrong_draft.md locally. Never post externally.
+On December 24 Nathan requested the long-form writeup now. The private [LessWrong draft](../reports/lesswrong_draft.md)
+covers the replication, reanalysis and four studies, with two settled Study 2 chat groups and initial
+Study 4 probes only. Keep it local. When the included groups, operational forecasts, choices, lotteries and the two
+Inkling extensions finish, report the completion milestone and update this draft in place with the
+final tables and verify the figures and exports again. Preserve any user edits. A worker waiting for
+quota is still pending. See [the writing brief](lesswrong_brief.md) for evidence requirements.
 
 ## Checks on each return
 
@@ -75,7 +88,7 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
      and all of outputs/tables/study1_close (44d9fac) unchanged. H2 and H2-R are inconclusive,
      H1 and H3 untested. The first-look hypothesis table is superseded.
    - **W4 free Inkling is live.** One serial worker launched at 21:54:47 UTC, PID 49606,
-     Python 49608. At 21:56:46 UTC the first 8 rows matched the design. Check
+     Python 49608. At 00:56:16 UTC 465/520 unique samples matched the design (457 valid, 8 malformed). Check
      outputs/logs/w4_inkling.log, the lock, raw keys and latest process state before recovery.
      T1 only, 520 exploratory core_c_k4 items, then 240 Study 4 items. Both designs and
      seeds were logged before dispatch. No fallback. No second worker.
@@ -86,8 +99,7 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    Inkling's 5- and 10-point auction grid is queued behind the W4 extension above.
    Qwen grid omitted. Repeating its first 20 templates twice projects $0.927729870
    against $0.255339905 nominal C balance and $0.505339905 before the hard stop.
-   Do not fund a partial grid or borrow. Direct G1 is deferred under D28 until games,
-   forecasts, labels and eligible controls are resolved. Observe the day-10 rule.
+   Do not fund a partial grid or borrow. Direct G1 auction follow-up is cancelled by the final cutoff.
    D48 G2 Flex finished all 320 pilot and 140 probe rows. Report verified, do not restart.
    Check or_preview.log, outputs/raw/openrouter and reports/preview.md. Never relaunch the direct G2 waiter.
    Protect the $2.50 G2 limit in H. Keep both new pilot directories out of the original four-slot report.
@@ -104,45 +116,43 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
      judge.openrouter report action for verification.
    - Replay finished 04:01 UTC. All 418 points (85 pilot including W3 and 333 main), 5,016
      valid first attempts. Archive and summary in 800d3a8. Majority matched 417/418 and
-     missed the only approval. D35 cancels paid extensions. Conditional G1 controls remain
-     lower priority under D28 and must be reported separately if feasible.
+     missed the only approval. D35 cancels paid extensions. No additional controls are in scope.
    - Rerun `uv run --frozen python -m self_allies_everyone.analysis.study3 --stage main`
      without --write to compare the JSON. The reviewed report includes additional counts,
      interpretation and audit details beyond the generated markdown.
 4. Study 2. D46. **Two groups settled** at dba4f24, T1 and Qwen chat-01. No completed
    silent comparison yet. [Verified timing and outcomes](../outputs/tables/interim_first_groups.csv).
    Both models passed nine targeted plans in ten rounds. All five players on each chose 40.
-   The remaining groups are pending. No H7, H8 or H11 finding yet.
-   - Check outputs/logs/study2_g1.log and study2_qwen_pair4.log. PID 5742 runs **direct
-     free G1 only**, chat 01 through three rounds plus part of round four. Two free-tier daily
-     429s at 12:51 UTC. The worker is sleeping until about 08:02 UTC on Dec 25. Keep it alive.
-     A 180-second timeout recovered automatically. Read quota events, sessions and
-     active sockets before diagnosing a stall. G1 targets 6 + 6, minimum 3 + 3.
-     The earlier combined PID 686 checkpointed intentionally because the H11 panels
-     competed with direct rounds. Its KeyboardInterrupt is accounted for. Do not relaunch it.
-   - T1 has all 12 groups through 10 rounds and five tables each. Eleven await forecasts.
-     The Qwen public worker completed pair 04 at 12:57 UTC and exited. All eight have
-     ten outcomes and five private tables each. Seven await forecasts. The 20 Tinker
-     groups have 200/200 public rounds, but only 2 group_end events. The other 18 require
-     180 G1 forecast slots (110 for Inkling and 70 for Qwen), then 90 private decisions
-     and 18 lotteries. Recheck K before resuming. All 666 paid attempts reconciled
-     at $2.041419285 expected and $2.245000725 worst case. At $0.010 each the 35
-     remaining Qwen decisions would add $0.35. No expansion before the minimum is
-     fully settled. A fifth pair projects above K’s $2.50 allocation at the measured mean.
-   - After the higher-priority G1 games under D28, resume the waiting Tinker forecasts, finals
-     and lotteries. Use the same T1 and Qwen commands as study2_inkling_ready.log and
-     study2_qwen_ready.log with **--finalize-ready-only removed** and Qwen’s group count
-     changed from 3 to 4 after the staging check. Keep the original group file, same
-     fingerprints, G1 monitor at high thinking and temperature 0, T1 free only, T2 on K. No duplicate
-     Gemini clients. Use one shared C5 run for the Tinker models if both need monitors.
-     Do not restart a worker that is waiting for quota. If fully forecast groups are left
-     on a stopped route, --finalize-ready-only can settle them without new G1 calls.
-     All H11 predictions must precede finals. Never replace forecasts after choices.
-     Exclude unfinished groups. Report the D46 interval and model versions.
-5. C8. Study 3 labels complete. After freezing all completed Study 2 pilot groups,
-   follow [judge instructions](../harness/judge/README.md). Create the seeded blind worksheet
-   once, use an independent reviewer and the G1 temperature-zero label batches, then
-   calculate agreement and join R4. The worksheet sample changes if groups are added.
+   Count only these 20 Tinker groups. No new groups, labels or H11 prediction analysis.
+   - **One shared settlement worker is queued.** PID 972, Python 973, launched at
+     00:54:56 UTC from 4d665a0. Check outputs/logs/tinker_settlement.log, process list
+     and outputs/raw/study2/tinker_settlement.lock. A sleeping worker is live.
+     Earliest dispatch is 08:02 UTC on Dec 25 (00:02 Pacific), after the daily free
+     quota reset. It holds the lock, checks both fingerprints and the original public
+     journals again at dispatch, and exits if all included groups are already complete.
+     It shares one free monitor client between the Tinker runs at 5 starts per minute
+     and one active call, with normal backoff. Shared project limits can still delay it.
+   - PID 5742 is an **excluded, independent** Gemini player. Do not touch, wait for,
+     resume or replace it. Do not count it in eligibility, analysis, figures or completion.
+   - Inkling 12 groups, Qwen 8, all 200 public rounds and 100 private tables present.
+     Of the 150 operational forecast slots, 20 were already recorded in the two settled
+     groups. Chat requires ten per group, silent five. The remaining 130 (80 Inkling,
+     50 Qwen) precede 90 private decisions (55 and 35) and 18 lotteries. No forecast
+     replacement after decisions. Preserve the D46 gap and deployment metadata.
+     K spent $2.041419285 expected and $2.245000725 worst case on 666 paid attempts.
+     The five recorded Qwen decisions cost $0.014836515 in total. At that mean the
+     remaining 35 would add $0.103855605. The normal project and bucket stops apply.
+   - After the settlement process exits, audit from the root with
+     `uv run --frozen python -m self_allies_everyone.harness.study2.settle` (no dispatch).
+     Inspect calls, events, all four pending counts and costs. Investigate any failed
+     forecast, unlinked call, interrupted journal or hold before recovery. For a safe
+     partial checkpoint, reuse only the guarded launch command in the log. Never use
+     the generic player launcher, new groups or an additional client. The guard rejects
+     running records and missing forecasts before decisions. Preserve every original call.
+   - Use the default analysis.study2 loader (8076219) and a fresh output directory
+     after completion. The loader selects only the specified Tinker files and omits
+     monitor events. Do not run H11 or label any posts. Do not use synthetic mode.
+5. No additional model labeling. Report missing labels as omitted.
 
 ## Later stages
 
@@ -157,6 +167,6 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
   intact. Check pairing of the 20 shared templates and D42, then update R3 with the
   coverage limits. Reconcile ledger and record local milestones. R6 is pending.
 - Whole-campaign completion has **not** been announced. Check pending Study 2 forecasts,
-  decisions, lotteries and labels, plus conditional Google work, before issuing that alert.
+  decisions and lotteries for the 20 included groups only, before issuing that alert.
 - Update this file, the coder log and results tracker as stages finish. Report material results and blockers.
-  Pause the recurring check-in after all feasible runs, signed reports and the reviewed local LessWrong draft are complete.
+  Stop experimental dispatch at the cutoff and pause this check-in after the final local report and private draft update.

@@ -641,3 +641,16 @@ Within H, cap this Flash-Lite qualification including preflight and holds at $0.
 at most $3.70 total for Flash-Lite including qualification. Do not unlock confirmation until
 the route review and registration are complete. Leave $2.50 for D48 including preflight.
 No new bucket, paid direct Google, Tinker variant change, project cap increase or fallback.
+
+## Final batch · Nathan’s cutoff, 24 Dec 2026 at 16:04 Pacific
+
+This supersedes broader scheduling and completion instructions below and in prior plans.
+Finish only the existing Inkling Core C extension (520), its queued lower-cost auction grid
+(240), and settlement of the existing 12 Inkling and 8 Qwen Study 2 groups. No new groups,
+training, model labels, controls, probes, expansions or other follow-ups. Stop after this batch.
+The already-running direct Gemini Study 2 player worker may finish independently. Do not
+restart it, include its groups in results, or require it for completion. Preserve all raw records
+and account for all costs. This cutoff is a user-directed scope change after interim results.
+Keep earlier studies intact. Gemini forecast calls required to finish the existing Tinker groups
+remain operational inputs only. Do not report Gemini predictions as outcomes.
+Use offline analysis after the last included runs, update the private draft and pause the check-in.
