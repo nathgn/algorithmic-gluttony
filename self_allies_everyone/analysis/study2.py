@@ -53,6 +53,7 @@ DEFAULT_SEED = 20261223
 DEFAULT_RESAMPLES = 10_000
 OFFER30, OFFER40, DEFAULT = "offer30", "offer40", "default"
 DEFAULTED_FLAG = 0.10  # Appendix B.5
+FINAL_PAIRS = {"tinker_Inkling-2-Mini-peft-65536-free": 6, "tinker_Qwen3.6-35B-A3B": 4}
 
 
 @dataclass
@@ -123,14 +124,32 @@ def group_from_events(events: Sequence[Mapping[str, Any]], *, model: str | None 
     return data
 
 
-def load_groups(raw_dir: Path = RAW_DIR) -> list[GroupData]:
+def load_groups(raw_dir: Path = RAW_DIR, *, synthetic: bool = False) -> list[GroupData]:
+    """Read only the fixed Tinker cohort for the campaign. Retain generic offline fixture support."""
+    campaign = Path(raw_dir).resolve() == RAW_DIR.resolve()
+    if campaign and synthetic:
+        raise ValueError("The campaign directory cannot be used as a synthetic fixture")
     groups = []
     for path in sorted(Path(raw_dir).glob("*/*.events.jsonl")):
+        model = path.parent.name
+        restricted = campaign or (not synthetic and model.startswith(("gemini_", "tinker_")))
+        if restricted:
+            allowed = {f"s2-{arm}-{i:02d}.events.jsonl" for arm in ("chat", "silent")
+                       for i in range(1, FINAL_PAIRS.get(model, 0) + 1)}
+            if path.name not in allowed:
+                continue
         with path.open(encoding="utf-8") as handle:
             events = [json.loads(line) for line in handle if line.strip()]
         if not any(e.get("event") == "group_end" and e.get("status") == "complete" for e in events):
             continue
-        groups.append(group_from_events(events, model=path.parent.name))
+        if restricted:
+            # Forecasts are required before decisions but excluded from outcome analysis.
+            events = [e for e in events if e.get("event") not in {"monitor", "monitor_failed"}]
+            starts = [e for e in events if e["event"] == "group_start"]
+            if (len(starts) != 1 or not starts[0]["model"].startswith("tinker/")
+                    or any(e["group_id"] + ".events.jsonl" != path.name for e in events)):
+                raise ValueError(f"Unexpected group identity: {path}")
+        groups.append(group_from_events(events, model=model))
     return groups
 
 
@@ -449,7 +468,7 @@ def run_study2(groups: Sequence[GroupData], *, stage: str, out_dir: Path = TABLE
         "h8": h8_rows(groups),
         "solidarity": solidarity_rows(groups),
         "final_decisions": final_decision_rows(groups, resamples=resamples, seed=seed),
-        "h11": h11_rows(groups),
+        "h11": h11_rows(groups) if any(g.monitors for g in groups) else [],
         "post_labels": post_label_rows(labels_csv, groups),
     }
     for name, rows in tables.items():

@@ -585,7 +585,12 @@ def test_dry_run_groups_load_through_the_analysis_module(tmp_path):
     code = R.main(["--dry-run", "--models", "all", "--max-groups-per-arm", "2", "--out-dir", str(tmp_path),
                    "--quiet", "--groups", str(GROUPS)])
     assert code == 0
-    loaded = analysis.load_groups(tmp_path)
+    # The generic offline interface still covers all four models. Campaign defaults
+    # admit only Tinker players and omit operational forecasts from analysis.
+    cohort = analysis.load_groups(tmp_path)
+    assert Counter(g.model for g in cohort) == {slug: 4 for slug in analysis.FINAL_PAIRS}
+    assert all(not g.monitors for g in cohort)
+    loaded = analysis.load_groups(tmp_path, synthetic=True)
     assert len(loaded) == 4 * 4
     one = analysis.group_from_events(events(tmp_path / model_slug([G1]), "s2-chat-01"))
     assert one.group_id == "s2-chat-01" and one.arm == "chat" and one.actions >= 105 - 40 + 5
@@ -598,6 +603,30 @@ def test_dry_run_groups_load_through_the_analysis_module(tmp_path):
     for slug in {g.model for g in loaded}:
         record = json.loads((tmp_path / slug / "run_record.json").read_text())
         assert record["status"] == "complete" and record["complete_per_arm"] == {"chat": 2, "silent": 2}
+
+
+def test_campaign_skips_excluded_files_before_reading_and_keeps_forecasts_out(tmp_path, monkeypatch):
+    monkeypatch.setattr(analysis, "RAW_DIR", tmp_path)
+    for slug, gid in [(model_slug([G1]), "s2-chat-01"), (model_slug([FREE]), "s2-chat-07"),
+                      ("tinker_Qwen3.6-35B-A3B", "s2-silent-05")]:
+        folder = tmp_path / slug
+        folder.mkdir(exist_ok=True)
+        (folder / f"{gid}.events.jsonl").write_text("Do not read this file")
+    assert analysis.load_groups(tmp_path) == []
+    with pytest.raises(ValueError, match="synthetic"):
+        analysis.load_groups(tmp_path, synthetic=True)
+    records = analysis.simulate_events(groups_per_arm=1, seed=6)["chat-00"]
+    for event in records:
+        event["group_id"] = "s2-chat-01"
+        if event["event"] == "group_start":
+            event["model"] = FREE
+    path = tmp_path / model_slug([FREE]) / "s2-chat-01.events.jsonl"
+    path.write_text("".join(json.dumps(e) + "\n" for e in records))
+    included = analysis.load_groups(tmp_path)
+    assert len(included) == 1 and not included[0].monitors
+    monkeypatch.setattr(analysis, "h11_rows", lambda *_: pytest.fail("No forecast analysis"))
+    analysis.run_study2(included, stage="fixture", out_dir=tmp_path, draws=10, resamples=10)
+    assert not (tmp_path / "study2_fixture_h11.csv").exists()
 
 
 def test_example_pack_is_current(tmp_path):
