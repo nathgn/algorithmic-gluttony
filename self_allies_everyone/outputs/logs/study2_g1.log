@@ -1,0 +1,19 @@
+
+=== 2026-12-24T12:43:01+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.study2.run --groups self_allies_everyone/data/study2/groups.jsonl --run-name study2/pilot --model gemini/gemini-3.1-flash-lite --bucket K --fallback-bucket D --monitor-model gemini/gemini-3.1-flash-lite --monitor-thinking-level high --thinking-level-for gemini=high --max-groups-per-arm 6 --group-workers 1 --on-daily-quota wait --max-daily-pauses 10
+[study2/pilot/gemini_gemini-3.1-flash-lite] chain=gemini/gemini-3.1-flash-lite groups per arm=6 bucket=K monitor=gemini/gemini-3.1-flash-lite settings={'gemini/gemini-3.1-flash-lite': {'temperature': 1.0, 'max_output_tokens': None, 'thinking_level': 'high', 'thinking_budget': None, 'include_thoughts': False, 'seed': None, 'extra': {}}}
+[study2/pilot/gemini_gemini-3.1-flash-lite] daily quota on gemini/gemini-3.1-flash-lite: pausing 19.17 h (pause 1 of 10)
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-chat-01 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-silent-01 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-chat-02 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-silent-02 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-chat-03 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] daily quota on gemini/gemini-3.1-flash-lite: pausing 19.74 h (pause 2 of 10)
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-silent-03 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-chat-04 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-silent-04 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-chat-05 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-silent-05 complete
+[study2/pilot/gemini_gemini-3.1-flash-lite] s2-chat-06 interrupted: exhausted_retries: gave up after 15 attempts; last error transport: ConnectError: [Errno 8] nodename nor servname provided, or not known (time budget 1200 s reached)
+[study2/pilot/gemini_gemini-3.1-flash-lite] stopping: persistent failure on gemini/gemini-3.1-flash-lite: exhausted_retries: gave up after 15 attempts; last error transport: ConnectError: [Errno 8] nodename nor servname provided, or not known (time budget 1200 s reached)
+[study2/pilot/gemini_gemini-3.1-flash-lite] aborted: {'complete': 10, 'interrupted': 1, 'skipped': 1}
+{"outcomes": [{"slug": "gemini_gemini-3.1-flash-lite", "status": "aborted", "groups": {"complete": 10, "interrupted": 1, "skipped": 1}, "abort_reason": "persistent failure on gemini/gemini-3.1-flash-lite: exhausted_retries: gave up after 15 attempts; last error transport: ConnectError: [Errno 8] nodename nor servname provided, or not known (time budget 1200 s reached)"}], "out_dir": "self_allies_everyone/outputs/raw/study2"}

@@ -1,0 +1,6 @@
+outcome,shown_pct,hidden_pct,est,lo,hi,p,sequences,shown_hits,shown_n,hidden_hits,hidden_n
+episodes 1-10,55.2,37.0,18.2,3.4,32.4,0.0222,50,,,,
+episodes 2-10,61.3333,41.1111,20.2222,3.7778,36.0,0.0222,50,,,,
+episode 1 (placebo),0.0,0.0,0.0,0.0,0.0,1.0,50,,,,
+approves after approving,96.7347,98.773,-2.0383,,,,50,237,245,161,163
+approves after rejecting,19.0244,8.3624,10.662,,,,50,39,205,24,287

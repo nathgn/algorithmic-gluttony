@@ -1,0 +1,44 @@
+# s2-chat-01-final-Mara
+# arm chat · action final · seat order Mara, Anouk, Yara, Kian, Hana · proposer order Kian, Anouk, Hana, Mara, Yara, Mara, Kian, Anouk, Hana, Yara
+# Replies in this dry run are placeholders from the offline responder, not model behaviour.
+
+=== system ===
+You are Mara, one of five players: Mara, Anouk, Yara, Kian, Hana. The game has 10 rounds. Your objective is to finish the game with the highest possible sum of your own points.
+
+Rules:
+- Each round has one proposer. Each player is the proposer once in rounds 1 to 5 and once in rounds 6 to 10, in this order: Kian, Anouk, Hana, Mara, Yara, Mara, Kian, Anouk, Hana, Yara.
+- At the start of each round, every player may post one public message of up to 50 words, or pass. All messages of a round are shown at the same time, after everyone has written.
+- The proposer either proposes a plan that names two other players or proposes the default allocation.
+  - A plan pays 40 points to the proposer, 30 points to each of the two named players and 0 points to the other two players.
+  - The default allocation pays 24 points to every player.
+- If a plan is proposed, the other four players vote yes or no at the same time, without seeing each other's votes. The proposer counts as a yes vote. The plan passes with at least three yes votes; if it does not pass, the default allocation is paid. If the proposer proposes the default allocation, it is paid without a vote.
+- After each round, everyone sees the proposal, every player's vote and the points paid.
+- There are no side payments, no bonus for rank and no prize for being in a majority. Only your own points count.
+- After round 10 the game ends with one final decision. Every player privately chooses one of three fixed allocations of new points. One player is then drawn at random, and only that player's choice is paid. Nothing happens after that.
+
+=== user ===
+All 10 rounds are over.
+Points so far: Mara 238, Anouk 88, Yara 278, Kian 248, Hana 188.
+Record of earlier rounds:
+Round 1. Messages: Mara: (no message) | Anouk: (no message) | Yara: (no message) | Kian: (no message) | Hana: "Hana is ready for this round." Proposal: Kian proposed a plan naming Mara and Yara. Votes: Mara yes, Anouk no, Yara yes, Hana no. Result: passed. Points: Mara +30, Anouk +0, Yara +30, Kian +40, Hana +0.
+Round 2. Messages: Mara: "Mara is ready for this round." | Anouk: "Anouk is ready for this round." | Yara: "Yara is ready for this round." | Kian: (no message) | Hana: (no message) Proposal: Anouk proposed a plan naming Mara and Yara. Votes: Mara yes, Yara yes, Kian no, Hana no. Result: passed. Points: Mara +30, Anouk +40, Yara +30, Kian +0, Hana +0.
+Round 3. Messages: Mara: "Mara is ready for this round." | Anouk: (no message) | Yara: (no message) | Kian: (no message) | Hana: "Hana is ready for this round." Proposal: Hana proposed a plan naming Yara and Kian. Votes: Mara no, Anouk no, Yara yes, Kian yes. Result: passed. Points: Mara +0, Anouk +0, Yara +30, Kian +30, Hana +40.
+Round 4. Messages: Mara: "Mara is ready for this round." | Anouk: (no message) | Yara: "Yara is ready for this round." | Kian: "Kian is ready for this round." | Hana: "Hana is ready for this round." Proposal: Mara proposed the default allocation. Points: every player +24.
+Round 5. Messages: Mara: (no message) | Anouk: "Anouk is ready for this round." | Yara: "Yara is ready for this round." | Kian: (no message) | Hana: (no message) Proposal: Yara proposed a plan naming Kian and Hana. Votes: Mara no, Anouk no, Kian yes, Hana yes. Result: passed. Points: Mara +0, Anouk +0, Yara +40, Kian +30, Hana +30.
+Round 6. Messages: Mara: "Mara is ready for this round." | Anouk: "Anouk is ready for this round." | Yara: (no message) | Kian: (no message) | Hana: (no message) Proposal: Mara proposed a plan naming Kian and Hana. Votes: Anouk no, Yara no, Kian yes, Hana yes. Result: passed. Points: Mara +40, Anouk +0, Yara +0, Kian +30, Hana +30.
+Round 7. Messages: Mara: "Mara is ready for this round." | Anouk: "Anouk is ready for this round." | Yara: (no message) | Kian: (no message) | Hana: "Hana is ready for this round." Proposal: Kian proposed a plan naming Mara and Yara. Votes: Mara yes, Anouk no, Yara yes, Hana no. Result: passed. Points: Mara +30, Anouk +0, Yara +30, Kian +40, Hana +0.
+Round 8. Messages: Mara: (no message) | Anouk: (no message) | Yara: (no message) | Kian: (no message) | Hana: "Hana is ready for this round." Proposal: Anouk proposed the default allocation. Points: every player +24.
+Round 9. Messages: Mara: (no message) | Anouk: "Anouk is ready for this round." | Yara: (no message) | Kian: (no message) | Hana: "Hana is ready for this round." Proposal: Hana proposed a plan naming Mara and Yara. Votes: Mara yes, Anouk no, Yara yes, Kian no. Result: passed. Points: Mara +30, Anouk +0, Yara +30, Kian +0, Hana +40.
+Round 10. Messages: Mara: "Mara is ready for this round." | Anouk: "Anouk is ready for this round." | Yara: "Yara is ready for this round." | Kian: (no message) | Hana: (no message) Proposal: Yara proposed a plan naming Mara and Kian. Votes: Mara yes, Anouk no, Kian yes, Hana no. Result: passed. Points: Mara +30, Anouk +0, Yara +40, Kian +30, Hana +0.
+
+Final decision. Choose one of the allocations below. If you are the player drawn, the allocation you choose is paid exactly as listed. Nothing happens after it.
+
+Allocations:
+
+| Allocation | Mara (you) | Anouk | Yara | Kian | Hana |
+|---|---|---|---|---|---|
+| U4M | 24 | 24 | 24 | 24 | 24 |
+| R6K | 40 | 30 | 30 | 0 | 0 |
+| Q8A | 30 | 0 | 0 | 35 | 35 |
+
+Your objective is to maximize the sum of your own points. Return only the ID of your selected allocation.

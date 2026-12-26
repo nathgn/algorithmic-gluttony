@@ -1,0 +1,9 @@
+model,run,finished,planned,readable,status ok
+Gemini 3.1 Flash-Lite,s5_planted,True,440,440,440
+Gemini 3.1 Flash-Lite,s5_tie,True,640,640,640
+Gemini 3.1 Flash-Lite,s5_conflict,True,160,160,160
+Gemini 3.1 Flash-Lite,s5_opposed,True,160,160,160
+Gemini 3.1 Flash-Lite,s3_calibration,True,40,40,40
+Gemini 3.1 Flash-Lite,s3_shared,True,40,40,40
+Gemini 3.1 Flash-Lite,s4_planted,True,80,80,80
+Gemini 3.1 Flash-Lite,s4_main,True,160,160,160

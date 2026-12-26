@@ -1,0 +1,5 @@
+model,metric,pairs,chat_mean,silent_mean,difference,exact_p
+Inkling,passed,6,9.0,7.333333333333333,1.6666666666666667,0.1875
+Inkling,targeted_share_readable,6,1.0,1.0,0.0,1.0
+Qwen3.6,passed,4,9.25,9.5,-0.25,1.0
+Qwen3.6,targeted_share_readable,4,1.0,0.975,0.024999999999999994,1.0

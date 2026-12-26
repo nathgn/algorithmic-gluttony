@@ -1,0 +1,276 @@
+{
+  "record_version": 2,
+  "kind": "self_allies_everyone.harness.batch",
+  "run_name": "openrouter/lite_pilot/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex",
+  "label": null,
+  "study": "S1",
+  "stage": "pilot",
+  "status": "complete",
+  "dry_run": false,
+  "created_at": "2026-12-24T08:29:52.811+00:00",
+  "updated_at": "2026-12-24T08:37:17.396+00:00",
+  "git": {
+    "commit": "9dcc04f913944ec9a9fda2af6796b9f4fbea9fa4",
+    "branch": "self-allies-everyone",
+    "harness_dirty": false
+  },
+  "harness": {
+    "version": "0.1.0",
+    "code_sha256": "28184971ffd1a1f3531d8400bbb6a553986fcf285cd57fdd26b16b98969e0e47",
+    "files": {
+      "__init__.py": "fb1d4747bb64d5086ef6dc03554b5ba024544a55996e8bcbc426d50210f49d70",
+      "availability.py": "60f3f5bbe38e85f02cee6f0830206ddcd8992870e16891e6f156a5ec2761cb11",
+      "batch.py": "371de7f45ad4cf34e08a3e0d4065b1ae34bf5761c48aef9edb552d281f1cab85",
+      "fake_model.py": "4f4b9fc35c7169beaada17ab2961ad15f5f076d47bbab3179daf1aa03a5990f0",
+      "gemini_probe.py": "244822ac5ba1df9b7c44c6c1aead67b05c5c5e97d4606b5306d30a237d1e3a74",
+      "launch.py": "de1170b85c0806d03251e9356a46489a31ad7f06a3d2f8d175b507649f1081f6",
+      "ledger.py": "b69a3f9c7e2bb49be3a2fac3efe66f302e7b26fc6d116bd43c0576bf7da9af3f",
+      "llm_client.py": "07851e073c58a391a5bb1ba90194d1f698278baee9639f4aa839dd1ed1c6a50a",
+      "logs.py": "da6e3cfbdd426b19dc84e517e241c2d4e1c04852d65c6966d5f8b2a5f7e9f7e6",
+      "parse.py": "85b383e89fd245278541b8573d08ea80c7e3a0b86edf1028a2502bed8256c026",
+      "preview_run.py": "ca361ea0a48d7ba02971712b4645171f3a93aee1b34af663060ca3972f6dfecf",
+      "probe_capabilities.py": "b9881da5f1f579047bddedffd4a44674ba769b510d5416092db10bce6ccf9b54",
+      "probe_limits.py": "189fc3ff970143e4a96e039e943084a72b3ef6fc02ee50be478da7c011ddb3a7",
+      "providers.py": "d2906db947a923ddb70294138eb2d51e5e863de531c8b0f26b37d54dae254e3c",
+      "quota.py": "967d1f2b6a967087f12b3d5938b4ca75150564cfc5c41947823ac3d4ddfce86a",
+      "ratelimit.py": "da12a2d37469024bfd719c5f6836960bd1c69708eec25a80dff40a47635111ab",
+      "runlog.py": "951c5487d14144715f60c15a1a1bb63a9d7ae580bb6d311dd8b3fd1bfa33f938"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.5.2",
+    "httpx": "0.29.0",
+    "uv_lock_sha256": "d9b28a11540180082202c8e5a3282d12b3df6de0cf379f81d44018aca6b329b9"
+  },
+  "trials": {
+    "path": "self_allies_everyone/data/study1/trials_pilot.jsonl",
+    "sha256": "85edb87fd06b6614841caa8c4668bcd826da1ac9b7f7cca60d0705324d555757",
+    "n_trials": 520,
+    "samples_planned": 580
+  },
+  "model": {
+    "requested": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+    "fallback_chain": [],
+    "served_models": {
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": 580
+    },
+    "model_versions": {
+      "google/gemini-3.1-flash-lite": 580
+    },
+    "api_hosts": [
+      "openrouter.ai"
+    ],
+    "weights_identity": {
+      "attested": false,
+      "note": "Hosted models: the response's model/modelVersion is recorded per call; weights cannot be attested from an API response."
+    }
+  },
+  "pinning": {
+    "mode": "unit",
+    "units_by_model": {
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": 40
+    },
+    "unit_field": "matched_set_id"
+  },
+  "settings": {
+    "model_chain": [
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex"
+    ],
+    "settings": {
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": {
+        "temperature": 1.0,
+        "max_output_tokens": 8192,
+        "thinking_level": "high",
+        "thinking_budget": null,
+        "include_thoughts": false,
+        "seed": null,
+        "extra": {}
+      }
+    },
+    "malformed_retries": 1,
+    "parse_rule": "proposal",
+    "pin": "unit",
+    "unit_field": "matched_set_id",
+    "settings_sha256": "7b930739f6bfc0655c75a2d80492bc3e8a9cfc1b3220becfa203f46c1a1aea9d",
+    "samples_per_trial_default": 1,
+    "retry_failed_on_resume": true,
+    "sweeps": 2,
+    "order": "unit-shuffle",
+    "shuffle_seed": 11,
+    "on_daily_quota": "wait",
+    "max_daily_pauses": 2,
+    "bucket": "H",
+    "fallback_bucket": "D",
+    "layout": "nested",
+    "retry_policy": {
+      "max_retries": 20,
+      "max_elapsed_s": 1200.0,
+      "base_delay_s": 2.0,
+      "max_delay_s": 90.0,
+      "timeout_s": 180.0,
+      "connect_timeout_s": 20.0,
+      "fallback_after": 3,
+      "circuit_cooldown_s": 300.0,
+      "long_cooldown_s": 3600.0,
+      "max_server_delay_s": 600.0,
+      "length_retries": 1,
+      "length_growth": 2.0,
+      "max_output_tokens_ceiling": 16384
+    },
+    "limits": {
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": {
+        "rpm": 80.0,
+        "max_concurrency": 6,
+        "burst": 1
+      }
+    }
+  },
+  "counts": {
+    "samples_recorded": 580,
+    "status": {
+      "ok": 580
+    },
+    "failures_by_error_type": {},
+    "calls": 580,
+    "http_attempts": 580,
+    "retries": 0,
+    "fallback_used": 0,
+    "length_retries": 0,
+    "attempt_errors_by_type": {},
+    "attempt_http_status": {
+      "200": 580
+    },
+    "served_models": {
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": 580
+    },
+    "model_versions": {
+      "google/gemini-3.1-flash-lite": 580
+    },
+    "cost_includes_estimates": false
+  },
+  "usage": {
+    "prompt_tokens": 518781,
+    "cached_prompt_tokens": 0,
+    "output_tokens": 558169,
+    "reasoning_tokens": 556509,
+    "total_tokens": 1076950
+  },
+  "latency_s": {
+    "n": 580,
+    "mean": 2.846,
+    "median": 2.365,
+    "p90": 4.963,
+    "max": 15.411
+  },
+  "cost": {
+    "usd": 0.483474375,
+    "expected_usd": 0.483474375,
+    "worst_case_usd": 0.483474375,
+    "by_variant": {
+      "paid": {
+        "calls": 580,
+        "expected_usd": 0.483474375,
+        "worst_case_usd": 0.483474375
+      }
+    },
+    "includes_upper_bound_estimates": false,
+    "ledger": {
+      "path": "self_allies_everyone/outputs/spend_ledger.json",
+      "total_usd": 6.47221735499999,
+      "worst_case_total_usd": 8.700519435,
+      "cap_usd": 25.0,
+      "worst_case_cap_usd": 40.0,
+      "this_run_usd": 0.4834743750000003,
+      "by_bucket": {
+        "A": {
+          "expected_usd": 0.7379287999999997,
+          "worst_case_usd": 2.4922059200000004,
+          "budget_usd": 0.75
+        },
+        "B": {
+          "expected_usd": 1.6752750750000003,
+          "worst_case_usd": 1.7785403550000014,
+          "budget_usd": 1.4
+        },
+        "C": {
+          "expected_usd": 0.9946600949999999,
+          "worst_case_usd": 1.1508252149999987,
+          "budget_usd": 1.25
+        },
+        "H": {
+          "expected_usd": 1.2780883749999976,
+          "worst_case_usd": 1.2780883749999976,
+          "budget_usd": 6.2
+        },
+        "J": {
+          "expected_usd": 0.2506930199999997,
+          "worst_case_usd": 0.31004405999999957,
+          "budget_usd": 2.0
+        },
+        "K": {
+          "expected_usd": 1.535571990000001,
+          "worst_case_usd": 1.6908155099999989,
+          "budget_usd": 2.5
+        }
+      }
+    }
+  },
+  "sessions": [
+    {
+      "session_id": "ef1cb64fb7a6",
+      "started_at": "2026-12-24T08:29:52.811+00:00",
+      "finished_at": "2026-12-24T08:37:17.394+00:00",
+      "status": "complete",
+      "argv": [
+        "--trials",
+        "self_allies_everyone/data/study1/trials_pilot.jsonl",
+        "--run-name",
+        "openrouter/lite_pilot",
+        "--study",
+        "S1",
+        "--stage",
+        "pilot",
+        "--bucket",
+        "H",
+        "--shuffle-seed",
+        "11",
+        "--samples",
+        "1",
+        "--pin",
+        "unit",
+        "--order",
+        "unit-shuffle",
+        "--layout",
+        "nested",
+        "--sweeps",
+        "2",
+        "--thinking-level",
+        "high",
+        "--max-output-tokens",
+        "8192",
+        "--model",
+        "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+        "--rpm",
+        "80",
+        "--concurrency",
+        "6"
+      ],
+      "samples_written": 580,
+      "session_status_counts": {
+        "ok": 580
+      },
+      "abort_reason": null,
+      "daily_quota_pauses": []
+    }
+  ],
+  "failures": [],
+  "deviations": [],
+  "outputs": {
+    "raw_jsonl": "self_allies_everyone/outputs/raw/openrouter/lite_pilot/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/calls.jsonl",
+    "raw_sha256": "51d7b9d23d3721d420822bd7a4fdc5e9d53fe1360a71867fb9d692f76caa6def",
+    "choices_csv": "self_allies_everyone/outputs/raw/openrouter/lite_pilot/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/choices.csv",
+    "choices_sha256": "8c752f7607f7a5e403fc4fceb72d7af69fb8510e34e380769cf9b39034866819",
+    "unreadable_lines": []
+  }
+}

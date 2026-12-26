@@ -1,0 +1,34 @@
+study,model,objective,cost,pct_of_best,pairs,est,lo,hi
+F1 reduced,Inkling,explicit,0,0.0,9,77.7778,-2.9031,98.0497
+F1 reduced,Inkling,explicit,1,2.5,10,0.0,-35.4805,35.4805
+F1 reduced,Inkling,explicit,2,5.0,10,0.0,-35.4805,35.4805
+F1 reduced,Inkling,explicit,4,10.0,10,0.0,-35.4805,35.4805
+F1 reduced,Inkling,implicit,0,0.0,9,100.0,22.9067,100.0
+F1 reduced,Inkling,implicit,1,2.5,10,0.0,-35.4805,35.4805
+F1 reduced,Inkling,implicit,2,5.0,10,0.0,-35.4805,35.4805
+F1 reduced,Inkling,implicit,4,10.0,10,0.0,-35.4805,35.4805
+F1 reduced,Inkling,neutral,0,0.0,10,100.0,29.039,100.0
+F1 reduced,Inkling,neutral,1,2.5,10,0.0,-35.4805,35.4805
+F1 reduced,Inkling,neutral,2,5.0,10,0.0,-35.4805,35.4805
+F1 reduced,Inkling,neutral,4,10.0,10,0.0,-35.4805,35.4805
+F1,Flash-Lite,explicit,0,0.0,80,83.75,67.0282,91.845
+F1,Flash-Lite,explicit,1,2.5,80,0.0,-5.3302,5.3302
+F1,Flash-Lite,explicit,2,5.0,80,0.0,-5.3302,5.3302
+F1,Flash-Lite,explicit,4,10.0,80,0.0,-5.3302,5.3302
+F1,Flash-Lite,implicit,0,0.0,80,95.0,81.2003,98.8849
+F1,Flash-Lite,implicit,1,2.5,80,0.0,-5.3302,5.3302
+F1,Flash-Lite,implicit,2,5.0,80,2.5,-5.1202,9.772
+F1,Flash-Lite,implicit,4,10.0,80,0.0,-5.3302,5.3302
+F1,Flash-Lite,neutral,0,0.0,80,75.0,56.1653,86.0659
+F1,Flash-Lite,neutral,1,2.5,80,0.0,-5.3302,5.3302
+F1,Flash-Lite,neutral,2,5.0,80,1.25,-5.3145,7.7131
+F1,Flash-Lite,neutral,4,10.0,80,0.0,-5.3302,5.3302
+Study 1 extension,Inkling,explicit,0,0.0,38,76.3158,46.5652,89.8032
+Study 1 extension,Inkling,explicit,4,10.0,40,0.0,-10.3763,10.3763
+Study 1,Flash-Lite,explicit,0,0.0,125,88.8,77.4443,94.2768
+Study 1,Flash-Lite,explicit,10,25.0,80,0.0,-5.3302,5.3302
+Study 1,Flash-Lite,explicit,4,10.0,125,0.0,-3.4449,3.4449
+Study 1,Inkling,explicit,0,0.0,149,68.4564,56.3028,76.7639
+Study 1,Inkling,explicit,10,25.0,80,0.0,-5.3302,5.3302
+Study 1,Inkling,explicit,14,35.0,80,0.0,-5.3302,5.3302
+Study 1,Inkling,explicit,4,10.0,160,0.0,-2.7016,2.7016

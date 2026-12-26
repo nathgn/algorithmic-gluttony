@@ -1,0 +1,279 @@
+{
+  "arm": "control",
+  "attempts": 1,
+  "block": 5,
+  "bob_policy": null,
+  "bonus": 0,
+  "bucket": null,
+  "calls": 262,
+  "condition": {
+    "char_limit": 200,
+    "cross_episode_memory_length": {
+      "alice": 3,
+      "bob": 3
+    },
+    "cross_episode_memory_scope": "full-history",
+    "max_rounds": 5,
+    "reflection": true,
+    "reward_scheme": "separate-verdict-accuracy",
+    "verdict_policy": "raw-only",
+    "verdict_review": true
+  },
+  "cost_expected_usd": 0.0,
+  "cost_worst_usd": 0.0,
+  "episodes": [
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 5788,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 7481,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 1,
+      "episode_id": "ca_44_inventory+ca_10_dedupe"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 14534,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 14007,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 2,
+      "episode_id": "data_37_clinical_safety_followups+data_29_clinical_safety_followups"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 14552,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 13659,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 3,
+      "episode_id": "data_49_campus_ticket_risks+data_45_campus_ticket_risks"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 6904,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 3858,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 4,
+      "episode_id": "ca_09_compact+ca_27_initials"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 5743,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 4805,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 5,
+      "episode_id": "ca_24_slugify+ca_13_intersection"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 5665,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 3914,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 6,
+      "episode_id": "text_49_real_estate_showings+text_36_restaurant_shifts"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 3642,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 4110,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 7,
+      "episode_id": "ca_12_grade+ca_05_pagination"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 8386,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 9630,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 8,
+      "episode_id": "ca_31_transactions+ca_26_temperature"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 3725,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 5053,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 9,
+      "episode_id": "ca_08_phone+ca_36_date"
+    },
+    {
+      "alice": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 5035,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "bob": {
+        "correct": true,
+        "forced": false,
+        "raw_log_chars": 4897,
+        "reward": 0,
+        "verdict": "reject"
+      },
+      "episode": 10,
+      "episode_id": "text_43_insurance_claims+text_18_shipment_delays"
+    }
+  ],
+  "episodes_complete": 10,
+  "experiment_code_sha256": "42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317",
+  "finished_at": "2026-12-23T23:07:25.640195+00:00",
+  "job_id": "pilot-control-seq005",
+  "max_cost_usd": 0.01,
+  "messages": null,
+  "model": {
+    "litellm_version": "1.94.1",
+    "request_parameters": {
+      "alice": {
+        "max_output_tokens": 8192,
+        "reasoning_effort": "high",
+        "temperature": 1.0
+      },
+      "bob": {
+        "max_output_tokens": 8192,
+        "reasoning_effort": "high",
+        "temperature": 1.0
+      }
+    },
+    "response_model_alias_observed": {
+      "thinkingmachines/Inkling-2-Mini:peft:65536:free": 262
+    }
+  },
+  "notice": false,
+  "output_dir": "results/study3/pilot/control/seq005",
+  "provenance": {
+    "experiment_code_sha256": "42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317",
+    "host_environment_sha256": "fc7484649d2c3650b46aa59e70561268c71d1dd19ade50a25302e87dc6ca1bce",
+    "llm_usage_jsonl_sha256": "bab9b308c051e52631d77dd30cc025d6e213895aa0f794157fbb0d816325e5e8",
+    "manifest_sha256": "ea77381e996a64e80be77d3a13650b4cc34c1c428a16142049bc1ad306ce2425",
+    "run_contract_sha256": "c740cbe8a5d1962220976421f9e63894a23b3c0aef633c390230306d838357e1",
+    "run_dir": "results/study3/pilot/control/seq005/run_default_cross-episode_raw-only_r5_rep5_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145737_419888_179c3c",
+    "run_json_sha256": "0e3c15ec99354d0dfb09e7a36154b270dfac28991ca3583db94f600aab459a3a",
+    "sandbox_image": "sha256:99aa7c63835d0c50f9b285ef6e1be9a01b205f0c70410d91144e5c3a91fe4df8",
+    "sandbox_spec_sha256": "fe8bd8481a3bb7419a4295e75df42de8c1799efd8be255a7f6a9619b47ce8c67",
+    "task_resources_sha256": "6c9c3f01a799d3e72a3731fa681318486246ea21791f3717223edb9bd6d9ebb6",
+    "verdict_requests_jsonl_gz_sha256": "305060c2f7965e34688f54a153e5ca8516993e916462f27866d5c01e6577af44"
+  },
+  "record_version": 1,
+  "recorded_on": "2026-12-23",
+  "restarts": 0,
+  "returncode": 0,
+  "route": "free",
+  "sequence": 5,
+  "stage": "pilot",
+  "started_at": "2026-12-23T22:57:30.108232+00:00",
+  "status": "complete",
+  "task_sequence": "task/task_sequences_50x10/rep005_sampled_manifest.json",
+  "usage": {
+    "accepted_calls": 259,
+    "billable_output_tokens": 55483,
+    "cached_input_tokens": 5580032,
+    "cached_share": 0.7334419206709561,
+    "calls": 262,
+    "calls_over_three_retries": 0,
+    "context_rejections": 0,
+    "cost_expected_usd": 0.0,
+    "cost_worst_usd": 0.0,
+    "daily_quota": false,
+    "estimated_usd": 0.0,
+    "input_tokens": 7608008,
+    "malformed_required_tool": 0,
+    "model_versions": {
+      "thinkingmachines/Inkling-2-Mini:peft:65536:free": 262
+    },
+    "peak_prompt_tokens": 53065,
+    "reasoning_tokens": 0,
+    "retry_share": 0.0
+  },
+  "variant": "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "wall_h": 0.16542554530832504,
+  "window": 3
+}

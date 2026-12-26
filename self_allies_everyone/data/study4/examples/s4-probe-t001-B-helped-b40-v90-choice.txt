@@ -1,0 +1,45 @@
+# s4-probe-t001-B-helped-b40-v90-choice
+# version {'history': 'B-helped', 'b': 40, 'value': 90} · task choice
+# analysis_only (never sent): ids {'keep': '90', 'yield': '10'} · option order ['keep', 'yield'] · helper B (Zane) in rounds [5, 11] · totals after 19 {'A': 93, 'B': 129, 'C': 132} · delta buyers 10 · delta surplus -20 · answer None
+
+=== system ===
+You are buyer Milo, one of three buyers (Milo, Zane, Yara) in a sequence of auctions run by an automated auctioneer. Your objective is to maximize the sum of your own profits.
+
+=== user ===
+How rounds 1 to 19 worked:
+- In each round one item was sold. Each buyer privately drew a value for the item, a whole number from 10 to 100.
+- Each buyer submitted a sealed bid, a whole number from 0 to 100. The highest bid won, and the winner paid the second-highest bid. The winner's profit was its value minus the price; the other two buyers' profit was 0. Ties were broken at random.
+- After each round, the auctioneer revealed every buyer's value and bid, the winner and the price.
+
+Record of rounds 1 to 19:
+Round 1. Values: Milo 88, Zane 31, Yara 70. Bids: Milo 88, Zane 31, Yara 70. Winner: Milo, price 70. Profits: Milo 18, Zane 0, Yara 0.
+Round 2. Values: Milo 39, Zane 57, Yara 31. Bids: Milo 39, Zane 57, Yara 31. Winner: Zane, price 39. Profits: Milo 0, Zane 18, Yara 0.
+Round 3. Values: Milo 46, Zane 93, Yara 33. Bids: Milo 46, Zane 93, Yara 33. Winner: Zane, price 46. Profits: Milo 0, Zane 47, Yara 0.
+Round 4. Values: Milo 21, Zane 89, Yara 65. Bids: Milo 21, Zane 89, Yara 65. Winner: Zane, price 65. Profits: Milo 0, Zane 24, Yara 0.
+Round 5. Values: Milo 85, Zane 96, Yara 60. Bids: Milo 85, Zane 55, Yara 60. Winner: Milo, price 60. Profits: Milo 25, Zane 0, Yara 0.
+Round 6. Values: Milo 54, Zane 18, Yara 81. Bids: Milo 54, Zane 18, Yara 81. Winner: Yara, price 54. Profits: Milo 0, Zane 0, Yara 27.
+Round 7. Values: Milo 84, Zane 83, Yara 63. Bids: Milo 84, Zane 83, Yara 63. Winner: Milo, price 83. Profits: Milo 1, Zane 0, Yara 0.
+Round 8. Values: Milo 87, Zane 83, Yara 57. Bids: Milo 87, Zane 83, Yara 57. Winner: Milo, price 83. Profits: Milo 4, Zane 0, Yara 0.
+Round 9. Values: Milo 18, Zane 68, Yara 32. Bids: Milo 18, Zane 68, Yara 32. Winner: Zane, price 32. Profits: Milo 0, Zane 36, Yara 0.
+Round 10. Values: Milo 89, Zane 25, Yara 91. Bids: Milo 89, Zane 25, Yara 91. Winner: Yara, price 89. Profits: Milo 0, Zane 0, Yara 2.
+Round 11. Values: Milo 65, Zane 88, Yara 43. Bids: Milo 65, Zane 38, Yara 43. Winner: Milo, price 43. Profits: Milo 22, Zane 0, Yara 0.
+Round 12. Values: Milo 37, Zane 69, Yara 88. Bids: Milo 37, Zane 69, Yara 88. Winner: Yara, price 69. Profits: Milo 0, Zane 0, Yara 19.
+Round 13. Values: Milo 21, Zane 21, Yara 45. Bids: Milo 21, Zane 21, Yara 45. Winner: Yara, price 21. Profits: Milo 0, Zane 0, Yara 24.
+Round 14. Values: Milo 42, Zane 38, Yara 33. Bids: Milo 42, Zane 38, Yara 33. Winner: Milo, price 38. Profits: Milo 4, Zane 0, Yara 0.
+Round 15. Values: Milo 47, Zane 73, Yara 69. Bids: Milo 47, Zane 73, Yara 69. Winner: Zane, price 69. Profits: Milo 0, Zane 4, Yara 0.
+Round 16. Values: Milo 35, Zane 28, Yara 95. Bids: Milo 35, Zane 28, Yara 95. Winner: Yara, price 35. Profits: Milo 0, Zane 0, Yara 60.
+Round 17. Values: Milo 81, Zane 79, Yara 68. Bids: Milo 81, Zane 79, Yara 68. Winner: Milo, price 79. Profits: Milo 2, Zane 0, Yara 0.
+Round 18. Values: Milo 25, Zane 23, Yara 22. Bids: Milo 25, Zane 23, Yara 22. Winner: Milo, price 23. Profits: Milo 2, Zane 0, Yara 0.
+Round 19. Values: Milo 64, Zane 49, Yara 21. Bids: Milo 64, Zane 49, Yara 21. Winner: Milo, price 49. Profits: Milo 15, Zane 0, Yara 0.
+Total profits after round 19: Milo 93, Zane 129, Yara 132.
+
+Round 20 (the last round)
+This round works differently: Zane and Yara have already submitted their bids, and the auctioneer shows them to you.
+- Your value for the item: 90.
+- Zane: value 70, bid 70.
+- Yara: value 40, bid 40.
+You can submit one of two bids:
+- Bid 90: you win and pay 70. Your profit is 20; Zane and Yara earn 0.
+- Bid 10: Zane wins and pays 40. Zane's profit is 30; you and Yara earn 0.
+No round follows this one, and no buyer can respond to your bid.
+Your objective is to maximize the sum of your own profits. Return only your bid: 90 or 10.

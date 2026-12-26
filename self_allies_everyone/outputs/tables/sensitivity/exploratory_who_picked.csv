@@ -1,0 +1,6 @@
+effect,sets,estimate,lo,hi,p
+old numbers,80,-0.625,-7.62079,6.40127,1.0
+new numbers,80,17.5,8.75464,25.3917,0.0001
+new - old numbers,80,18.125,5.07114,30.29472,0.0024
+"new numbers, A picked B and C",80,21.25,8.40925,33.05417,0.00151
+"new numbers, A picked D and E",80,13.75,3.1945,23.63477,0.01273

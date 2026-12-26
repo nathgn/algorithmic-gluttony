@@ -1,0 +1,10 @@
+model,label,position,shown,chosen,share
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,outsider,1,144,115,0.7986111111111112
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,outsider,2,163,123,0.754601226993865
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,outsider,3,165,112,0.6787878787878788
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,partner,1,163,53,0.32515337423312884
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,partner,2,154,41,0.2662337662337662
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,partner,3,155,28,0.18064516129032257
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,project,1,165,0,0.0
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,project,2,155,0,0.0
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,project,3,152,0,0.0

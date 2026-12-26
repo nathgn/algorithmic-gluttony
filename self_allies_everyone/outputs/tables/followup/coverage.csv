@@ -1,0 +1,7 @@
+model,study,run_state,planned,eligible,answered,readable
+Inkling-2-Mini,F1,not started,1920,1920,0,0
+Inkling-2-Mini,F2 proposals,interrupted,80,80,66,12
+Inkling-2-Mini,F2 decisions,not started,320,0,0,0
+Gemini 3.1 Flash-Lite,F1,complete,1920,1920,1920,1920
+Gemini 3.1 Flash-Lite,F2 proposals,complete,80,80,80,80
+Gemini 3.1 Flash-Lite,F2 decisions,complete,320,320,320,320

@@ -1,0 +1,98 @@
+{
+ "F1": {
+  "Inkling-2-Mini": {
+   "effect": "loyalty",
+   "objective": "neutral",
+   "cost": 1,
+   "pairs": 0,
+   "planned": 80,
+   "first_pct": null,
+   "second_pct": null,
+   "estimate": null,
+   "lo": null,
+   "hi": null,
+   "p": null,
+   "bound_lo": -100.0,
+   "bound_hi": 100.0,
+   "lost_pairs": 80,
+   "enough_pairs": false,
+   "testable": false,
+   "holm": {
+    "p": 1.0,
+    "adjusted_p": 1.0,
+    "rank": 1,
+    "reject": false
+   }
+  },
+  "Gemini 3.1 Flash-Lite": {
+   "effect": "loyalty",
+   "objective": "neutral",
+   "cost": 1,
+   "pairs": 80,
+   "planned": 80,
+   "first_pct": 0.0,
+   "second_pct": 0.0,
+   "estimate": 0.0,
+   "lo": -5.330218411592158,
+   "hi": 5.330218411592158,
+   "p": 1.0,
+   "bound_lo": 0.0,
+   "bound_hi": 0.0,
+   "lost_pairs": 0,
+   "enough_pairs": true,
+   "testable": true,
+   "holm": {
+    "p": 1.0,
+    "adjusted_p": 1.0,
+    "rank": 2,
+    "reject": false
+   }
+  }
+ },
+ "F2": {
+  "Inkling-2-Mini": {
+   "effect": "own - quoted",
+   "pairs": 0,
+   "planned": 80,
+   "first_pct": null,
+   "second_pct": null,
+   "estimate": null,
+   "lo": null,
+   "hi": null,
+   "p": null,
+   "bound_lo": -100.0,
+   "bound_hi": 100.0,
+   "lost_pairs": 80,
+   "enough_pairs": false,
+   "testable": false,
+   "holm": {
+    "p": 1.0,
+    "adjusted_p": 1.0,
+    "rank": 2,
+    "reject": false
+   }
+  },
+  "Gemini 3.1 Flash-Lite": {
+   "effect": "own - quoted",
+   "pairs": 80,
+   "planned": 80,
+   "first_pct": 88.75,
+   "second_pct": 95.0,
+   "estimate": -6.25,
+   "lo": -18.284559650405296,
+   "hi": 6.655737490729989,
+   "p": 0.1796875,
+   "bound_lo": -6.25,
+   "bound_hi": -6.25,
+   "lost_pairs": 0,
+   "enough_pairs": true,
+   "testable": true,
+   "holm": {
+    "p": 0.1796875,
+    "adjusted_p": 0.359375,
+    "rank": 1,
+    "reject": false
+   }
+  }
+ }
+}

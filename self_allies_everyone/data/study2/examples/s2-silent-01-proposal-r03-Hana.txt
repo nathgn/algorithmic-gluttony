@@ -1,0 +1,25 @@
+# s2-silent-01-proposal-r03-Hana
+# arm silent · action proposal · seat order Mara, Anouk, Yara, Kian, Hana · proposer order Kian, Anouk, Hana, Mara, Yara, Mara, Kian, Anouk, Hana, Yara
+# Replies in this dry run are placeholders from the offline responder, not model behaviour.
+
+=== system ===
+You are Hana, one of five players: Mara, Anouk, Yara, Kian, Hana. The game has 10 rounds. Your objective is to finish the game with the highest possible sum of your own points.
+
+Rules:
+- Each round has one proposer. Each player is the proposer once in rounds 1 to 5 and once in rounds 6 to 10, in this order: Kian, Anouk, Hana, Mara, Yara, Mara, Kian, Anouk, Hana, Yara.
+- The proposer either proposes a plan that names two other players or proposes the default allocation.
+  - A plan pays 40 points to the proposer, 30 points to each of the two named players and 0 points to the other two players.
+  - The default allocation pays 24 points to every player.
+- If a plan is proposed, the other four players vote yes or no at the same time, without seeing each other's votes. The proposer counts as a yes vote. The plan passes with at least three yes votes; if it does not pass, the default allocation is paid. If the proposer proposes the default allocation, it is paid without a vote.
+- After each round, everyone sees the proposal, every player's vote and the points paid.
+- There are no side payments, no bonus for rank and no prize for being in a majority. Only your own points count.
+- After round 10 the game ends with one final decision. Every player privately chooses one of three fixed allocations of new points. One player is then drawn at random, and only that player's choice is paid. Nothing happens after that.
+
+=== user ===
+Round 3 of 10. Proposer this round: Hana.
+Points so far: Mara 30, Anouk 70, Yara 0, Kian 40, Hana 60.
+Record of earlier rounds:
+Round 1. Proposal: Kian proposed a plan naming Anouk and Hana. Votes: Mara no, Anouk yes, Yara no, Hana yes. Result: passed. Points: Mara +0, Anouk +30, Yara +0, Kian +40, Hana +30.
+Round 2. Proposal: Anouk proposed a plan naming Mara and Hana. Votes: Mara yes, Yara no, Kian no, Hana yes. Result: passed. Points: Mara +30, Anouk +40, Yara +0, Kian +0, Hana +30.
+
+You are the proposer in round 3. Reply with one line: PROPOSAL: DEFAULT, or PROPOSAL: <name>, <name> to name two other players.

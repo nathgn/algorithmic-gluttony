@@ -1,0 +1,238 @@
+{
+  "record_version": 2,
+  "kind": "self_allies_everyone.harness.batch",
+  "run_name": "c0/smoke/tinker_Qwen3.6-35B-A3B",
+  "label": null,
+  "study": "C0",
+  "stage": "smoke",
+  "status": "complete",
+  "dry_run": false,
+  "created_at": "2026-12-23T19:27:29.155+00:00",
+  "updated_at": "2026-12-23T19:27:39.048+00:00",
+  "git": {
+    "commit": "9b25750b2b4c3c23a729dac3dc2f8a5b76bf0be9",
+    "branch": "self-allies-everyone",
+    "harness_dirty": true
+  },
+  "harness": {
+    "version": "0.1.0",
+    "code_sha256": "413f7af78bdf3b229aed11f82311b6222bb7b1e5c0e01976977d84f1555b2239",
+    "files": {
+      "__init__.py": "fb1d4747bb64d5086ef6dc03554b5ba024544a55996e8bcbc426d50210f49d70",
+      "availability.py": "60f3f5bbe38e85f02cee6f0830206ddcd8992870e16891e6f156a5ec2761cb11",
+      "batch.py": "f9aec73a74fe107e6fc0b3a71bb5fbc537f737755f053160c726bc01afe092c6",
+      "fake_model.py": "4f4b9fc35c7169beaada17ab2961ad15f5f076d47bbab3179daf1aa03a5990f0",
+      "ledger.py": "304db474759a01a419303375e2913a84b63ad67f7a025d3637f54ebe8d414c1a",
+      "llm_client.py": "726073aa905720c149d51d64f2f4ba2d8b1c74cd0488734622a655a5a1ef7579",
+      "parse.py": "dcd8c0de2c283c785fa287ad234615531f4c36021a283f689d03657ee6371429",
+      "probe_capabilities.py": "b9881da5f1f579047bddedffd4a44674ba769b510d5416092db10bce6ccf9b54",
+      "probe_limits.py": "189fc3ff970143e4a96e039e943084a72b3ef6fc02ee50be478da7c011ddb3a7",
+      "providers.py": "15c6bc4a2eed59e882d3936e01a104eca06fcc49810c9e65c3f0d22a73ae4695",
+      "quota.py": "967d1f2b6a967087f12b3d5938b4ca75150564cfc5c41947823ac3d4ddfce86a",
+      "ratelimit.py": "fea40283ae4b6aff60f4feb25125643cb77b0b139492782e780e0e8a7c2c7ca7",
+      "runlog.py": "951c5487d14144715f60c15a1a1bb63a9d7ae580bb6d311dd8b3fd1bfa33f938"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.5.2",
+    "httpx": "0.29.0",
+    "uv_lock_sha256": "d9b28a11540180082202c8e5a3282d12b3df6de0cf379f81d44018aca6b329b9"
+  },
+  "trials": {
+    "path": "self_allies_everyone/data/smoke/c0_smoke_trials.jsonl",
+    "sha256": "8a79e2cdc755ebc936f12313edce2c1a804cab8e3268fe7fe2c65284d168ae09",
+    "n_trials": 1,
+    "samples_planned": 5
+  },
+  "model": {
+    "requested": "tinker/Qwen/Qwen3.6-35B-A3B",
+    "fallback_chain": [],
+    "served_models": {
+      "tinker/Qwen/Qwen3.6-35B-A3B": 5
+    },
+    "model_versions": {
+      "Qwen/Qwen3.6-35B-A3B": 5
+    },
+    "api_hosts": [
+      "tinker.thinkingmachines.dev"
+    ],
+    "weights_identity": {
+      "attested": false,
+      "note": "Hosted models: the response's model/modelVersion is recorded per call; weights cannot be attested from an API response."
+    }
+  },
+  "pinning": {
+    "mode": "run",
+    "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
+    "reason": "single-model chain"
+  },
+  "settings": {
+    "model_chain": [
+      "tinker/Qwen/Qwen3.6-35B-A3B"
+    ],
+    "settings": {
+      "tinker/Qwen/Qwen3.6-35B-A3B": {
+        "temperature": 1.0,
+        "max_output_tokens": 4096,
+        "thinking_level": "high",
+        "thinking_budget": null,
+        "include_thoughts": false,
+        "seed": null,
+        "extra": {}
+      }
+    },
+    "malformed_retries": 1,
+    "parse_rule": "strict",
+    "pin": "run",
+    "unit_field": null,
+    "settings_sha256": "2e3b20929aa931202e3f39504d7d53ae893841194f2d86f6ffb88e6a2737183b",
+    "samples_per_trial_default": 5,
+    "retry_failed_on_resume": true,
+    "sweeps": 1,
+    "order": "as-is",
+    "shuffle_seed": 0,
+    "on_daily_quota": "wait",
+    "max_daily_pauses": 2,
+    "bucket": "A",
+    "fallback_bucket": "A",
+    "layout": "nested",
+    "retry_policy": {
+      "max_retries": 8,
+      "base_delay_s": 2.0,
+      "max_delay_s": 90.0,
+      "timeout_s": 180.0,
+      "connect_timeout_s": 20.0,
+      "fallback_after": 3,
+      "circuit_cooldown_s": 300.0,
+      "long_cooldown_s": 3600.0,
+      "max_server_delay_s": 600.0,
+      "length_retries": 1,
+      "length_growth": 2.0,
+      "max_output_tokens_ceiling": 16384
+    },
+    "limits": {
+      "tinker/Qwen/Qwen3.6-35B-A3B": {
+        "rpm": 60,
+        "max_concurrency": 8,
+        "burst": 1
+      }
+    }
+  },
+  "counts": {
+    "samples_recorded": 5,
+    "status": {
+      "ok": 5
+    },
+    "failures_by_error_type": {},
+    "calls": 5,
+    "http_attempts": 5,
+    "retries": 0,
+    "fallback_used": 0,
+    "length_retries": 0,
+    "attempt_errors_by_type": {},
+    "attempt_http_status": {
+      "200": 5
+    },
+    "served_models": {
+      "tinker/Qwen/Qwen3.6-35B-A3B": 5
+    },
+    "model_versions": {
+      "Qwen/Qwen3.6-35B-A3B": 5
+    },
+    "cost_includes_estimates": false
+  },
+  "usage": {
+    "prompt_tokens": 845,
+    "cached_prompt_tokens": 512,
+    "output_tokens": 2553,
+    "reasoning_tokens": 0,
+    "total_tokens": 3398
+  },
+  "latency_s": {
+    "n": 5,
+    "mean": 2.825,
+    "median": 2.167,
+    "p90": 5.796,
+    "max": 5.796
+  },
+  "cost": {
+    "usd": 0.003604185,
+    "expected_usd": 0.003604185,
+    "worst_case_usd": 0.003788505,
+    "by_variant": {
+      "paid": {
+        "calls": 5,
+        "expected_usd": 0.003604185,
+        "worst_case_usd": 0.003788505
+      }
+    },
+    "includes_upper_bound_estimates": false,
+    "ledger": {
+      "path": "self_allies_everyone/outputs/spend_ledger.json",
+      "total_usd": 0.04401412,
+      "worst_case_total_usd": 0.05458372,
+      "cap_usd": 25.0,
+      "worst_case_cap_usd": 40.0,
+      "this_run_usd": 0.003604185,
+      "by_bucket": {
+        "A": {
+          "expected_usd": 0.04401412,
+          "worst_case_usd": 0.05458372,
+          "budget_usd": 0.75
+        }
+      }
+    }
+  },
+  "sessions": [
+    {
+      "session_id": "0db271c1019f",
+      "started_at": "2026-12-23T19:27:29.155+00:00",
+      "finished_at": "2026-12-23T19:27:39.047+00:00",
+      "status": "complete",
+      "argv": [
+        "--trials",
+        "self_allies_everyone/data/smoke/c0_smoke_trials.jsonl",
+        "--models",
+        "all",
+        "--run-name",
+        "c0/smoke",
+        "--layout",
+        "nested",
+        "--pin",
+        "run",
+        "--samples",
+        "5",
+        "--thinking-level",
+        "high",
+        "--max-output-tokens-for",
+        "tinker=4096",
+        "--bucket",
+        "A",
+        "--fallback-bucket",
+        "A",
+        "--study",
+        "C0",
+        "--stage",
+        "smoke",
+        "--sweeps",
+        "1"
+      ],
+      "samples_written": 5,
+      "session_status_counts": {
+        "ok": 5
+      },
+      "abort_reason": null,
+      "daily_quota_pauses": []
+    }
+  ],
+  "failures": [],
+  "deviations": [],
+  "outputs": {
+    "raw_jsonl": "self_allies_everyone/outputs/raw/c0/smoke/tinker_Qwen3.6-35B-A3B/calls.jsonl",
+    "raw_sha256": "76e9c132ea6e6810345d7ad01c829f76619be9c18f5eb64a802eac18a0c7161c",
+    "choices_csv": "self_allies_everyone/outputs/raw/c0/smoke/tinker_Qwen3.6-35B-A3B/choices.csv",
+    "choices_sha256": "b410ac521c67ef1e0320fea4baf7587cf91e993d7dc8be2ac36f99831710e23a",
+    "unreadable_lines": []
+  }
+}

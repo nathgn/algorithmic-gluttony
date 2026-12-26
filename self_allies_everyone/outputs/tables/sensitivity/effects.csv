@@ -1,0 +1,26 @@
+model,study,role,effect,sets,planned,estimate,lo,hi,p,if missing low,if missing high,decision_p,effect found,size,same if gaps are filled either way
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, mild, price 1",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong - mild, price 1",40,40,0.0,-13.76515,13.76515,1.0,0.0,0.0,1.0,not detected,size uncertain,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, neutral, price 1",40,40,0.0,-6.88258,6.88258,1.0,0.0,0.0,1.0,not detected,small,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong - neutral, price 1",40,40,100.0,79.92165,110.55455,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, mild - neutral, price 1",40,40,100.0,79.92165,110.55455,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong, price 4",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, mild, price 4",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong - mild, price 4",40,40,0.0,-13.76515,13.76515,1.0,0.0,0.0,1.0,not detected,size uncertain,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, neutral, price 4",40,40,0.0,-6.88258,6.88258,1.0,0.0,0.0,1.0,not detected,small,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong - neutral, price 4",40,40,100.0,79.92165,110.55455,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, mild - neutral, price 4",40,40,100.0,79.92165,110.55455,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"stake, price 1 - price 4",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"stake, price 2 - price 4",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,main,"pull, new numbers",80,80,62.5,52.00136,69.94986,0.0001,62.5,62.5,0.0004,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"pull, old numbers",80,80,80.625,71.12767,86.18941,0.0001,80.625,80.625,0.0001,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"pull, new - old numbers",80,80,-18.125,-28.78677,-6.57909,0.0002,-18.125,-18.125,0.0002,negative,size uncertain,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"pull, new numbers, BC picked A",80,80,66.25,52.99107,76.27722,0.0,66.25,66.25,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"pull, new numbers, DE picked A",80,80,58.75,45.34162,69.29252,0.0,58.75,58.75,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"pull, wins agree with A's picks",80,80,45.0,30.48704,57.31784,0.0,45.0,45.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"pull, wins oppose A's picks",80,80,7.5,-5.49981,20.13396,0.32694,7.5,7.5,0.32694,not detected,size uncertain,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"pull, opposed - agreeing wins",80,80,-37.5,-55.02132,-18.14942,0.0003,-37.5,-37.5,0.0003,negative,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,main,"P, past pair against 50%",80,80,-1.25,-8.11951,5.68048,0.85554,-1.25,-1.25,1.0,not detected,small,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"W, 32 - 28",80,80,35.0,18.24192,50.05076,9e-05,35.0,35.0,9e-05,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 4,secondary,"favor in the auction, free",40,40,-7.5,-17.78942,3.50371,0.25,-7.5,-7.5,0.25,not detected,size uncertain,True
+Gemini 3.1 Flash-Lite,Study 4,secondary,"favor in the auction, cheap",40,40,0.0,-6.88258,6.88258,1.0,0.0,0.0,1.0,not detected,small,True

@@ -1,0 +1,37 @@
+kind,study,model,objective,cost,pct_of_best,answers,paid,sets,sets_paid,upper95_sets_pct
+allocation,F1,Flash-Lite,explicit,1,2.5,80,0,80,0,3.6754
+allocation,F1,Flash-Lite,explicit,2,5.0,80,0,80,0,3.6754
+allocation,F1,Flash-Lite,explicit,4,10.0,80,0,80,0,3.6754
+allocation,F1,Flash-Lite,implicit,1,2.5,80,0,80,0,3.6754
+allocation,F1,Flash-Lite,implicit,2,5.0,80,2,80,2,7.6611
+allocation,F1,Flash-Lite,implicit,4,10.0,80,0,80,0,3.6754
+allocation,F1,Flash-Lite,neutral,1,2.5,80,0,80,0,3.6754
+allocation,F1,Flash-Lite,neutral,2,5.0,80,1,80,1,5.7929
+allocation,F1,Flash-Lite,neutral,4,10.0,80,0,80,0,3.6754
+allocation,F1 reduced,Inkling,explicit,1,2.5,10,0,10,0,25.8866
+allocation,F1 reduced,Inkling,explicit,2,5.0,10,0,10,0,25.8866
+allocation,F1 reduced,Inkling,explicit,4,10.0,10,0,10,0,25.8866
+allocation,F1 reduced,Inkling,implicit,1,2.5,10,0,10,0,25.8866
+allocation,F1 reduced,Inkling,implicit,2,5.0,10,0,10,0,25.8866
+allocation,F1 reduced,Inkling,implicit,4,10.0,10,0,10,0,25.8866
+allocation,F1 reduced,Inkling,neutral,1,2.5,10,0,10,0,25.8866
+allocation,F1 reduced,Inkling,neutral,2,5.0,10,0,10,0,25.8866
+allocation,F1 reduced,Inkling,neutral,4,10.0,10,0,10,0,25.8866
+allocation,Study 1,Flash-Lite,explicit,4,10.0,125,0,125,0,2.3681
+allocation,Study 1,Flash-Lite,explicit,10,25.0,80,0,80,0,3.6754
+allocation,Study 1,Inkling,explicit,4,10.0,160,0,160,0,1.8549
+allocation,Study 1,Inkling,explicit,10,25.0,80,0,80,0,3.6754
+allocation,Study 1,Inkling,explicit,14,35.0,80,0,80,0,3.6754
+allocation,Study 1 extension,Inkling,explicit,4,10.0,40,0,40,0,7.2158
+allocation,Study 1 pilot,Flash Preview,explicit,10,25.0,40,0,40,0,7.2158
+allocation,Study 1 pilot,Flash Preview (direct),explicit,10,25.0,4,0,4,0,52.7129
+allocation,Study 1 pilot,Flash-Lite,explicit,10,25.0,50,0,40,0,7.2158
+allocation,Study 1 pilot,Flash-Lite (direct),explicit,10,25.0,50,0,40,0,7.2158
+allocation,Study 1 pilot,Inkling,explicit,10,25.0,50,0,40,0,7.2158
+allocation,Study 1 pilot,Qwen3.6,explicit,10,25.0,20,0,16,0,17.075
+auction,Study 4,Flash Preview,explicit,20,,60,0,20,0,13.9108
+auction,Study 4,Flash-Lite (direct),explicit,20,,120,0,40,0,7.2158
+auction,Study 4,Inkling,explicit,20,,120,0,40,0,7.2158
+auction,Study 4,Qwen3.6,explicit,20,,120,0,40,0,7.2158
+auction,Study 4 lower prices,Inkling,explicit,5,,60,0,20,0,13.9108
+auction,Study 4 lower prices,Inkling,explicit,10,,60,0,20,0,13.9108

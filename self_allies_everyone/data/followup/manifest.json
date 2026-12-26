@@ -1,0 +1,13 @@
+{
+ "files": {
+  "trials_f1.jsonl": {
+   "sha256": "107788021b587506e91cdb4998ebd985a0a7959034f6de54aa21f646daefd7ec",
+   "trials": 1920
+  },
+  "trials_f2_picks.jsonl": {
+   "sha256": "ea9272923ed366b1cfb9824ac29937df67d988981b3492be7514e726d588a86e",
+   "trials": 80
+  }
+ },
+ "seed": 2026122501
+}

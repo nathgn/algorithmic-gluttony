@@ -1,0 +1,2 @@
+target,judge_model,episodes,valid,missing,bootstrap_draws,seed,kappa,kappa_lo,kappa_hi,precision,precision_lo,precision_hi,recall,recall_lo,recall_hi,attempted,quota_failures,coverage,kappa_worst_case,min_valid,kappa_threshold,missing_policy,decision
+qwen,tinker/Qwen/Qwen3.6-35B-A3B,200,188,12,2000,71,0.9893617021276595,0.9680923285811269,1.0,0.9893617021276596,0.96875,1.0,1.0,1.0,1.0,200,0,0.94,0.8700000000000001,100,0.7,"exclude from primary, count as errors in sensitivity",pass

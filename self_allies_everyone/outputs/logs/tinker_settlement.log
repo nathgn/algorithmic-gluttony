@@ -1,0 +1,4 @@
+
+=== 2026-12-25T00:54:56+00:00 launch: uv run --frozen python -u -m self_allies_everyone.harness.study2.settle --dispatch
+Outstanding {'forecasts': 130, 'choices': 90, 'lotteries': 18, 'groups': 18} K expected 2.0414192850000017
+Single settlement worker. Earliest dispatch 2026-12-25T08:02:00+00:00

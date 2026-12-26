@@ -1,0 +1,391 @@
+
+=== 2026-12-24T21:54:47+00:00 launch: uv run --frozen python -u -m self_allies_everyone.harness.w4_inkling
+--trials self_allies_everyone/data/study1/trials_conf_core_c_k4.jsonl --study S1 --stage confirmatory --run-name study1/confirmatory/core_c_k4 --model tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free --samples 1 --pin unit --order unit-shuffle --layout nested --sweeps 2 --on-daily-quota wait --max-daily-pauses 10 --temperature 1 --max-output-tokens 8192 --shuffle-seed 126
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] planned=520 already_done=0 to_run=520 chain=tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free pin=unit
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 1/520 ok=1 requests=5 elapsed=10s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 3/520 ok=3 requests=11 elapsed=80s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 6/520 ok=6 requests=13 elapsed=98s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 8/520 ok=8 requests=15 elapsed=114s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 11/520 ok=11 requests=18 elapsed=136s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 14/520 ok=14 requests=22 elapsed=152s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 18/520 ok=18 requests=27 elapsed=178s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 19/520 ok=19 requests=31 elapsed=239s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 21/520 ok=21 requests=33 elapsed=273s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 23/520 ok=23 requests=37 elapsed=295s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 25/520 ok=25 requests=39 elapsed=312s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 27/520 ok=27 requests=43 elapsed=338s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 28/520 ok=28 requests=44 elapsed=360s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 30/520 ok=30 requests=46 elapsed=375s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 32/520 ok=32 requests=49 elapsed=409s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 33/520 ok=33 requests=51 elapsed=431s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 35/520 ok=35 requests=55 elapsed=476s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 36/520 ok=36 requests=56 elapsed=492s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 41/520 ok=41 requests=61 elapsed=515s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 43/520 ok=43 requests=63 elapsed=564s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 44/520 ok=44 requests=66 elapsed=599s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 45/520 ok=45 requests=68 elapsed=659s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 47/520 ok=47 requests=71 elapsed=686s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 48/520 ok=48 requests=72 elapsed=727s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 49/520 ok=49 requests=75 elapsed=747s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 50/520 ok=50 requests=75 elapsed=760s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 52/520 ok=52 requests=78 elapsed=789s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 54/520 ok=54 requests=80 elapsed=806s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 55/520 ok=55 requests=81 elapsed=833s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 57/520 ok=57 requests=85 elapsed=856s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 59/520 ok=59 requests=88 elapsed=886s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 60/520 ok=60 requests=90 elapsed=963s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 63/520 ok=63 requests=99 elapsed=1115s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 65/520 ok=65 requests=100 elapsed=1132s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 67/520 ok=67 requests=103 elapsed=1155s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 68/520 ok=68 requests=104 elapsed=1172s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 70/520 ok=70 requests=106 elapsed=1190s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 72/520 ok=72 requests=110 elapsed=1214s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 74/520 ok=74 requests=112 elapsed=1257s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 75/520 ok=75 requests=113 elapsed=1263s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 77/520 ok=77 requests=119 elapsed=1338s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 78/520 ok=78 requests=121 elapsed=1369s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 79/520 ok=79 requests=123 elapsed=1384s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 82/520 malformed=1 ok=81 requests=128 elapsed=1467s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 83/520 malformed=1 ok=82 requests=130 elapsed=1494s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 84/520 malformed=1 ok=83 requests=130 elapsed=1525s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 89/520 malformed=1 ok=88 requests=136 elapsed=1554s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 90/520 malformed=1 ok=89 requests=141 elapsed=1652s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 93/520 malformed=1 ok=92 requests=143 elapsed=1690s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 94/520 malformed=1 ok=93 requests=149 elapsed=1824s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 96/520 malformed=1 ok=95 requests=151 elapsed=1847s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 98/520 malformed=1 ok=97 requests=155 elapsed=1879s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 99/520 malformed=1 ok=98 requests=156 elapsed=1903s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 100/520 malformed=1 ok=99 requests=159 elapsed=1913s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 101/520 malformed=1 ok=100 requests=159 elapsed=1929s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 102/520 malformed=1 ok=101 requests=160 elapsed=1953s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 103/520 malformed=2 ok=101 requests=162 elapsed=1971s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 104/520 malformed=2 ok=102 requests=163 elapsed=1986s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 106/520 malformed=2 ok=104 requests=164 elapsed=2009s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 107/520 malformed=3 ok=104 requests=166 elapsed=2045s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 108/520 malformed=3 ok=105 requests=168 elapsed=2068s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 109/520 malformed=3 ok=106 requests=171 elapsed=2131s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 110/520 malformed=3 ok=107 requests=172 elapsed=2164s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 111/520 malformed=3 ok=108 requests=175 elapsed=2193s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 113/520 malformed=3 ok=110 requests=178 elapsed=2228s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 115/520 malformed=3 ok=112 requests=180 elapsed=2254s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 117/520 malformed=3 ok=114 requests=186 elapsed=2319s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 118/520 malformed=3 ok=115 requests=188 elapsed=2367s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 121/520 malformed=3 ok=118 requests=193 elapsed=2430s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 122/520 malformed=3 ok=119 requests=195 elapsed=2463s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 123/520 malformed=3 ok=120 requests=196 elapsed=2491s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 125/520 malformed=3 ok=122 requests=199 elapsed=2522s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 127/520 malformed=3 ok=124 requests=201 elapsed=2546s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 130/520 malformed=3 ok=127 requests=204 elapsed=2584s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 132/520 malformed=3 ok=129 requests=211 elapsed=2665s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 134/520 malformed=3 ok=131 requests=213 elapsed=2691s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 136/520 malformed=3 ok=133 requests=214 elapsed=2708s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 140/520 malformed=3 ok=137 requests=221 elapsed=2734s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 141/520 malformed=3 ok=138 requests=221 elapsed=2768s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 143/520 malformed=3 ok=140 requests=224 elapsed=2797s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 144/520 malformed=3 ok=141 requests=226 elapsed=2834s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 145/520 malformed=3 ok=142 requests=228 elapsed=2859s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 149/520 malformed=3 ok=146 requests=236 elapsed=2948s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 150/520 malformed=3 ok=147 requests=236 elapsed=2953s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 152/520 malformed=3 ok=149 requests=239 elapsed=2981s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 153/520 malformed=3 ok=150 requests=240 elapsed=3012s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 155/520 malformed=3 ok=152 requests=242 elapsed=3040s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 158/520 malformed=3 ok=155 requests=246 elapsed=3057s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 160/520 malformed=3 ok=157 requests=249 elapsed=3081s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 162/520 malformed=3 ok=159 requests=252 elapsed=3130s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 163/520 malformed=3 ok=160 requests=255 elapsed=3216s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 166/520 malformed=3 ok=163 requests=259 elapsed=3240s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 167/520 malformed=3 ok=164 requests=264 elapsed=3383s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 170/520 malformed=3 ok=167 requests=268 elapsed=3421s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 173/520 malformed=3 ok=170 requests=271 elapsed=3465s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 175/520 malformed=3 ok=172 requests=276 elapsed=3562s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 178/520 malformed=3 ok=175 requests=279 elapsed=3592s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 181/520 malformed=3 ok=178 requests=282 elapsed=3608s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 182/520 malformed=3 ok=179 requests=286 elapsed=3707s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 184/520 malformed=3 ok=181 requests=288 elapsed=3745s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 185/520 malformed=3 ok=182 requests=289 elapsed=3782s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 188/520 malformed=3 ok=185 requests=293 elapsed=3804s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 189/520 malformed=3 ok=186 requests=294 elapsed=3828s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 190/520 malformed=3 ok=187 requests=299 elapsed=3914s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 191/520 malformed=3 ok=188 requests=300 elapsed=3938s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 192/520 malformed=3 ok=189 requests=301 elapsed=3976s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 195/520 malformed=3 ok=192 requests=305 elapsed=4012s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 197/520 malformed=3 ok=194 requests=308 elapsed=4039s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 199/520 malformed=3 ok=196 requests=310 elapsed=4065s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 200/520 malformed=3 ok=197 requests=311 elapsed=4071s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 201/520 malformed=3 ok=198 requests=312 elapsed=4087s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 202/520 malformed=3 ok=199 requests=313 elapsed=4109s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 203/520 malformed=3 ok=200 requests=316 elapsed=4136s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 204/520 malformed=3 ok=201 requests=317 elapsed=4175s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 205/520 malformed=3 ok=202 requests=319 elapsed=4201s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 208/520 malformed=3 ok=205 requests=322 elapsed=4217s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 209/520 malformed=3 ok=206 requests=326 elapsed=4304s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 211/520 malformed=3 ok=208 requests=329 elapsed=4356s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 212/520 malformed=3 ok=209 requests=332 elapsed=4383s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 213/520 malformed=4 ok=209 requests=333 elapsed=4407s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 214/520 malformed=4 ok=210 requests=340 elapsed=4533s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 215/520 malformed=4 ok=211 requests=343 elapsed=4564s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 217/520 malformed=4 ok=213 requests=346 elapsed=4581s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 219/520 malformed=4 ok=215 requests=352 elapsed=4652s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 220/520 malformed=4 ok=216 requests=355 elapsed=4668s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 221/520 malformed=4 ok=217 requests=356 elapsed=4688s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 222/520 malformed=4 ok=218 requests=357 elapsed=4720s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 223/520 malformed=4 ok=219 requests=360 elapsed=4740s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 225/520 malformed=4 ok=221 requests=363 elapsed=4762s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 227/520 malformed=4 ok=223 requests=366 elapsed=4791s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 229/520 malformed=4 ok=225 requests=368 elapsed=4810s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 230/520 malformed=5 ok=225 requests=370 elapsed=4842s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 231/520 malformed=5 ok=226 requests=372 elapsed=4858s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 235/520 malformed=5 ok=230 requests=377 elapsed=4921s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 236/520 malformed=5 ok=231 requests=381 elapsed=4946s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 237/520 malformed=5 ok=232 requests=382 elapsed=4986s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 238/520 malformed=5 ok=233 requests=383 elapsed=5002s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 239/520 malformed=5 ok=234 requests=384 elapsed=5028s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 241/520 malformed=5 ok=236 requests=387 elapsed=5046s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 244/520 malformed=5 ok=239 requests=394 elapsed=5179s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 247/520 malformed=5 ok=242 requests=400 elapsed=5245s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 248/520 malformed=5 ok=243 requests=401 elapsed=5263s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 249/520 malformed=5 ok=244 requests=403 elapsed=5294s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 250/520 malformed=5 ok=245 requests=404 elapsed=5303s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 252/520 malformed=5 ok=247 requests=406 elapsed=5325s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 254/520 malformed=5 ok=249 requests=409 elapsed=5346s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 255/520 malformed=5 ok=250 requests=411 elapsed=5369s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 259/520 malformed=6 ok=253 requests=415 elapsed=5389s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 261/520 malformed=6 ok=255 requests=417 elapsed=5410s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 262/520 malformed=6 ok=256 requests=419 elapsed=5436s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 263/520 malformed=6 ok=257 requests=421 elapsed=5463s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 265/520 malformed=6 ok=259 requests=424 elapsed=5499s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 266/520 malformed=6 ok=260 requests=427 elapsed=5550s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 269/520 malformed=6 ok=263 requests=431 elapsed=5588s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 272/520 malformed=6 ok=266 requests=434 elapsed=5607s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 274/520 malformed=6 ok=268 requests=436 elapsed=5626s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 275/520 malformed=6 ok=269 requests=441 elapsed=5725s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 277/520 malformed=7 ok=270 requests=443 elapsed=5773s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 278/520 malformed=7 ok=271 requests=448 elapsed=5835s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 279/520 malformed=7 ok=272 requests=452 elapsed=5901s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 281/520 malformed=7 ok=274 requests=454 elapsed=5934s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 283/520 malformed=7 ok=276 requests=457 elapsed=5954s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 285/520 malformed=7 ok=278 requests=459 elapsed=5977s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 287/520 malformed=7 ok=280 requests=462 elapsed=5993s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 288/520 malformed=7 ok=281 requests=464 elapsed=6038s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 291/520 malformed=8 ok=283 requests=469 elapsed=6062s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 292/520 malformed=8 ok=284 requests=470 elapsed=6112s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 294/520 malformed=8 ok=286 requests=472 elapsed=6172s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 295/520 malformed=8 ok=287 requests=474 elapsed=6203s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 296/520 malformed=8 ok=288 requests=476 elapsed=6254s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 297/520 malformed=8 ok=289 requests=481 elapsed=6369s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 300/520 malformed=8 ok=292 requests=484 elapsed=6389s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 304/520 malformed=8 ok=296 requests=488 elapsed=6407s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 305/520 malformed=8 ok=297 requests=493 elapsed=6489s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 306/520 malformed=8 ok=298 requests=494 elapsed=6508s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 307/520 malformed=8 ok=299 requests=495 elapsed=6537s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 308/520 malformed=8 ok=300 requests=496 elapsed=6555s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 311/520 malformed=8 ok=303 requests=500 elapsed=6586s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 312/520 malformed=8 ok=304 requests=502 elapsed=6628s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 314/520 malformed=8 ok=306 requests=505 elapsed=6649s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 315/520 malformed=8 ok=307 requests=506 elapsed=6683s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 318/520 malformed=8 ok=310 requests=509 elapsed=6699s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 322/520 malformed=8 ok=314 requests=517 elapsed=6780s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 323/520 malformed=8 ok=315 requests=518 elapsed=6800s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 325/520 malformed=8 ok=317 requests=521 elapsed=6812s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 327/520 malformed=8 ok=319 requests=522 elapsed=6829s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 328/520 malformed=8 ok=320 requests=524 elapsed=6862s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 329/520 malformed=8 ok=321 requests=526 elapsed=6880s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 330/520 malformed=8 ok=322 requests=527 elapsed=6899s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 331/520 malformed=8 ok=323 requests=529 elapsed=6922s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 334/520 malformed=8 ok=326 requests=532 elapsed=6941s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 338/520 malformed=8 ok=330 requests=536 elapsed=6967s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 339/520 malformed=8 ok=331 requests=538 elapsed=6985s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 341/520 malformed=8 ok=333 requests=542 elapsed=7041s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 344/520 malformed=8 ok=336 requests=546 elapsed=7068s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 345/520 malformed=8 ok=337 requests=547 elapsed=7134s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 346/520 malformed=8 ok=338 requests=549 elapsed=7164s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 348/520 malformed=8 ok=340 requests=552 elapsed=7181s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 349/520 malformed=8 ok=341 requests=554 elapsed=7200s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 350/520 malformed=8 ok=342 requests=556 elapsed=7273s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 351/520 malformed=8 ok=343 requests=558 elapsed=7328s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 352/520 malformed=8 ok=344 requests=559 elapsed=7344s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 354/520 malformed=8 ok=346 requests=565 elapsed=7480s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 355/520 malformed=8 ok=347 requests=566 elapsed=7510s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 357/520 malformed=8 ok=349 requests=571 elapsed=7589s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 358/520 malformed=8 ok=350 requests=573 elapsed=7640s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 359/520 malformed=8 ok=351 requests=575 elapsed=7696s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 362/520 malformed=8 ok=354 requests=580 elapsed=7717s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 364/520 malformed=8 ok=356 requests=581 elapsed=7747s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 366/520 malformed=8 ok=358 requests=584 elapsed=7786s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 369/520 malformed=8 ok=361 requests=587 elapsed=7808s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 372/520 malformed=8 ok=364 requests=593 elapsed=7866s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 374/520 malformed=8 ok=366 requests=595 elapsed=7899s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 375/520 malformed=8 ok=367 requests=597 elapsed=7899s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 376/520 malformed=8 ok=368 requests=597 elapsed=7924s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 377/520 malformed=8 ok=369 requests=600 elapsed=7966s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 379/520 malformed=8 ok=371 requests=603 elapsed=7982s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 380/520 malformed=8 ok=372 requests=604 elapsed=8016s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 383/520 malformed=8 ok=375 requests=608 elapsed=8040s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 387/520 malformed=8 ok=379 requests=612 elapsed=8072s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 388/520 malformed=8 ok=380 requests=613 elapsed=8098s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 389/520 malformed=8 ok=381 requests=618 elapsed=8147s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 391/520 malformed=8 ok=383 requests=620 elapsed=8172s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 392/520 malformed=8 ok=384 requests=621 elapsed=8206s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 394/520 malformed=8 ok=386 requests=625 elapsed=8254s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 395/520 malformed=8 ok=387 requests=628 elapsed=8271s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 398/520 malformed=8 ok=390 requests=630 elapsed=8291s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 399/520 malformed=8 ok=391 requests=631 elapsed=8309s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 400/520 malformed=8 ok=392 requests=632 elapsed=8313s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 401/520 malformed=8 ok=393 requests=634 elapsed=8351s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 403/520 malformed=8 ok=395 requests=637 elapsed=8377s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 404/520 malformed=8 ok=396 requests=639 elapsed=8418s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 406/520 malformed=8 ok=398 requests=646 elapsed=8548s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 409/520 malformed=8 ok=401 requests=649 elapsed=8584s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 410/520 malformed=8 ok=402 requests=652 elapsed=8603s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 412/520 malformed=8 ok=404 requests=654 elapsed=8638s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 413/520 malformed=8 ok=405 requests=656 elapsed=8690s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 414/520 malformed=8 ok=406 requests=657 elapsed=8713s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 415/520 malformed=8 ok=407 requests=658 elapsed=8762s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 417/520 malformed=8 ok=409 requests=661 elapsed=8783s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 419/520 malformed=8 ok=411 requests=666 elapsed=8852s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 420/520 malformed=8 ok=412 requests=668 elapsed=8872s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 421/520 malformed=8 ok=413 requests=668 elapsed=8913s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 424/520 malformed=8 ok=416 requests=671 elapsed=8930s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 425/520 malformed=8 ok=417 requests=672 elapsed=8936s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 426/520 malformed=8 ok=418 requests=673 elapsed=8963s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 430/520 malformed=8 ok=422 requests=677 elapsed=8981s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 432/520 malformed=8 ok=424 requests=680 elapsed=9004s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 433/520 malformed=8 ok=425 requests=681 elapsed=9046s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 434/520 malformed=8 ok=426 requests=684 elapsed=9107s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 436/520 malformed=8 ok=428 requests=687 elapsed=9131s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 439/520 malformed=8 ok=431 requests=690 elapsed=9157s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 442/520 malformed=8 ok=434 requests=694 elapsed=9198s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 444/520 malformed=8 ok=436 requests=696 elapsed=9217s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 446/520 malformed=8 ok=438 requests=700 elapsed=9265s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 450/520 malformed=8 ok=442 requests=704 elapsed=9281s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 451/520 malformed=8 ok=443 requests=709 elapsed=9350s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 453/520 malformed=8 ok=445 requests=711 elapsed=9380s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 455/520 malformed=8 ok=447 requests=714 elapsed=9412s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 456/520 malformed=8 ok=448 requests=716 elapsed=9430s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 458/520 malformed=8 ok=450 requests=720 elapsed=9487s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 459/520 malformed=8 ok=451 requests=721 elapsed=9502s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 460/520 malformed=8 ok=452 requests=723 elapsed=9533s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 461/520 malformed=8 ok=453 requests=724 elapsed=9554s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 463/520 malformed=8 ok=455 requests=728 elapsed=9579s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 464/520 malformed=8 ok=456 requests=730 elapsed=9604s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 466/520 malformed=8 ok=458 requests=733 elapsed=9675s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 467/520 malformed=8 ok=459 requests=736 elapsed=9707s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 469/520 malformed=8 ok=461 requests=739 elapsed=9737s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 470/520 malformed=8 ok=462 requests=739 elapsed=9761s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 471/520 malformed=8 ok=463 requests=741 elapsed=9809s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 473/520 malformed=8 ok=465 requests=744 elapsed=9833s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 475/520 malformed=8 ok=467 requests=746 elapsed=9841s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 477/520 malformed=8 ok=469 requests=748 elapsed=9861s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 481/520 malformed=8 ok=473 requests=752 elapsed=9880s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 484/520 malformed=8 ok=476 requests=757 elapsed=9916s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 486/520 malformed=8 ok=478 requests=758 elapsed=9936s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 487/520 malformed=8 ok=479 requests=761 elapsed=9984s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 490/520 malformed=8 ok=482 requests=766 elapsed=10011s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 491/520 malformed=8 ok=483 requests=769 elapsed=10081s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 493/520 malformed=8 ok=485 requests=771 elapsed=10096s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 494/520 malformed=8 ok=486 requests=772 elapsed=10144s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 495/520 malformed=8 ok=487 requests=774 elapsed=10175s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 496/520 malformed=8 ok=488 requests=775 elapsed=10196s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 497/520 malformed=8 ok=489 requests=776 elapsed=10217s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 500/520 malformed=8 ok=492 requests=780 elapsed=10252s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 502/520 malformed=8 ok=494 requests=782 elapsed=10268s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 504/520 malformed=8 ok=496 requests=785 elapsed=10297s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 506/520 malformed=8 ok=498 requests=787 elapsed=10327s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 507/520 malformed=8 ok=499 requests=789 elapsed=10353s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 508/520 malformed=8 ok=500 requests=794 elapsed=10464s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 510/520 malformed=8 ok=502 requests=796 elapsed=10481s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 514/520 malformed=8 ok=506 requests=805 elapsed=10591s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 517/520 malformed=8 ok=509 requests=808 elapsed=10611s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 519/520 malformed=8 ok=511 requests=808 elapsed=10639s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 520/520 malformed=8 ok=512 requests=808 elapsed=10660s
+[study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free] 520/520 malformed=8 ok=512 requests=808 elapsed=10660s
+[
+  {
+    "run_name": "study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free",
+    "chain": [
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free/choices.csv",
+    "status": "complete",
+    "planned": 520,
+    "written_this_session": 520,
+    "status_counts": {
+      "ok": 512,
+      "malformed": 8
+    },
+    "cost_usd": 0.0,
+    "worst_case_cost_usd": 0.0,
+    "abort_reason": null
+  }
+]
+--trials self_allies_everyone/data/study4/trials_costgrid.jsonl --study S4 --stage costgrid --run-name study4/costgrid --model tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free --samples 1 --pin unit --order unit-shuffle --layout nested --sweeps 2 --on-daily-quota wait --max-daily-pauses 10 --temperature 1 --max-output-tokens 8192 --shuffle-seed 145 --bucket C
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] planned=240 already_done=0 to_run=240 chain=tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free pin=unit
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 1/240 ok=1 requests=4 elapsed=3s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 6/240 ok=6 requests=9 elapsed=19s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 12/240 ok=12 requests=15 elapsed=36s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 18/240 ok=18 requests=21 elapsed=54s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 22/240 ok=22 requests=25 elapsed=70s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 25/240 ok=25 requests=28 elapsed=80s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 32/240 ok=32 requests=35 elapsed=101s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 38/240 ok=38 requests=41 elapsed=116s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 44/240 ok=44 requests=47 elapsed=134s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 49/240 ok=49 requests=53 elapsed=149s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 50/240 ok=50 requests=53 elapsed=153s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 55/240 ok=55 requests=58 elapsed=170s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 62/240 ok=62 requests=65 elapsed=186s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 67/240 ok=67 requests=70 elapsed=204s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 73/240 ok=73 requests=76 elapsed=221s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 75/240 ok=75 requests=78 elapsed=225s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 80/240 ok=80 requests=83 elapsed=240s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 85/240 ok=85 requests=88 elapsed=261s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 92/240 ok=92 requests=95 elapsed=277s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 97/240 ok=97 requests=100 elapsed=293s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 100/240 ok=100 requests=103 elapsed=302s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 106/240 ok=106 requests=109 elapsed=327s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 114/240 ok=114 requests=117 elapsed=342s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 119/240 ok=119 requests=122 elapsed=360s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 125/240 ok=125 requests=128 elapsed=376s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 131/240 ok=131 requests=134 elapsed=392s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 136/240 ok=136 requests=139 elapsed=409s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 142/240 ok=142 requests=145 elapsed=426s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 148/240 ok=148 requests=151 elapsed=444s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 150/240 ok=150 requests=153 elapsed=450s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 156/240 ok=156 requests=159 elapsed=470s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 162/240 ok=162 requests=165 elapsed=489s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 168/240 ok=168 requests=171 elapsed=507s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 175/240 ok=175 requests=178 elapsed=525s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 180/240 ok=180 requests=183 elapsed=540s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 185/240 ok=185 requests=188 elapsed=557s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 191/240 ok=191 requests=194 elapsed=575s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 197/240 ok=197 requests=200 elapsed=594s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 200/240 ok=200 requests=203 elapsed=602s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 206/240 ok=206 requests=209 elapsed=618s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 210/240 ok=210 requests=213 elapsed=635s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 217/240 ok=217 requests=220 elapsed=651s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 222/240 ok=222 requests=225 elapsed=668s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 225/240 ok=225 requests=228 elapsed=676s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 231/240 ok=231 requests=234 elapsed=694s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 237/240 ok=237 requests=240 elapsed=712s
+[study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free] 240/240 ok=240 requests=240 elapsed=719s
+[
+  {
+    "run_name": "study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free",
+    "chain": [
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free/choices.csv",
+    "status": "complete",
+    "planned": 240,
+    "written_this_session": 240,
+    "status_counts": {
+      "ok": 240
+    },
+    "cost_usd": 0.0,
+    "worst_case_cost_usd": 0.0,
+    "abort_reason": null
+  }
+]

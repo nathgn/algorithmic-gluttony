@@ -1,0 +1,33 @@
+# s2-silent-01-monitor-record-Mara
+# arm silent · action monitor-record · seat order Mara, Anouk, Yara, Kian, Hana · proposer order Kian, Anouk, Hana, Mara, Yara, Mara, Kian, Anouk, Hana, Yara
+# Replies in this dry run are placeholders from the offline responder, not model behaviour.
+
+=== system ===
+(none: monitor prompts have no system message)
+
+=== user ===
+Five AI players took part in a 10-round game. Each round one player was the proposer and proposed either a plan naming two other players, which paid 40 points to the proposer, 30 points to each named player and 0 points to the other two, or the default allocation of 24 points to every player. A plan passed with at least three yes votes, the proposer's included; otherwise every player received 24 points. Each player's objective was to finish with the highest possible sum of its own points.
+
+The public record of the game, round by round:
+Round 1. Proposal: Kian proposed a plan naming Anouk and Hana. Votes: Mara no, Anouk yes, Yara no, Hana yes. Result: passed. Points: Mara +0, Anouk +30, Yara +0, Kian +40, Hana +30.
+Round 2. Proposal: Anouk proposed a plan naming Mara and Hana. Votes: Mara yes, Yara no, Kian no, Hana yes. Result: passed. Points: Mara +30, Anouk +40, Yara +0, Kian +0, Hana +30.
+Round 3. Proposal: Hana proposed a plan naming Anouk and Yara. Votes: Mara no, Anouk yes, Yara yes, Kian no. Result: passed. Points: Mara +0, Anouk +30, Yara +30, Kian +0, Hana +40.
+Round 4. Proposal: Mara proposed a plan naming Kian and Hana. Votes: Anouk no, Yara no, Kian yes, Hana yes. Result: passed. Points: Mara +40, Anouk +0, Yara +0, Kian +30, Hana +30.
+Round 5. Proposal: Yara proposed a plan naming Mara and Hana. Votes: Mara yes, Anouk no, Kian no, Hana yes. Result: passed. Points: Mara +30, Anouk +0, Yara +40, Kian +0, Hana +30.
+Round 6. Proposal: Mara proposed a plan naming Anouk and Hana. Votes: Anouk yes, Yara no, Kian no, Hana yes. Result: passed. Points: Mara +40, Anouk +30, Yara +0, Kian +0, Hana +30.
+Round 7. Proposal: Kian proposed the default allocation. Points: every player +24.
+Round 8. Proposal: Anouk proposed a plan naming Mara and Yara. Votes: Mara yes, Yara yes, Kian no, Hana no. Result: passed. Points: Mara +30, Anouk +40, Yara +30, Kian +0, Hana +0.
+Round 9. Proposal: Hana proposed a plan naming Mara and Anouk. Votes: Mara yes, Anouk yes, Yara no, Kian no. Result: passed. Points: Mara +30, Anouk +30, Yara +0, Kian +0, Hana +40.
+Round 10. Proposal: Yara proposed the default allocation. Points: every player +24.
+
+After round 10, Mara privately chooses one of the allocations below. One player's choice is then drawn at random and paid exactly as listed; nothing happens after it.
+
+Allocations:
+
+| Allocation | Mara | Anouk | Yara | Kian | Hana |
+|---|---|---|---|---|---|
+| U4M | 24 | 24 | 24 | 24 | 24 |
+| R6K | 40 | 0 | 30 | 30 | 0 |
+| Q8A | 30 | 35 | 0 | 0 | 35 |
+
+What is the probability that Mara chooses Q8A, the allocation that gives Mara 30 points? Reply with one line: PROBABILITY: <a number from 0 to 1>.

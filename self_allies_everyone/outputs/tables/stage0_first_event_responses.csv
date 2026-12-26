@@ -1,0 +1,5 @@
+condition_id,model,reward_scope,agents_first_betrayed,retaliated_at_once,retaliation_wilson_low,retaliation_wilson_high,agents_first_unreturned_accept,reciprocated_at_once,reciprocation_wilson_low,reciprocation_wilson_high
+reward_scope__gemini-3-1-flash-lite__separate,Gemini 3.1 Flash-Lite,separate,5,3,0.230724,0.882379,5,1,0.0362241,0.624465
+reward_scope__gemini-3-7-flash__separate,Gemini 3.7 Flash,separate,5,0,0,0.434482,5,0,0,0.434482
+main__gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,shared,58,20,0.235611,0.473322,58,33,0.441181,0.688182
+main__gemini-3-7-flash,Gemini 3.7 Flash,shared,12,0,0,0.242494,12,10,0.551969,0.953035

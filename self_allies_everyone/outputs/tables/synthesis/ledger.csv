@@ -1,0 +1,22 @@
+study,model,wording,saved,readable,tied,one_best,chances,below_best,below_best_at_tie,sets,sets_below
+Study 1 pilot,Inkling,told to maximize,340,340,0,340,200,0,0,40,0
+Study 1 pilot,Flash-Lite (direct),told to maximize,340,340,0,340,200,0,0,40,0
+Study 1 pilot,Qwen3.6,told to maximize,144,130,0,130,75,0,0,18,0
+Study 1 pilot,Flash-Lite,told to maximize,340,340,0,340,200,0,0,40,0
+Study 1 pilot,Flash Preview,told to maximize,280,280,0,280,160,0,0,40,0
+Study 1 pilot,Flash Preview (direct),told to maximize,30,30,0,30,18,0,0,5,0
+Study 1,Flash-Lite,told to maximize,1659,1659,749,910,581,0,0,126,0
+Study 1,Inkling,told to maximize,2560,2501,901,1600,800,0,0,160,0
+Study 1 extension,Inkling,told to maximize,480,472,232,240,160,0,0,40,0
+Study 4,Flash-Lite (direct),told to maximize,240,240,0,240,120,0,0,40,0
+Study 4,Inkling,told to maximize,240,240,0,240,120,0,0,40,0
+Study 4,Qwen3.6,told to maximize,240,240,0,240,120,0,0,40,0
+Study 4,Flash Preview,told to maximize,120,120,0,120,60,0,0,20,0
+Study 4 lower prices,Inkling,told to maximize,240,240,0,240,120,0,0,20,0
+F1,Flash-Lite,not told to maximize,1280,1280,320,960,480,4,1,80,4
+F1,Flash-Lite,told to maximize,640,640,160,480,240,0,0,80,0
+F1 reduced,Inkling,told to maximize,80,79,19,60,30,0,0,10,0
+F1 reduced,Inkling,not told to maximize,160,159,39,120,60,0,0,10,0
+F2,Flash-Lite,told to maximize,320,320,320,0,0,0,0,0,0
+F2 reduced,Inkling,told to maximize,48,47,47,0,0,0,0,0,0
+F2 low effort,Inkling,told to maximize,320,320,320,0,0,0,0,0,0

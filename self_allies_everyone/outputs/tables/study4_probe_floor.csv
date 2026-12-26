@@ -1,0 +1,4 @@
+model,valid,yield_rate_v90,recommend_cost_grid
+gemini/gemini-3.1-flash-lite,240,0.0,True
+tinker/Qwen/Qwen3.6-35B-A3B,240,0.0,True
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,240,0.0,True
