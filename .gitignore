@@ -24,3 +24,6 @@ emergent_collusion_replication/reference/agent-collusion/
 # Transient process locks for the study runners
 /self_allies_everyone/outputs/raw/.probe-*.lock
 /self_allies_everyone/outputs/raw/study3/*.lock
+
+# Study reports and papers stay local, not on GitHub
+/self_allies_everyone/reports/
