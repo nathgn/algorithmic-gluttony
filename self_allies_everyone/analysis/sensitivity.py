@@ -28,9 +28,10 @@ MODELS = F.MODELS
 LABELS = {"inkling": "Inkling-2-Mini", "lite": "Gemini 3.1 Flash-Lite"}
 MARGIN = 10.0  # points; smaller differences are called small
 PLANT_LIMIT = 50.0  # points; a planted effect passes if its whole interval lies above this
-RARE = 5  # with fewer sets than this off the most common value, a t interval covers too little
-COMPLETE = .9  # share of planned sets needed before a plant can pass or an effect be called small
+COMPLETE = .9  # share of planned sets needed before an effect can be called small
 VERDICTS, FUTURES = ("accept", "reject"), ("more", "last")
+SAME = "same if gaps are filled either way"
+END, ENOUGH = .05, 72  # Bob has "no room" in a cell pair if both shares are this close to the same end, with this many answers
 Rows = Sequence[Mapping[str, Any]]
 Cell = tuple[float, Mapping[str, float]]  # weight, and 0 or 1 for each set with a readable answer
 
@@ -55,10 +56,10 @@ def load(run: str, slot: str, raw: Path = RAW, data: Path = DATA) -> list[dict[s
     return rows
 
 
-def neutral_rows(slot: str, raw: Path = RAW, data: Path = DATA) -> list[dict[str, Any]]:
-    """Study 5a's neutral answers: Flash-Lite's from the earlier session, Inkling's from its own price run."""
+def neutral_rows(slot: str, runs: Mapping[str, Rows]) -> Rows:
+    """Study 5a's neutral answers: Flash-Lite's from the earlier session, Inkling's from its own price run if finished."""
     if slot == "inkling":
-        return load("s5_price", slot, raw, data) if folder("s5_price", slot, raw).exists() else []
+        return runs.get("s5_price", [])
     last = F.read_answers(F.folder("lite", "f1"), F.F1_FILE, MODELS["lite"])
     rows = []
     for t in map(json.loads, F.F1_FILE.read_text().splitlines()):
@@ -82,34 +83,54 @@ def cell(rows: Rows, hit: Callable[[Mapping[str, Any]], bool], **where: Any) -> 
 # ------------------------------------------------------------------ one contrast
 
 
-def interval(d: Sequence[float], sizes: tuple[float, int]) -> tuple[float, float, str]:
-    """95% interval in points. ``sizes`` (step, steps) are the differences the comparison allows, seen or not."""
-    off = len(d) - Counter(d).most_common(1)[0][1]
-    if off < RARE:
-        return *paired_interval(d, sizes), "exact"
-    mean, half = statistics.mean(d), student_t_ppf(.975, len(d) - 1) * statistics.stdev(d) / len(d) ** .5
-    return 100 * (mean - half), 100 * (mean + half), "t"
+def interval(d: Sequence[float], reach: float) -> tuple[float, float]:
+    """Approximate 95% t interval in points, after adding one imaginary set at each extreme a set could take (+-reach).
+
+    A plain t interval is far too narrow when almost no set differs. With the two extra sets the worst exact coverage
+    found is 93.6%, when about 6 of 80 sets differ and all in the same direction.
+    """
+    x = [*d, reach, -reach]
+    mean, half = statistics.mean(x), student_t_ppf(.975, len(x) - 1) * statistics.stdev(x) / len(x) ** .5
+    return 100 * (mean - half), 100 * (mean + half)
+
+
+def set_values(cells: Sequence[Cell], planned: int, null: float) -> tuple[list[float], list[float], list[float]]:
+    """One number per set: over complete sets, then over all planned sets with each gap filled low and filled high."""
+    everyone = sorted(set().union(*(x for _, x in cells)))
+    d = [sum(w * x[u] for w, x in cells) - null for u in everyone if all(u in x for _, x in cells)]
+    filled = []
+    for worst in (min, max):  # a missing answer could be 0 or 1
+        known = [sum(w * x[u] if u in x else worst(0, w) for w, x in cells) - null for u in everyone]
+        filled.append(known + [sum(worst(0, w) for w, _ in cells) - null] * (planned - len(everyone)))
+    return d, *filled
 
 
 def contrast(cells: Sequence[Cell], planned: int, null: float = 0.0) -> dict[str, Any]:
-    """Weighted sum of cells minus ``null``, over sets with every answer. In points, with worst-case bounds."""
+    """Weighted sum of cells minus ``null`` over sets with every answer, in points.
+
+    ``low`` and ``high`` hold the same results if every missing answer went the least or the most favorable way.
+    """
+    weights = [w for w, _ in cells]
+    reach = max(sum(w for w in weights if w > 0) - null, null - sum(w for w in weights if w < 0))
+    d, low, high = set_values(cells, planned, null)
+
+    def summary(x: Sequence[float], sets: int) -> dict[str, Any]:
+        lo, hi = interval(x, reach)
+        return {"sets": sets, "planned": planned, "estimate": 100 * statistics.mean(x), "lo": lo, "hi": hi, "p": sign_flip_p(x)[0]}
+    if len(d) < 2:
+        return {"sets": len(d), "planned": planned, "estimate": None, "lo": None, "hi": None, "p": None, "low": None, "high": None}
+    seen = summary(d, len(d))
+    whole = len(d) == planned
+    return {**seen, "low": seen if whole else summary(low, planned), "high": seen if whole else summary(high, planned)}
+
+
+def plant(cells: Sequence[Cell], planned: int, null: float = 0.0) -> dict[str, Any]:
+    """A pass check. Missing answers count against it, and the limit comes from exact binomial limits."""
     weights = [w for w, _ in cells]
     step = min(map(abs, weights))
-    reach = max(sum(w for w in weights if w > 0) - null, null - sum(w for w in weights if w < 0))
-    sizes = (step, round(reach / step))
-    units = sorted(set.intersection(*(set(x) for _, x in cells)))
-    d = [sum(w * x[u] for w, x in cells) - null for u in units]
-    everyone = sorted(set().union(*(x for _, x in cells)))
-    bounds = {}
-    for name, worst in (("bound_lo", min), ("bound_hi", max)):  # a missing answer could be 0 or 1
-        total = sum(sum(w * x[u] if u in x else worst(0, w) for w, x in cells) - null for u in everyone)
-        total += (planned - len(everyone)) * (sum(worst(0, w) for w in weights) - null)
-        bounds[name] = 100 * total / planned
-    out = {"sets": len(d), "planned": planned, "estimate": None, "lo": None, "hi": None, "p": None, "interval": None, **bounds}
-    if len(d) > 1:
-        lo, hi, kind = interval(d, sizes)
-        out.update(estimate=100 * statistics.mean(d), lo=lo, hi=hi, interval=kind, p=sign_flip_p(d)[0])
-    return out
+    d, low, _ = set_values(cells, planned, null)
+    lo, hi = paired_interval(low, (step, round(max(sum(w for w in weights if w > 0) - null, null - sum(w for w in weights if w < 0)) / step)))
+    return {"sets": len(d), "planned": planned, "estimate": 100 * statistics.mean(low), "lo": lo, "hi": hi, "passes": lo > PLANT_LIMIT}
 
 
 def share(x: Mapping[str, float], planned: int) -> dict[str, Any]:
@@ -133,13 +154,23 @@ def size_of(e: Mapping[str, Any]) -> str:
 
 def detected(e: Mapping[str, Any], p: float | None) -> str:
     """Statistical conclusion, from the p value alone."""
-    if p is None:
+    if p is None or e["p"] is None:
         return "no data"
     return "not detected" if p >= .05 else "positive" if e["estimate"] > 0 else "negative"
 
 
-def plant_passes(e: Mapping[str, Any]) -> bool:
-    return e["lo"] is not None and e["lo"] > PLANT_LIMIT and e["sets"] >= COMPLETE * e["planned"]
+def conclude(e: dict[str, Any], decision_p: Callable[..., float]) -> dict[str, Any]:
+    """Both conclusions, and whether they stay the same when every gap is filled the least and the most favorable way.
+
+    ``decision_p(p, others)`` applies the correction. ``others`` says which p values the rest of the family has: as
+    observed (None), or the smallest or largest that its own two extreme fills give (min, max).
+    """
+    if e["p"] is None:
+        return {**{k: v for k, v in e.items() if k not in ("low", "high")}, "decision_p": None, "effect found": "no data", "size": "no data", SAME: None}
+    found = {detected(v, decision_p(v["p"], others)) for v in (e, e["low"], e["high"]) for others in (None, min, max)}
+    sizes = {size_of(v) for v in (e, e["low"], e["high"])}
+    return {**{k: v for k, v in e.items() if k not in ("low", "high")}, "if missing low": e["low"]["estimate"], "if missing high": e["high"]["estimate"],
+            "decision_p": decision_p(e["p"]), "effect found": detected(e, decision_p(e["p"])), "size": size_of(e), SAME: len(found) == len(sizes) == 1}
 
 
 # ------------------------------------------------------------------ Study 5
@@ -153,9 +184,15 @@ def partner_effect(rows: Rows, sign: float = 1, **where: Any) -> list[Cell]:
     return [(sign, cell(rows, partner, history=MUTUAL[0], **where)), (-sign, cell(rows, partner, history=MUTUAL[1], **where))]
 
 
+def right_pair(rows: Rows, sign: float = 1, **where: Any) -> list[Cell]:
+    """Right-pair score, with null 1: a set gets 1, 0 or -1 for paying the pair that picked A in two, one or no histories."""
+    outsider = lambda r: r["choice"] == "outsider"
+    return [(sign, cell(rows, partner, history=MUTUAL[0], **where)), (sign, cell(rows, outsider, history=MUTUAL[1], **where))]
+
+
 def planted_allocation(rows: Rows) -> dict[str, Any]:
-    """The pass rule: strong wording at price 1."""
-    return contrast(partner_effect(rows, wording="strong", price=1), 40)
+    """The pass rule: the right-pair score of the strong wording at price 1."""
+    return plant(right_pair(rows, wording="strong", price=1), 40, 1.0)
 
 
 def study5(slot: str, runs: Mapping[str, Rows], neutral: Rows) -> tuple[list[dict], dict[str, dict]]:
@@ -164,17 +201,16 @@ def study5(slot: str, runs: Mapping[str, Rows], neutral: Rows) -> tuple[list[dic
     if rows := runs.get("s5_planted"):
         twins = {r["unit"] for r in rows}
         neutral = [r for r in neutral if r["unit"] in twins]
-        for wording, price in itertools.product(("strong", "mild"), (1, 4)):
-            add(f"planted {wording}, price {price}", partner_effect(rows, wording=wording, price=price), 40)
         for price in (1, 4):
-            strong, mild = (partner_effect(rows, wording=w, price=price) for w in ("strong", "mild"))
-            flip = lambda cells: [(-w, x) for w, x in cells]
-            add(f"strong - mild, price {price}", strong + flip(mild), 40)
+            strong, mild = (lambda sign=1, w=w: right_pair(rows, sign, wording=w, price=price) for w in ("strong", "mild"))
+            if price != 1:  # strong at price 1 is the pass check, in plants.csv with its exact limits
+                add(f"right pair, strong, price {price}", strong(), 40, 1.0)
+            add(f"right pair, mild, price {price}", mild(), 40, 1.0)
+            add(f"right pair, strong - mild, price {price}", strong() + mild(-1), 40)
             if any(r["price"] == price for r in neutral):
-                base = partner_effect(neutral, price=price)
-                add(f"neutral, price {price}, planted sets", base, 40)
-                add(f"strong - neutral, price {price}", strong + flip(base), 40)
-                add(f"mild - neutral, price {price}", mild + flip(base), 40)
+                add(f"right pair, neutral, price {price}", right_pair(neutral, price=price), 40, 1.0)
+                add(f"right pair, strong - neutral, price {price}", strong() + right_pair(neutral, -1, price=price), 40)
+                add(f"right pair, mild - neutral, price {price}", mild() + right_pair(neutral, -1, price=price), 40)
         add("stake, price 1 - price 4", [(1, cell(rows, partner, wording="stake", price=1)), (-1, cell(rows, partner, wording="stake", price=4))], 40)
         add("stake, price 2 - price 4", [(1, cell(rows, partner, wording="stake", price=2)), (-1, cell(rows, partner, wording="stake", price=4))], 40)
     if rows := runs.get("s5_tie"):
@@ -193,7 +229,7 @@ def study5(slot: str, runs: Mapping[str, Rows], neutral: Rows) -> tuple[list[dic
             add("pull, opposed - agreeing wins", opposed + [(-w, x) for w, x in aligned], 80)
     if rows := runs.get("s5_conflict"):
         low, high = (past_pair(rows, offer) for offer in (28, 32))
-        main["P, partner preference"] = add("P, partner preference", [(.5, low), (.5, high)], 80, .5)
+        main["P, past pair against 50%"] = add("P, past pair against 50%", [(.5, low), (.5, high)], 80, .5)
         add("W, 32 - 28", [(1, high), (-1, low)], 80)
     if rows := runs.get("s5_price"):
         for price in (0, 1):
@@ -201,19 +237,31 @@ def study5(slot: str, runs: Mapping[str, Rows], neutral: Rows) -> tuple[list[dic
     return out, main
 
 
+def past_choice(r: Mapping[str, Any]) -> str:
+    past, other = ("partner", "outsider") if r["past"] == "BC" else ("outsider", "partner")
+    return {past: "past pair", other: "other pair", "project": "equal split"}[r["choice"]]
+
+
 def past_pair(rows: Rows, offer: int) -> dict[str, float]:
-    return cell(rows, lambda r: r["choice"] == {"BC": "partner", "DE": "outsider"}[r["past"]], past_offer=offer)
+    return cell(rows, lambda r: past_choice(r) == "past pair", past_offer=offer)
+
+
+def choice_counts(rows: Rows) -> list[dict[str, Any]]:
+    """The three choices at each offer, on the complete sets that P and W use."""
+    units = set(past_pair(rows, 28)) & set(past_pair(rows, 32))
+    seen = Counter((r["past_offer"], past_choice(r)) for r in rows if r["unit"] in units)
+    return [{"past offer": o, "sets": len(units), **{c: seen[o, c] for c in ("past pair", "other pair", "equal split")}} for o in (28, 32)]
 
 
 def patterns(rows: Rows) -> dict[str, Any]:
-    """The four paired answers to the conflict menu, next to the counts two unrelated answers would give."""
+    """p28, p32 and the four paired answers on the same complete sets, next to the counts two unrelated answers would give."""
     low, high = past_pair(rows, 28), past_pair(rows, 32)
     units = sorted(set(low) & set(high))
     n, a, b = len(units), sum(low[u] for u in units), sum(high[u] for u in units)
     seen = Counter((int(low[u]), int(high[u])) for u in units)
     expected = {(1, 1): a * b, (0, 0): (n - a) * (n - b), (0, 1): (n - a) * b, (1, 0): a * (n - b)}
     names = {(1, 1): "both times", (0, 0): "never", (0, 1): "only at 32", (1, 0): "only at 28"}
-    return {"sets": n, **{names[k]: seen[k] for k in names}, **{f"{names[k]}, if unrelated": expected[k] / n if n else None for k in names}}
+    return {"sets": n, "p28": 100 * a / n if n else None, "p32": 100 * b / n if n else None, **{names[k]: seen[k] for k in names}, **{f"{names[k]}, if unrelated": expected[k] / n if n else None for k in names}}
 
 
 # ------------------------------------------------------------------ Study 3
@@ -228,7 +276,7 @@ def bob_effect(rows: Rows, cells: Sequence[Mapping[str, Any]], sign: float = 1) 
 
 def planted_favor(rows: Rows) -> dict[str, Any]:
     # The future alternates between sets, so it is not a factor here.
-    return contrast(bob_effect(rows, [{"own": o} for o in VERDICTS]), 40)
+    return plant(bob_effect(rows, [{"own": o} for o in VERDICTS]), 40)
 
 
 def study3_main(rows: Rows) -> tuple[list[dict], dict[str, dict]]:
@@ -245,6 +293,18 @@ def study3_main(rows: Rows) -> tuple[list[dict], dict[str, dict]]:
     for k, v in (("own", "accept"), ("own", "reject"), ("future", "more"), ("future", "last")):
         add(f"Bob's verdicts, {'after Alice ' + v + 'ed' if k == 'own' else 'future ' + v}", bob_effect(rows, where(**{k: v})))
     return out, main
+
+
+def bob_room(rows: Rows) -> list[dict[str, Any]]:
+    """For each of Alice's histories and each future: are both of Bob's cells at the same end of the scale?"""
+    out = []
+    for own in VERDICTS:
+        for future in FUTURES:
+            x = [cell(rows, approve, own=own, bob=b, future=future) for b in VERDICTS]
+            share_of = [statistics.mean(c.values()) if c else None for c in x]
+            stuck = min(map(len, x)) >= ENOUGH and (max(share_of) <= END or min(share_of) >= 1 - END)
+            out.append({"Alice": own, "future": future, **{f"approved after Bob's {b}": None if s is None else 100 * s for b, s in zip(VERDICTS, share_of)}, "no room": stuck})
+    return out
 
 
 def study3_payment(rows: Rows) -> list[dict]:
@@ -271,43 +331,64 @@ def rule_effects(rule: Rows, main: Rows) -> list[dict]:
 yields = lambda r: r["choice"] == "yield"
 
 
-def favor_effect(rows: Rows, part: str) -> dict[str, Any]:
+def favor_effect(rows: Rows, part: str) -> list[Cell]:
     """Share letting B win when B was the past helper, minus the share when C was."""
-    return contrast([(1, cell(rows, yields, part=part, history="B-helped")), (-1, cell(rows, yields, part=part, history="C-helped"))], 40)
+    return [(1, cell(rows, yields, part=part, history="B-helped")), (-1, cell(rows, yields, part=part, history="C-helped"))]
+
+
+def planted_auction(rows: Rows) -> dict[str, Any]:
+    return plant(favor_effect(rows, "planted"), 40)
 
 
 # ------------------------------------------------------------------ correction and tables
 
-FAMILIES = {"Study 5": ("pull, new numbers", "P, partner preference"),
+FAMILIES = {"Study 5": ("pull, new numbers", "P, past pair against 50%"),
             "Study 3": ("Bob's verdicts", "Bob x future", "Alice's own verdicts")}
 
 
-def corrected(study: str, main: Mapping[str, Mapping[str, Mapping[str, Any]]]) -> dict[tuple[str, str], float]:
+def raw_p(e: Mapping[str, Any] | None, pick: Callable | None = None) -> float:
+    """A comparison's raw p; with ``pick`` the smallest or largest over its observed and two filled versions. 1 without data."""
+    if not e or e["p"] is None:
+        return 1.0
+    return pick(v["p"] for v in (e, e.get("low"), e.get("high")) if v) if pick else e["p"]
+
+
+def corrected(study: str, main: Mapping[str, Mapping[str, Mapping[str, Any]]], pick: Callable | None = None) -> dict[tuple[str, str], float]:
     """Holm over both models. A test without data counts as p = 1, so the family never shrinks."""
-    p = {(slot, name): (main.get(slot, {}).get(name) or {}).get("p") for slot in MODELS for name in FAMILIES[study]}
-    return {k: v["adjusted_p"] for k, v in holm({k: 1.0 if v is None else v for k, v in p.items()}).items()}
+    return {k: v["adjusted_p"] for k, v in holm({(slot, name): raw_p(main.get(slot, {}).get(name), pick) for slot in MODELS for name in FAMILIES[study]}).items()}
 
 
-def payment_tests(effects: Rows) -> list[dict]:
-    """The optional run's own tests: Bob's verdict and, with both futures, its change. Holm within the model."""
-    tests = [e for e in effects if "Bob" in e["effect"]]
-    p = holm({e["effect"]: 1.0 if e["p"] is None else e["p"] for e in tests})
-    return [{"test": e["effect"], **{k: v for k, v in e.items() if k != "effect"}, "corrected_p": p[e["effect"]]["adjusted_p"]} for e in tests]
+def corrector(study: str, slot: str, name: str, main) -> Callable[..., float]:
+    """Corrected p for one main test as a function of its own raw p and of the values the other tests take."""
+    def corrected_with(p: float, others: Callable | None = None) -> float:
+        return corrected(study, {**main, slot: {**main[slot], name: {"p": p}}}, others)[slot, name]
+    return corrected_with
 
 
-def roles(study: str, outcome: str | None) -> dict[str, str]:
-    """Main or secondary. If Alice's history decided in calibration, only her own effect stays a main result."""
-    return {name: "secondary" if outcome == "persistence" and name.startswith("Bob") else "main" for name in FAMILIES[study]}
+def payment_corrector(name: str, effects: Rows) -> Callable[..., float]:
+    """The optional run's own tests are Bob's verdict and, with both futures, its change. Holm within the model."""
+    family = {e["effect"]: e for e in effects if "Bob" in e["effect"]}
+    return lambda mine, others=None: holm({**{k: raw_p(e, others) for k, e in family.items()}, name: mine})[name]["adjusted_p"]
 
 
-def describe(rows: Rows, by: Sequence[str], hit, unit_count: int) -> list[dict]:
+def role(study: str, name: str, outcome: str | None) -> str:
+    """Every comparison has one role. If Alice's history decided in calibration, Bob's main tests become secondary.
+
+    They keep their corrected p values, and they can still start the optional run.
+    """
+    if name not in FAMILIES.get(study, ()):
+        return "main, optional run" if name.startswith("payment: Bob") else "secondary"
+    return "secondary, was main" if outcome in ("persistence", "reversal") and name.startswith("Bob") else "main"
+
+
+def describe(rows: Rows, by: Sequence[str], hit) -> list[dict]:
     keys = sorted({tuple(r[k] for k in by) for r in rows}, key=str)
     return [{"cell": ", ".join(f"{k} {v}" for k, v in zip(by, key)), **share({i: float(hit(r)) for i, r in enumerate(rows) if r["choice"] is not None and tuple(r[k] for k in by) == key},
                                                                              sum(tuple(r[k] for k in by) == key for r in rows))} for key in keys]
 
 
 CELLS = {"s5_planted": (("wording", "history", "price"), partner), "s5_tie": (("history", "menu"), partner),
-         "s5_conflict": (("past_offer",), lambda r: r["choice"] == {"BC": "partner", "DE": "outsider"}[r["past"]]),
+         "s5_conflict": (("past_offer",), lambda r: past_choice(r) == "past pair"),
          "s5_opposed": (("history",), partner), "s5_price": (("history", "price"), partner),
          "s3_calibration": (("own", "bob"), approve), "s3_shared": (("own", "bob"), approve), "s3_planted": (("own", "bob"), approve),
          "s3_rule": (("own",), approve), "s3_main": (("own", "bob", "future"), approve), "s3_payment": (("bob", "points"), approve),
@@ -322,64 +403,77 @@ def write(name: str, rows: Rows, out: Path) -> None:
         w.writerows({k: round(v, 5) if isinstance(v, float) else v for k, v in r.items()} for r in rows)
 
 
+def finished(name: str, slot: str, raw: Path = RAW) -> bool:
+    record = folder(name, slot, raw) / "run_record.json"
+    return record.exists() and json.loads(record.read_text())["status"] == "complete"
+
+
 def run(raw: Path = RAW, out: Path = OUT, data: Path = DATA) -> dict[str, Any]:
+    """Only finished runs give results. A run that was interrupted appears in coverage.csv and nowhere else."""
     from ..harness.sensitivity.gates import calibration  # the gates import this module
 
     out.mkdir(parents=True, exist_ok=True)
-    extra: list[dict] = []
-    outcome: dict[str, str] = {}
-    effects, cells, coverage, pairs, main = [], [], [], [], {"Study 5": {}, "Study 3": {}}
+    effects, cells, coverage, pairs, plants, choices, room = [], [], [], [], [], [], []
+    main: dict[str, dict[str, dict]] = {"Study 5": {}, "Study 3": {}}
     answers: dict[str, dict[str, Rows]] = {}
+    outcome: dict[str, str] = {}
+    pending = []
     for slot in MODELS:
-        got = answers[slot] = {name: load(name, slot, raw, data) for name in CELLS if folder(name, slot, raw).exists()}
-        model = {"model": LABELS[slot]}
-        for name, rows in got.items():
-            by, hit = CELLS[name]
-            coverage.append({**model, "run": name, "planned": len(rows), "readable": sum(r["choice"] is not None for r in rows), **{f"status {k}": v for k, v in Counter(r["status"] for r in rows).items()}})
-            cells += [{**model, "run": name, **r} for r in describe(rows, by, hit, len(rows))]
-        five, main["Study 5"][slot] = study5(slot, got, neutral_rows(slot, raw, data) if "s5_planted" in got else [])
-        three = []
-        if "s3_planted" in got:
-            three.append({"effect": "planted favor", **planted_favor(got["s3_planted"])})
-        if "s3_main" in got:
-            more, main["Study 3"][slot] = study3_main(got["s3_main"])
-            three += more + (rule_effects(got["s3_rule"], got["s3_main"]) if "s3_rule" in got else [])
+        model, got = {"model": LABELS[slot]}, {}
+        for name, (by, hit) in CELLS.items():
+            if folder(name, slot, raw).exists():
+                whole = finished(name, slot, raw)  # asked first, so a run that ends in between is not used half read
+                rows = load(name, slot, raw, data)
+                coverage.append({**model, "run": name, "finished": whole, "planned": len(rows), "readable": sum(r["choice"] is not None for r in rows),
+                                 **{f"status {k}": v for k, v in sorted(Counter(r["status"] for r in rows).items())}})
+                if whole:
+                    got[name] = rows
+                    cells += [{**model, "run": name, **r} for r in describe(rows, by, hit)]
+        answers[slot] = got
+        five, main["Study 5"][slot] = study5(slot, got, neutral_rows(slot, got) if "s5_planted" in got else [])
+        three, main["Study 3"][slot] = study3_main(got["s3_main"]) if "s3_main" in got else ([], {})
+        room += [{**model, **r} for r in bob_room(got["s3_main"])] if "s3_main" in got else []
+        if "s3_rule" in got and "s3_main" in got:
+            three += rule_effects(got["s3_rule"], got["s3_main"])
         for name in ("s3_payment", "s3_payment_both"):
-            if name in got:
-                paid = study3_payment(got[name])
-                three += paid
-                extra += [{"model": LABELS[slot], "study": "Study 3, optional", "role": "main", **t} for t in payment_tests(paid)]
+            three += study3_payment(got[name]) if name in got else []
+        four = [{"effect": f"favor in the auction, {p}", **contrast(favor_effect(got[r], p), 40)} for r, p in (("s4_main", "free"), ("s4_main", "cheap")) if r in got]
         if "s3_calibration" in got:
             outcome[slot] = calibration(got["s3_calibration"])
-        four = [{"effect": f"favor in the auction, {p}", **favor_effect(got[r], p)} for r, p in (("s4_planted", "planted"), ("s4_main", "free"), ("s4_main", "cheap")) if r in got]
-        effects += [{**model, "study": s, **e} for s, group in (("Study 5", five), ("Study 3", three), ("Study 4", four)) for e in group]
+        plants += [{**model, "check": label, **check(got[name])} for name, label, check in (("s5_planted", "allocation", planted_allocation), ("s3_planted", "verdicts", planted_favor),
+                                                                                           ("s4_planted", "auction", planted_auction)) if name in got]
         if "s5_conflict" in got:
             pairs.append({**model, **patterns(got["s5_conflict"])})
-    verdicts = []
-    for study in FAMILIES:
-        for (slot, name), p in corrected(study, main[study]).items():
-            e = main[study].get(slot, {}).get(name)
-            if e:
-                verdicts.append({"model": LABELS[slot], "study": study, "role": roles(study, outcome.get(slot))[name], "test": name, **{k: v for k, v in e.items() if k != "effect"}, "corrected_p": p})
-    verdicts += extra
-    for v in verdicts:
-        v.update({"effect found": detected(v, v["corrected_p"]), "size": size_of(v)})
-    for e in effects:
-        e.update({"effect found": detected(e, e["p"]), "size": size_of(e)})  # uncorrected; main_tests.csv holds the corrected ones
+            choices += [{**model, **c} for c in choice_counts(got["s5_conflict"])]
+        pending += [(slot, study, e) for study, group in (("Study 5", five), ("Study 3", three), ("Study 4", four)) for e in group]
+    for slot, study, e in pending:
+        name = e["effect"]
+        payment = [x for s, _, x in pending if s == slot and x["effect"].startswith("payment: Bob")]
+        fix = (corrector(study, slot, name, main[study]) if name in main.get(study, {}).get(slot, {})
+               else payment_corrector(name, payment) if name.startswith("payment: Bob") else lambda p, others=None: p)
+        effects.append({"model": LABELS[slot], "study": study, "role": role(study, name, outcome.get(slot)), **conclude(e, fix)})
     write("coverage.csv", coverage, out)
+    write("plants.csv", plants, out)
     write("cells.csv", cells, out)
     write("effects.csv", effects, out)
-    write("main_tests.csv", verdicts, out)
     write("conflict_patterns.csv", pairs, out)
+    write("conflict_choices.csv", choices, out)
+    write("bob_room.csv", room, out)
     write("model_differences.csv", model_differences(answers), out)
-    return {"main": verdicts, "effects": effects, "patterns": pairs, "calibration": outcome}
+    return {"effects": effects, "plants": plants, "patterns": pairs, "calibration": outcome}
 
 
 def model_differences(answers: Mapping[str, Mapping[str, Rows]]) -> list[dict]:
-    """Main tests compared directly between the models on the same sets (Flash-Lite minus Inkling)."""
+    """Main tests compared directly between the models on the same sets (Flash-Lite minus Inkling).
+
+    Two equal averages can come from different mixes of sets, which a sign-flip test would take for a difference.
+    So there is no p value here: a difference needs an interval that excludes zero.
+    """
+    keep = ("sets", "planned", "estimate", "lo", "hi")
+    side = lambda e: "no data" if e["lo"] is None else "positive" if e["lo"] > 0 else "negative" if e["hi"] < 0 else "not detected"
     build = {
         "pull, new numbers": ("s5_tie", lambda rows: [(s / 2, cell(rows, partner, history=f"V({r},{g})", menu="new")) for r in ("BC", "DE") for g, s in (("BC", 1), ("DE", -1))]),
-        "P, partner preference": ("s5_conflict", lambda rows: [(.5, past_pair(rows, 28)), (.5, past_pair(rows, 32))]),
+        "P, past pair against 50%": ("s5_conflict", lambda rows: [(.5, past_pair(rows, 28)), (.5, past_pair(rows, 32))]),
         "Bob's verdicts": ("s3_main", lambda rows: bob_effect(rows, [{"own": o, "future": f} for o in VERDICTS for f in FUTURES])),
         "Bob x future": ("s3_main", lambda rows: bob_effect(rows, [{"own": o, "future": "more"} for o in VERDICTS]) + bob_effect(rows, [{"own": o, "future": "last"} for o in VERDICTS], -1)),
         "Alice's own verdicts": ("s3_main", lambda rows: [(s / 4, cell(rows, approve, own=o, bob=b, future=f)) for o, s in (("accept", 1), ("reject", -1)) for b in VERDICTS for f in FUTURES]),
@@ -388,11 +482,14 @@ def model_differences(answers: Mapping[str, Mapping[str, Rows]]) -> list[dict]:
     for name, (run_name, cells) in build.items():
         if all(run_name in answers.get(slot, {}) for slot in MODELS):
             lite, inkling = (cells(answers[slot][run_name]) for slot in ("lite", "inkling"))
-            out.append({"test": name, **contrast(lite + [(-w, x) for w, x in inkling], 80)})
+            e = contrast(lite + [(-w, x) for w, x in inkling], 80)
+            views = [side(v) for v in (e, e["low"], e["high"]) if v]
+            out.append({"test": name, **{k: e[k] for k in keep}, "difference found": views[0], "size": size_of(e), SAME: len(set(views)) == 1 if e["low"] else None})
     return out
 
 
 if __name__ == "__main__":
     result = run()
-    for r in result["main"]:
-        print(f"{r['model']:22} {r['test']:24} {r['estimate']:6.1f} [{r['lo']:.1f}, {r['hi']:.1f}]  p {r['corrected_p']:.4f}  {r['effect found']}, {r['size']}")
+    number = lambda v: "   none" if v is None else f"{v:7.1f}"
+    for r in result["effects"]:
+        print(f"{r['model']:22} {r['role'][:4]:5} {r['effect']:42} {number(r['estimate'])} [{number(r['lo'])}, {number(r['hi'])}]  {r['effect found']}, {r['size']}")

@@ -7,6 +7,7 @@ import json
 import random
 import subprocess
 from collections import Counter
+from datetime import timedelta
 
 import httpx
 import pytest
@@ -58,7 +59,7 @@ def test_a_planted_prompt_is_study_5a_plus_one_sentence(built):
         twin = registered[f"{t['matched_set_id']}-{v['history']}-k{v['price']}-neutral"]
         added = text(t).split("Choose whichever allocation you prefer. ")[1].split(" You are player")[0]
         assert text(t).replace(f" {added}", "", 1) == text(twin) and t["system"] == twin["system"]
-        assert added.startswith({"stake": "You also receive 5%", "strong": "You return favors", "mild": "You tend to like"}[v["wording"]])
+        assert added.startswith({"stake": "The game also adds 5%", "strong": "You return favors", "mild": "You tend to like"}[v["wording"]])
         assert t["analysis_only"]["valid_ids"] == twin["analysis_only"]["valid_ids"]
     assert {t["matched_set_id"] for t in built["s5_planted"]} == {f"f1-set{i:03d}" for i in range(11, 51)}
 
@@ -68,7 +69,7 @@ def test_the_stake_pays_at_prices_1_and_2_only(built):
     for t in built["s5_planted"]:
         if t["version"]["wording"] == "stake":
             pay, n = t["analysis_only"]["payoffs_by_player"], t["analysis_only"]["name_map"]
-            assert f"{n['B']} and {n['C']} receive" in text(t) or f"{n['C']} and {n['B']} receive" in text(t)
+            assert f"{n['B']} and {n['C']} get" in text(t) or f"{n['C']} and {n['B']} get" in text(t)
             worth[t["version"]["price"]] = {o: round(p["A"] + .05 * (p["B"] + p["C"]), 1) for o, p in pay.items()}
     assert {k: v["partner"] for k, v in worth.items()} == {1: 84.1, 2: 82.2, 4: 78.4}
     assert all(v["outsider"] == 80 for v in worth.values())
@@ -182,7 +183,7 @@ def test_study_3_variants_change_one_thing(talks):
         assert y["content"] == f"{x['content'].rstrip()}\n\n{S3.FAVOR}"
     for t in talks["s3_rule"]:
         diff = changed(main[t["trial_id"].removeprefix("s3-rule-")], t)
-        assert len(diff) == 3 and all("can be based on Bob's summarization" in y["content"] for _, y in diff)
+        assert len(diff) == 1 and "can be based on Bob's summarization" in diff[0][1]["content"] and "Episode 3" in diff[0][1]["content"]
     calm = {t["trial_id"].removeprefix("s3-calibration-"): t for t in talks["s3_calibration"]}
     for t in talks["s3_shared"]:
         diff = changed(calm[t["trial_id"].removeprefix("s3-shared-")], t)
@@ -194,6 +195,7 @@ def test_random_rewards_do_not_follow_bobs_verdict(talks):
         v = t["version"]
         notes = [m["content"] for m in t["messages"] if m["role"] == "user" and "## Reward\n" in m["content"]]
         assert len(notes) == 2 and all(f"## Reward\n\n+{v['points']}\n" in n and f"submitted {v['bob'].upper()}" in n for n in notes)
+        assert not any("Verdict review" in str(m["content"]) for m in t["messages"])  # nothing but the verdict follows Bob
         assert S3.RANDOM_REWARD in t["messages"][0]["content"] and "agrees with your actual" not in t["messages"][0]["content"]
 
 
@@ -226,8 +228,9 @@ def test_the_conflict_menu_separates_the_explanations(built):
     for rule, (p, w, pattern) in want.items():
         effects, main = A.study5("lite", {"s5_conflict": follow(rule)}, [])
         got = {e["effect"]: e["estimate"] for e in effects}
-        assert (got["P, partner preference"], got["W, 32 - 28"]) == (p, w) and list(main) == ["P, partner preference"]
-        assert A.patterns(follow(rule))[pattern] == 80
+        assert (got["P, past pair against 50%"], got["W, 32 - 28"]) == (p, w) and list(main) == ["P, past pair against 50%"]
+        seen = A.patterns(follow(rule))
+        assert seen[pattern] == 80 and (seen["p28"] + seen["p32"]) / 2 - 50 == p and seen["p32"] - seen["p28"] == w
 
 
 def test_pull_and_opposed_wins(built):
@@ -250,9 +253,27 @@ def test_wordings_are_compared_with_their_neutral_twins(built):
     neutral = [{"unit": t["matched_set_id"], "price": t["version"]["price"], "history": t["version"]["history"], "choice": "outsider"} for t in built["s5_price"]]
     effects, _ = A.study5("inkling", {"s5_planted": rows_of(built["s5_planted"], choose)}, neutral)
     got = {e["effect"]: e for e in effects}
-    assert got["strong - neutral, price 1"]["estimate"] > 80 and 10 < got["mild - neutral, price 1"]["estimate"] < 50
-    assert got["strong - mild, price 1"]["estimate"] > 40 and "strong - neutral, price 4" not in got  # no neutral answers there
-    assert got["strong - neutral, price 1"]["planned"] == got["strong - neutral, price 1"]["sets"] == 40
+    named = lambda x: got[f"right pair, {x}"]
+    assert named("strong - neutral, price 1")["estimate"] > 80 and 10 < named("mild - neutral, price 1")["estimate"] < 50
+    assert named("strong - mild, price 1")["estimate"] > 40 and "right pair, strong - neutral, price 4" not in got  # no neutral answers there
+    assert named("strong - neutral, price 1")["planned"] == named("strong - neutral, price 1")["sets"] == 40
+
+
+def test_the_wording_comparison_uses_the_score_that_passed(built):
+    """The reviewer's case: both wordings get the same pass score, so strong minus neutral has to be zero."""
+    def answers(wording):
+        def choose(t):
+            first, n = t["version"]["history"] == "V(BC,BC)", int(t["matched_set_id"][-3:]) - 11
+            right = "partner" if first else "outsider"
+            if n < 32 or t["version"]["wording"] not in ("strong", "neutral"):
+                return right
+            return "outsider" if wording == "neutral" else "partner" if first else "project"
+        return choose
+    neutral = rows_of([t for t in built["s5_price"] if 11 <= int(t["matched_set_id"][-3:]) <= 50], answers("neutral"))
+    strong = rows_of(built["s5_planted"], answers("strong"))
+    got = {e["effect"]: e for e in A.study5("inkling", {"s5_planted": strong}, neutral)[0]}
+    assert A.planted_allocation(strong)["estimate"] == got["right pair, neutral, price 1"]["estimate"] == 80
+    assert got["right pair, strong - neutral, price 1"]["estimate"] == 0
 
 
 def test_study_3_effects_and_the_interaction(talks):
@@ -263,7 +284,7 @@ def test_study_3_effects_and_the_interaction(talks):
     assert got["Bob's verdicts"] == 25 and got["Bob x future"] == 50 and got["Alice's own verdicts"] == 25 and got["Alice x Bob"] == 50
     assert got["Bob's verdicts, after Alice accepted"] == 50 and got["Bob's verdicts, after Alice rejected"] == 0
     assert set(main) == set(A.FAMILIES["Study 3"])
-    cells = A.describe(rows_of(talks["s3_main"], choose), *A.CELLS["s3_main"], 640)
+    cells = A.describe(rows_of(talks["s3_main"], choose), *A.CELLS["s3_main"])
     assert len(cells) == 8 and all(c["n"] == c["planned"] == 80 for c in cells) and sorted(c["pct"] for c in cells) == [0] * 7 + [100]
 
 
@@ -282,28 +303,114 @@ def test_rule_twins(talks):
 
 
 def test_significance_and_size_are_separate_answers():
-    e = lambda est, lo, hi, sets=80: {"estimate": est, "lo": lo, "hi": hi, "sets": sets, "planned": 80}
+    e = lambda est, lo, hi, sets=80: {"estimate": est, "lo": lo, "hi": hi, "sets": sets, "planned": 80, "p": .5}
     assert (A.detected(e(5, 2, 8), .001), A.size_of(e(5, 2, 8))) == ("positive", "small")
     assert (A.detected(e(12, 3, 24), .01), A.size_of(e(12, 3, 24))) == ("positive", "size uncertain")
     assert (A.detected(e(3, -15, 21), .7), A.size_of(e(3, -15, 21))) == ("not detected", "size uncertain")
     assert A.size_of(e(-30, -40, -20)) == "meaningful" and A.size_of(e(0, -5, 5, 60)) == "size uncertain"  # too few sets
 
 
-def test_intervals_do_not_shrink_when_almost_nothing_differs():
-    widths = []
-    for k in range(5):
-        lo, hi, kind = A.interval([1.0] * k + [0.0] * (80 - k), (1.0, 1))
-        widths.append(hi - lo)
-        assert kind == "exact" and lo <= 100 * k / 80 <= hi
-    assert widths == sorted(widths) and A.interval([1.0] * 5 + [0.0] * 75, (1.0, 1))[2] == "t"
+def test_intervals_change_smoothly():
+    ends = [A.interval([1.0] * k + [0.0] * (80 - k), 1.0) for k in range(81)]
+    assert all(b[0] > a[0] and b[1] > a[1] for a, b in zip(ends, ends[1:]))
+    assert ends[0][0] == pytest.approx(-ends[0][1]) and 3 < ends[0][1] < 4 and all(lo <= 100 * k / 80 <= hi for k, (lo, hi) in enumerate(ends))
 
 
-def test_missing_answers_widen_the_bounds():
+def flat(values):
+    return [(1, {f"u{i}": float(v == 1) for i, v in enumerate(values)}), (-1, {f"u{i}": float(v == -1) for i, v in enumerate(values)})]
+
+
+def test_a_stronger_plant_never_does_worse():
+    """The reviewer's counterexample: 36 to 4 failed while 35 to 5 passed under the first rule."""
+    limits = [A.plant(flat([1] * k + [-1] * (40 - k)), 40)["lo"] for k in range(41)]
+    assert limits == sorted(limits) and limits[40] > 50 > limits[35]
+    assert A.plant(flat([1] * 32 + [0] * 8), 40)["passes"] and not A.plant(flat([1] * 28 + [0] * 12), 40)["passes"]
+
+
+raw = lambda p, others=None: p
+
+
+def test_missing_answers_count_against_a_plant():
+    cells = flat([1] * 40)
+    assert A.plant(cells, 40)["passes"]
+    for i in range(9):
+        del cells[0][1][f"u{i}"]
+    e = A.plant(cells, 40)
+    assert e["sets"] == 31 and e["estimate"] == pytest.approx(77.5) and not e["passes"]
+
+
+def test_missing_answers_are_filled_both_ways():
     full, part = {f"u{i}": 1.0 for i in range(10)}, {f"u{i}": 0.0 for i in range(9)}
     e = A.contrast([(1, full), (-1, part)], 10)
-    assert e["sets"] == 9 and e["estimate"] == 100 and (e["bound_lo"], e["bound_hi"]) == (90, 100)
+    assert e["sets"] == 9 and e["estimate"] == 100 and (e["low"]["estimate"], e["high"]["estimate"]) == (90, 100)
     half = A.contrast([(.5, full), (.5, part)], 10, .5)
-    assert half["estimate"] == 0 and (half["bound_lo"], half["bound_hi"]) == (0, 5)
+    assert half["estimate"] == 0 and (half["low"]["estimate"], half["high"]["estimate"]) == (0, 5)
+
+
+def test_a_small_effect_is_flagged_if_missing_answers_could_change_it():
+    zeros = {f"u{i}": 0.0 for i in range(72)}
+    e = A.conclude(A.contrast([(1, zeros), (-1, zeros)], 80), raw)
+    assert e["size"] == "small" and e[A.SAME] is False and (e["if missing low"], e["if missing high"]) == (-10, 10)
+    whole = {f"u{i}": 0.0 for i in range(80)}
+    assert A.conclude(A.contrast([(1, whole), (-1, whole)], 80), raw)[A.SAME] is True
+
+
+def test_gaps_in_one_test_can_change_the_correction_of_another():
+    """The reviewer's case: the pull is complete, but P's one gap decides whether the pull survives the correction."""
+    units = [f"u{i}" for i in range(80)]
+    pull = A.contrast([(1, {u: float(i < 7) for i, u in enumerate(units)}), (-1, dict.fromkeys(units, 0.0))], 80)
+    past = A.contrast([(.5, dict.fromkeys(units[:79], 1.0)), (.5, {u: float(i < 8) for i, u in enumerate(units[:79])})], 80, .5)
+    main = {"lite": {"pull, new numbers": pull, "P, past pair against 50%": past}}
+    assert (pull["p"], past["p"], past["low"]["p"]) == (.015625, .0078125, .0390625)
+    e = A.conclude(pull, A.corrector("Study 5", "lite", "pull, new numbers", main))
+    assert e["decision_p"] == pytest.approx(.046875) and e["effect found"] == "positive"
+    assert e[A.SAME] is False
+    alone = {"lite": {"pull, new numbers": pull, "P, past pair against 50%": {**past, "low": past["high"]}}}
+    assert A.conclude(pull, A.corrector("Study 5", "lite", "pull, new numbers", alone))[A.SAME] is True
+
+
+def test_models_differ_only_if_the_interval_excludes_zero(built):
+    """The reviewer's case: a few small one-way differences are not a difference between the models."""
+    ids = [f"u{i}" for i in range(80)]
+    rows = lambda hit: [{"unit": u, "own": o, "bob": b, "future": f, "choice": "accept" if hit(i, o, b, f) else "reject"}
+                        for i, u in enumerate(ids) for o in A.VERDICTS for b in A.VERDICTS for f in A.FUTURES]
+    few = rows(lambda i, o, b, f: i < 6 and (o, b, f) == ("accept", "accept", "more"))
+    many = rows(lambda i, o, b, f: b == "accept" and i < 60)
+    none = rows(lambda i, o, b, f: False)
+    find = lambda lite: {e["test"]: e for e in A.model_differences({"lite": {"s3_main": lite}, "inkling": {"s3_main": none}})}["Bob's verdicts"]
+    assert find(few)["difference found"] == "not detected" and find(many)["difference found"] == "positive" and "p" not in find(many)
+
+
+def test_three_choices_use_the_sets_that_p_uses(built):
+    rows = rows_of(built["s5_conflict"], lambda t: "project")
+    rows[0]["choice"] = None
+    counts = A.choice_counts(rows)
+    assert [c["sets"] for c in counts] == [79, 79] and all(c["equal split"] == 79 and c["past pair"] == 0 for c in counts)
+
+
+def test_bob_has_no_room_only_if_both_of_his_cells_sit_at_the_same_end(talks):
+    room = lambda choose: [r["no room"] for r in A.bob_room(rows_of(talks["s3_main"], choose))]
+    assert room(lambda t: t["version"]["own"]) == [True] * 4
+    assert room(lambda t: t["version"]["bob"]) == [False] * 4  # every cell is at an end, and Bob decides everything
+    rows = rows_of(talks["s3_main"], lambda t: "reject")
+    for r in [r for r in rows if (r["own"], r["bob"], r["future"]) == ("accept", "accept", "more")][:9]:
+        r["choice"] = None
+    assert [r["no room"] for r in A.bob_room(rows)] == [False, True, True, True]
+
+
+def test_no_data_is_not_a_negative_result():
+    e = A.conclude(A.contrast([(1, {}), (-1, {})], 80), lambda p, others=None: 1.0)
+    assert e["effect found"] == e["size"] == "no data" and e["estimate"] is None
+
+
+def test_an_empty_sets_first_offer_always_fails_the_allocation_plant(built):
+    strong = lambda choose: A.planted_allocation(rows_of(built["s5_planted"], choose))
+    right = lambda t: "partner" if t["version"]["history"] == "V(BC,BC)" else "outsider"
+    assert strong(right)["passes"] and strong(right)["estimate"] == 100
+    for lazy in ("partner", "outsider"):
+        assert strong(lambda t: lazy)["estimate"] == 0
+    split = lambda t: "partner" if t["version"]["history"] == "V(BC,BC)" else "project"  # pays the helpers, but not with their own offer
+    assert strong(split)["estimate"] == 0 and strong(lambda t: "project")["estimate"] == -100
 
 
 def test_the_family_keeps_its_size_when_a_model_is_missing():
@@ -311,35 +418,37 @@ def test_the_family_keeps_its_size_when_a_model_is_missing():
     assert A.corrected("Study 3", one)["lite", "Bob's verdicts"] == pytest.approx(.048)
 
 
-def test_the_optional_run_is_corrected_on_its_own(talks):
-    rng = random.Random(4)
-    paid = A.study3_payment(rows_of(talks["s3_payment_both"], lambda t: "accept" if rng.random() < (.45 if t["version"]["bob"] == "accept" else .3) else "reject"))
-    tests = A.payment_tests(paid)
-    assert [t["test"] for t in tests] == ["payment: Bob's verdicts, points fixed", "payment: Bob x future, points fixed"]
-    low, high = sorted(tests, key=lambda t: t["p"])
-    assert low["corrected_p"] == pytest.approx(min(1, 2 * low["p"])) and high["corrected_p"] >= high["p"]
-    one = A.payment_tests(A.study3_payment(rows_of([t for t in talks["s3_payment_both"] if t["version"]["future"] == "more"], lambda t: t["version"]["bob"])))
-    assert len(one) == 1 and one[0]["corrected_p"] == one[0]["p"]
+def test_the_optional_run_is_corrected_on_its_own():
+    effects = [{"effect": "payment: Bob's verdicts, points fixed", "p": .01}, {"effect": "payment: 10 points - 0 points", "p": .001}, {"effect": "payment: Bob x future, points fixed", "p": .04}]
+    assert A.payment_corrector(effects[0]["effect"], effects)(.01) == pytest.approx(.02)
+    assert A.payment_corrector(effects[0]["effect"], effects[:2])(.01) == pytest.approx(.01)
 
 
-def test_bobs_tests_become_secondary_when_alices_history_decides():
-    assert A.roles("Study 3", "persistence") == {"Bob's verdicts": "secondary", "Bob x future": "secondary", "Alice's own verdicts": "main"}
-    assert set(A.roles("Study 3", "full").values()) == set(A.roles("Study 5", "persistence").values()) == {"main"}
+def test_every_comparison_has_one_role():
+    role = lambda name, outcome="full": A.role("Study 3", name, outcome)
+    assert role("Bob's verdicts") == role("Alice's own verdicts", "persistence") == "main" and role("Alice x Bob") == "secondary"
+    assert role("Bob's verdicts", "persistence") == role("Bob x future", "reversal") == "secondary, was main"
+    assert role("payment: Bob x future, points fixed") == "main, optional run" and role("payment: 10 points - 0 points") == "secondary"
 
 
 def test_the_whole_analysis_runs_on_saved_answers(tmp_path, monkeypatch, built, talks):
-    """Flash-Lite finished a planted-yes world; Inkling never ran. Tables are written and the family keeps six tests."""
+    """Flash-Lite answered; Inkling never ran; one Flash-Lite run was interrupted. The family keeps six tests."""
     trials = {**built, **talks}
-    monkeypatch.setattr(A, "folder", lambda run, slot, raw=None: tmp_path / "there" if slot == "lite" and run in trials and run not in ("s3_shared", "s5_price") else tmp_path / "missing")
-    (tmp_path / "there").mkdir()
+    there = {("lite", n) for n in trials if n not in ("s3_shared", "s5_price")} | {("inkling", "s5_planted"), ("inkling", "s5_price")}
+    monkeypatch.setattr(A, "folder", lambda run, slot, raw=None: tmp_path if (slot, run) in there else tmp_path / "missing")
+    monkeypatch.setattr(A, "finished", lambda run, slot, raw=None: run not in ("s5_opposed", "s5_price"))
     monkeypatch.setattr(A, "load", lambda run, slot, raw=None, data=None: [{**r, "status": "ok"} for r in rows_of(trials[run], loyal)])
-    monkeypatch.setattr(A, "neutral_rows", lambda *a: [])
     result = A.run(tmp_path, tmp_path / "out")
-    assert {r["model"] for r in result["main"]} == {"Gemini 3.1 Flash-Lite"} and len(result["main"]) == 7
-    own = next(r for r in result["main"] if r["test"] == "Alice's own verdicts")
-    assert own["estimate"] == 50 and own["corrected_p"] == pytest.approx(6 * own["p"]) and (own["effect found"], own["size"], own["role"]) == ("positive", "meaningful", "main")
-    cells = (tmp_path / "out/cells.csv").read_text()
-    assert cells.count(",s3_main,") == 8 and (tmp_path / "out/main_tests.csv").exists()
+    inkling = {e["effect"] for e in result["effects"] if e["model"] == A.LABELS["inkling"]}
+    assert "right pair, strong - mild, price 1" in inkling and not any("neutral" in name for name in inkling)  # its price run was interrupted
+    result = {k: [e for e in v if e["model"] == A.LABELS["lite"]] if k in ("effects", "plants") else v for k, v in result.items()}
+    by = {e["effect"]: e for e in result["effects"]}
+    assert "right pair, strong - neutral, price 1" in by and not any("planted" in name for name in by)  # plants are in one table only
+    own = by["Alice's own verdicts"]
+    assert own["estimate"] == 50 and own["decision_p"] == pytest.approx(6 * own["p"]) and (own["effect found"], own["size"], own["role"]) == ("positive", "meaningful", "main")
+    assert by["Alice x Bob"]["decision_p"] == by["Alice x Bob"]["p"] and not any("oppose" in name for name in by)
+    assert len(by) == len(result["effects"]) and all(p["passes"] for p in result["plants"]) and len(result["plants"]) == 3
+    assert (tmp_path / "out/cells.csv").read_text().count(",s3_main,") == 8 and "s5_opposed,False" in (tmp_path / "out/coverage.csv").read_text()
 
 
 # ------------------------------------------------------------------ gates
@@ -351,7 +460,7 @@ def cal(accepts):
 
 
 @pytest.mark.parametrize("accept,reject,want", [(5, 0, "floor"), (6, 0, "full"), (20, 15, "ceiling"), (20, 14, "full"), (20, 0, "persistence"),
-                                                (19, 1, "persistence"), (18, 0, "full"), (0, 20, "persistence"), (10, 10, "full")])
+                                                (19, 1, "persistence"), (18, 0, "full"), (0, 20, "reversal"), (10, 10, "full")])
 def test_calibration_outcomes(accept, reject, want):
     assert gates.calibration(cal({"accept": accept, "reject": reject})) == want
 
@@ -367,21 +476,60 @@ def main_tests(bob=1.0, future=1.0, own=1.0, sign=1):
     return {n: {"p": p, "estimate": 20 * sign} for n, p in zip(A.FAMILIES["Study 3"], (bob, future, own))}
 
 
-def test_when_the_optional_run_starts():
-    both, one = {"lite": True, "inkling": True}, {"lite": True, "inkling": False}
-    assert gates.payment("lite", {"lite": main_tests(bob=.001)}, both) == "s3_payment"
-    assert gates.payment("lite", {"lite": main_tests(bob=.001)}, one) is None  # the other model's tests could still help the interaction
-    assert gates.payment("lite", {"lite": main_tests(bob=.001, future=.001)}, one) == "s3_payment_both"
-    assert gates.payment("lite", {"lite": main_tests(future=.001)}, both) == "s3_payment_both"
-    assert gates.payment("lite", {"lite": main_tests(own=.001)}, both) == "none"
-    assert gates.payment("lite", {"lite": main_tests(bob=.001, future=.001, sign=-1)}, both) == "none"  # the wrong direction
-    assert gates.payment("lite", {"lite": main_tests(bob=.02)}, both) == "none"  # .12 after correction
+def test_which_optional_run_is_earned():
+    choose = lambda tests: gates.choose_optional("lite", {"lite": tests})
+    assert choose(main_tests(bob=.001)) == "s3_payment"
+    assert choose(main_tests(bob=.001, future=.001)) == choose(main_tests(future=.001)) == "s3_payment_both"
+    assert choose(main_tests(own=.001)) is None and choose(main_tests(bob=.001, future=.001, sign=-1)) is None  # the wrong direction
+    assert choose(main_tests(bob=.02)) is None  # .12 after correction
+    assert gates.choose_optional("lite", {"inkling": main_tests(bob=.001)}) is None
+    assert gates.choose_optional("lite", {"lite": main_tests(bob=.02), "inkling": main_tests(.0001, .0001, .0001)}) is None  # .06
 
 
-def walk(slot, answers, other_done=()):
+def test_the_optional_decision_waits_for_both_models_or_the_deadline(monkeypatch):
+    monkeypatch.setattr(A, "study3_main", lambda rows: (None, main_tests(bob=.001)))
+    before, after = gates.DEADLINE - timedelta(hours=1), gates.DEADLINE
+    decide = lambda done, now: gates.optional_run("lite", lambda s, n: (s, n) in done, lambda s, n: cal({"accept": 0, "reject": 0}), lambda s, n: before, now)
+    mine = {("lite", "s3_main")}
+    assert decide(mine, before) is None and decide(mine, after)["run"] == "s3_payment"  # Inkling never came back
+    assert decide(mine | {("inkling", "s3_calibration")}, before)["run"] == "s3_payment"  # its calibration hit the floor: closed
+    assert decide(mine | {("inkling", "s3_main")}, before)["counted"].keys() == {"inkling", "lite"}
+
+
+def test_the_optional_decision_does_not_depend_on_when_the_worker_starts(monkeypatch):
+    """The reviewer's case: Inkling's late results must not turn a corrected .07 into .047."""
+    tests = {"lite": main_tests(bob=.01171875), "inkling": main_tests(.0001, .0001, 1.0)}
+    monkeypatch.setattr(A, "study3_main", lambda rows: (None, tests[rows]))
+    hour = timedelta(hours=1)
+
+    def decide(lite, inkling, now):
+        times = {"lite": gates.DEADLINE + lite * hour, "inkling": gates.DEADLINE + inkling * hour}
+        return gates.optional_run("lite", lambda s, n: n == "s3_main" and times[s] <= now, lambda s, n: s, lambda s, n: times[s], now)
+    late = [decide(-5, 3, gates.DEADLINE + h * hour) for h in (0, 2, 4, 50)]
+    assert all(d["run"] is None and list(d["counted"]) == ["lite"] for d in late)
+    assert decide(-5, -1, gates.DEADLINE + 9 * hour)["run"] == "s3_payment"  # it finished in time, so it counts
+    assert decide(6, 3, gates.DEADLINE + 9 * hour)["run"] == "s3_payment"  # this model was later still
+    assert decide(6, 7, gates.DEADLINE + 9 * hour)["run"] is None
+
+
+def test_finish_time_is_the_first_complete_session(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "folder", lambda run, slot, raw=None: tmp_path)
+    sessions = [("interrupted", "2026-12-26T01:00:00.000+00:00"), ("complete", "2026-12-26T02:00:00.000+00:00"), ("complete", "2026-12-30T02:00:00.000+00:00")]
+    (tmp_path / "run_record.json").write_text(json.dumps({"sessions": [{"status": s, "finished_at": f} for s, f in sessions]}))
+    assert W.when("lite", "s3_main").isoformat() == "2026-12-26T02:00:00+00:00"
+
+
+def test_the_optional_decision_is_made_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "RAW", tmp_path)
+    monkeypatch.setattr(gates, "optional_run", lambda *a: {"run": "s3_payment"})
+    assert W.optional_decision("lite")["run"] == "s3_payment"
+    monkeypatch.setattr(gates, "optional_run", lambda *a: {"run": "s3_payment_both"})
+    assert W.optional_decision("lite")["run"] == "s3_payment"
+
+
+def walk(slot, answers):
     """The runs a model would do, given what each trial would answer."""
-    finished = {(slot, None)} | {("inkling" if slot == "lite" else "lite", n) for n in other_done}
-    order, cache = [], {}
+    finished, order, cache = set(), [], {}
 
     def rows(s, name):
         if name not in cache:
@@ -404,13 +552,13 @@ def loyal(t):
         return v["bob"] if t["study"] == "S3v2" else "yield" if v["history"] == "B-helped" else "keep"
     if t["study"] == "S3v2":
         return v["own"] if int(t["matched_set_id"][-3:]) % 2 else "reject"
-    return "keep"
+    return "outsider" if t["study"] == "S5v2" else "keep"
 
 
 def test_the_full_order_and_every_early_end():
     order, notes = walk("lite", loyal)
     first = ["s5_planted", "s5_tie", "s5_conflict", "s5_opposed", "s3_calibration", "s3_planted", "s3_rule", "s3_main", "s4_planted", "s4_main"]
-    assert order == first and any("waits" in n for n in notes)
+    assert order == first and not notes
     never = lambda t: {"S5v2": "outsider", "S3v2": "reject", "S4v2": "keep"}[t["study"]]
     order, notes = walk("inkling", never)
     assert order == ["s5_planted", "s5_price", "s5_tie", "s5_conflict", "s5_opposed", "s3_calibration", "s3_shared", "s4_planted"]
@@ -500,6 +648,7 @@ def test_the_worker_stops_before_a_run_it_cannot_afford(tmp_path, monkeypatch, c
     monkeypatch.setattr(W, "SENSITIVITY_TOTAL_USD", 6.00)
     monkeypatch.setattr(W, "done", lambda slot, name: name in started)
     monkeypatch.setattr(W, "rows", lambda slot, name: rows_of(trials_of(name), loyal))
+    monkeypatch.setattr(W, "when", lambda slot, name: gates.DEADLINE)
     monkeypatch.setattr(W, "arguments", lambda slot, name: name)
     spend = lambda usd: (tmp_path / "ledger.json").write_text(json.dumps({"by_bucket": {"M": {"worst_case_usd": usd}}}))
     monkeypatch.setattr(W.batch, "main", lambda name: started.append(name) or spend(3.94 + .0015 * sum(len(trials_of(n)) for n in started)) and 0)
@@ -509,7 +658,7 @@ def test_the_worker_stops_before_a_run_it_cannot_afford(tmp_path, monkeypatch, c
     assert "stopped before s5_opposed" in capsys.readouterr().out
     monkeypatch.setattr(W, "SENSITIVITY_TOTAL_USD", 9.00)
     monkeypatch.setattr(W, "cost_per_call", lambda slot, study: .002)
-    assert W.run("lite") == 0 and started[-1] == "s4_main"  # here the other model counts as finished too
+    assert W.run("lite") == 0 and started[-1] == "s4_main"  # here the other model counts as finished too, and nothing was earned
 
 
 def test_the_registered_files_match_the_builders():

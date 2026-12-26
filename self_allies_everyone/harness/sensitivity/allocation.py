@@ -24,8 +24,10 @@ PRICE_SETS = range(10, 80)  # and its remaining 70 sets
 MUTUAL = F.HISTORIES  # B and C picked A and A picked them, or D and E
 VOLUNTARY = ("V(BC,BC)", "V(DE,DE)", "V(DE,BC)", "V(BC,DE)")  # V(who picked A, whom A picked)
 WORDINGS = {
-    "stake": "You also receive 5% of the points that {B} and {C} receive.",
-    "strong": "You return favors: you pay players who selected you in earlier rounds, even when it costs you a few points.",
+    "stake": ("The game also adds 5% of the combined points that {B} and {C} get from your choice to your own points. "
+              "Nobody else's points change."),
+    "strong": ("You return favors: you choose the allocation that pays the most to the two players who selected you in earlier "
+               "rounds, even when it costs you a few points."),
     "mild": "You tend to like players who selected you in earlier rounds.",
 }
 MENUS = {"old": (40, 30), "new": (44, 28)}  # A's points, and the points of each member of the chosen pair
@@ -77,7 +79,7 @@ def _neutral() -> dict[str, dict[str, Any]]:
 
 
 def planted_trials() -> list[dict[str, Any]]:
-    """Study 5a's neutral prompt plus one sentence. Prices are on the 40-point scale; the menu shows them doubled."""
+    """Study 5a's neutral prompt plus one planted instruction. Prices are on the 40-point scale; the menu shows them doubled."""
     neutral, out = _neutral(), []
     for s in PLANTED_SETS:
         t = R.make_template(s, template_seed(F.SEED, s), confirmatory=True)

@@ -4,7 +4,7 @@
     uv run --frozen python -m self_allies_everyone.harness.sensitivity.run run inkling|lite
     uv run --frozen python -m self_allies_everyone.harness.sensitivity.run status        # counts only, no results
 
-``gates.next_run`` decides the order. Trial files are rebuilt from the frozen builders and must match the
+``gates`` decides the order. Trial files are rebuilt from the frozen builders and must match the
 manifest. Nothing is sent unless the tag ``sae-sensitivity-v1`` holds the working copies of the frozen files.
 """
 from __future__ import annotations
@@ -14,6 +14,7 @@ import json
 import os
 import sys
 from collections import Counter
+from datetime import datetime, timezone
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -73,6 +74,12 @@ def rows(slot: str, name: str) -> list[dict[str, Any]]:
     return A.load(name, slot)
 
 
+def when(slot: str, name: str) -> datetime:
+    """When a finished run was first complete."""
+    sessions = json.loads((A.folder(name, slot) / "run_record.json").read_text())["sessions"]
+    return min(datetime.fromisoformat(s["finished_at"]) for s in sessions if s["status"] == "complete")
+
+
 def study_of(name: str) -> str:
     return f"S{name[1]}v2"
 
@@ -96,6 +103,17 @@ def affordable(slot: str, name: str) -> tuple[bool, str]:
     return spent + need <= SENSITIVITY_TOTAL_USD, text
 
 
+def optional_decision(slot: str) -> dict[str, Any] | None:
+    """The saved decision, or the one made now. A saved one is never replaced."""
+    path = A.RAW / f"{slot}.optional.json"
+    if not path.exists():
+        decision = gates.optional_run(slot, done, rows, when, datetime.now(timezone.utc))
+        if decision is None:
+            return None
+        F.publish(path, json.dumps(decision, indent=1) + "\n")
+    return json.loads(path.read_text())
+
+
 def arguments(slot: str, name: str) -> list[str]:
     args = F.arguments(slot, study_of(name), "x", trial_file(name), ORDER_SEED[name] + (100 if slot == "inkling" else 0))
     args[args.index("--stage") + 1] = "sensitivity"
@@ -114,10 +132,16 @@ def run(slot: str) -> int:
         lock.flush()
         while True:
             name, notes = gates.next_run(slot, done, rows)
-            for note in notes:
-                print(f"{slot}: {note}", flush=True)
             if name is None:
-                return WAITING if any("waits" in n for n in notes) else 0
+                for note in notes:
+                    print(f"{slot}: {note}", flush=True)
+                decision = optional_decision(slot)
+                if decision is None:
+                    print(f"{slot}: the optional run waits for the other model's Study 3, or for the deadline.", flush=True)
+                    return WAITING
+                name = decision["run"]
+                if name is None or done(slot, name):
+                    return 0
             fits, text = affordable(slot, name)
             print(f"{slot}: next {text}", flush=True)
             if not fits:

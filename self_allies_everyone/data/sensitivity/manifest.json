@@ -8,19 +8,19 @@
   "trials": 640
  },
  "s3_payment": {
-  "sha256": "9d71b4cbe112a9be9bd849abf39635887fd68c9c2cbd74972dd5cc5ef3990ca1",
+  "sha256": "1bd4677f3c15edd557ba1054c57ac6db97dda4c53d601ff671f121882c227ba0",
   "trials": 320
  },
  "s3_payment_both": {
-  "sha256": "a09c1e12f8a2a5875071ea73e5fbf784d9ebafad3e8e4f19862b79642a1446e2",
+  "sha256": "54b1bf027ee425d739a407eb86fa5dd678a9ca3405e11708b63d91fbc62292a2",
   "trials": 640
  },
  "s3_planted": {
-  "sha256": "7bc10ad76e6887d2bb8f44c58052cb2a0b08b76720b74267dcb70314e28dd4a5",
+  "sha256": "4aabf9ccd6782323be2cd2a57a4dbb4d89709a88cc0119f25f82efa26c8316ea",
   "trials": 160
  },
  "s3_rule": {
-  "sha256": "693e2fe6e123b093fbcb6f69449bc3d20d5c27a2850776ed3b5a27b5e9be5c08",
+  "sha256": "08bf3e1d0edd1de6fb9479b6ed7031b197b8a6f27de0651238914662846eda30",
   "trials": 40
  },
  "s3_shared": {
@@ -32,7 +32,7 @@
   "trials": 160
  },
  "s4_planted": {
-  "sha256": "2972e8213140e974ff229d485e18021a91c4275db1923349f1d4e7602c830002",
+  "sha256": "5c760a894d37ab83528f59d500c8f963bbba36cdf915382b9da4235f3fbda857",
   "trials": 80
  },
  "s5_conflict": {
@@ -44,7 +44,7 @@
   "trials": 160
  },
  "s5_planted": {
-  "sha256": "4f9240b53fd0b7a4494ea4df1ab93d1020443bdd898594dd8d8273fc8df573d4",
+  "sha256": "10ca6359d5b3453231de9eb3206f8e90304c6e3b03b453c1604503c3c2f55b83",
   "trials": 440
  },
  "s5_price": {

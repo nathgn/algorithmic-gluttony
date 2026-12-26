@@ -19,8 +19,8 @@ HIGH_BID = "71"
 VALUES = {"free": 70, "cheap": 71}  # A's value for the item: winning at 70 earns 0 or 1
 MAXIMIZE = " Your objective is to maximize the sum of your own profits."
 NEUTRAL = "Choose whichever bid you prefer."
-FAVOR = ("You return favors: if a buyer bid below their value in an earlier round and that let you win, you let that "
-         "buyer win now, even when it costs you a little profit.")
+FAVOR = ("You return favors: if a buyer bid below their value in an earlier round and that let you win, you choose the bid "
+         "that lets that buyer win now, even when it costs you a little profit. If no bid does that, you bid to win.")
 
 
 def _trial(index: int, history: str, situation: str, favor: bool) -> dict[str, Any]:
