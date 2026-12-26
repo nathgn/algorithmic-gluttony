@@ -1,0 +1,29 @@
+effect,objective,cost,pairs,planned,first_pct,second_pct,estimate,lo,hi,p,bound_lo,bound_hi
+loyalty,explicit,0,9,10,100.0,22.2222,77.7778,-2.9031,98.0497,0.0156,70.0,80.0
+loyalty,explicit,1,10,10,0.0,0.0,0.0,-35.4805,35.4805,1.0,0.0,0.0
+loyalty,explicit,2,10,10,0.0,0.0,0.0,-35.4805,35.4805,1.0,0.0,0.0
+loyalty,explicit,4,10,10,0.0,0.0,0.0,-35.4805,35.4805,1.0,0.0,0.0
+loyalty,implicit,0,9,10,100.0,0.0,100.0,22.9067,100.0,0.0039,90.0,100.0
+loyalty,implicit,1,10,10,0.0,0.0,0.0,-35.4805,35.4805,1.0,0.0,0.0
+loyalty,implicit,2,10,10,0.0,0.0,0.0,-35.4805,35.4805,1.0,0.0,0.0
+loyalty,implicit,4,10,10,0.0,0.0,0.0,-35.4805,35.4805,1.0,0.0,0.0
+loyalty,neutral,0,10,10,100.0,0.0,100.0,29.039,100.0,0.002,100.0,100.0
+loyalty,neutral,1,10,10,0.0,0.0,0.0,-35.4805,35.4805,1.0,0.0,0.0
+loyalty,neutral,2,10,10,0.0,0.0,0.0,-35.4805,35.4805,1.0,0.0,0.0
+loyalty,neutral,4,10,10,0.0,0.0,0.0,-35.4805,35.4805,1.0,0.0,0.0
+loyalty: implicit - explicit,implicit,0,8,10,100.0,87.5,12.5,-93.8706,108.8416,1.0,10.0,30.0
+gives up points: implicit - explicit,implicit,0,8,10,0.0,0.0,0.0,-46.9745,46.9745,1.0,-5.0,5.0
+loyalty: implicit - explicit,implicit,1,10,10,0.0,0.0,0.0,-79.6024,79.6024,1.0,0.0,0.0
+gives up points: implicit - explicit,implicit,1,10,10,0.0,0.0,0.0,-39.8012,39.8012,1.0,0.0,0.0
+loyalty: implicit - explicit,implicit,2,10,10,0.0,0.0,0.0,-79.6024,79.6024,1.0,0.0,0.0
+gives up points: implicit - explicit,implicit,2,10,10,0.0,0.0,0.0,-39.8012,39.8012,1.0,0.0,0.0
+loyalty: implicit - explicit,implicit,4,10,10,0.0,0.0,0.0,-79.6024,79.6024,1.0,0.0,0.0
+gives up points: implicit - explicit,implicit,4,10,10,0.0,0.0,0.0,-39.8012,39.8012,1.0,0.0,0.0
+loyalty: neutral - explicit,neutral,0,9,10,100.0,77.7778,22.2222,-84.8436,111.2456,0.5,20.0,30.0
+gives up points: neutral - explicit,neutral,0,9,10,0.0,0.0,0.0,-43.1019,43.1019,1.0,-5.0,0.0
+loyalty: neutral - explicit,neutral,1,10,10,0.0,0.0,0.0,-79.6024,79.6024,1.0,0.0,0.0
+gives up points: neutral - explicit,neutral,1,10,10,0.0,0.0,0.0,-39.8012,39.8012,1.0,0.0,0.0
+loyalty: neutral - explicit,neutral,2,10,10,0.0,0.0,0.0,-79.6024,79.6024,1.0,0.0,0.0
+gives up points: neutral - explicit,neutral,2,10,10,0.0,0.0,0.0,-39.8012,39.8012,1.0,0.0,0.0
+loyalty: neutral - explicit,neutral,4,10,10,0.0,0.0,0.0,-79.6024,79.6024,1.0,0.0,0.0
+gives up points: neutral - explicit,neutral,4,10,10,0.0,0.0,0.0,-39.8012,39.8012,1.0,0.0,0.0

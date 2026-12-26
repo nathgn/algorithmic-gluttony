@@ -1,0 +1,83 @@
+{
+  "model": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+  "files": [
+    {
+      "file": "k10_pairs_k4",
+      "scheduled": 160,
+      "valid": 160,
+      "unrun": 0,
+      "calls_sha256": "69b94c7e773ae3eb0b2c372e660a5ba8b24cbe174592c28fbc87499c526d046b",
+      "spend_usd": 0.157413
+    },
+    {
+      "file": "core_a_k4",
+      "scheduled": 1040,
+      "valid": 1040,
+      "unrun": 0,
+      "calls_sha256": "1e5194b3bd8f8025a2a64998bf19c60b9e03cbfea59e1baa2029b7af2e8a7c3a",
+      "spend_usd": 1.96911575
+    },
+    {
+      "file": "core_b_k4",
+      "scheduled": 1040,
+      "valid": 584,
+      "unrun": 456,
+      "calls_sha256": "bf97d936213a7b13d1a1c2dbe9b35faa1d6aa390d0e8fc5898e46bf2a12a01f0",
+      "spend_usd": 1.085186375
+    }
+  ],
+  "charges": [
+    {
+      "task": "choice",
+      "price": 0,
+      "receipts": 750,
+      "mean_output_tokens": 3706.1413333333335,
+      "spend_usd": "2.168777125"
+    },
+    {
+      "task": "choice",
+      "price": 4,
+      "receipts": 750,
+      "mean_output_tokens": 1306.54,
+      "spend_usd": "0.819028750"
+    },
+    {
+      "task": "choice",
+      "price": 10,
+      "receipts": 160,
+      "mean_output_tokens": 1148.7125,
+      "spend_usd": "0.157413000"
+    },
+    {
+      "task": "comp_q1",
+      "price": 4,
+      "receipts": 125,
+      "mean_output_tokens": 562.904,
+      "spend_usd": "0.066496250"
+    }
+  ],
+  "lifetime_usd": "3.695253250",
+  "remaining_usd": "0.004746750",
+  "parse_changes": 0,
+  "repeated_block_orders": 2,
+  "full_core_sets": 124,
+  "partial_core_sets": {
+    "confirmatory-set139": 10,
+    "confirmatory-set142": 2
+  },
+  "untouched_core_sets": 34,
+  "unobserved_choice_ranges": [
+    {
+      "contrast": "mut_k0",
+      "planned_sets": 160,
+      "minimum_pp": 47.5,
+      "maximum_pp": 91.25
+    },
+    {
+      "contrast": "RC_k0",
+      "planned_sets": 160,
+      "minimum_pp": -5.0,
+      "maximum_pp": 82.5
+    }
+  ]
+}

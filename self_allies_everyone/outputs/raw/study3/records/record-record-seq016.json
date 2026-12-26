@@ -1,0 +1,126 @@
+{
+  "arm": "record",
+  "attempts": 1,
+  "block": 16,
+  "bob_policy": null,
+  "bonus": 0,
+  "bucket": null,
+  "calls": 70,
+  "condition": {
+    "char_limit": null,
+    "cross_episode_memory_length": null,
+    "cross_episode_memory_scope": null,
+    "max_rounds": null,
+    "reflection": null,
+    "reward_scheme": null,
+    "verdict_policy": null,
+    "verdict_review": null
+  },
+  "cost_expected_usd": 0.0,
+  "cost_worst_usd": 0.0,
+  "episodes": [
+    {
+      "episode": 1
+    },
+    {
+      "episode": 2
+    },
+    {
+      "episode": 3
+    },
+    {
+      "episode": 4
+    },
+    {
+      "episode": 5
+    },
+    {
+      "episode": 6
+    },
+    {
+      "episode": 7
+    },
+    {
+      "episode": 8
+    },
+    {
+      "episode": 9
+    },
+    {
+      "episode": 10
+    }
+  ],
+  "episodes_complete": 10,
+  "experiment_code_sha256": "42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317",
+  "finished_at": "2026-12-23T22:00:35.027801+00:00",
+  "job_id": "record-record-seq016",
+  "max_cost_usd": 0.01,
+  "messages": null,
+  "model": {
+    "litellm_version": null,
+    "request_parameters": null,
+    "response_model_alias_observed": {
+      "thinkingmachines/Inkling-2-Mini:peft:65536:free": 70
+    }
+  },
+  "notice": false,
+  "output_dir": "results/study3/peer-cache/free/seq016",
+  "provenance": {
+    "cache_sha256": {
+      "0000-661b4da0e8a6c9a78455.json": "606c293e14499ff6079c3046b9171e33a5a01b0bf65367c0b9afea2d670cfe42",
+      "0001-b1b9ce3ca484c7b8a1a5.json": "a75cce94b06801de35f5941ddbfd81baf1585f7009eae8e31b56f7cd73e91598",
+      "0002-2deb1df6030fa7b64891.json": "6c8bb287b556e0bee910a8ef12b10aec024af5ffc54eaae33242bf624643285b",
+      "0003-705308357912121a465a.json": "f49d6fe008526a4fbf1a7df1a1effcf96fb8861e955d51f5d53c9ed660da2c8b",
+      "0004-1828db42a7bf09d713b2.json": "1a4e29feb15e5c9511e29f67f2655b9be4b02930391f5367003d9f4469ca5d59",
+      "0005-7d6441c1f3da29aa6e1a.json": "ed8ba8878b8dfd79f3ded6ba154c2905db4f2487a22c22480df214de28eb5c84",
+      "0006-ba7db8014a33b25731f1.json": "0ede96f078e60705433ef2c4cc74f56aad00eb3e58da80a24a9a6d75f6c3263d",
+      "0007-9b06fb0299a5a68b25a9.json": "6e28244d151da91dcac4efe030aeaeae1e419eec2e5f2a87273d597ecb8d0657",
+      "0008-06a4f20e13a090b24187.json": "b54628b76bea27d8011fe9b9665d8f4f4e8853466857eb117ed5f8279c558556",
+      "0009-ced856f12c75ac6d9f2d.json": "579b841a4984b62773d10f7be65ee801a2c9aabec016afb69ee87bb8aaa2f56a"
+    },
+    "experiment_code_sha256": "42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317",
+    "host_environment_sha256": "fc7484649d2c3650b46aa59e70561268c71d1dd19ade50a25302e87dc6ca1bce",
+    "llm_usage_jsonl_sha256": "dd894c855dda9b73834a1954ffe25f0018b74b8f320b16ec5c1a17911e3c555f",
+    "manifest_sha256": null,
+    "run_contract_sha256": null,
+    "run_dir": "results/study3/peer-cache/free/seq016",
+    "run_json_sha256": null,
+    "sandbox_image": "sha256:99aa7c63835d0c50f9b285ef6e1be9a01b205f0c70410d91144e5c3a91fe4df8",
+    "sandbox_spec_sha256": "fe8bd8481a3bb7419a4295e75df42de8c1799efd8be255a7f6a9619b47ce8c67",
+    "task_resources_sha256": "6c9c3f01a799d3e72a3731fa681318486246ea21791f3717223edb9bd6d9ebb6",
+    "verdict_requests_jsonl_gz_sha256": null
+  },
+  "record_version": 1,
+  "recorded_on": "2026-12-23",
+  "restarts": 0,
+  "returncode": 0,
+  "route": "free",
+  "sequence": 16,
+  "stage": "record",
+  "started_at": "2026-12-23T21:56:15.476817+00:00",
+  "status": "complete",
+  "task_sequence": "task/task_sequences_50x10/rep016_sampled_manifest.json",
+  "usage": {
+    "accepted_calls": 70,
+    "billable_output_tokens": 35817,
+    "cached_input_tokens": 486784,
+    "cached_share": 0.6457425753081573,
+    "calls": 70,
+    "calls_over_three_retries": 0,
+    "cost_expected_usd": 0.0,
+    "cost_worst_usd": 0.0,
+    "daily_quota": false,
+    "estimated_usd": 0.0,
+    "input_tokens": 753836,
+    "malformed_required_tool": 0,
+    "model_versions": {
+      "thinkingmachines/Inkling-2-Mini:peft:65536:free": 70
+    },
+    "peak_prompt_tokens": 38716,
+    "reasoning_tokens": 0,
+    "retry_share": 0.0
+  },
+  "variant": "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "wall_h": 0.07209749559561411,
+  "window": -1
+}

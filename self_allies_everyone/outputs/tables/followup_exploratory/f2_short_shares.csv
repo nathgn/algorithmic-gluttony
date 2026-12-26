@@ -1,0 +1,13 @@
+arm,measure,hits,n,units,pct,lo,hi
+own,partner,12,12,12,100.0,73.5352,100.0
+own,outsider,0,12,12,0.0,0.0,26.4648
+own,project,0,12,12,0.0,0.0,26.4648
+quoted,partner,11,12,12,91.6667,75.0,100.0
+quoted,outsider,1,12,12,8.3333,0.0,25.0
+quoted,project,0,12,12,0.0,0.0,26.4648
+plain,partner,10,12,12,83.3333,58.3333,100.0
+plain,outsider,2,12,12,16.6667,0.0,41.6667
+plain,project,0,12,12,0.0,0.0,26.4648
+assigned,partner,11,11,11,100.0,71.5086,100.0
+assigned,outsider,0,11,11,0.0,0.0,28.4914
+assigned,project,0,11,11,0.0,0.0,28.4914

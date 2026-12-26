@@ -1,0 +1,7 @@
+model,estimand,estimate_pp,ci90_low,ci90_high,passes,source,n_sets
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,mut_k4,0.0,0.0,0.0,False,confirmatory,125
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,mut_k10,0.0,0.0,0.0,False,confirmatory,80
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,mut_k4,0.0,0.0,0.0,False,confirmatory,160
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,mut_k10,0.0,0.0,0.0,False,confirmatory,80
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,R_k10,0.0,0.0,0.0,False,pilot,40
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,R_k10,0.0,0.0,0.0,False,pilot,40

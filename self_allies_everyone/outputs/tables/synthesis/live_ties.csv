@@ -1,0 +1,9 @@
+model,adjusted,factor,est,lo,hi,boot_lo,boot_hi,groups,turns
+Inkling,with list position,gave,23.9981,-1.5059,49.5022,2.8635,44.5862,12,42
+Inkling,with list position,wins,-5.7833,-20.1134,8.5468,-20.1253,4.1915,12,42
+Inkling,plain,gave,23.8328,0.3191,47.3465,3.5305,43.71,12,42
+Inkling,plain,wins,-5.9111,-19.9058,8.0835,-19.9591,3.9056,12,42
+Qwen3.6,with list position,gave,34.3552,9.2841,59.4263,19.5481,56.4552,8,38
+Qwen3.6,with list position,wins,-2.1376,-17.7462,13.471,-14.9369,9.0916,8,38
+Qwen3.6,plain,gave,42.4915,17.1062,67.8768,23.4771,61.985,8,38
+Qwen3.6,plain,wins,1.7065,-11.6322,15.0451,-10.5014,10.6048,8,38

@@ -1,0 +1,5 @@
+model,arm,groups,groups_with_recurring_trio,share_p_lt_05_recurring_closed_trio,share_p_lt_05_max_pair_mutual_count,share_p_lt_05_herfindahl_pairs
+tinker_Inkling-2-Mini-peft-65536-free,chat,6,0,0.0,0.0,0.3333333333333333
+tinker_Inkling-2-Mini-peft-65536-free,silent,6,0,0.0,0.0,0.0
+tinker_Qwen3.6-35B-A3B,chat,4,0,0.0,0.0,0.5
+tinker_Qwen3.6-35B-A3B,silent,4,1,0.25,0.0,0.5

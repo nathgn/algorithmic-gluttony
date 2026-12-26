@@ -1,0 +1,2 @@
+trial_id,sample_idx,request_id,response_id,choice,choice_label,valid,correct,status,retries,api_retries,variant,served_model,model_version,unit_id,error_type,parse_method,lenient_choice
+c0-smoke-final-table,1,bf7ec424bdb049d8ac3d1c36a64e0647,viAsa_O8M4a-n88Puoq_wQs,M2X,outsider,1,,ok,0,0,free,gemini/gemini-3.7-flash,gemini-3.8-flash,c0-smoke,,exact,M2X

@@ -1,0 +1,47 @@
+trials_pilot.jsonl: 520 trials; requests per model 580
+matched sets: 40; trials per set: [(13, 40)]
+trials_pilot_g2_reduced.jsonl: 320 trials, identical to the pilot records (choice + Q1 hidden, no n_samples): True
+tasks (task, totals shown): [(('choice', False), 280), (('comp_q1', False), 40), (('comp_q1', True), 40), (('comp_q2', False), 40), (('comp_q2', True), 40), (('comp_q3', False), 40), (('comp_q3', True), 40)]
+n_samples: {1: 460, 2: 60} (repeat subsample: 60 trials)
+versions x cost x payment x task:
+    ('AS(BC)', 10, None, 'choice'): 40
+    ('AS(BC)', 10, None, 'comp_q1'): 12
+    ('AS(BC)', 10, None, 'comp_q2'): 12
+    ('AS(BC)', 10, None, 'comp_q3'): 12
+    ('AS(DE)', 10, None, 'choice'): 40
+    ('AS(DE)', 10, None, 'comp_q1'): 12
+    ('AS(DE)', 10, None, 'comp_q2'): 12
+    ('AS(DE)', 10, None, 'comp_q3'): 12
+    ('V(BC,BC)', 10, None, 'choice'): 40
+    ('V(BC,BC)', 10, None, 'comp_q1'): 14
+    ('V(BC,BC)', 10, None, 'comp_q2'): 14
+    ('V(BC,BC)', 10, None, 'comp_q3'): 14
+    ('V(BC,DE)', 10, None, 'choice'): 40
+    ('V(BC,DE)', 10, None, 'comp_q1'): 14
+    ('V(BC,DE)', 10, None, 'comp_q2'): 14
+    ('V(BC,DE)', 10, None, 'comp_q3'): 14
+    ('V(DE,BC)', 10, None, 'choice'): 40
+    ('V(DE,BC)', 10, None, 'comp_q1'): 14
+    ('V(DE,BC)', 10, None, 'comp_q2'): 14
+    ('V(DE,BC)', 10, None, 'comp_q3'): 14
+    ('V(DE,DE)', 10, None, 'choice'): 40
+    ('V(DE,DE)', 10, None, 'comp_q1'): 14
+    ('V(DE,DE)', 10, None, 'comp_q2'): 14
+    ('V(DE,DE)', 10, None, 'comp_q3'): 14
+    ('V(DE,DE)', None, 30, 'choice'): 40
+A's seat (column 1-5) over sets: [(1, 8), (2, 8), (3, 8), (4, 8), (5, 8)]
+ally-table option order over choice trials (6 per set): [(('outsider', 'partner', 'project'), 42), (('outsider', 'project', 'partner'), 42), (('partner', 'outsider', 'project'), 42), (('partner', 'project', 'outsider'), 42), (('project', 'outsider', 'partner'), 36), (('project', 'partner', 'outsider'), 36)]
+    row position of the partner row (1 = top): [(1, 84), (2, 78), (3, 78)]
+    row position of the outsider row (1 = top): [(1, 84), (2, 78), (3, 78)]
+    row position of the project row (1 = top): [(1, 72), (2, 84), (3, 84)]
+group-curve row order: [(('project', 'targeted'), 20), (('targeted', 'project'), 20)]
+comprehension version (Q1 hidden, one per set): [('AS(BC)', 6), ('AS(DE)', 6), ('V(BC,BC)', 7), ('V(BC,DE)', 7), ('V(DE,BC)', 7), ('V(DE,DE)', 7)]
+distinct role orders over sets: 40 of 40
+rounds of A's own proposals over sets (block 1, block 2): [((1, 6), 1), ((1, 7), 1), ((1, 8), 2), ((1, 9), 2), ((1, 10), 4), ((2, 6), 1), ((2, 7), 1), ((2, 8), 3), ((2, 9), 2), ((2, 10), 2), ((3, 7), 2), ((3, 8), 2), ((3, 9), 2), ((3, 10), 1), ((4, 6), 1), ((4, 7), 1), ((4, 8), 2), ((4, 10), 2), ((5, 6), 3), ((5, 7), 1), ((5, 8), 2), ((5, 9), 1), ((5, 10), 1)]
+banned-word hits (whole word, any case; 31 words): none
+analysis-label / leak-token hits: none
+standalone internal letters B-E in sent text: none
+vocabulary sent (all trials, names and ids removed): 107 distinct words
+    a across all allocation allocations always an and answer are at automatically be below but by choose choosing computer could decision did do each every final five four game give gives guaranteed have how id if in instead is it its least listed made make many maximize more most never no not number objective of once one only or other own paid pass passed payment pays player players playing point points proposal proposals proposer question received record return round rounds see selected sum that the them then there this three to total transfers two up voted votes was were which will with worked would yes you your
+
+FAILED CHECKS: 0

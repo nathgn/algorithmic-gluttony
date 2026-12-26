@@ -1,0 +1,30 @@
+
+=== 2026-12-25T07:39:48+00:00 launch: uv run --frozen python -u -m self_allies_everyone.harness.batch --trials self_allies_everyone/data/f2_low/diagnostic.jsonl --study F2 --stage followup --run-name f2_low/diagnostic --model tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free --samples 1 --pin unit --order unit-shuffle --layout nested --sweeps 2 --on-daily-quota wait --max-daily-pauses 10 --max-output-tokens 8192 --shuffle-seed 231 --thinking-level low --rpm 5 --concurrency 2
+[f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free] planned=10 already_done=0 to_run=10 chain=tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free pin=unit
+[f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free] 1/10 ok=1 requests=2 elapsed=13s
+[f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free] 2/10 ok=2 requests=3 elapsed=35s
+[f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free] 4/10 ok=4 requests=5 elapsed=56s
+[f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free] 6/10 ok=6 requests=7 elapsed=78s
+[f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free] 8/10 ok=8 requests=9 elapsed=98s
+[f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free] 9/10 ok=9 requests=10 elapsed=121s
+[f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free] 10/10 ok=10 requests=10 elapsed=124s
+[
+  {
+    "run_name": "f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free",
+    "chain": [
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free/choices.csv",
+    "status": "complete",
+    "planned": 10,
+    "written_this_session": 10,
+    "status_counts": {
+      "ok": 10
+    },
+    "cost_usd": 0.0,
+    "worst_case_cost_usd": 0.0,
+    "abort_reason": null
+  }
+]

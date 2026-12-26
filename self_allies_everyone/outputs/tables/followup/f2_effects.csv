@@ -1,0 +1,9 @@
+model,effect,pairs,planned,first_pct,second_pct,estimate,lo,hi,p,bound_lo,bound_hi
+Inkling-2-Mini,own - quoted,0,80,,,,,,,-100.0,100.0
+Inkling-2-Mini,quoted - plain,0,80,,,,,,,-100.0,100.0
+Inkling-2-Mini,plain - assigned,0,80,,,,,,,-100.0,100.0
+Inkling-2-Mini,own - assigned,0,80,,,,,,,-100.0,100.0
+Gemini 3.1 Flash-Lite,own - quoted,80,80,88.75,95.0,-6.25,-18.2846,6.6557,0.1797,-6.25,-6.25
+Gemini 3.1 Flash-Lite,quoted - plain,80,80,95.0,92.5,2.5,-11.0768,15.7522,0.7539,2.5,2.5
+Gemini 3.1 Flash-Lite,plain - assigned,80,80,92.5,83.75,8.75,-5.089,21.4349,0.0654,8.75,8.75
+Gemini 3.1 Flash-Lite,own - assigned,80,80,88.75,83.75,5.0,-10.5128,19.9241,0.424,5.0,5.0

@@ -1,0 +1,10 @@
+model,file,scheduled,attempted,unattempted,malformed,choices_run,choices_missing
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,k10_pairs_k4,160,160,0,0,160,0
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,core_a_k4,1040,1040,0,0,960,0
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,core_b_k4,1040,584,456,0,539,0
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,exploratory_k4,480,0,480,0,0,0
+openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,reworded,80,0,80,0,0,0
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,k10_pairs_k4,160,160,0,0,160,0
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,core_a_k4,1040,1040,0,33,960,33
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,core_b_k4,1040,1040,0,26,960,26
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,exploratory_k4,480,480,0,0,480,0

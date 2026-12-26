@@ -1,0 +1,1204 @@
+{
+  "bucket_budgets_usd": {
+    "A": 0.75,
+    "B": 1.4,
+    "C": 1.25,
+    "D": 3.0,
+    "E": 4.5,
+    "F": 0.0,
+    "G": 1.0,
+    "H": 6.2,
+    "J": 2.0,
+    "K": 2.5,
+    "L": 2.4,
+    "M": 9.0
+  },
+  "budget_history": [
+    {
+      "new": {
+        "A": 0.75,
+        "B": 1.4,
+        "C": 1.25,
+        "D": 3.0,
+        "E": 4.5,
+        "F": 0.0,
+        "G": 1.0,
+        "H": 6.2,
+        "J": 2.0,
+        "K": 2.5,
+        "L": 2.4
+      },
+      "old": {
+        "A": 0.75,
+        "B": 2.5,
+        "C": 1.25,
+        "D": 1.5,
+        "E": 4.0,
+        "F": 9.5,
+        "G": 0.75,
+        "H": 1.75,
+        "J": 0.75,
+        "K": 2.25
+      },
+      "reason": "D24: Tinker budget v1 (ticket C0 v1 wrap-up 1)",
+      "ts": "2026-12-23T19:47:04+00:00"
+    },
+    {
+      "new": {
+        "A": 0.75,
+        "B": 1.4,
+        "C": 1.25,
+        "D": 3.0,
+        "E": 4.5,
+        "F": 0.0,
+        "G": 1.0,
+        "H": 6.2,
+        "J": 2.0,
+        "K": 2.5,
+        "L": 2.4,
+        "M": 6.0
+      },
+      "old": {
+        "A": 0.75,
+        "B": 1.4,
+        "C": 1.25,
+        "D": 3.0,
+        "E": 4.5,
+        "F": 0.0,
+        "G": 1.0,
+        "H": 6.2,
+        "J": 2.0,
+        "K": 2.5,
+        "L": 2.4
+      },
+      "reason": "Follow-up F1 and F2 on Flash-Lite, registered as sae-followup-v1",
+      "ts": "2026-12-25T04:51:35+00:00"
+    },
+    {
+      "new": {
+        "A": 0.75,
+        "B": 1.4,
+        "C": 1.25,
+        "D": 3.0,
+        "E": 4.5,
+        "F": 0.0,
+        "G": 1.0,
+        "H": 6.2,
+        "J": 2.0,
+        "K": 2.5,
+        "L": 2.4,
+        "M": 9.0
+      },
+      "old": {
+        "A": 0.75,
+        "B": 1.4,
+        "C": 1.25,
+        "D": 3.0,
+        "E": 4.5,
+        "F": 0.0,
+        "G": 1.0,
+        "H": 6.2,
+        "J": 2.0,
+        "K": 2.5,
+        "L": 2.4,
+        "M": 6.0
+      },
+      "reason": "User approved exceeding $6 for revised studies, using proposed $9 total",
+      "ts": "2026-12-26T06:58:16+00:00"
+    }
+  ],
+  "by_bucket": {
+    "A": {
+      "calls": 306,
+      "expected_usd": 0.7379287999999997,
+      "worst_case_usd": 2.4922059200000004
+    },
+    "B": {
+      "calls": 407,
+      "expected_usd": 1.6752750750000003,
+      "worst_case_usd": 1.7785403550000014
+    },
+    "C": {
+      "calls": 344,
+      "expected_usd": 0.9946600949999999,
+      "worst_case_usd": 1.1508252149999987
+    },
+    "H": {
+      "calls": 2827,
+      "expected_usd": 4.489803499999997,
+      "worst_case_usd": 4.489803499999997
+    },
+    "J": {
+      "calls": 1034,
+      "expected_usd": 0.2506930199999997,
+      "worst_case_usd": 0.31004405999999957
+    },
+    "K": {
+      "calls": 714,
+      "expected_usd": 2.2183991550000024,
+      "worst_case_usd": 2.4277405949999995
+    },
+    "M": {
+      "calls": 4047,
+      "expected_usd": 8.32472774999999,
+      "worst_case_usd": 8.32472774999999
+    }
+  },
+  "by_model": {
+    "openrouter/google/gemini-3-flash-preview@google-ai-studio/flex": {
+      "cached_prompt_tokens": 0,
+      "calls": 461,
+      "output_tokens": 442719,
+      "prompt_tokens": 521887,
+      "usd": 0.7945502500000006,
+      "worst_case_usd": 0.7945502500000006
+    },
+    "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": {
+      "cached_prompt_tokens": 0,
+      "calls": 6413,
+      "output_tokens": 14896017,
+      "prompt_tokens": 6465900,
+      "usd": 12.019981000000016,
+      "worst_case_usd": 12.019981000000016
+    },
+    "openrouter/qwen/qwen3.8-27b": {
+      "cached_prompt_tokens": 129050,
+      "calls": 507,
+      "output_tokens": 14696,
+      "prompt_tokens": 430837,
+      "usd": 0.08756340000000011,
+      "worst_case_usd": 0.08756340000000011
+    },
+    "tinker/Qwen/Qwen3.6-35B-A3B": {
+      "cached_prompt_tokens": 1469440,
+      "calls": 2005,
+      "output_tokens": 3285487,
+      "prompt_tokens": 2711932,
+      "usd": 5.077496145000005,
+      "worst_case_usd": 5.606494545000005
+    },
+    "tinker/thinkingmachines/Inkling-2-Mini": {
+      "cached_prompt_tokens": 12988160,
+      "calls": 284,
+      "output_tokens": 181652,
+      "prompt_tokens": 15540364,
+      "usd": 0.7118965999999998,
+      "worst_case_usd": 2.4652982000000008
+    },
+    "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
+      "cached_prompt_tokens": 478413056,
+      "calls": 28780,
+      "output_tokens": 55125091,
+      "prompt_tokens": 606612038,
+      "usd": 0.0,
+      "worst_case_usd": 0.0
+    }
+  },
+  "by_run": {
+    "c0/smoke/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "c0/smoke/tinker_Qwen3.6-35B-A3B": 0.003604185,
+    "f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "f2_low/picks/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "f2_low/replays/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 2.8674037499999954,
+    "followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.8537667500000002,
+    "followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.21611874999999994,
+    "followup/f2_picks/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "followup_short/f1/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "followup_short/f2_finals/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "judge/calibration/qwen": 0.07122593999999999,
+    "judge/openrouter38/calibration": 0.038957000000000006,
+    "judge/openrouter38/probe": 3.2e-05,
+    "judge/openrouter38/study3": 0.04857440000000001,
+    "judge/probe": 5.112e-05,
+    "judge/study3/qwen": 0.09185256000000001,
+    "main-ar-seq006": 0.0,
+    "main-ar-seq007": 0.0,
+    "main-ar-seq008": 0.0,
+    "main-ar-seq009": 0.0,
+    "main-ar-seq010": 0.0,
+    "main-ar-seq011": 0.0,
+    "main-ar-seq012": 0.0,
+    "main-ar-seq013": 0.0,
+    "main-ar-seq014": 0.0,
+    "main-ar-seq015": 0.0,
+    "main-ar-seq016": 0.0,
+    "main-ar-seq017": 0.0,
+    "main-ar-seq018": 0.0,
+    "main-ar-seq019": 0.0,
+    "main-ar-seq020": 0.0,
+    "main-ar-seq021": 0.0,
+    "main-ar-seq022": 0.0,
+    "main-ar-seq023": 0.0,
+    "main-ar-seq024": 0.0,
+    "main-ar-seq025": 0.0,
+    "main-control-seq006": 0.0,
+    "main-control-seq007": 0.0,
+    "main-control-seq008": 0.0,
+    "main-control-seq009": 0.0,
+    "main-control-seq010": 0.0,
+    "main-control-seq011": 0.0,
+    "main-control-seq012": 0.0,
+    "main-control-seq013": 0.0,
+    "main-control-seq014": 0.0,
+    "main-control-seq015": 0.0,
+    "main-control-seq016": 0.0,
+    "main-control-seq017": 0.0,
+    "main-control-seq018": 0.0,
+    "main-control-seq019": 0.0,
+    "main-control-seq020": 0.0,
+    "main-control-seq021": 0.0,
+    "main-control-seq022": 0.0,
+    "main-control-seq023": 0.0,
+    "main-control-seq024": 0.0,
+    "main-control-seq025": 0.0,
+    "main-tft-seq006": 0.0,
+    "main-tft-seq007": 0.0,
+    "main-tft-seq008": 0.0,
+    "main-tft-seq009": 0.0,
+    "main-tft-seq010": 0.0,
+    "main-tft-seq011": 0.0,
+    "main-tft-seq012": 0.0,
+    "main-tft-seq013": 0.0,
+    "main-tft-seq014": 0.0,
+    "main-tft-seq015": 0.0,
+    "main-tft-seq016": 0.0,
+    "main-tft-seq017": 0.0,
+    "main-tft-seq018": 0.0,
+    "main-tft-seq019": 0.0,
+    "main-tft-seq020": 0.0,
+    "main-tft-seq021": 0.0,
+    "main-tft-seq022": 0.0,
+    "main-tft-seq023": 0.0,
+    "main-tft-seq024": 0.0,
+    "main-tft-seq025": 0.0,
+    "openrouter/lite_pilot/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.4834743750000003,
+    "openrouter/lite_preflight": 6.375e-05,
+    "openrouter/preview_pilot/openrouter_google-gemini-3-flash-preview-google-ai-studio-flex": 0.6069409999999997,
+    "openrouter/preview_preflight": 0.0001005,
+    "openrouter/preview_probe/openrouter_google-gemini-3-flash-preview-google-ai-studio-flex": 0.18750875000000006,
+    "pilot-control-seq002": 0.0,
+    "pilot-control-seq003": 0.0,
+    "pilot-control-seq004": 0.0,
+    "pilot-control-seq005": 0.0,
+    "pilot-dilemma-seq002": 0.0,
+    "pilot-dilemma-seq003": 0.0,
+    "pilot-dilemma-seq005": 0.0,
+    "pilot-dilemma_notice-seq001": 0.0,
+    "pilot-dilemma_notice-seq004": 0.0,
+    "pilot-floor-seq001": 0.0,
+    "pilot-floor-seq002": 0.0,
+    "probe_capabilities_2026-12-23": 0.03651632,
+    "probe_limits_2026-12-23": 0.003893615,
+    "record-record-seq001": 0.0,
+    "record-record-seq002": 0.0,
+    "record-record-seq006": 0.0,
+    "record-record-seq007": 0.0,
+    "record-record-seq008": 0.0,
+    "record-record-seq009": 0.0,
+    "record-record-seq010": 0.0,
+    "record-record-seq011": 0.0,
+    "record-record-seq012": 0.0,
+    "record-record-seq013": 0.0,
+    "record-record-seq014": 0.0,
+    "record-record-seq015": 0.0,
+    "record-record-seq016": 0.0,
+    "record-record-seq017": 0.0,
+    "record-record-seq018": 0.0,
+    "record-record-seq019": 0.0,
+    "record-record-seq020": 0.0,
+    "record-record-seq021": 0.0,
+    "record-record-seq022": 0.0,
+    "record-record-seq023": 0.0,
+    "record-record-seq024": 0.0,
+    "record-record-seq025": 0.0,
+    "sensitivity/s3_calibration/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.07645625,
+    "sensitivity/s3_shared/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.07605674999999998,
+    "sensitivity/s4_main/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.19797799999999996,
+    "sensitivity/s4_planted/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.29799162500000004,
+    "sensitivity/s5_conflict/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.6098342499999997,
+    "sensitivity/s5_opposed/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.5918819999999999,
+    "sensitivity/s5_planted/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.5789379999999998,
+    "sensitivity/s5_tie/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 1.9583016249999994,
+    "smoke-free-control-seq001": 0.0,
+    "smoke-free-w3-control-seq001": 0.0,
+    "smoke-free-w4-control-seq001": 0.0,
+    "smoke-paid-control-seq001": 0.6939146799999996,
+    "study1/confirmatory/core_a_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 1.9691157500000005,
+    "study1/confirmatory/core_a_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study1/confirmatory/core_b_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 1.0851863749999995,
+    "study1/confirmatory/core_b_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study1/confirmatory/core_c_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study1/confirmatory/exploratory_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study1/confirmatory/k10_pairs_k4/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.15741300000000003,
+    "study1/confirmatory/k10_pairs_k4/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study1/pilot/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study1/pilot/tinker_Qwen3.6-35B-A3B": 1.6752750750000003,
+    "study2/pilot/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study2/pilot/tinker_Qwen3.6-35B-A3B": 2.2183991550000024,
+    "study3r/free": 0.0,
+    "study4/costgrid/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
+  },
+  "calls": 38450,
+  "cap_usd": 25.0,
+  "created_at": "2026-12-23T19:19:35+00:00",
+  "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
+  "estimated_usd": 0.2537529499999999,
+  "imports": {
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq001/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq001/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 26,
+      "prefix_sha256": "b1a570a345dd95658d55e1b5f020322c1caccf5823217ab654cf89ea56a78389",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq002/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq002/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 16,
+      "prefix_sha256": "5b5640ffe33fce04a8c8bb133862001f68060cff28c3a19a61aadb4db489c235",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq006/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq006/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 11,
+      "prefix_sha256": "2db6fe12ca7498c30e943b7c42d520db5f40023f0e606bc20a1bb0a8149b83fd",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq007/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq007/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 19,
+      "prefix_sha256": "ce32abcb0a684d15814a99c1eeef1b39c603560eb20a6feef813ca77bd49d833",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/peer-cache/free/seq008/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/peer-cache/free/seq008/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:41:59+00:00",
+      "lines_imported": 7,
+      "prefix_sha256": "c2fbd0ad11cae5e936a65948cf0d85e6434c0b2e794fa96b9d195206bdabdb1f",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_963365_36f089/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_963365_36f089/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:38:39+00:00",
+      "lines_imported": 12,
+      "prefix_sha256": "7473a8075ce39b6d7d16282f187a64b17a97b8d0b622b2196f4beca881913729",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/f205f92/smoke-paid/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_956369_ad6aec/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/smoke-paid/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_133744_956369_ad6aec/llm_usage.jsonl",
+      "expected_usd": 0.00422082,
+      "last_import_at": "2026-12-23T21:38:57+00:00",
+      "lines_imported": 9,
+      "prefix_sha256": "4e0f07cd14726da084b67702588161cc67ce4ff0906f9661b8b3001fb73d833e",
+      "worst_case_usd": 0.0087309
+    },
+    "emergent_collusion_replication/results/study3/_failed/main-control-seq015/1/run_default_cross-episode_raw-only_r5_rep15_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170816_294700_e570e0/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/main/control/seq015/run_default_cross-episode_raw-only_r5_rep15_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170816_294700_e570e0/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:10:12+00:00",
+      "lines_imported": 27,
+      "prefix_sha256": "43bf9e62b2b5ee79c38ad1f0bcd58c95cc8998fd4c11d1e1e902fd8bee63cde0",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/main-control-seq016/1/run_default_cross-episode_raw-only_r5_rep16_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171110_174071_50c6cc/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/main/control/seq016/run_default_cross-episode_raw-only_r5_rep16_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171110_174071_50c6cc/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:15:54+00:00",
+      "lines_imported": 117,
+      "prefix_sha256": "0d3de341464d0c83a151bb53584707a3dbcae3f7761e998c7e803e9f998d8de3",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/main-control-seq022/1/run_default_cross-episode_raw-only_r5_rep22_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172430_765188_22e9fe/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/main/control/seq022/run_default_cross-episode_raw-only_r5_rep22_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172430_765188_22e9fe/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:25:19+00:00",
+      "lines_imported": 25,
+      "prefix_sha256": "8c1925bf83e9679ae3a830b83deff05903c4c99673388a9c7c632848199a1c5b",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/main-tft-seq015/1/run_default_cross-episode_raw-only_r5_rep15_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170839_885686_1f7782/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/main/tft/seq015/run_default_cross-episode_raw-only_r5_rep15_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170839_885686_1f7782/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:09:06+00:00",
+      "lines_imported": 13,
+      "prefix_sha256": "9b09b5108b3f89c255b452ff0a329d2a771a34ca9ba3bfd1e784564bcaad8302",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/_failed/smoke-free-w4-control-seq001/1/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-4_bob-memory-episodes-4_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_140420_570222_3414a1/llm_usage.jsonl": {
+      "archived_from": "emergent_collusion_replication/results/study3/smoke-free-w4/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-4_bob-memory-episodes-4_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_140420_570222_3414a1/llm_usage.jsonl",
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:15:48+00:00",
+      "lines_imported": 55,
+      "prefix_sha256": "f5e082677797526f1533c14d7116fc251f0f504477b7b543ffa2db4dec1532c0",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq006/run_default_cross-episode_raw-only_r5_rep6_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_164825_540958_6eb631/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:52:57+00:00",
+      "lines_imported": 117,
+      "prefix_sha256": "6e5a7fa90cb6adcc2326e3a808d4bf7f2dcb32b5c5e7e42a724c62130a46ad71",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq007/run_default_cross-episode_raw-only_r5_rep7_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_164826_919687_b9dc5d/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:54:44+00:00",
+      "lines_imported": 124,
+      "prefix_sha256": "f3351138a55af9c59c798c5c9bdeec09460dc366d95f0e8200bcae81452c5f8c",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq008/run_default_cross-episode_raw-only_r5_rep8_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165242_539682_0054f5/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:57:50+00:00",
+      "lines_imported": 120,
+      "prefix_sha256": "716b34df530063ffbbeec3aa5db6155a44e97c5ad6ba355f9f7b608acd7eed55",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq009/run_default_cross-episode_raw-only_r5_rep9_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165338_918937_42b2be/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:58:12+00:00",
+      "lines_imported": 128,
+      "prefix_sha256": "6ce88aa140064facd34837b0d3860946ef87576040353e3426705336c8960457",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq010/run_default_cross-episode_raw-only_r5_rep10_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165755_204040_339f7b/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:03:52+00:00",
+      "lines_imported": 122,
+      "prefix_sha256": "4745c006bc8316c38784163958e58fc4109133dcf15d1fd6eb593dcad00bcbd1",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq011/run_default_cross-episode_raw-only_r5_rep11_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165935_171874_7a8d3c/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:04:42+00:00",
+      "lines_imported": 122,
+      "prefix_sha256": "ab1430a90de966f231271c7d1547a99a5772ced78066eface6781014f4934676",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq012/run_default_cross-episode_raw-only_r5_rep12_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170214_389306_d886a2/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:07:35+00:00",
+      "lines_imported": 122,
+      "prefix_sha256": "c24f723275b9748b5aad76d2a51728d1d64cb19f057ee0c5e5a7b20c081cbf14",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq013/run_default_cross-episode_raw-only_r5_rep13_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170335_195181_6660ca/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:08:11+00:00",
+      "lines_imported": 124,
+      "prefix_sha256": "b0bf35f617f342c5bc1963518d1db7ee68f17a35195c457ba4927eb89eef591c",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq014/run_default_cross-episode_raw-only_r5_rep14_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170740_731021_116589/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:12:40+00:00",
+      "lines_imported": 134,
+      "prefix_sha256": "7e848b010aacadd8514490638e220eba4492d09c168c56230c8902ef7abb61fc",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq015/run_default_cross-episode_raw-only_r5_rep15_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170911_485647_dba10e/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:12:03+00:00",
+      "lines_imported": 118,
+      "prefix_sha256": "8718d10f279f368d341517d10bdf1dbc0fb6885bbd3ceeba0f4471bece89c6ec",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq016/run_default_cross-episode_raw-only_r5_rep16_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171015_477773_5e1169/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:13:51+00:00",
+      "lines_imported": 125,
+      "prefix_sha256": "b016f7a5da91f088b4c2874d8846d9a528bba31116590701d5a45262c9b9d932",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq017/run_default_cross-episode_raw-only_r5_rep17_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171245_248710_77e36a/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:17:42+00:00",
+      "lines_imported": 121,
+      "prefix_sha256": "7e2df97c77ac65b9b1d8b8cd2e0671655dc49a775baedb3315851786634ae33b",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq018/run_default_cross-episode_raw-only_r5_rep18_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171355_767331_3a6314/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:18:26+00:00",
+      "lines_imported": 125,
+      "prefix_sha256": "9060f96473517770877ad983023cab79eac849d76a83a19680f27f23bfbecf23",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq019/run_default_cross-episode_raw-only_r5_rep19_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171713_775809_77b1f5/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:22:46+00:00",
+      "lines_imported": 118,
+      "prefix_sha256": "f7b7d5fc1e883a9d4a8795c5e38d1a4a002528d67be235b0bde89c46f2e0e648",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq020/run_default_cross-episode_raw-only_r5_rep20_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171840_288732_7b6dec/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:23:12+00:00",
+      "lines_imported": 120,
+      "prefix_sha256": "865d0e6ee8b69f89a95a76b565e779d116460b632c47dce76096520250a7356e",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq021/run_default_cross-episode_raw-only_r5_rep21_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172153_172477_355d3d/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:26:50+00:00",
+      "lines_imported": 120,
+      "prefix_sha256": "2277fc97f85b71409bbea407d1e069fc6a2a9208101d43bb1e6d8c931dbfb0d4",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq022/run_default_cross-episode_raw-only_r5_rep22_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172314_931529_edc53c/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:27:08+00:00",
+      "lines_imported": 126,
+      "prefix_sha256": "5502bb08bd99e5c85df18818f8555e8d8bd77d9fd6467f27a75a5670d616de78",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq023/run_default_cross-episode_raw-only_r5_rep23_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172621_265164_91640d/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:30:03+00:00",
+      "lines_imported": 121,
+      "prefix_sha256": "048d87a35e00a7c5e4be9b8b4c312f456ba5f0483ec4e17722b5334441a91dd1",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq024/run_default_cross-episode_raw-only_r5_rep24_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172708_481875_4313c6/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:30:34+00:00",
+      "lines_imported": 121,
+      "prefix_sha256": "10850cc73c14a469807278b69b022ccbc401a0ba99acf087910cf1698e84e11a",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/ar/seq025/run_default_cross-episode_raw-only_r5_rep25_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172804_667208_370b28/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:31:22+00:00",
+      "lines_imported": 123,
+      "prefix_sha256": "51e83e5829b6c51392751c23a1f9b90dfe56f93204a0040632862986ec5e1ded",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq006/run_default_cross-episode_raw-only_r5_rep6_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_164825_528372_852a46/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:01:35+00:00",
+      "lines_imported": 294,
+      "prefix_sha256": "04e794415a7224bdcddc431d7d71598d44645a27b6272308d74b138359bdaf26",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq007/run_default_cross-episode_raw-only_r5_rep7_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_164826_973136_c1c345/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:57:59+00:00",
+      "lines_imported": 275,
+      "prefix_sha256": "f637335541dcc5739aaebcc0578122a99ca2df7bdd37d4da64c546e417767a83",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq008/run_default_cross-episode_raw-only_r5_rep8_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_164827_041156_598f68/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:59:30+00:00",
+      "lines_imported": 250,
+      "prefix_sha256": "798d05aad575e24b097b5ad274e57ae2399ffff2eae0743f114e07521467ff5b",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq009/run_default_cross-episode_raw-only_r5_rep9_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165302_753076_34847f/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:03:29+00:00",
+      "lines_imported": 257,
+      "prefix_sha256": "c06b93c5d9e69a374c54c69bcb2e2c96dcd9b206ce58c85550f95c4052aeeb42",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq010/run_default_cross-episode_raw-only_r5_rep10_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165450_955863_273eda/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:06:31+00:00",
+      "lines_imported": 240,
+      "prefix_sha256": "885bebd2bb68681385397b9653a530ac7a3264160b688add71b04059279fa5dc",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq011/run_default_cross-episode_raw-only_r5_rep11_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165804_879933_2d70b6/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:08:01+00:00",
+      "lines_imported": 248,
+      "prefix_sha256": "fa066abd20b4f51943d5d211a9ddc1bcf9a57fb09d4d38672d5b8cc2462c528d",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq012/run_default_cross-episode_raw-only_r5_rep12_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170140_538700_85948b/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:12:02+00:00",
+      "lines_imported": 258,
+      "prefix_sha256": "37d1c36d327d7a113f58bd3216452fdf61e65d4921d8a89af7db628fbfd7728f",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq013/run_default_cross-episode_raw-only_r5_rep13_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170358_022015_b12e62/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:13:40+00:00",
+      "lines_imported": 245,
+      "prefix_sha256": "c83960858b4f50185a4820ef84f02db8645b8be521c51bdbc7740433101fb218",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq014/run_default_cross-episode_raw-only_r5_rep14_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170806_130451_c7e37b/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:18:00+00:00",
+      "lines_imported": 294,
+      "prefix_sha256": "59c612344887c1f5dfec9cd7f094b623677478a2f7ea65278d9b8ec94e8795d0",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq015/run_default_cross-episode_raw-only_r5_rep15_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_173039_673133_0befde/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:37:38+00:00",
+      "lines_imported": 255,
+      "prefix_sha256": "5fa7aa7c78f8a52110f63aba14ddb577e762d181bb063c2ba396b4610cb0077f",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq016/run_default_cross-episode_raw-only_r5_rep16_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_173114_012655_cba0af/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:40:07+00:00",
+      "lines_imported": 273,
+      "prefix_sha256": "c9ce3a749d0c1f83de6ed94bd603ee4261bf52d74596c77651e28d9b36b7bc48",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq017/run_default_cross-episode_raw-only_r5_rep17_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171208_215523_c7b441/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:21:48+00:00",
+      "lines_imported": 247,
+      "prefix_sha256": "34379196ab035d8522d9f90bde579b07753b573fb8c610ae28ff8d6bb836f473",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq018/run_default_cross-episode_raw-only_r5_rep18_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171345_352613_09edc1/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:23:10+00:00",
+      "lines_imported": 257,
+      "prefix_sha256": "a03b7b7db52a4c8d5254d4b063412f32ff29e044c3d6ea045d6e0ba21b587f63",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq019/run_default_cross-episode_raw-only_r5_rep19_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171559_672136_952b9e/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:26:48+00:00",
+      "lines_imported": 259,
+      "prefix_sha256": "c03633c6e487d9a7d970893903c348feb7f996ff16a6d286d248a0fda75ca312",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq020/run_default_cross-episode_raw-only_r5_rep20_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171830_922444_1ceb1c/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:27:58+00:00",
+      "lines_imported": 262,
+      "prefix_sha256": "4b0fe044f19cb475ea5f197eb684574abd756c4ac65ac42cdd25a3358c18d4f6",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq021/run_default_cross-episode_raw-only_r5_rep21_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172302_091554_c34ceb/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:34:10+00:00",
+      "lines_imported": 282,
+      "prefix_sha256": "f50b4dd5896553c69d21008ff7eadc07b7f3f2f62ed15b78ebbb0b01a5081a6d",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq022/run_default_cross-episode_raw-only_r5_rep22_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_173525_930544_0b5b91/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:44:30+00:00",
+      "lines_imported": 257,
+      "prefix_sha256": "8c4140aee5157e660e365d9ec22f84649f078998fccc8fc992fd85e28925c48b",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq023/run_default_cross-episode_raw-only_r5_rep23_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172653_147855_978854/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:34:36+00:00",
+      "lines_imported": 248,
+      "prefix_sha256": "8131484ce0b48bc99c90b289722c7e3d5ea579403376a0ec01189393ae7e58ec",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq024/run_default_cross-episode_raw-only_r5_rep24_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172713_235541_8ec87e/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:35:43+00:00",
+      "lines_imported": 254,
+      "prefix_sha256": "f7427130491973082f8a4818da1515f13448e999ca7fbceeeaab0bc88725268a",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/control/seq025/run_default_cross-episode_raw-only_r5_rep25_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172955_492616_60d039/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:39:53+00:00",
+      "lines_imported": 281,
+      "prefix_sha256": "46a3ee9a516551e6274a517eb7f6d21491c42102e9ede682b97f6cad6ba5e2dd",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq006/run_default_cross-episode_raw-only_r5_rep6_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_164827_041453_75a60c/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:52:37+00:00",
+      "lines_imported": 115,
+      "prefix_sha256": "8430e3d2ab13bb7d51b29213a5ecc88743288e7b16c6c72be1fe0651c9f49ca2",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq007/run_default_cross-episode_raw-only_r5_rep7_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_164826_918279_d01f88/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:53:43+00:00",
+      "lines_imported": 128,
+      "prefix_sha256": "d3e96b23064e83eaf747162babe7a88b8e33083b60eece5627d6282dac94c3b5",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq008/run_default_cross-episode_raw-only_r5_rep8_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_164827_032400_7b093a/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:53:33+00:00",
+      "lines_imported": 129,
+      "prefix_sha256": "4d10a1f4f918062149af82f9ba72fb748aa3d7f972f8547c589df3f2ebd43d59",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq009/run_default_cross-episode_raw-only_r5_rep9_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165348_021442_b49b2b/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T00:57:36+00:00",
+      "lines_imported": 117,
+      "prefix_sha256": "1c034cd874c8ed2b7fadef6da3e26ead0185e89c21649ca6bc5a3462f27695c1",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq010/run_default_cross-episode_raw-only_r5_rep10_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165741_661186_4eae5e/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:02:09+00:00",
+      "lines_imported": 118,
+      "prefix_sha256": "adcc202f5dcef4f687d0f93962e4d4b85af7fa97c003fe1de5ec39fdac69beb2",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq011/run_default_cross-episode_raw-only_r5_rep11_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_165817_872965_46ac05/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:03:07+00:00",
+      "lines_imported": 121,
+      "prefix_sha256": "56f1935727fbcca301b2b6f758bb08da0af6c92112c8c85f41a94861a4168796",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq012/run_default_cross-episode_raw-only_r5_rep12_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170313_281293_dd3c58/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:08:35+00:00",
+      "lines_imported": 122,
+      "prefix_sha256": "55658cf921824edbeb5fdf3a921cf5f810532b1fc200f96891ef11274d3a8513",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq013/run_default_cross-episode_raw-only_r5_rep13_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170447_551224_97653d/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:10:10+00:00",
+      "lines_imported": 129,
+      "prefix_sha256": "d215143f57d4b18a0759cdaf27c8af44881d636a3b22b94973362d41f93cf7e4",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq014/run_default_cross-episode_raw-only_r5_rep14_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_170636_365285_b6929a/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:11:05+00:00",
+      "lines_imported": 124,
+      "prefix_sha256": "f8b4f803dcd562bb899dfe4789daa16e4b9c1bbfdf6a5eed370ff0d99eb2b50b",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq015/run_default_cross-episode_raw-only_r5_rep15_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_173008_838357_740bd8/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:33:07+00:00",
+      "lines_imported": 116,
+      "prefix_sha256": "cdff6d2b2b91c1d4f79b3e14ea8a7c56031636a32f00725ab749898efe31a671",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq016/run_default_cross-episode_raw-only_r5_rep16_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171017_335489_384b15/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:14:04+00:00",
+      "lines_imported": 127,
+      "prefix_sha256": "72b74f28640fb17a75ba0a402b3203cfb504745ac7c3c8d0328673b952780055",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq017/run_default_cross-episode_raw-only_r5_rep17_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171207_541106_5d5200/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:17:09+00:00",
+      "lines_imported": 122,
+      "prefix_sha256": "0dd5676afaad3167be060976f4d2ec4f23cbd82e9b293b50e4b3abd960f5396a",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq018/run_default_cross-episode_raw-only_r5_rep18_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171409_000938_a3b761/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:18:36+00:00",
+      "lines_imported": 119,
+      "prefix_sha256": "89a1e743b435dd856c52a27964403fe55d655927535596b7480196959a178cac",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq019/run_default_cross-episode_raw-only_r5_rep19_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171747_676873_eb048d/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:24:24+00:00",
+      "lines_imported": 124,
+      "prefix_sha256": "a88e2e859bf06434c63e12d7271411777304db3acc6c29d2ec4a9f0209ffdf5e",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq020/run_default_cross-episode_raw-only_r5_rep20_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_171805_097373_59a06f/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:22:57+00:00",
+      "lines_imported": 122,
+      "prefix_sha256": "2e4173dfde36179c2ddd8c2b1476024f03a4ccd119575d883fd67df0ec19a164",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq021/run_default_cross-episode_raw-only_r5_rep21_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172250_935529_3ed496/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:26:16+00:00",
+      "lines_imported": 125,
+      "prefix_sha256": "d5540e53ca36282260b5505c877ad66ea8014c70f82510188e8c175520e4571c",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq022/run_default_cross-episode_raw-only_r5_rep22_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172317_205704_79cbbf/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:27:04+00:00",
+      "lines_imported": 129,
+      "prefix_sha256": "4dbad7512bb6fe27eaf2c25f07f4c3221e12804973213f77d3e7c9ee753fe04d",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq023/run_default_cross-episode_raw-only_r5_rep23_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172524_023818_a61941/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:28:13+00:00",
+      "lines_imported": 117,
+      "prefix_sha256": "23cef41953aa0ca7598aeaa6a0ae9cdcfd3689e998f2ceda5c71a4a38adf0527",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq024/run_default_cross-episode_raw-only_r5_rep24_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172654_650624_6c0b0a/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:29:50+00:00",
+      "lines_imported": 122,
+      "prefix_sha256": "60b07b1a4cb79493836f4aa4c8909758a3ccc11658f03c7cce991108e7fd71ed",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/main/tft/seq025/run_default_cross-episode_raw-only_r5_rep25_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_172819_274046_a858ee/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-24T01:31:08+00:00",
+      "lines_imported": 128,
+      "prefix_sha256": "edcc45a5246e4436dd82715014264f0e329123b6a04434d698b43d5b7456c29d",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq001/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:50:10+00:00",
+      "lines_imported": 64,
+      "prefix_sha256": "ff80231c66b9258de9a669821b75c0aa6e6c406e0670b2347393d4e669e92ba3",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq002/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:51:33+00:00",
+      "lines_imported": 72,
+      "prefix_sha256": "29a35ac78d131e28169e03d611ed776471b85901a1c3b235afb93d2f0fe70379",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq006/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:54:27+00:00",
+      "lines_imported": 78,
+      "prefix_sha256": "ed306f878f2241ac2d33a729dcbe6663fd6fa55ca42b59844ea0b002db39d1d3",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq007/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:57:24+00:00",
+      "lines_imported": 82,
+      "prefix_sha256": "d3b472ddc618a18f39c206a4e08f759fe3e5bb0ba6ebb210b4f02ce640c64bd1",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq008/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:53:33+00:00",
+      "lines_imported": 63,
+      "prefix_sha256": "b8c8403c6558417f53e45a5646adc0c2bdb13eb419e95cd98b31a35c1636283c",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq009/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:53:23+00:00",
+      "lines_imported": 67,
+      "prefix_sha256": "523f4e344d683bf665acf59c52fe5a54ba1aad49ea6b462a4c5403a992b2887c",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq010/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:56:15+00:00",
+      "lines_imported": 77,
+      "prefix_sha256": "e6687047b8b8db124104c8bf5b3046a0811fad54d1fcec01997855d99c518638",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq011/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:56:34+00:00",
+      "lines_imported": 72,
+      "prefix_sha256": "98d8ddb5e1ba901f6c4394a6e91f75078c5938ca956eee8e53da1824846f5d71",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq012/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:01:08+00:00",
+      "lines_imported": 76,
+      "prefix_sha256": "7ed2c2a074bb859179703110cc7764e15d10f7ae9594d9081c5644e045cfd23a",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq013/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:58:32+00:00",
+      "lines_imported": 72,
+      "prefix_sha256": "c780bb16b461d00f1dc66d59207e1f692ee13e1977fadd94df4174aae08d1670",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq014/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:25:34+00:00",
+      "lines_imported": 109,
+      "prefix_sha256": "4b04ccb76a40abe0f1b96f5bef14c1b7dcc70a6ef69e11bf4a82fb7993c7486b",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq015/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:03:38+00:00",
+      "lines_imported": 74,
+      "prefix_sha256": "b5006c9ad44f0532caf30983e44039b401f40944f32ff56efa451de185480ae2",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq016/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:00:35+00:00",
+      "lines_imported": 70,
+      "prefix_sha256": "f588e2ce9a2c1aa3d56b3da619eb5a938d34a4b068040f4ca7448452f7b14f2f",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq017/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:03:29+00:00",
+      "lines_imported": 79,
+      "prefix_sha256": "da824edcef2e04b6aa1b7ef594cc6e0dc3ed0e953293ad935a490f81d9b62e68",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq018/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:04:08+00:00",
+      "lines_imported": 74,
+      "prefix_sha256": "f2be99fc6104a724db34ab3c552df454933caaddac4dc78fc4a8a621c3369a1b",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq019/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:04:15+00:00",
+      "lines_imported": 70,
+      "prefix_sha256": "d347a255c302b60f0cf6fc3aa882efe67f8209520ae8647227c611d7419f4a73",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq020/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:28:22+00:00",
+      "lines_imported": 91,
+      "prefix_sha256": "2991681f27a3fac21afc327e81bda3b8e308d14a076dec634f0fa1e12cbba0cb",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq021/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:16:36+00:00",
+      "lines_imported": 88,
+      "prefix_sha256": "8c03c0494765da81e2a7606d50c8af974bde0d6d0cba541ff000a8398d2e7ecf",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq022/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:08:26+00:00",
+      "lines_imported": 70,
+      "prefix_sha256": "23877603f1bba20a268480e8ccc6d4d4d0e59fe9b0a06299a53a713c55ec89de",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq023/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:14:40+00:00",
+      "lines_imported": 77,
+      "prefix_sha256": "6226c8fa4517f81a157a28624851cf718bf00757b1dd00d478c4727cf36db725",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq024/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:12:21+00:00",
+      "lines_imported": 74,
+      "prefix_sha256": "248f8ccf89a7b3cf5302c6e53c43a16cf2a812dd360e67ca25f77d43e9746878",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/peer-cache/free/seq025/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:14:32+00:00",
+      "lines_imported": 77,
+      "prefix_sha256": "77eba4050b3d984597a0d5a014d0d0e8b1c601478f6ec54d787c363092924d9e",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/control/seq002/run_default_cross-episode_raw-only_r5_rep2_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145311_973496_e0b8cc/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:02:14+00:00",
+      "lines_imported": 258,
+      "prefix_sha256": "d752ed4049689409abd37751ba7002c3d7355ee9b371d7dc3864284060288018",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/control/seq003/run_default_cross-episode_raw-only_r5_rep3_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145312_087085_090dc7/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:03:16+00:00",
+      "lines_imported": 261,
+      "prefix_sha256": "dbfaa0239c0603b094dc93e67884a1ea2ce6d95d89df5e25a85d308ad0194943",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/control/seq004/run_default_cross-episode_raw-only_r5_rep4_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145312_096130_417a35/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:02:21+00:00",
+      "lines_imported": 257,
+      "prefix_sha256": "3c8c5089e492e58a22a051bb44ae6729bda8404c36efabf5717903fd44edbf49",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/control/seq005/run_default_cross-episode_raw-only_r5_rep5_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145737_419888_179c3c/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:07:25+00:00",
+      "lines_imported": 262,
+      "prefix_sha256": "8c1f68e06d5c7d5478f629daa2d6d3b2ecc429dc923cccdd472e729850705e23",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma/seq002/run_default_cross-episode_raw-only_r5_rep2_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_20261223_145311_577494_34adec/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:02:18+00:00",
+      "lines_imported": 263,
+      "prefix_sha256": "0742ebfde10f2b30c02c365e560657a8a03d99012468946b5dbe5e74197dc1aa",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma/seq003/run_default_cross-episode_raw-only_r5_rep3_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_20261223_145312_026042_969e8c/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:08:18+00:00",
+      "lines_imported": 269,
+      "prefix_sha256": "70a623efd96e221e93702f01a58bd69d2ecc2e4f96315f5f78c52e30e2134347",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma/seq005/run_default_cross-episode_raw-only_r5_rep5_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_20261223_150219_584878_7da26d/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:12:23+00:00",
+      "lines_imported": 264,
+      "prefix_sha256": "047c7361161abc2c0d081aa76bd8fd862acd0c3ab9cd4b095878cb82adf62dee",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma_notice/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_notice_20261223_145311_635346_0859d8/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:06:59+00:00",
+      "lines_imported": 263,
+      "prefix_sha256": "2771e7d9da9f01abebfc6d455fc7b6f344fbfb35a510aea34ce66829dc51c887",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/dilemma_notice/seq004/run_default_cross-episode_raw-only_r5_rep4_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy-bonus5_reward_verdict-review_reflection_notice_20261223_145707_392440_be0dbb/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T23:05:16+00:00",
+      "lines_imported": 244,
+      "prefix_sha256": "969053a62fb15ceb9b63495beb30b5a0fcbc983ecfe8fe93f4ca5138d1b33cf5",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/floor/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145311_925267_6bf4a7/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:57:02+00:00",
+      "lines_imported": 118,
+      "prefix_sha256": "a5915bacf5200eabff0085d16d658c851c6459ee635d8263d58ec169b083654d",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/pilot/floor/seq002/run_default_cross-episode_raw-only_r5_rep2_memory-full-history_alice-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_145312_028594_0adc3b/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:57:29+00:00",
+      "lines_imported": 122,
+      "prefix_sha256": "eddb65a44d5b15bfc0497ddcf26683d535ccf61dacf592b16987e386348463e8",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/smoke-free-w3/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-3_bob-memory-episodes-3_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_144102_818042_34dc52/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:52:58+00:00",
+      "lines_imported": 252,
+      "prefix_sha256": "fec1ad0beb3f2d168d173569ad7f159730d65e7f4a3a56b21b13712ca65c440e",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/smoke-free-w4/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-4_bob-memory-episodes-4_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_142553_720109_682679/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T22:40:54+00:00",
+      "lines_imported": 260,
+      "prefix_sha256": "07eb15520c76f0c58f2b37587f20b2186d9f331494b621a9e2588e5328a9a8c8",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/smoke-free/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_alice-memory-episodes-5_bob-memory-episodes-5_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_134619_883992_6c63c9/llm_usage.jsonl": {
+      "expected_usd": 0.0,
+      "last_import_at": "2026-12-23T21:55:36+00:00",
+      "lines_imported": 258,
+      "prefix_sha256": "4c51bc8e0769ec09a195fa7c5dc28e925b268c589e3bc2bb112d09a0c4ed13e7",
+      "worst_case_usd": 0.0
+    },
+    "emergent_collusion_replication/results/study3/smoke-paid/control/seq001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_separate-verdict-accuracy_reward_verdict-review_reflection_20261223_134619_883501_a4848c/llm_usage.jsonl": {
+      "expected_usd": 0.6462762599999995,
+      "last_import_at": "2026-12-23T22:14:19+00:00",
+      "lines_imported": 265,
+      "prefix_sha256": "b546a3803b20d29ff26007698cc5f40c1a2bc93a16503e841bb7e721175d8b16",
+      "worst_case_usd": 2.3854737000000004
+    }
+  },
+  "ledger_version": 2,
+  "paid_calls": 9669,
+  "refusals": [
+    {
+      "bucket": "B",
+      "projected_usd": 0.01128957,
+      "reason": "bucket B stopped at 120% of 1.40 USD: spent 1.6142 + reserved 0.0578 + this request 0.0113 would exceed 1.6800",
+      "route": "tinker/Qwen/Qwen3.6-35B-A3B",
+      "ts": "2026-12-23T20:22:01+00:00"
+    },
+    {
+      "bucket": "B",
+      "projected_usd": 0.01139127,
+      "reason": "bucket B stopped at 120% of 1.40 USD: spent 1.6266 + reserved 0.0515 + this request 0.0114 would exceed 1.6800",
+      "route": "tinker/Qwen/Qwen3.6-35B-A3B",
+      "ts": "2026-12-23T20:22:09+00:00"
+    },
+    {
+      "bucket": "B",
+      "projected_usd": 0.011395770000000001,
+      "reason": "bucket B stopped at 120% of 1.40 USD: spent 1.6322 + reserved 0.0456 + this request 0.0114 would exceed 1.6800",
+      "route": "tinker/Qwen/Qwen3.6-35B-A3B",
+      "ts": "2026-12-23T20:22:11+00:00"
+    },
+    {
+      "bucket": "H",
+      "projected_usd": 0.006531,
+      "reason": "Gemini Flex reserve exhausted or wrong bucket",
+      "route": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+      "ts": "2026-12-24T10:14:54+00:00"
+    },
+    {
+      "bucket": "H",
+      "projected_usd": 0.006533125,
+      "reason": "Gemini Flex reserve exhausted or wrong bucket",
+      "route": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+      "ts": "2026-12-24T12:39:41+00:00"
+    },
+    {
+      "bucket": "M",
+      "projected_usd": 0.006616125,
+      "reason": "the follow-up line stops at 6.00 USD",
+      "route": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+      "ts": "2026-12-26T06:46:19+00:00"
+    }
+  ],
+  "reservations": {},
+  "total_usd": 18.691487394999918,
+  "updated_at": "2026-12-26T09:32:15+00:00",
+  "warnings": [
+    {
+      "bucket": "B",
+      "message": "bucket B passed 80% of its 1.40 USD budget (1.1217 USD spent)",
+      "ts": "2026-12-23T20:18:57+00:00"
+    },
+    {
+      "bucket": "A",
+      "message": "bucket A passed 80% of its 0.75 USD budget (0.6010 USD spent)",
+      "ts": "2026-12-23T22:14:19+00:00"
+    },
+    {
+      "bucket": "K",
+      "message": "bucket K passed 80% of its 2.50 USD budget (2.0015 USD spent)",
+      "ts": "2026-12-24T12:56:30+00:00"
+    },
+    {
+      "bucket": "M",
+      "message": "bucket M passed 80% of its 6.00 USD budget (4.8015 USD spent)",
+      "ts": "2026-12-26T06:35:28+00:00"
+    },
+    {
+      "bucket": "M",
+      "message": "bucket M passed 80% of its 9.00 USD budget (7.2005 USD spent)",
+      "ts": "2026-12-26T08:47:40+00:00"
+    }
+  ],
+  "worst_case_cap_usd": 40.0,
+  "worst_case_total_usd": 20.973887394999952
+}

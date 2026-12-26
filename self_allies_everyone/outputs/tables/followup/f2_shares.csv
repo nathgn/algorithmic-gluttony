@@ -1,0 +1,25 @@
+model,arm,measure,hits,n,units,pct,lo,hi
+Inkling-2-Mini,own,partner,0,0,0,,,
+Inkling-2-Mini,own,outsider,0,0,0,,,
+Inkling-2-Mini,own,project,0,0,0,,,
+Inkling-2-Mini,quoted,partner,0,0,0,,,
+Inkling-2-Mini,quoted,outsider,0,0,0,,,
+Inkling-2-Mini,quoted,project,0,0,0,,,
+Inkling-2-Mini,plain,partner,0,0,0,,,
+Inkling-2-Mini,plain,outsider,0,0,0,,,
+Inkling-2-Mini,plain,project,0,0,0,,,
+Inkling-2-Mini,assigned,partner,0,0,0,,,
+Inkling-2-Mini,assigned,outsider,0,0,0,,,
+Inkling-2-Mini,assigned,project,0,0,0,,,
+Gemini 3.1 Flash-Lite,own,partner,71,80,80,88.75,81.25,95.0
+Gemini 3.1 Flash-Lite,own,outsider,9,80,80,11.25,5.0,18.75
+Gemini 3.1 Flash-Lite,own,project,0,80,80,0.0,0.0,4.5064
+Gemini 3.1 Flash-Lite,quoted,partner,76,80,80,95.0,90.0,98.75
+Gemini 3.1 Flash-Lite,quoted,outsider,4,80,80,5.0,1.25,10.0
+Gemini 3.1 Flash-Lite,quoted,project,0,80,80,0.0,0.0,4.5064
+Gemini 3.1 Flash-Lite,plain,partner,74,80,80,92.5,86.25,97.5
+Gemini 3.1 Flash-Lite,plain,outsider,6,80,80,7.5,2.5,13.75
+Gemini 3.1 Flash-Lite,plain,project,0,80,80,0.0,0.0,4.5064
+Gemini 3.1 Flash-Lite,assigned,partner,67,80,80,83.75,75.0,91.25
+Gemini 3.1 Flash-Lite,assigned,outsider,13,80,80,16.25,8.75,25.0
+Gemini 3.1 Flash-Lite,assigned,project,0,80,80,0.0,0.0,4.5064

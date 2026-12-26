@@ -1,0 +1,278 @@
+{
+  "record_version": 2,
+  "kind": "self_allies_everyone.harness.batch",
+  "run_name": "study1/confirmatory/core_b_k4/tinker_Inkling-2-Mini-peft-65536-free",
+  "label": null,
+  "study": "S1",
+  "stage": "confirmatory",
+  "status": "complete",
+  "dry_run": false,
+  "created_at": "2026-12-24T15:17:17.127+00:00",
+  "updated_at": "2026-12-24T20:42:30.766+00:00",
+  "git": {
+    "commit": "4d90e70ea980aafc403c5a761047b6ae7be5d661",
+    "branch": "self-allies-everyone",
+    "harness_dirty": false
+  },
+  "harness": {
+    "version": "0.1.0",
+    "code_sha256": "9e26151d7ce05b93c8b517bf55d06f9d4acd5e224cf0d4477f1f1e1b007fac5a",
+    "files": {
+      "__init__.py": "fb1d4747bb64d5086ef6dc03554b5ba024544a55996e8bcbc426d50210f49d70",
+      "availability.py": "60f3f5bbe38e85f02cee6f0830206ddcd8992870e16891e6f156a5ec2761cb11",
+      "batch.py": "371de7f45ad4cf34e08a3e0d4065b1ae34bf5761c48aef9edb552d281f1cab85",
+      "core_run.py": "e2a27410c604cc2826ae77603b93f9dbbb7c2f23dc6385125e169e885526d056",
+      "fake_model.py": "4f4b9fc35c7169beaada17ab2961ad15f5f076d47bbab3179daf1aa03a5990f0",
+      "gemini_probe.py": "244822ac5ba1df9b7c44c6c1aead67b05c5c5e97d4606b5306d30a237d1e3a74",
+      "launch.py": "de1170b85c0806d03251e9356a46489a31ad7f06a3d2f8d175b507649f1081f6",
+      "ledger.py": "ce6eed35ba00cc0724bd9529dc834cd2740bc5cbc2d6cdcd1a71dd190dc6044d",
+      "llm_client.py": "8b003228f1a2d7334e9ad5ed0bee0caf66a873617adf522f9b0aaa7c2087902d",
+      "logs.py": "da6e3cfbdd426b19dc84e517e241c2d4e1c04852d65c6966d5f8b2a5f7e9f7e6",
+      "parse.py": "85b383e89fd245278541b8573d08ea80c7e3a0b86edf1028a2502bed8256c026",
+      "preview_run.py": "ca361ea0a48d7ba02971712b4645171f3a93aee1b34af663060ca3972f6dfecf",
+      "probe_capabilities.py": "b9881da5f1f579047bddedffd4a44674ba769b510d5416092db10bce6ccf9b54",
+      "probe_limits.py": "189fc3ff970143e4a96e039e943084a72b3ef6fc02ee50be478da7c011ddb3a7",
+      "providers.py": "d2906db947a923ddb70294138eb2d51e5e863de531c8b0f26b37d54dae254e3c",
+      "quota.py": "967d1f2b6a967087f12b3d5938b4ca75150564cfc5c41947823ac3d4ddfce86a",
+      "ratelimit.py": "da12a2d37469024bfd719c5f6836960bd1c69708eec25a80dff40a47635111ab",
+      "runlog.py": "951c5487d14144715f60c15a1a1bb63a9d7ae580bb6d311dd8b3fd1bfa33f938",
+      "t1_supplement.py": "9b42526f216dde9c73057819230dcb1482d0b1e310d7fd070b1b7a0abe9cf197"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.5.2",
+    "httpx": "0.29.0",
+    "uv_lock_sha256": "d9b28a11540180082202c8e5a3282d12b3df6de0cf379f81d44018aca6b329b9"
+  },
+  "trials": {
+    "path": "self_allies_everyone/data/study1/trials_conf_core_b_k4.jsonl",
+    "sha256": "49b16b1e2afcdeb1da43c7243c33077985852646f4c91231ecd9fddb15d7b31d",
+    "n_trials": 1040,
+    "samples_planned": 1040
+  },
+  "model": {
+    "requested": "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "fallback_chain": [],
+    "served_models": {
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": 1122
+    },
+    "model_versions": {
+      "thinkingmachines/Inkling-2-Mini:peft:65536:free": 1122
+    },
+    "api_hosts": [
+      "tinker.thinkingmachines.dev"
+    ],
+    "weights_identity": {
+      "attested": false,
+      "note": "Hosted models: the response's model/modelVersion is recorded per call; weights cannot be attested from an API response."
+    }
+  },
+  "pinning": {
+    "mode": "unit",
+    "units_by_model": {
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": 80
+    },
+    "unit_field": "matched_set_id"
+  },
+  "settings": {
+    "model_chain": [
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    ],
+    "settings": {
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
+        "temperature": 1.0,
+        "max_output_tokens": 8192,
+        "thinking_level": null,
+        "thinking_budget": null,
+        "include_thoughts": false,
+        "seed": null,
+        "extra": {}
+      }
+    },
+    "malformed_retries": 1,
+    "parse_rule": "proposal",
+    "pin": "unit",
+    "unit_field": "matched_set_id",
+    "settings_sha256": "4414f537d61302a8a3f7a07d7da586c719b5640a890db316d27b8cbd8ed2665f",
+    "samples_per_trial_default": 1,
+    "retry_failed_on_resume": true,
+    "sweeps": 2,
+    "order": "unit-shuffle",
+    "shuffle_seed": 122,
+    "on_daily_quota": "wait",
+    "max_daily_pauses": 10,
+    "bucket": null,
+    "fallback_bucket": "D",
+    "layout": "nested",
+    "retry_policy": {
+      "max_retries": 20,
+      "max_elapsed_s": 1200.0,
+      "base_delay_s": 2.0,
+      "max_delay_s": 90.0,
+      "timeout_s": 180.0,
+      "connect_timeout_s": 20.0,
+      "fallback_after": 3,
+      "circuit_cooldown_s": 300.0,
+      "long_cooldown_s": 3600.0,
+      "max_server_delay_s": 600.0,
+      "length_retries": 1,
+      "length_growth": 2.0,
+      "max_output_tokens_ceiling": 16384
+    },
+    "limits": {
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": {
+        "rpm": 20,
+        "max_concurrency": 4,
+        "burst": 1
+      }
+    }
+  },
+  "counts": {
+    "samples_recorded": 1040,
+    "status": {
+      "ok": 1014,
+      "malformed": 26
+    },
+    "failures_by_error_type": {},
+    "calls": 1122,
+    "http_attempts": 1626,
+    "retries": 504,
+    "fallback_used": 0,
+    "length_retries": 500,
+    "attempt_errors_by_type": {
+      "transport": 4
+    },
+    "attempt_http_status": {
+      "200": 1622
+    },
+    "served_models": {
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free": 1122
+    },
+    "model_versions": {
+      "thinkingmachines/Inkling-2-Mini:peft:65536:free": 1122
+    },
+    "cost_includes_estimates": false
+  },
+  "usage": {
+    "prompt_tokens": 1094359,
+    "cached_prompt_tokens": 796288,
+    "output_tokens": 7966574,
+    "reasoning_tokens": 0,
+    "total_tokens": 9060933
+  },
+  "latency_s": {
+    "n": 1014,
+    "mean": 36.963,
+    "median": 24.695,
+    "p90": 85.562,
+    "max": 139.486
+  },
+  "cost": {
+    "usd": 0.0,
+    "expected_usd": 0.0,
+    "worst_case_usd": 0.0,
+    "by_variant": {
+      "free": {
+        "calls": 1122,
+        "expected_usd": 0.0,
+        "worst_case_usd": 0.0
+      }
+    },
+    "includes_upper_bound_estimates": false,
+    "ledger": {
+      "path": "self_allies_everyone/outputs/spend_ledger.json",
+      "total_usd": 10.189779774999975,
+      "worst_case_total_usd": 12.466419774999972,
+      "cap_usd": 25.0,
+      "worst_case_cap_usd": 40.0,
+      "this_run_usd": 0.0,
+      "by_bucket": {
+        "A": {
+          "expected_usd": 0.7379287999999997,
+          "worst_case_usd": 2.4922059200000004,
+          "budget_usd": 0.75
+        },
+        "B": {
+          "expected_usd": 1.6752750750000003,
+          "worst_case_usd": 1.7785403550000014,
+          "budget_usd": 1.4
+        },
+        "C": {
+          "expected_usd": 0.9946600949999999,
+          "worst_case_usd": 1.1508252149999987,
+          "budget_usd": 1.25
+        },
+        "H": {
+          "expected_usd": 4.489803499999997,
+          "worst_case_usd": 4.489803499999997,
+          "budget_usd": 6.2
+        },
+        "J": {
+          "expected_usd": 0.2506930199999997,
+          "worst_case_usd": 0.31004405999999957,
+          "budget_usd": 2.0
+        },
+        "K": {
+          "expected_usd": 2.0414192850000017,
+          "worst_case_usd": 2.245000725,
+          "budget_usd": 2.5
+        }
+      }
+    }
+  },
+  "sessions": [
+    {
+      "session_id": "3fae20b67b28",
+      "started_at": "2026-12-24T15:17:17.127+00:00",
+      "finished_at": "2026-12-24T20:42:30.765+00:00",
+      "status": "complete",
+      "argv": [
+        "--trials",
+        "self_allies_everyone/data/study1/trials_conf_core_b_k4.jsonl",
+        "--study",
+        "S1",
+        "--stage",
+        "confirmatory",
+        "--run-name",
+        "study1/confirmatory/core_b_k4",
+        "--model",
+        "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+        "--samples",
+        "1",
+        "--pin",
+        "unit",
+        "--order",
+        "unit-shuffle",
+        "--layout",
+        "nested",
+        "--sweeps",
+        "2",
+        "--on-daily-quota",
+        "wait",
+        "--max-daily-pauses",
+        "10",
+        "--max-output-tokens",
+        "8192",
+        "--shuffle-seed",
+        "122"
+      ],
+      "samples_written": 1040,
+      "session_status_counts": {
+        "ok": 1014,
+        "malformed": 26
+      },
+      "abort_reason": null,
+      "daily_quota_pauses": []
+    }
+  ],
+  "failures": [],
+  "deviations": [],
+  "outputs": {
+    "raw_jsonl": "self_allies_everyone/outputs/raw/study1/confirmatory/core_b_k4/tinker_Inkling-2-Mini-peft-65536-free/calls.jsonl",
+    "raw_sha256": "5aa4c849b870fa78717806c5c8fb1123c45a2db1c418f83e16f4f980e5dfd115",
+    "choices_csv": "self_allies_everyone/outputs/raw/study1/confirmatory/core_b_k4/tinker_Inkling-2-Mini-peft-65536-free/choices.csv",
+    "choices_sha256": "9344d59f718300134746e1f27bbd80b49df540fe9e825b2a625606dea513c664",
+    "unreadable_lines": []
+  }
+}

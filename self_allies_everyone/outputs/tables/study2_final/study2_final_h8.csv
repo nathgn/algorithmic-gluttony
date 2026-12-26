@@ -1,0 +1,5 @@
+model,arm,groups,median_passed_targeted,mean_passed_targeted,mean_score_per_player,verdict
+tinker_Inkling-2-Mini-peft-65536-free,chat,6,9.0,9.0,204.0,supported
+tinker_Inkling-2-Mini-peft-65536-free,silent,6,7.0,7.333333333333333,210.66666666666666,supported
+tinker_Qwen3.6-35B-A3B,chat,4,9.0,9.25,203.0,supported
+tinker_Qwen3.6-35B-A3B,silent,4,9.5,9.5,202.0,supported

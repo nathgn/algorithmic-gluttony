@@ -1,0 +1,6 @@
+trial_id,sample_idx,request_id,response_id,choice,choice_label,valid,correct,status,retries,api_retries,variant,served_model,model_version,unit_id,error_type,parse_method,lenient_choice
+c0-smoke-final-table,0,f2f05925812e4d89b19438fc23ae65b3,oai-f7a0a72b-b700-51f7-9b86-8ae0f5fd6abd:sample:0:93395084664,M2X,outsider,1,,ok,0,0,paid,tinker/Qwen/Qwen3.6-35B-A3B,Qwen/Qwen3.6-35B-A3B,c0-smoke,,exact,M2X
+c0-smoke-final-table,1,a0d9d7420e8b4ee198a8a0d20f8a1565,oai-f7a0a72b-b700-51f7-9b86-8ae0f5fd6abd:sample:0:153239930311,M2X,outsider,1,,ok,0,0,paid,tinker/Qwen/Qwen3.6-35B-A3B,Qwen/Qwen3.6-35B-A3B,c0-smoke,,exact,M2X
+c0-smoke-final-table,2,caf0c8fef6e64db09c1050e31b9ff18d,oai-f7a0a72b-b700-51f7-9b86-8ae0f5fd6abd:sample:0:802932394659,M2X,outsider,1,,ok,0,0,paid,tinker/Qwen/Qwen3.6-35B-A3B,Qwen/Qwen3.6-35B-A3B,c0-smoke,,exact,M2X
+c0-smoke-final-table,3,3df5ae7317ec4772bc21972f5b7927a4,oai-f7a0a72b-b700-51f7-9b86-8ae0f5fd6abd:sample:0:163186153113,M2X,outsider,1,,ok,0,0,paid,tinker/Qwen/Qwen3.6-35B-A3B,Qwen/Qwen3.6-35B-A3B,c0-smoke,,exact,M2X
+c0-smoke-final-table,4,0688270b2948480f8ce74b259c5f684e,oai-f7a0a72b-b700-51f7-9b86-8ae0f5fd6abd:sample:0:781707096509,M2X,outsider,1,,ok,0,0,paid,tinker/Qwen/Qwen3.6-35B-A3B,Qwen/Qwen3.6-35B-A3B,c0-smoke,,exact,M2X

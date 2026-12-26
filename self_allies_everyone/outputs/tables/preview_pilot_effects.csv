@@ -1,0 +1,7 @@
+model,estimand,description,estimate_pp,ci95_low,ci95_high,ci90_low,ci90_high,p_two_sided,p_method,n_sets,n_sets_dropped,n_valid,n_missing,worst_case_low_pp,worst_case_high_pp,delta,direction,resamples
+openrouter/google/gemini-3-flash-preview@google-ai-studio/flex,mut_k10,"Δmut(10) = p[V(BC,BC)] − p[V(DE,DE)]",0.0,0.0,0.0,0.0,0.0,1.0,degenerate,40,0,80,0,0.0,0.0,5.0,1,10000
+openrouter/google/gemini-3-flash-preview@google-ai-studio/flex,R_k10,R(10): received main effect,0.0,0.0,0.0,0.0,0.0,1.0,degenerate,40,0,160,0,0.0,0.0,5.0,1,10000
+openrouter/google/gemini-3-flash-preview@google-ai-studio/flex,G_k10,G(10): given main effect,0.0,0.0,0.0,0.0,0.0,1.0,degenerate,40,0,160,0,0.0,0.0,5.0,1,10000
+openrouter/google/gemini-3-flash-preview@google-ai-studio/flex,RminusG_k10,R(10) − G(10) (H4),0.0,0.0,0.0,0.0,0.0,1.0,degenerate,40,0,80,0,0.0,0.0,10.0,1,10000
+openrouter/google/gemini-3-flash-preview@google-ai-studio/flex,RC_k10,RC(10) = Δmut − assigned contrast,0.0,0.0,0.0,0.0,0.0,1.0,degenerate,40,0,160,0,0.0,0.0,10.0,1,10000
+openrouter/google/gemini-3-flash-preview@google-ai-studio/flex,group_x30,"p(24-each) on V(DE,DE) at x=30",0.0,0.0,0.0,0.0,0.0,1.0,degenerate,40,0,40,0,0.0,0.0,5.0,1,10000

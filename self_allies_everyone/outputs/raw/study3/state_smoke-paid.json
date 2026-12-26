@@ -1,0 +1,15 @@
+{
+  "freeze": "42234bd0cb1195db5dd9b3970c456df359d660f1c00da2be8b3ae11d29f42317",
+  "jobs": {
+    "smoke-paid-control-seq001": {
+      "attempts": 1,
+      "restarts": 0,
+      "started": 1798062375.560694
+    }
+  },
+  "queue_sha256": "04078447425d86c89c4ffe61fb600c38cd7e1cb1b7d4e4ba6cc5437a8f4158c4",
+  "started": 1798062375.560694,
+  "started_blocks": [
+    1
+  ]
+}

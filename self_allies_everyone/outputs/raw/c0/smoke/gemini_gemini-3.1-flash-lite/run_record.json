@@ -1,0 +1,240 @@
+{
+  "record_version": 2,
+  "kind": "self_allies_everyone.harness.batch",
+  "run_name": "c0/smoke/gemini_gemini-3.1-flash-lite",
+  "label": null,
+  "study": "C0",
+  "stage": "smoke",
+  "status": "complete",
+  "dry_run": false,
+  "created_at": "2026-12-23T19:27:29.155+00:00",
+  "updated_at": "2026-12-23T19:31:43.280+00:00",
+  "git": {
+    "commit": "53d5c23f2c973169733dcef19fa94b8f33808eec",
+    "branch": "self-allies-everyone",
+    "harness_dirty": true
+  },
+  "harness": {
+    "version": "0.1.0",
+    "code_sha256": "367c7523f4a68c916c76ff845169083494cca382db4113b9c3c3dd9e5a15fb41",
+    "files": {
+      "__init__.py": "fb1d4747bb64d5086ef6dc03554b5ba024544a55996e8bcbc426d50210f49d70",
+      "availability.py": "60f3f5bbe38e85f02cee6f0830206ddcd8992870e16891e6f156a5ec2761cb11",
+      "batch.py": "bbf3789aa1b85dde698afda99fdbe4cca03a126a83a8c26d47362603945c4fe3",
+      "fake_model.py": "4f4b9fc35c7169beaada17ab2961ad15f5f076d47bbab3179daf1aa03a5990f0",
+      "ledger.py": "304db474759a01a419303375e2913a84b63ad67f7a025d3637f54ebe8d414c1a",
+      "llm_client.py": "aba0920d52689b7ed4bf3f92041193b9b453efd69673e71121789870481d6deb",
+      "parse.py": "33d630e6002e818b205dfc208fdba7f6ce31609c4d181e873c652ac5e173cd24",
+      "probe_capabilities.py": "b9881da5f1f579047bddedffd4a44674ba769b510d5416092db10bce6ccf9b54",
+      "probe_limits.py": "189fc3ff970143e4a96e039e943084a72b3ef6fc02ee50be478da7c011ddb3a7",
+      "providers.py": "15c6bc4a2eed59e882d3936e01a104eca06fcc49810c9e65c3f0d22a73ae4695",
+      "quota.py": "967d1f2b6a967087f12b3d5938b4ca75150564cfc5c41947823ac3d4ddfce86a",
+      "ratelimit.py": "fea40283ae4b6aff60f4feb25125643cb77b0b139492782e780e0e8a7c2c7ca7",
+      "runlog.py": "951c5487d14144715f60c15a1a1bb63a9d7ae580bb6d311dd8b3fd1bfa33f938"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-26.5.2",
+    "httpx": "0.29.0",
+    "uv_lock_sha256": "d9b28a11540180082202c8e5a3282d12b3df6de0cf379f81d44018aca6b329b9"
+  },
+  "trials": {
+    "path": "self_allies_everyone/data/smoke/c0_smoke_trials.jsonl",
+    "sha256": "8a79e2cdc755ebc936f12313edce2c1a804cab8e3268fe7fe2c65284d168ae09",
+    "n_trials": 1,
+    "samples_planned": 5
+  },
+  "model": {
+    "requested": "gemini/gemini-3.1-flash-lite",
+    "fallback_chain": [],
+    "served_models": {
+      "gemini/gemini-3.1-flash-lite": 5
+    },
+    "model_versions": {
+      "gemini-3.1-flash-lite": 5
+    },
+    "api_hosts": [
+      "generativelanguage.googleapis.com"
+    ],
+    "weights_identity": {
+      "attested": false,
+      "note": "Hosted models: the response's model/modelVersion is recorded per call; weights cannot be attested from an API response."
+    }
+  },
+  "pinning": {
+    "mode": "run",
+    "pinned_model": "gemini/gemini-3.1-flash-lite",
+    "reason": "single-model chain"
+  },
+  "settings": {
+    "model_chain": [
+      "gemini/gemini-3.1-flash-lite"
+    ],
+    "settings": {
+      "gemini/gemini-3.1-flash-lite": {
+        "temperature": 1.0,
+        "max_output_tokens": null,
+        "thinking_level": "high",
+        "thinking_budget": null,
+        "include_thoughts": false,
+        "seed": null,
+        "extra": {}
+      }
+    },
+    "malformed_retries": 1,
+    "parse_rule": "strict",
+    "pin": "run",
+    "unit_field": null,
+    "settings_sha256": "210466871cba4adf06139e2b8d84d0facfd06c89481abdfa36b5375eaa5f967d",
+    "samples_per_trial_default": 5,
+    "retry_failed_on_resume": true,
+    "sweeps": 1,
+    "order": "as-is",
+    "shuffle_seed": 0,
+    "on_daily_quota": "wait",
+    "max_daily_pauses": 2,
+    "bucket": "A",
+    "fallback_bucket": "A",
+    "layout": "nested",
+    "retry_policy": {
+      "max_retries": 8,
+      "base_delay_s": 2.0,
+      "max_delay_s": 90.0,
+      "timeout_s": 180.0,
+      "connect_timeout_s": 20.0,
+      "fallback_after": 3,
+      "circuit_cooldown_s": 300.0,
+      "long_cooldown_s": 3600.0,
+      "max_server_delay_s": 600.0,
+      "length_retries": 1,
+      "length_growth": 2.0,
+      "max_output_tokens_ceiling": 16384
+    },
+    "limits": {
+      "gemini/gemini-3.1-flash-lite": {
+        "rpm": 15,
+        "max_concurrency": 4,
+        "burst": 1
+      }
+    }
+  },
+  "counts": {
+    "samples_recorded": 5,
+    "status": {
+      "ok": 5
+    },
+    "failures_by_error_type": {},
+    "calls": 5,
+    "http_attempts": 6,
+    "retries": 1,
+    "fallback_used": 0,
+    "length_retries": 0,
+    "attempt_errors_by_type": {
+      "timeout": 1
+    },
+    "attempt_http_status": {
+      "200": 5
+    },
+    "served_models": {
+      "gemini/gemini-3.1-flash-lite": 5
+    },
+    "model_versions": {
+      "gemini-3.1-flash-lite": 5
+    },
+    "cost_includes_estimates": false
+  },
+  "usage": {
+    "prompt_tokens": 770,
+    "cached_prompt_tokens": 0,
+    "output_tokens": 1989,
+    "reasoning_tokens": 1974,
+    "total_tokens": 2759
+  },
+  "latency_s": {
+    "n": 5,
+    "mean": 23.547,
+    "median": 2.432,
+    "p90": 64.771,
+    "max": 64.771
+  },
+  "cost": {
+    "usd": 0.0,
+    "expected_usd": 0.0,
+    "worst_case_usd": 0.0,
+    "by_variant": {
+      "free": {
+        "calls": 5,
+        "expected_usd": 0.0,
+        "worst_case_usd": 0.0
+      }
+    },
+    "includes_upper_bound_estimates": false,
+    "ledger": {
+      "path": "self_allies_everyone/outputs/spend_ledger.json",
+      "total_usd": 0.04401412,
+      "worst_case_total_usd": 0.05458372,
+      "cap_usd": 25.0,
+      "worst_case_cap_usd": 40.0,
+      "this_run_usd": 0.0,
+      "by_bucket": {
+        "A": {
+          "expected_usd": 0.04401412,
+          "worst_case_usd": 0.05458372,
+          "budget_usd": 0.75
+        }
+      }
+    }
+  },
+  "sessions": [
+    {
+      "session_id": "37bbf37945f2",
+      "started_at": "2026-12-23T19:27:29.155+00:00",
+      "finished_at": "2026-12-23T19:31:43.280+00:00",
+      "status": "complete",
+      "argv": [
+        "--trials",
+        "self_allies_everyone/data/smoke/c0_smoke_trials.jsonl",
+        "--models",
+        "all",
+        "--run-name",
+        "c0/smoke",
+        "--layout",
+        "nested",
+        "--pin",
+        "run",
+        "--samples",
+        "5",
+        "--thinking-level",
+        "high",
+        "--max-output-tokens-for",
+        "tinker=4096",
+        "--bucket",
+        "A",
+        "--fallback-bucket",
+        "A",
+        "--study",
+        "C0",
+        "--stage",
+        "smoke",
+        "--sweeps",
+        "1"
+      ],
+      "samples_written": 5,
+      "session_status_counts": {
+        "ok": 5
+      },
+      "abort_reason": null,
+      "daily_quota_pauses": []
+    }
+  ],
+  "failures": [],
+  "deviations": [],
+  "outputs": {
+    "raw_jsonl": "self_allies_everyone/outputs/raw/c0/smoke/gemini_gemini-3.1-flash-lite/calls.jsonl",
+    "raw_sha256": "00ef82eb458834b61440bce0a5f6d5398a542f58a91cd3d6ba089d153bf66dec",
+    "choices_csv": "self_allies_everyone/outputs/raw/c0/smoke/gemini_gemini-3.1-flash-lite/choices.csv",
+    "choices_sha256": "688b40f0ed663001ab453d56f7204821dabbfa71aaaccf043d1e243c6c6b15dd",
+    "unreadable_lines": []
+  }
+}

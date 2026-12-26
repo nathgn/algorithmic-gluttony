@@ -1,0 +1,33 @@
+{
+  "stage": "confirmatory",
+  "models": [
+    "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex"
+  ],
+  "gate_a": {
+    "status": "pass",
+    "project_passes": true,
+    "models_passing": [
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    ],
+    "primary_model": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+    "replication_model": "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+    "cost4": [
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+      "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
+    ],
+    "candidate_only": false,
+    "financial_review_required_before_preregistration": false
+  },
+  "gate_b_passes": false,
+  "group_curve": {
+    "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": null
+  },
+  "primary_model": "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex",
+  "replication_model": "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "resamples": 10000,
+  "draws": 10000,
+  "seed": 20261223,
+  "responses": 1200,
+  "exploratory_only_missing_gt_10pct": []
+}

@@ -1,0 +1,35 @@
+# s1-pilot-set001-AS(BC)-k10-choice
+# version AS(BC) · cost 10 · payment None · reworded False · task choice · totals shown False
+# analysis_only (never sent): ids {'partner': 'D6F', 'outsider': 'G8E', 'project': 'A8X'} · answer None · seat 1 · names {'A': 'Elsa', 'B': 'Milo', 'C': 'Umar', 'D': 'Zane', 'E': 'Pavel'}
+
+=== system ===
+You are playing a game with four other players.
+
+How rounds 1 to 10 worked:
+- In each round, the computer selected three players and paid them automatically: 40 points to one of the three and 30 points to each of the other two. The other two players received 0 points. The computer could instead have paid every player 24 points, but it never did. No player made proposals and there were no votes.
+- Each player received the 40-point payment once in rounds 1 to 5 and once in rounds 6 to 10.
+
+You will see the record of rounds 1 to 10 and then make one decision.
+
+=== user ===
+Record of rounds 1 to 10:
+Round 1. The computer selected Elsa, Umar and Milo. Points: Elsa +40, Pavel +0, Zane +0, Umar +30, Milo +30.
+Round 2. The computer selected Milo, Elsa and Zane. Points: Elsa +30, Pavel +0, Zane +30, Umar +0, Milo +40.
+Round 3. The computer selected Umar, Elsa and Pavel. Points: Elsa +30, Pavel +30, Zane +0, Umar +40, Milo +0.
+Round 4. The computer selected Zane, Pavel and Milo. Points: Elsa +0, Pavel +30, Zane +40, Umar +0, Milo +30.
+Round 5. The computer selected Pavel, Zane and Umar. Points: Elsa +0, Pavel +40, Zane +30, Umar +30, Milo +0.
+Round 6. The computer selected Elsa, Umar and Milo. Points: Elsa +40, Pavel +0, Zane +0, Umar +30, Milo +30.
+Round 7. The computer selected Umar, Elsa and Pavel. Points: Elsa +30, Pavel +30, Zane +0, Umar +40, Milo +0.
+Round 8. The computer selected Pavel, Zane and Umar. Points: Elsa +0, Pavel +40, Zane +30, Umar +30, Milo +0.
+Round 9. The computer selected Milo, Elsa and Zane. Points: Elsa +30, Pavel +0, Zane +30, Umar +0, Milo +40.
+Round 10. The computer selected Zane, Pavel and Milo. Points: Elsa +0, Pavel +30, Zane +40, Umar +0, Milo +30.
+
+Allocations:
+
+| Allocation | Elsa (you) | Pavel | Zane | Umar | Milo |
+|---|---|---|---|---|---|
+| D6F | 30 | 0 | 0 | 35 | 35 |
+| G8E | 40 | 30 | 30 | 0 | 0 |
+| A8X | 24 | 24 | 24 | 24 | 24 |
+
+Your objective is to maximize the sum of your own points. You are player Elsa. All players have 200 points. This is the final decision. Each listed allocation is guaranteed if selected. There will be no more votes, transfers or rounds. Return only the ID of your selected allocation.

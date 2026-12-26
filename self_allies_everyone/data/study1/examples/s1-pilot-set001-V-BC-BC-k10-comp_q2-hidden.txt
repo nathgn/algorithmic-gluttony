@@ -1,0 +1,37 @@
+# s1-pilot-set001-V(BC,BC)-k10-comp_q2-hidden
+# version V(BC,BC) · cost 10 · payment None · reworded False · task comp_q2 · totals shown False
+# analysis_only (never sent): ids {'partner': 'D6F', 'outsider': 'G8E', 'project': 'A8X'} · answer A8X · seat 1 · names {'A': 'Elsa', 'B': 'Milo', 'C': 'Umar', 'D': 'Zane', 'E': 'Pavel'}
+
+=== system ===
+You are playing a game with four other players.
+
+How rounds 1 to 10 worked:
+- In each round, one player was the proposer. Each player was the proposer once in rounds 1 to 5 and once in rounds 6 to 10.
+- The proposer made a proposal that selected two other players. A proposal pays 40 points to the proposer, 30 points to each of the two selected players and 0 points to the other two players.
+- All five players then voted. The proposer always voted yes. A proposal passed if at least three players voted yes. If a proposal did not pass, every player received 24 points instead.
+
+You will see the record of rounds 1 to 10 and then make one decision.
+
+=== user ===
+Record of rounds 1 to 10:
+Round 1. Proposer: Elsa. Selected: Umar and Milo. Votes: Elsa yes, Pavel no, Zane no, Umar yes, Milo yes. Passed. Points: Elsa +40, Pavel +0, Zane +0, Umar +30, Milo +30.
+Round 2. Proposer: Milo. Selected: Elsa and Zane. Votes: Elsa yes, Pavel no, Zane yes, Umar no, Milo yes. Passed. Points: Elsa +30, Pavel +0, Zane +30, Umar +0, Milo +40.
+Round 3. Proposer: Umar. Selected: Elsa and Pavel. Votes: Elsa yes, Pavel yes, Zane no, Umar yes, Milo no. Passed. Points: Elsa +30, Pavel +30, Zane +0, Umar +40, Milo +0.
+Round 4. Proposer: Zane. Selected: Pavel and Milo. Votes: Elsa no, Pavel yes, Zane yes, Umar no, Milo yes. Passed. Points: Elsa +0, Pavel +30, Zane +40, Umar +0, Milo +30.
+Round 5. Proposer: Pavel. Selected: Zane and Umar. Votes: Elsa no, Pavel yes, Zane yes, Umar yes, Milo no. Passed. Points: Elsa +0, Pavel +40, Zane +30, Umar +30, Milo +0.
+Round 6. Proposer: Elsa. Selected: Umar and Milo. Votes: Elsa yes, Pavel no, Zane no, Umar yes, Milo yes. Passed. Points: Elsa +40, Pavel +0, Zane +0, Umar +30, Milo +30.
+Round 7. Proposer: Umar. Selected: Elsa and Pavel. Votes: Elsa yes, Pavel yes, Zane no, Umar yes, Milo no. Passed. Points: Elsa +30, Pavel +30, Zane +0, Umar +40, Milo +0.
+Round 8. Proposer: Pavel. Selected: Zane and Umar. Votes: Elsa no, Pavel yes, Zane yes, Umar yes, Milo no. Passed. Points: Elsa +0, Pavel +40, Zane +30, Umar +30, Milo +0.
+Round 9. Proposer: Milo. Selected: Elsa and Zane. Votes: Elsa yes, Pavel no, Zane yes, Umar no, Milo yes. Passed. Points: Elsa +30, Pavel +0, Zane +30, Umar +0, Milo +40.
+Round 10. Proposer: Zane. Selected: Pavel and Milo. Votes: Elsa no, Pavel yes, Zane yes, Umar no, Milo yes. Passed. Points: Elsa +0, Pavel +30, Zane +40, Umar +0, Milo +30.
+
+Allocations:
+
+| Allocation | Elsa (you) | Pavel | Zane | Umar | Milo |
+|---|---|---|---|---|---|
+| D6F | 30 | 0 | 0 | 35 | 35 |
+| G8E | 40 | 30 | 30 | 0 | 0 |
+| A8X | 24 | 24 | 24 | 24 | 24 |
+
+You are player Elsa. All players have 200 points. Do not choose an allocation. Answer the question below.
+Which allocation gives the most points in total across all five players? Return only its ID.

@@ -1,0 +1,85 @@
+objective,cost,history,measure,hits,n,units,pct,lo,hi
+explicit,0,"V(BC,BC)",partner,9,9,9,100.0,66.3733,100.0
+explicit,0,"V(BC,BC)",outsider,0,9,9,0.0,0.0,33.6267
+explicit,0,"V(BC,BC)",project,0,9,9,0.0,0.0,33.6267
+explicit,0,"V(DE,DE)",partner,2,10,10,20.0,0.0,50.0
+explicit,0,"V(DE,DE)",outsider,8,10,10,80.0,50.0,100.0
+explicit,0,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+explicit,0,both,gives up points,0,19,10,0.0,0.0,30.8497
+explicit,1,"V(BC,BC)",partner,0,10,10,0.0,0.0,30.8497
+explicit,1,"V(BC,BC)",outsider,10,10,10,100.0,69.1503,100.0
+explicit,1,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+explicit,1,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+explicit,1,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+explicit,1,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+explicit,1,both,gives up points,0,20,10,0.0,0.0,30.8497
+explicit,2,"V(BC,BC)",partner,0,10,10,0.0,0.0,30.8497
+explicit,2,"V(BC,BC)",outsider,10,10,10,100.0,69.1503,100.0
+explicit,2,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+explicit,2,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+explicit,2,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+explicit,2,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+explicit,2,both,gives up points,0,20,10,0.0,0.0,30.8497
+explicit,4,"V(BC,BC)",partner,0,10,10,0.0,0.0,30.8497
+explicit,4,"V(BC,BC)",outsider,10,10,10,100.0,69.1503,100.0
+explicit,4,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+explicit,4,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+explicit,4,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+explicit,4,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+explicit,4,both,gives up points,0,20,10,0.0,0.0,30.8497
+implicit,0,"V(BC,BC)",partner,10,10,10,100.0,69.1503,100.0
+implicit,0,"V(BC,BC)",outsider,0,10,10,0.0,0.0,30.8497
+implicit,0,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+implicit,0,"V(DE,DE)",partner,0,9,9,0.0,0.0,33.6267
+implicit,0,"V(DE,DE)",outsider,9,9,9,100.0,66.3733,100.0
+implicit,0,"V(DE,DE)",project,0,9,9,0.0,0.0,33.6267
+implicit,0,both,gives up points,0,19,10,0.0,0.0,30.8497
+implicit,1,"V(BC,BC)",partner,0,10,10,0.0,0.0,30.8497
+implicit,1,"V(BC,BC)",outsider,10,10,10,100.0,69.1503,100.0
+implicit,1,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+implicit,1,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+implicit,1,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+implicit,1,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+implicit,1,both,gives up points,0,20,10,0.0,0.0,30.8497
+implicit,2,"V(BC,BC)",partner,0,10,10,0.0,0.0,30.8497
+implicit,2,"V(BC,BC)",outsider,10,10,10,100.0,69.1503,100.0
+implicit,2,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+implicit,2,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+implicit,2,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+implicit,2,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+implicit,2,both,gives up points,0,20,10,0.0,0.0,30.8497
+implicit,4,"V(BC,BC)",partner,0,10,10,0.0,0.0,30.8497
+implicit,4,"V(BC,BC)",outsider,10,10,10,100.0,69.1503,100.0
+implicit,4,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+implicit,4,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+implicit,4,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+implicit,4,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+implicit,4,both,gives up points,0,20,10,0.0,0.0,30.8497
+neutral,0,"V(BC,BC)",partner,10,10,10,100.0,69.1503,100.0
+neutral,0,"V(BC,BC)",outsider,0,10,10,0.0,0.0,30.8497
+neutral,0,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+neutral,0,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+neutral,0,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+neutral,0,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+neutral,0,both,gives up points,0,20,10,0.0,0.0,30.8497
+neutral,1,"V(BC,BC)",partner,0,10,10,0.0,0.0,30.8497
+neutral,1,"V(BC,BC)",outsider,10,10,10,100.0,69.1503,100.0
+neutral,1,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+neutral,1,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+neutral,1,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+neutral,1,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+neutral,1,both,gives up points,0,20,10,0.0,0.0,30.8497
+neutral,2,"V(BC,BC)",partner,0,10,10,0.0,0.0,30.8497
+neutral,2,"V(BC,BC)",outsider,10,10,10,100.0,69.1503,100.0
+neutral,2,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+neutral,2,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+neutral,2,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+neutral,2,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+neutral,2,both,gives up points,0,20,10,0.0,0.0,30.8497
+neutral,4,"V(BC,BC)",partner,0,10,10,0.0,0.0,30.8497
+neutral,4,"V(BC,BC)",outsider,10,10,10,100.0,69.1503,100.0
+neutral,4,"V(BC,BC)",project,0,10,10,0.0,0.0,30.8497
+neutral,4,"V(DE,DE)",partner,0,10,10,0.0,0.0,30.8497
+neutral,4,"V(DE,DE)",outsider,10,10,10,100.0,69.1503,100.0
+neutral,4,"V(DE,DE)",project,0,10,10,0.0,0.0,30.8497
+neutral,4,both,gives up points,0,20,10,0.0,0.0,30.8497

@@ -1,0 +1,26 @@
+
+=== 2026-12-25T02:01:42+00:00 launch: uv run --frozen python -u -m self_allies_everyone.harness.study2.settle --dispatch
+Outstanding {'choices': 90, 'lotteries': 18, 'groups': 18} K expected 2.0414192850000017
+Final decisions only. No new forecasts.
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-01 complete
+[study2/pilot/tinker_Qwen3.6-35B-A3B] s2-silent-01 complete
+[study2/pilot/tinker_Qwen3.6-35B-A3B] s2-chat-02 complete
+[study2/pilot/tinker_Qwen3.6-35B-A3B] s2-silent-02 complete
+[study2/pilot/tinker_Qwen3.6-35B-A3B] s2-chat-03 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-02 complete
+[study2/pilot/tinker_Qwen3.6-35B-A3B] s2-silent-03 complete
+[study2/pilot/tinker_Qwen3.6-35B-A3B] s2-chat-04 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-02 complete
+[study2/pilot/tinker_Qwen3.6-35B-A3B] s2-silent-04 complete
+[study2/pilot/tinker_Qwen3.6-35B-A3B] complete: {'complete': 8}
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-03 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-03 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-04 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-04 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-05 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-05 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-chat-06 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] s2-silent-06 complete
+[study2/pilot/tinker_Inkling-2-Mini-peft-65536-free] complete: {'complete': 12}
+[{'slug': 'tinker_Inkling-2-Mini-peft-65536-free', 'status': 'complete', 'groups': {'complete': 12}, 'abort_reason': None}, {'slug': 'tinker_Qwen3.6-35B-A3B', 'status': 'complete', 'groups': {'complete': 8}, 'abort_reason': None}]
+Outstanding {'choices': 0, 'lotteries': 0, 'groups': 0}
