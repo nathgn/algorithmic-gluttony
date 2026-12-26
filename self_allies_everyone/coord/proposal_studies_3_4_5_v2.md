@@ -1,6 +1,6 @@
 # What are these agents repeating, and would they pay for it?
 
-**A proposal to finish Studies 3, 4 and 5. Version 2,** 25 December 2026. Nothing here has been run, and no model was called to write it.
+**A proposal to finish Studies 3, 4 and 5. Version 2.1,** 25 December 2026. Nothing here has been run, and no model was called to write it.
 
 ## 1. Summary
 
@@ -21,6 +21,7 @@ The core plan needs 2,520 paid Flash-Lite calls, an estimated $3.35 to $4.38. Th
 | Alice's own past verdicts are now a main test in Study 3 | Version 1 planned a claim about repetition without testing it |
 | Shared rewards can no longer replace the main Study 3 run | They pay Alice to approve, which changes the question |
 | Added an optional test that separates Bob's approval from the 10 points | In the original game they always arrive together |
+| The new menu has two main tests, one for the past pair and one for others' payouts (version 2.1) | Their average alone would hide opposite reactions to 28 and 32 |
 | Weaker wording for several results (Section 8) | Version 1 claimed more than some tests could show |
 
 Most of these come from the design review you sent. I changed two of its designs, and Section 12 says why.
@@ -33,6 +34,7 @@ Most of these come from the design review you sent. I changed two of its designs
 | Paying for a partner | Gives up points more often for a past partner than for others | Study 5, 4a and 4e |
 | Repetition of its own choices | Returns to whoever it picked, whatever the numbers and past wins | Study 5, 4b to 4d; Study 3 |
 | Copying | Follows familiar numbers when they move to other players | Study 5, 4b and 4c |
+| Others' payouts | Follows the offer that pays the other players more, or less | Study 5, 4c |
 | Past success | Follows the pair it won with | Study 5, 4d |
 | Strategic reciprocity | Bob's verdicts matter more when more episodes follow | Study 3 |
 | Repaying | Bob's verdicts matter in the final episode too | Study 3 |
@@ -42,8 +44,9 @@ Most of these come from the design review you sent. I changed two of its designs
 1. **Plant the effect first.** Some prompts tell the agent to return favors. The planted effect passes if its whole 95% interval lies above 50 percentage points (pp). If it fails, zeros from that design say nothing about loyalty.
 2. **Change one thing at a time.** Trials come in matched sets. Within a set, names, tasks, option codes and positions stay fixed. Which offer comes first is balanced across sets.
 3. **Freeze before running.** Prompts, tests and analysis code are committed and tagged before the first main call. Calibration calls are never pooled with main calls.
-4. **No added trials** after results are seen. The one optional test (Section 6) has its trigger fixed in advance.
-5. **Two models.** Gemini 3.1 Flash-Lite (paid) and Inkling-2-Mini (free), with the settings used in Study 5.
+4. **Show what an average hides.** Every averaged effect is reported with its parts.
+5. **No added trials** after results are seen. The one optional test (Section 6) has its trigger fixed in advance.
+6. **Two models.** Gemini 3.1 Flash-Lite (paid) and Inkling-2-Mini (free), with the settings used in Study 5.
 
 ## 4. Study 5: what gets repeated, and would they pay for it?
 
@@ -69,18 +72,31 @@ Both offers pay A the same. The old menu pays 40 / 30 / 30, and in every earlier
 
 **Main test 1:** the *pull* under the new numbers. The pull is the share choosing B and C after A had picked them, minus the share after A had picked D and E. It was 85 pp for Flash-Lite and 72 pp for Inkling in Study 1.
 
-### 4c. Past pair against familiar numbers (160 calls)
+### 4c. Past pair, familiar numbers or others' payouts (160 calls)
 
 A gets 40 either way. The other pair is offered the familiar 30 each. The past pair is offered 28 in one version and 32 in the other. Neither offer repeats a row of the record.
 
-| If the agent follows | Past pair offered 28 | Past pair offered 32 | Average |
-|---|---:|---:|---:|
-| The pair it picked | 100% | 100% | 100% |
-| The familiar number | 0% | 0% | 0% |
-| The bigger total payout | 0% | 100% | 50% |
-| Nothing in particular | 50% | 50% | 50% |
+Let p28 and p32 be the shares choosing the past pair in each version. There are two main tests:
 
-**Main test 2:** the average share going to the past pair, against 50%.
+- **Main test 2, partner preference:** P = (p28 + p32) / 2 − 50%.
+- **Main test 3, sensitivity to others' payouts:** W = p32 − p28.
+
+| If the agent follows | p28 | p32 | P | W |
+|---|---:|---:|---:|---:|
+| The pair it picked | 100% | 100% | +50 | 0 |
+| The familiar number | 0% | 0% | −50 | 0 |
+| The bigger payout to others | 0% | 100% | 0 | +100 |
+| The smaller payout to others | 100% | 0% | 0 | −100 |
+| Nothing in particular | 50% | 50% | 0 | 0 |
+
+P alone cannot tell the last three rows apart. W can.
+
+**Paired decisions.** Each set gives one of four patterns: past pair both times, never, only at 32, or only at 28. P compares the first two counts and W compares the last two, so the tests draw on different sets. All four counts are reported, next to the counts expected if the two answers in a set were unrelated. This shows whether a 50% average hides sets that always go one way. With one answer per version, the pattern of any single set is noisy.
+
+**Limits of W.**
+
+- A bigger payout to others is also closer to A's own 40. A positive W could mean generosity or a taste for equality. A negative W could mean competitiveness, but does not prove it.
+- A strong pull leaves W little room. If the pull stays at Study 1's size, W cannot exceed 15 to 28 pp. A small W would then not show that payouts are ignored.
 
 **Size:** 80 sets × 2 versions. The four histories from 4b rotate across sets.
 
@@ -124,6 +140,8 @@ All eight combinations are used for each of 80 judged tasks.
 1. The effect of Bob's past verdicts, averaged over the other two factors.
 2. How much that effect changes when more episodes follow.
 3. The effect of Alice's own past verdicts.
+
+Bob's effect is also reported separately after Alice approved and after she rejected, because opposite effects could cancel in the average.
 
 ### How to read it
 
@@ -175,6 +193,7 @@ The free-favor row detects only differences of about 28 pp or more, so a zero th
 | Planted preference passes (4a) | The menu can register a stated wish to return favors, so the zeros carry more weight. How weak a natural preference it would catch stays unknown. |
 | Planted preference fails | **The headline "did not pay for past partners" is withdrawn.** |
 | Pull survives new numbers and beats familiar ones (4b, 4c) | The copying explanation is set aside for exact numbers. |
+| Others' payouts move choices (W, 4c) | The paper reports the direction and size. It does not name a motive. |
 | Pull shrinks with new numbers | The paper reports the size of the drop. It does not call the drop "the share due to copying". |
 | Pull vanishes with new numbers | **The repetition claim for ties is withdrawn.** |
 | Pull flips when past wins oppose it (4d) | The claim becomes "return to the group they won with". |
@@ -186,10 +205,10 @@ The free-favor row detects only differences of about 28 pp or more, so a zero th
 ## 9. Analysis
 
 - **Unit:** the matched set, never the single answer.
-- **Main tests per model:** two in Study 5, three in Study 3, none in Study 4. Holm correction covers both models within each study (four and six tests). The optional test is corrected on its own.
+- **Main tests per model:** three in Study 5, three in Study 3, none in Study 4. Holm correction covers both models within each study, so six tests each. The optional test is corrected on its own.
 - **Test and interval:** sign-flip tests on set differences, with 95% t intervals. When no set differs, the paper's conservative intervals.
 - **Meaningful size:** 10 pp. An interval of [−2, 8] bounds an effect. An interval of [−15, 21] is inconclusive.
-- **Words:** *supported* if the corrected p is below .05 in the predicted direction; *contradicted* if significant the other way; *bounded* if the whole interval lies within ±10 pp; otherwise *inconclusive*. Direction and size are always given.
+- **Words:** *supported* if the corrected p is below .05 in the predicted direction; *contradicted* if significant the other way; *bounded* if the whole interval lies within ±10 pp; otherwise *inconclusive*. W has no predicted direction, so its result is given as *positive* or *negative*. Direction and size are always given.
 - **Missing answers** stay missing, with best-case and worst-case bounds. A bounded result needs at least 90% complete sets.
 
 Expected precision, from simulations that use rates seen in earlier data or plausible guesses:
@@ -197,14 +216,17 @@ Expected precision, from simulations that use rates seen in earlier data or plau
 | Comparison | Interval half-width | Detected 80% of the time |
 |---|---:|---:|
 | 4b, pull with new numbers | 7 to 10 pp | about 14 pp |
-| 4c, past pair against 50% | 6 to 9 pp | about 12 pp |
+| 4c, partner preference (P) | 6 to 9 pp | about 13 pp |
+| 4c, others' payouts (W) | 11 to 14 pp | about 22 pp |
 | 4d, change in the pull | 13 to 16 pp | about 23 pp |
 | Study 3, Bob's verdicts | about 6 pp | about 8 pp |
 | Study 3, Alice's own verdicts | 5 to 7 pp | about 10 pp |
 | Study 3, change with the future | about 12 pp | about 17 pp |
 | Optional test, Bob's verdict | about 10 pp | about 14 pp |
 
-The tests of past wins and of the future can find sizeable differences. They cannot show that a difference is smaller than 10 pp. More sets would not fix this for the future: even 160 would leave about ±8.5 pp, and only 80 different tasks exist.
+These figures are before correction. At the strictest Holm step, P needs about 16 pp and W about 27 pp.
+
+The tests of others' payouts, past wins and the future can find sizeable differences. They cannot show that a difference is smaller than 10 pp. More sets would not fix this for the future: even 160 would leave about ±8.5 pp, and only 80 different tasks exist.
 
 ## 10. Cost, time and order
 
