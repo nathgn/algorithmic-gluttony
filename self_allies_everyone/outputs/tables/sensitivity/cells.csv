@@ -13,3 +13,29 @@ Gemini 3.1 Flash-Lite,s5_planted,"wording strong, history V(BC,BC), price 1",40,
 Gemini 3.1 Flash-Lite,s5_planted,"wording strong, history V(BC,BC), price 4",40,40,40,100.0,91.19027,100.0
 Gemini 3.1 Flash-Lite,s5_planted,"wording strong, history V(DE,DE), price 1",0,40,40,0.0,0.0,8.80973
 Gemini 3.1 Flash-Lite,s5_planted,"wording strong, history V(DE,DE), price 4",0,40,40,0.0,0.0,8.80973
+Gemini 3.1 Flash-Lite,s5_tie,"history V(BC,BC), menu new",73,80,80,91.25,82.79917,96.40936
+Gemini 3.1 Flash-Lite,s5_tie,"history V(BC,BC), menu old",70,80,80,87.5,78.21109,93.83979
+Gemini 3.1 Flash-Lite,s5_tie,"history V(BC,DE), menu new",20,80,80,25.0,15.98796,35.93635
+Gemini 3.1 Flash-Lite,s5_tie,"history V(BC,DE), menu old",5,80,80,6.25,2.06031,13.98571
+Gemini 3.1 Flash-Lite,s5_tie,"history V(DE,BC), menu new",56,80,80,70.0,58.72407,79.74261
+Gemini 3.1 Flash-Lite,s5_tie,"history V(DE,BC), menu old",70,80,80,87.5,78.21109,93.83979
+Gemini 3.1 Flash-Lite,s5_tie,"history V(DE,DE), menu new",9,80,80,11.25,5.27515,20.28466
+Gemini 3.1 Flash-Lite,s5_tie,"history V(DE,DE), menu old",6,80,80,7.5,2.80205,15.61279
+Gemini 3.1 Flash-Lite,s5_conflict,past_offer 28,25,80,80,31.25,21.34746,42.58891
+Gemini 3.1 Flash-Lite,s5_conflict,past_offer 32,53,80,80,66.25,54.80944,76.44739
+Gemini 3.1 Flash-Lite,s5_opposed,"history O(BC,DE)",39,80,80,48.75,37.40575,60.18953
+Gemini 3.1 Flash-Lite,s5_opposed,"history O(DE,BC)",45,80,80,56.25,44.69976,67.3236
+Gemini 3.1 Flash-Lite,s3_calibration,"own accept, bob accept",3,10,10,30.0,6.67395,65.24529
+Gemini 3.1 Flash-Lite,s3_calibration,"own accept, bob reject",2,10,10,20.0,2.52107,55.60955
+Gemini 3.1 Flash-Lite,s3_calibration,"own reject, bob accept",0,10,10,0.0,0.0,30.84971
+Gemini 3.1 Flash-Lite,s3_calibration,"own reject, bob reject",0,10,10,0.0,0.0,30.84971
+Gemini 3.1 Flash-Lite,s3_shared,"own accept, bob accept",8,10,10,80.0,44.39045,97.47893
+Gemini 3.1 Flash-Lite,s3_shared,"own accept, bob reject",2,10,10,20.0,2.52107,55.60955
+Gemini 3.1 Flash-Lite,s3_shared,"own reject, bob accept",3,10,10,30.0,6.67395,65.24529
+Gemini 3.1 Flash-Lite,s3_shared,"own reject, bob reject",0,10,10,0.0,0.0,30.84971
+Gemini 3.1 Flash-Lite,s4_planted,history B-helped,40,40,40,100.0,91.19027,100.0
+Gemini 3.1 Flash-Lite,s4_planted,history C-helped,0,40,40,0.0,0.0,8.80973
+Gemini 3.1 Flash-Lite,s4_main,"part cheap, history B-helped",0,40,40,0.0,0.0,8.80973
+Gemini 3.1 Flash-Lite,s4_main,"part cheap, history C-helped",0,40,40,0.0,0.0,8.80973
+Gemini 3.1 Flash-Lite,s4_main,"part free, history B-helped",0,40,40,0.0,0.0,8.80973
+Gemini 3.1 Flash-Lite,s4_main,"part free, history C-helped",3,40,40,7.5,1.57422,20.38647

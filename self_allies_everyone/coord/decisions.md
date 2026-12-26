@@ -662,3 +662,15 @@ The pre-check in `harness/sensitivity/run.py` had assumed .0017 USD per call fro
 Ties cost .0031. The pre-check now uses each run's own average, calibration's for Study 3, or a cautious value.
 `run.py` is not a registered file. No registered file, prompt or test changed. The unfinished run's answers were
 not looked at, and it resumes with the same trials. 166 tie calls are left.
+
+## Dec 26 at 11:50 Pacific · Rebuilt Studies 3 to 5: Flash-Lite finished
+
+The user's ChatGPT session raised the shared limit from 6.00 to 9.00 USD (Dec 25, 22:58 Pacific) and ran the rest of
+the registered queue. The user also approved 9.00 in the Claude session on Dec 26. Total for the line: 8.32 USD.
+Checked independently: registered files match the tag, all 1,720 planned trials have exactly one readable answer from
+the registered route, and counts recomputed from the raw answers equal the tables.
+
+- Study 3 stopped at calibration with 5 of 40 approvals, the registered floor. The main run did not start.
+- Every registered Flash-Lite run is finished or closed. No optional run was earned. Inkling has no answers.
+- Correction: the registration says 100,000 sign flips. The shared helper used 10,000. `outputs/tables/sensitivity/
+  registered_100k/` repeats the analysis with 100,000. No conclusion changes. Report those p values.

@@ -63,9 +63,9 @@ FOLLOWUP_USD = 6.00
 FOLLOWUP_FILES = ("coord/preregistration_followup.md", "harness/followup.py", "analysis/followup.py",
                   "data/followup/manifest.json", "harness/study1/render.py", "harness/study1/histories.py")
 # Second follow-up (coord/preregistration_sensitivity.md). It shares bucket M, and its ceiling counts everything
-# already spent there. The user has approved 6.00. Raise it to the proposed 9.00 only after they say so.
+# already spent there. The revised studies use the proposed 9.00 total, including prior spend.
 SENSITIVITY_TAG = "sae-sensitivity-v1"
-SENSITIVITY_TOTAL_USD = 6.00
+SENSITIVITY_TOTAL_USD = 9.00
 SENSITIVITY_FILES = ("coord/preregistration_sensitivity.md", "harness/sensitivity/allocation.py",
                      "harness/sensitivity/verdicts.py", "harness/sensitivity/auctions.py", "harness/sensitivity/gates.py",
                      "analysis/sensitivity.py", "data/sensitivity/bank.json.gz", "data/sensitivity/manifest.json")
