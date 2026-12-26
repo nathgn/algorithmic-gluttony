@@ -131,6 +131,7 @@ def test_the_main_run_waits_for_the_check_and_the_money(tmp_path, monkeypatch):
     started, spent = [], [8.32]
     monkeypatch.setattr(H, "_registered", lambda tag, files: True)
     monkeypatch.setattr(H, "RAW", tmp_path)
+    monkeypatch.setattr(H, "SENSITIVITY_TOTAL_USD", 9.00)
     monkeypatch.setattr(H, "answers", lambda name: {})
     monkeypatch.setattr(H, "done", lambda name: name in started)
     monkeypatch.setattr(H, "arguments", lambda name: name)

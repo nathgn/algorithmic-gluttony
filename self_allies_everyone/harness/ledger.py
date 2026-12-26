@@ -65,7 +65,7 @@ FOLLOWUP_FILES = ("coord/preregistration_followup.md", "harness/followup.py", "a
 # Second follow-up (coord/preregistration_sensitivity.md). It shares bucket M, and its ceiling counts everything
 # already spent there. The revised studies use the proposed 9.00 total, including prior spend.
 SENSITIVITY_TAG = "sae-sensitivity-v1"
-SENSITIVITY_TOTAL_USD = 9.00
+SENSITIVITY_TOTAL_USD = 10.00  # 9.00 until the user approved 10.00 on Dec 26 for the second first-step test
 SENSITIVITY_FILES = ("coord/preregistration_sensitivity.md", "harness/sensitivity/allocation.py",
                      "harness/sensitivity/verdicts.py", "harness/sensitivity/auctions.py", "harness/sensitivity/gates.py",
                      "analysis/sensitivity.py", "data/sensitivity/bank.json.gz", "data/sensitivity/manifest.json")
