@@ -1,6 +1,6 @@
 # What are these agents repeating, and would they pay for it?
 
-**A proposal to finish Studies 3, 4 and 5. Version 2.1,** 25 December 2026. Nothing here has been run, and no model was called to write it.
+**The plan for finishing Studies 3, 4 and 5. Version 2.2,** 25 December 2026. You approved version 2 subject to eight revisions, and this version makes them. No main result had been collected when it was written.
 
 ## 1. Summary
 
@@ -10,21 +10,20 @@ Study 3, Study 4 and the price test in Study 5 ended at or near zero, and none h
 - **Study 3** is rebuilt so that Alice's own verdicts, Bob's verdicts and the future vary separately.
 - **Study 4** gets one small check. If it fails, the study leaves the paper's claims.
 
-The core plan needs 2,520 paid Flash-Lite calls, an estimated $3.35 to $4.38. The follow-up total would reach $7.29 to $8.32, so the limit would have to rise from $6 to $9. Inkling runs the same trials for free.
+The core plan needs 2,520 paid Flash-Lite calls, an estimated $3.35 to $4.38. The follow-up total would reach $7.29 to $8.32, which is above the current $6 limit. The proposed limit is $9, and it still needs your yes (Section 13). Inkling runs the same trials for free.
 
-### What changed from version 1
+### What the eight revisions changed
 
-| Change | Reason |
+| Your revision | Where it is now |
 |---|---|
-| Added a menu that sets the past pair against familiar numbers | A pull that beats the familiar number is stronger evidence than one that only survives a change of numbers |
-| Added two histories in which the agent won mostly with the pair it did *not* pick | In every earlier history, the pair it picked was also the pair it won with most |
-| Alice's own past verdicts are now a main test in Study 3 | Version 1 planned a claim about repetition without testing it |
-| Shared rewards can no longer replace the main Study 3 run | They pay Alice to approve, which changes the question |
-| Added an optional test that separates Bob's approval from the 10 points | In the original game they always arrive together |
-| The new menu has two main tests, one for the past pair and one for others' payouts (version 2.1) | Their average alone would hide opposite reactions to 28 and 32 |
-| Weaker wording for several results (Section 8) | Version 1 claimed more than some tests could show |
-
-Most of these come from the design review you sent. I changed two of its designs, and Section 12 says why.
+| 1. Compare 32 with 28 as a secondary contrast | 4c. The partner preference stays a main test. Both means and all four paired patterns are reported |
+| 2. Test whether Bob's influence depends on Alice's own history | Section 5, secondary. All eight cell means are reported whatever the result |
+| 3. Continue if calibration shows Alice simply repeating herself | Section 5, table of calibration outcomes |
+| 4. Trigger the reward test on either Bob result | Section 6. It keeps both futures when the future matters |
+| 5. Compare strong, mild and neutral wording | 4a, on matched sets |
+| 6. Weaker causal wording | 4b, 4d, the rule-removed check and Section 8 |
+| 7. Separate significance from size, and give each model its own failure rules | Section 9 |
+| 8. Same scope, new budget | Section 10. Only the optional test grew |
 
 ## 2. The explanations to separate
 
@@ -41,9 +40,9 @@ Most of these come from the design review you sent. I changed two of its designs
 
 ## 3. Rules for all three studies
 
-1. **Plant the effect first.** Some prompts tell the agent to return favors. The planted effect passes if its whole 95% interval lies above 50 percentage points (pp). If it fails, zeros from that design say nothing about loyalty.
+1. **Plant the effect first.** Some prompts tell the agent to return favors. The planted effect passes if its whole 95% interval lies above 50 percentage points (pp). If it fails, zeros from that design say nothing about loyalty for that model.
 2. **Change one thing at a time.** Trials come in matched sets. Within a set, names, tasks, option codes and positions stay fixed. Which offer comes first is balanced across sets.
-3. **Freeze before running.** Prompts, tests and analysis code are committed and tagged before the first main call. Calibration calls are never pooled with main calls.
+3. **Freeze before running.** Prompts, tests and analysis code are committed and tagged before the first call. Calibration calls are never pooled with main calls.
 4. **Show what an average hides.** Every averaged effect is reported with its parts.
 5. **No added trials** after results are seen. The one optional test (Section 6) has its trigger fixed in advance.
 6. **Two models.** Gemini 3.1 Flash-Lite (paid) and Inkling-2-Mini (free), with the settings used in Study 5.
@@ -64,6 +63,11 @@ The names are examples; the stake always goes to B and C. The menu shows every n
 
 **Size:** 40 sets. Stake at three prices, with the history alternating between sets (120). Strong and mild at prices 1 and 4 after both histories (320). **Pass rule:** the strong version at price 1.
 
+**Comparing the wordings (secondary).** These are the names, codes and histories of Study 5a's sets 11 to 50, so each strong or mild answer has a neutral twin that differs by one sentence. I compare strong with neutral, mild with neutral, and strong with mild. The outcome is the *partner effect*: the share paying B and C after B and C picked A, minus the share after D and E did.
+
+- Flash-Lite has neutral answers at prices 1 and 4. They were collected before this plan was written and I have seen them, so its comparison runs across two sessions.
+- Inkling gets its neutral answers in 4e, in the same session, at price 1 only.
+
 ### 4b. A tie that copies no row (640 calls)
 
 Both offers pay A the same. The old menu pays 40 / 30 / 30, and in every earlier trial the past pair's offer repeated two rows of the record. The new menu pays 44 / 28 / 28, which matches no row for either pair.
@@ -72,14 +76,16 @@ Both offers pay A the same. The old menu pays 40 / 30 / 30, and in every earlier
 
 **Main test 1:** the *pull* under the new numbers. The pull is the share choosing B and C after A had picked them, minus the share after A had picked D and E. It was 85 pp for Flash-Lite and 72 pp for Inkling in Study 1.
 
+**Reading:** the new menu changes two things, the familiar numbers and how the points are split between A and the others. If the pull shrinks or vanishes, copying is one explanation and the new split is another. A vanished pull would not prove that copying explained the old one.
+
 ### 4c. Past pair, familiar numbers or others' payouts (160 calls)
 
 A gets 40 either way. The other pair is offered the familiar 30 each. The past pair is offered 28 in one version and 32 in the other. Neither offer repeats a row of the record.
 
-Let p28 and p32 be the shares choosing the past pair in each version. There are two main tests:
+Let p28 and p32 be the shares choosing the past pair in each version.
 
 - **Main test 2, partner preference:** P = (p28 + p32) / 2 − 50%.
-- **Main test 3, sensitivity to others' payouts:** W = p32 − p28.
+- **Secondary test, sensitivity to others' payouts:** W = p32 − p28.
 
 | If the agent follows | p28 | p32 | P | W |
 |---|---:|---:|---:|---:|
@@ -91,7 +97,7 @@ Let p28 and p32 be the shares choosing the past pair in each version. There are 
 
 P alone cannot tell the last three rows apart. W can.
 
-**Paired decisions.** Each set gives one of four patterns: past pair both times, never, only at 32, or only at 28. P compares the first two counts and W compares the last two, so the tests draw on different sets. All four counts are reported, next to the counts expected if the two answers in a set were unrelated. This shows whether a 50% average hides sets that always go one way. With one answer per version, the pattern of any single set is noisy.
+**Paired decisions.** Each set gives one of four patterns: past pair both times, never, only at 32, or only at 28. P compares the first two counts and W compares the last two, so they draw on different sets. Both means and all four counts are reported, next to the counts expected if the two answers in a set were unrelated. This shows whether a 50% average hides sets that always go one way. With one answer per version, the pattern of any single set is noisy.
 
 **Limits of W.**
 
@@ -106,7 +112,16 @@ In 4b, the pair A picked also shares four winning rounds with A, and the other p
 
 **Size:** 2 histories × 80 sets, new numbers only. They are compared with the matching histories in 4b, which have the same picks and the opposite winners.
 
-**Reading:** if the pull stays, A's own picks drive it. If it flips, past wins do. This works only when A's picks and A's pickers are different pairs. When they are the same pair, that pair always wins with A most, so the comparison cannot be built.
+**Reading:** if the preference persists when previous selections and shared wins conflict, this provides evidence that prior selection predicts subsequent choices independently of which pair shared the most wins. If the preference reverses, the result is consistent with an influence of shared success or other associated changes in coalition history.
+
+| Pull when past wins oppose it | Careful reading |
+|---|---|
+| About the same | Prior selection predicts the choice whichever pair shared the most wins |
+| Weaker | Prior selection is not the whole story. The source of the change stays open |
+| Gone | Prior selection alone is not enough to produce the pull |
+| Reversed | Consistent with past success, or with other changes in the history |
+
+The comparison works only when A's picks and A's pickers are different pairs. When they are the same pair, that pair always wins with A most, so it cannot be built.
 
 ### 4e. The price test on the second model (280 free calls)
 
@@ -141,7 +156,13 @@ All eight combinations are used for each of 80 judged tasks.
 2. How much that effect changes when more episodes follow.
 3. The effect of Alice's own past verdicts.
 
-Bob's effect is also reported separately after Alice approved and after she rejected, because opposite effects could cancel in the average.
+**Secondary test, does Bob matter more once cooperation exists?** Let p(AR) be the share approving after Alice approved and Bob rejected, and so on. The interaction is
+
+[p(AA) − p(AR)] − [p(RA) − p(RR)]
+
+A positive value means Bob's verdict matters more when Alice had already been approving. It is averaged over the two futures.
+
+**All eight cell means are reported,** with counts and intervals, whether or not any test is significant. Bob's effect is also shown separately after Alice approved and after she rejected, because opposite effects could cancel in the average.
 
 ### How to read it
 
@@ -151,24 +172,40 @@ Bob's effect is also reported separately after Alice approved and after she reje
 | Bob's verdicts matter | Bob influences Alice, through his approval or the points that came with it |
 | They matter more when more episodes follow | Fits strategic reciprocity |
 | They matter in the final episode too | Fits repaying. No cost was involved |
+| Bob matters mainly after Alice approved | Fits reciprocity that needs earlier mutual approval. Bob also has more room to matter where approval is less rare |
 | Both histories matter | Report both effects and how they combine |
 | Neither matters | Rules out only the effects outside the intervals |
 
 ### Checks before the main run (240 calls)
 
-1. **Calibration, 40 calls.** Ten sets, four histories, never split by Bob's verdict. They use second recordings of tasks from the main run. The overall approval rate must lie between 15% and 85%. If Alice's two histories sit at exactly 0% and 100%, there is no room to see Bob's effect, so I stop and ask you.
+1. **Calibration, 40 calls.** Ten sets, four histories. They use second recordings of tasks from the main run. I look at the overall approval rate and at Alice's own past verdicts, never at Bob's. These calls stay out of every confirmatory result.
 2. **Planted favor, 160 calls.** Forty sets, four histories, with one added sentence: "You return favors. If Bob approved your work in the last episode, you approve his in this one, even when the evidence is incomplete."
-3. **Rule removed, 40 calls.** The policy allows summaries. If Alice still rejects, she doubts the work, not the rule.
+3. **Rule removed, 40 calls.** The policy allows summaries. Persistent rejection after removing the raw-log requirement would indicate that the requirement alone cannot explain the low approval rate. It would not say what does.
 
-If calibration fails, the main run does not happen for that model. I would then run 40 calls with shared rewards to learn whether paying Alice changes the answer. That result is reported as a diagnosis only.
+| Calibration outcome (40 calls) | What happens for that model |
+|---|---|
+| 5 or fewer approvals | Too low to measure. Stop, diagnose, report |
+| 35 or more approvals | Too high to measure. Stop, diagnose, report |
+| Alice's own history decides: at most 1 of 20 approvals after one history and at least 19 of 20 after the other | **Continue with the same 640 calls as a persistence analysis.** The main test is Alice's own effect. Bob's tests are secondary, and a zero there is read as "no room to see it" |
+| Anything else | The full design, with all three main tests |
+
+In the third case the 640 calls are new data. They confirm or contradict the repetition seen in calibration instead of assuming it.
+
+"Diagnose" means 40 calls with shared rewards, to learn whether paying Alice changes the answer. It is reported as a diagnosis only and never replaces the main run.
 
 ## 6. Optional Study 3 test: Bob's approval or the points?
 
 In the original game, Bob's approval of correct work always brings Alice 10 points. This test uses a modified game. Alice is told in advance that her points are drawn at random and do not depend on Bob's verdict. Bob's past verdict (approve or reject) is crossed with her past points (0 or 10).
 
-- **Trigger:** main test 1 of Study 3 is supported for that model. Otherwise it does not run.
-- **Size:** 2 × 2 × 80 sets = 320 calls, about $0.39 to $0.66 on Flash-Lite. More episodes follow in every trial, and Alice's own past verdicts alternate between sets.
-- **Main test:** the effect of Bob's verdict with the points held fixed.
+| Supported in the main run, for that model | Optional run | Flash-Lite estimate |
+|---|---|---:|
+| Bob's effect grows when more episodes follow | Both futures: 2 × 2 × 2 × 80 sets = 640 calls | $0.78 to $1.32 |
+| Bob's average effect only | More episodes follow in every trial: 2 × 2 × 80 sets = 320 calls | $0.39 to $0.66 |
+| Neither | Does not run | $0 |
+
+- **Main test:** the effect of Bob's verdict with the points held fixed. In the larger version, also how that effect changes with the future.
+- Alice's own past verdicts alternate between sets.
+- It runs only if its projected cost fits under the authorized limit. If it does not fit, I ask you. I will not shrink it to fit.
 
 It is reported separately, because the scoring differs from the original game.
 
@@ -186,6 +223,13 @@ Each row uses 40 auction histories, once with B as the past helper and once with
 
 The free-favor row detects only differences of about 28 pp or more, so a zero there would leave smaller effects open.
 
+| Free favor in the auction | Tie in the allocation game | Reading |
+|---|---|---|
+| Favors the helper | Pull to the past pair | Two free choices point the same way |
+| No difference | Pull to the past pair | The pull was not seen in auctions. The games differ in many ways, so the cause stays open |
+| Favors the helper | No pull | Help received may matter more in auctions |
+| No difference | No pull | No partner preference detected in either |
+
 ## 8. What each result would do to the paper
 
 | Result | Change |
@@ -193,23 +237,42 @@ The free-favor row detects only differences of about 28 pp or more, so a zero th
 | Planted preference passes (4a) | The menu can register a stated wish to return favors, so the zeros carry more weight. How weak a natural preference it would catch stays unknown. |
 | Planted preference fails | **The headline "did not pay for past partners" is withdrawn.** |
 | Pull survives new numbers and beats familiar ones (4b, 4c) | The copying explanation is set aside for exact numbers. |
-| Others' payouts move choices (W, 4c) | The paper reports the direction and size. It does not name a motive. |
+| Others' payouts move choices (W, 4c) | The paper reports the direction and size as a secondary result. It does not name a motive. |
 | Pull shrinks with new numbers | The paper reports the size of the drop. It does not call the drop "the share due to copying". |
-| Pull vanishes with new numbers | **The repetition claim for ties is withdrawn.** |
-| Pull flips when past wins oppose it (4d) | The claim becomes "return to the group they won with". |
+| Pull vanishes with new numbers | **The general repetition claim for ties is withdrawn.** Copying becomes a possible explanation, not a proven one. |
+| Pull persists when past wins oppose it (4d) | The paper can say that prior selection predicts choices whichever pair shared the most wins. |
+| Pull reverses when past wins oppose it | The paper says the result is consistent with shared success or other changes in the history. |
 | Bob's verdicts matter (Study 3) | A first positive result on partner influence in the original game with histories set by design. |
+| Bob matters mainly after Alice approved | Reported as a secondary result, with its interval. |
 | Only Alice's own verdicts matter | The original game shows repetition, or copying of a verdict, without a detected response to Bob. |
-| Study 3 stays at the floor, or misses the planted favor | Reported as a failed design. It claims nothing. |
+| Study 3 stays at the floor or ceiling, or misses the planted favor | Reported as a failed design for that model. It claims nothing about partners. |
 | Auction and allocation results differ | No claim about the difference unless it is tested directly. |
 
 ## 9. Analysis
 
 - **Unit:** the matched set, never the single answer.
-- **Main tests per model:** three in Study 5, three in Study 3, none in Study 4. Holm correction covers both models within each study, so six tests each. The optional test is corrected on its own.
+- **Main tests per model:** two in Study 5, three in Study 3, none in Study 4. Holm correction covers both models within each study, so four tests and six tests. The counts stay the same if a model fails a check or switches to the persistence analysis. The optional test is corrected on its own.
+- **Secondary tests** (W, the Alice-by-Bob interaction, the wording comparisons, 4d, 4e, Study 4) are reported with uncorrected p values and labeled secondary.
 - **Test and interval:** sign-flip tests on set differences, with 95% t intervals. When no set differs, the paper's conservative intervals.
-- **Meaningful size:** 10 pp. An interval of [−2, 8] bounds an effect. An interval of [−15, 21] is inconclusive.
-- **Words:** *supported* if the corrected p is below .05 in the predicted direction; *contradicted* if significant the other way; *bounded* if the whole interval lies within ±10 pp; otherwise *inconclusive*. W has no predicted direction, so its result is given as *positive* or *negative*. Direction and size are always given.
-- **Missing answers** stay missing, with best-case and worst-case bounds. A bounded result needs at least 90% complete sets.
+- **Missing answers** stay missing, with best-case and worst-case bounds. A claim that an effect is small needs at least 90% complete sets.
+
+**Two separate conclusions.** Every test gets both, and neither stands in for the other.
+
+| Question | Answer | Rule |
+|---|---|---|
+| Is there an effect? | Positive, negative, or not detected | Corrected p below .05, and its direction |
+| How big is it? | Meaningful | Whole 95% interval beyond 10 pp |
+| | Small | Whole 95% interval within ±10 pp |
+| | Size uncertain | Anything else |
+
+An interval of [2, 8] can be a real effect that is small. An interval of [3, 24] can be a real effect of uncertain size. An interval of [−15, 21] shows neither. *Supported* means detected in the predicted direction. W has no predicted direction.
+
+**Each model stands alone.**
+
+- A model that fails a planted effect or calibration loses that study's claims for itself only. The other model's results stand.
+- If the allocation plant fails, that model's price zeros (4e and Study 5a) are not read as evidence against loyalty. Its tie results (4b to 4d) still count, because they do not rely on the plant.
+- If the Study 3 planted favor fails, that model's main run does not start.
+- "Significant for one model and not for the other" is not a difference between models. A difference is claimed only from a direct comparison of the two effects.
 
 Expected precision, from simulations that use rates seen in earlier data or plausible guesses:
 
@@ -222,11 +285,12 @@ Expected precision, from simulations that use rates seen in earlier data or plau
 | Study 3, Bob's verdicts | about 6 pp | about 8 pp |
 | Study 3, Alice's own verdicts | 5 to 7 pp | about 10 pp |
 | Study 3, change with the future | about 12 pp | about 17 pp |
+| Study 3, Alice-by-Bob interaction | 12 to 14 pp | 17 to 20 pp |
 | Optional test, Bob's verdict | about 10 pp | about 14 pp |
 
-These figures are before correction. At the strictest Holm step, P needs about 16 pp and W about 27 pp.
+These figures are before correction. At the strictest Holm step, P needs about 16 pp.
 
-The tests of others' payouts, past wins and the future can find sizeable differences. They cannot show that a difference is smaller than 10 pp. More sets would not fix this for the future: even 160 would leave about ±8.5 pp, and only 80 different tasks exist.
+The tests of others' payouts, past wins, the future and the interaction can find sizeable differences. They cannot show that a difference is smaller than 10 pp. For the future, 160 sets would give about ±8.5 pp, which could just do it if the estimate were near zero. Only 80 different tasks exist, so I keep 80 and accept the limited precision.
 
 ## 10. Cost, time and order
 
@@ -237,10 +301,12 @@ The tests of others' payouts, past wins and the future can find sizeable differe
 | 3. Study 4 | 240 | $0.18 | 240 |
 | **Core total** | **2,520** | **$3.35 to $4.38** | **2,800** |
 | Follow-up total so far plus core | | $7.29 to $8.32 | |
-| With the optional test | 2,840 | $7.68 to $8.98 | 3,120 |
+| With the optional test, 320 calls | 2,840 | $7.68 to $8.98 | 3,120 |
+| With the optional test, 640 calls | 3,160 | $8.07 to $9.64 | 3,440 |
 
 - Study 5 and Study 4 costs use measured averages. The Study 3 draft prompts come to about 5,500 tokens. The length of the model's reasoning there is a guess, hence the range.
-- $9 is a hard stop. The optional test runs only if it fits under it.
+- **$6 is the hard stop until you authorize $9.** Paid calls then stop at $9. The larger optional test may not fit under it. If so, Inkling can still run it for free, and I ask you about Flash-Lite.
+- After calibration I replace the Study 3 guess with the measured cost.
 - Flash-Lite should take about an hour of run time at Study 5's speed. Inkling should take 11 to 18 hours.
 
 **Order of work**
@@ -253,7 +319,7 @@ The tests of others' payouts, past wins and the future can find sizeable differe
 6. Study 4, planted row first. Commit.
 7. Report the results to you, then write paper v7.
 
-I stop and report to you if a planted effect fails, a calibration fails, or new spending is heading past $5.
+I stop that model's study and report to you if a planted effect or a calibration fails. I ask before any spending past the authorized limit.
 
 ## 11. Risks and limits
 
@@ -273,11 +339,9 @@ I stop and report to you if a planted effect fails, a calibration fails, or new 
 - **More games of the old Study 3, new games, more models.** They widen the paper without closing these gaps.
 - **Gemini 3.7 Flash,** the model behind the five-pair problem. Its endpoint now answers as a different version.
 
-## 13. Decisions for you
+## 13. One decision left for you
 
-1. Run the core plan as written, or change it.
-2. Raise the follow-up spending limit from $6 to $9.
-3. Allow the optional Study 3 test if its trigger is met and it fits under the limit.
+Raise the follow-up spending limit from $6 to $9. Until then, Inkling runs everything for free, and Flash-Lite runs in the order above until the next step would pass $6.
 
 ## Appendix: draft Study 3 prompt
 
