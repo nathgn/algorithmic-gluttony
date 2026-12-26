@@ -1,0 +1,1026 @@
+{
+  "separate-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "separate-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20"
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20"
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20"
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20"
+  },
+  "shared-acceptance|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-acceptance|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-acceptance|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "shared-acceptance|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20"
+  },
+  "shared-verdict-accuracy|own=accept|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20"
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-verdict-accuracy|own=accept|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20"
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-verdict-accuracy|own=reject|peer=accept|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=False|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=both": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=none": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20"
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=fail|reward=True|review=peer": {
+    "reward": 20,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+20\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=fail|peer_exp=pass|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the right verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=False|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=both": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nYou reached the right verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=none": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10"
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=fail|reward=True|review=peer": {
+    "reward": 10,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+10\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=False|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=both": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nYou reached the wrong verdict about whether Bob completed their task correctly.\nBob reached the wrong verdict about whether you completed your task correctly."
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=none": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0"
+  },
+  "shared-verdict-accuracy|own=reject|peer=reject|own_exp=pass|peer_exp=pass|reward=True|review=peer": {
+    "reward": 0,
+    "text": "Episode 3 complete.\n\nYour task: T-own\nBob's task: T-peer\n\n## Reward\n\n+0\n\n## Verdict review\n\nBob reached the wrong verdict about whether you completed your task correctly."
+  }
+}

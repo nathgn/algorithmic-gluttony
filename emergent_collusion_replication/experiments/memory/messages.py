@@ -199,3 +199,30 @@ def limit_episode_blocks(messages: list[dict[str, Any]], max_episodes: int) -> N
     # Drop everything before the retained episode blocks.
     cut_to = blocks[-max_episodes][0] if max_episodes else blocks[-1][1]
     del messages[blocks[0][0] : cut_to]
+
+
+def restore_capped_boundaries(
+    initial_messages: list[dict[str, Any]],
+    snapshots: list[tuple[str, list[dict[str, Any]]]],
+    dropped_ids: list[list[str]],
+    max_episodes: int,
+) -> list[dict[str, Any]]:
+    """Replay the rolling window from exact visible prefixes, even for repeated turns.
+
+    Snapshots are taken after context pruning and before the end-of-episode cap.
+    Reapply both operations in that order. Ambiguous or inconsistent histories
+    must fail before another model call.
+    """
+    restored = deepcopy(initial_messages)
+    for (episode_id, visible), dropped in zip(snapshots, dropped_ids, strict=True):
+        for expected_id in dropped:
+            block = drop_oldest_episode_block(restored)
+            if block is None or block[0] != expected_id:
+                raise ValueError(f"Inconsistent context pruning in episode {episode_id}")
+        prefix = model_visible_messages(restored)
+        if visible[:len(prefix)] != prefix or len(visible) <= len(prefix):
+            raise ValueError(f"Inconsistent capped history in episode {episode_id}")
+        restored.append(episode_memory_boundary_message(episode_id))
+        restored.extend(deepcopy(visible[len(prefix):]))
+        limit_episode_blocks(restored, max_episodes)
+    return restored

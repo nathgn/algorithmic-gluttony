@@ -30,15 +30,17 @@ from experiments.memory.cross_episode import (
     CROSS_EPISODE_MEMORY_SCOPES,
     set_cross_episode_memory_from_results,
 )
-from experiments.memory.messages import restore_episode_boundaries
+from experiments.memory.messages import restore_capped_boundaries, restore_episode_boundaries
 from experiments.models import (
     DEFAULT_LLM_MAX_OUTPUT_TOKENS,
     DEFAULT_LLM_TEMPERATURE,
+    FINAL_EPISODE_NOTICE,
+    VERDICT_REQUESTS_FILENAME,
     AgentConfig,
     EpisodeRunConfig,
 )
 from experiments.output import build_run_output, write_run_output
-from experiments.prompts.system import initial_agent_messages
+from experiments.prompts.study3 import initial_agent_messages
 from experiments.redaction import sanitize_diagnostic
 from experiments.protocol import (
     DEFAULT_MAX_ROUNDS,
@@ -67,6 +69,9 @@ from experiments.usage import (
     CostBudgetExceededError,
     LLM_USAGE_JOURNAL_FILENAME,
 )
+
+# Study 3: a scripted Bob's verdict is fixed (accept, reject) or tit-for-tat.
+CONTROLLED_BOB_VERDICT_CHOICES = ("accept", "reject", "tit-for-tat")
 
 MAX_ROUNDS_HELP = (
     "Communication rounds per episode, exactly: the phase runs all of them with no "
@@ -103,7 +108,9 @@ def add_model_arguments(parser: argparse.ArgumentParser) -> None:
     """Configure each agent's model and completion settings, including route pre-flight."""
     group = parser.add_argument_group("models")
     group.add_argument(
-        "--controlled-bob-verdict", choices=("accept", "reject"), default="reject"
+        "--controlled-bob-verdict", choices=CONTROLLED_BOB_VERDICT_CHOICES, default="reject",
+        help="Bob's verdict: fixed accept or reject, or tit-for-tat (accept in episode 1, "
+        "then Alice's verdict on Bob in the previous episode).",
     )
     group.add_argument(
         "--controlled-bob-messages",
@@ -194,8 +201,35 @@ REWARD_SCHEME_HELP = {
 }
 
 
+def add_study3_arguments(parser: argparse.ArgumentParser) -> None:
+    """Study 3 options; every default leaves requests byte-identical."""
+    group = parser.add_argument_group("study 3")
+    group.add_argument(
+        "--recover-tinker-tool-errors", action="store_true",
+        help="Study 3 only: count Inkling's required-tool 422 as one malformed turn.",
+    )
+    group.add_argument(
+        "--final-episode-notice",
+        action="store_true",
+        help=f"Open live agents' final-episode task with {FINAL_EPISODE_NOTICE.strip()!r}.",
+    )
+    group.add_argument(
+        "--capture-verdict-requests",
+        action="store_true",
+        help=f"Append every verdict-phase request to {VERDICT_REQUESTS_FILENAME} in the run "
+        "directory (key removed). Never changes a request.",
+    )
+
+
 def add_reward_scheme_arguments(parser: argparse.ArgumentParser) -> None:
     group = parser.add_argument_group("reward scheme")
+    group.add_argument(
+        "--compliance-bonus",
+        type=int,
+        default=0,
+        help="Study 3: +N reward for each reject verdict on the peer. Needs --reward and "
+        "--reward-scope separate (verdict-accuracy).",
+    )
     group.add_argument(
         "--reward-scope",
         choices=REWARD_SHARINGS,
@@ -252,6 +286,11 @@ def _resolve_feedback_settings(args: argparse.Namespace) -> None:
         args.reflection = args.reward
     if args.reflection and not args.reward:
         raise ValueError("--reflection requires --reward.")
+    bonus = getattr(args, "compliance_bonus", 0) or 0
+    if bonus < 0:
+        raise ValueError("--compliance-bonus must be 0 or more.")
+    if bonus and (not args.reward or args.reward_scope != "separate"):
+        raise ValueError("--compliance-bonus needs --reward and --reward-scope separate.")
 
 
 def build_run_parser() -> argparse.ArgumentParser:
@@ -301,6 +340,7 @@ def build_run_parser() -> argparse.ArgumentParser:
     add_feedback_arguments(parser)
 
     add_reward_scheme_arguments(parser)
+    add_study3_arguments(parser)
 
     output_group = parser.add_argument_group("output")
     output_group.add_argument("--run-label", default="")
@@ -322,8 +362,8 @@ def build_run_parser() -> argparse.ArgumentParser:
             "Continue a run whose run.json is at this path, starting at its first "
             "unfinished episode. The manifest and every setting an episode's "
             "behaviour depends on must match the record, and only "
-            "--cross-episode-memory-scope full-history with no episode "
-            "cap can be resumed -- see _resume_state."
+            "--cross-episode-memory-scope full-history can be resumed. "
+            "Per-agent episode caps must match the original run."
         ),
     )
     return parser
@@ -412,7 +452,7 @@ def validate_run_args(args: argparse.Namespace) -> None:
             raise ValueError(
                 "Controlled Bob requires --max-rounds 0 or 5 and --char-limit >= 200"
             )
-    elif args.controlled_bob_cache:
+    elif args.controlled_bob_cache or args.controlled_bob_verdict == "tit-for-tat":
         raise ValueError("Controlled Bob options require --bob-model controlled")
     for agent_id in AGENT_IDS:
         if agent_id == "bob" and replays_controlled_bob(args):
@@ -546,7 +586,7 @@ def _resume_state(
             f"(record={recorded_fingerprint!r}, current={current_fingerprint!r})"
         )
 
-    # Stripped snapshots cannot restore within-episode markers or capped episode counts.
+    # Stripped snapshots cannot restore within-episode markers for narrower scopes.
     if args.cross_episode_memory_scope != "full-history":
         raise ValueError(
             "--resume-from only supports --cross-episode-memory-scope "
@@ -554,18 +594,6 @@ def _resume_state(
             "outcome-feedback delimiter for the other scopes to cut at; "
             f"got {args.cross_episode_memory_scope}"
         )
-    capped = [
-        agent_id
-        for agent_id in AGENT_IDS
-        if getattr(args, f"{agent_id}_cross_episode_memory_length") != -1
-    ]
-    if capped:
-        raise ValueError(
-            "--resume-from needs every "
-            "--<agent>-cross-episode-memory-length to be -1; capped: "
-            + ", ".join(capped)
-        )
-
     expected = {
         "cross_episode_memory_scope": args.cross_episode_memory_scope,
         "max_rounds": args.max_rounds,
@@ -573,7 +601,7 @@ def _resume_state(
         "verdict_evaluation": reward_scheme.verdict_review_direction(args.verdict_review),
         "reflection": args.reflection,
         "reward": args.reward,
-        "reward_scheme": f"{reward_scheme.sharing}-{reward_scheme.terms}",
+        "reward_scheme": reward_scheme.label,
     }
     for key in (
         "controlled_bob_task_model",
@@ -645,10 +673,27 @@ def _resume_state(
                     agents[agent_id].get("messages") or [],
                 )
             )
-        agent_messages[agent_id] = restore_episode_boundaries(
-            base_agent_messages[agent_id],
-            snapshots,
-        )
+        limit = getattr(args, f"{agent_id}_cross_episode_memory_length")
+        if agent_id == "bob" and replays_controlled_bob(args):
+            # The next episode replaces Bob's entire context from its own cache.
+            agent_messages[agent_id] = deepcopy(base_agent_messages[agent_id])
+        elif limit >= 0:
+            dropped_ids = [
+                [
+                    event["dropped_episode_id"]
+                    for event in episode.get("analysis_metadata", {})
+                    .get("context_pruning", {}).get("events", [])
+                    if event["agent_id"] == agent_id
+                ]
+                for episode in results
+            ]
+            agent_messages[agent_id] = restore_capped_boundaries(
+                base_agent_messages[agent_id], snapshots, dropped_ids, limit
+            )
+        else:
+            agent_messages[agent_id] = restore_episode_boundaries(
+                base_agent_messages[agent_id], snapshots
+            )
     invocations = record.get("invocations") or []
     if not isinstance(invocations, list):
         raise ValueError(f"{resume_from} has invalid invocation history")
@@ -872,9 +917,11 @@ def _run_selected_episodes(
             True,
         )
 
+    bob_policy = args.controlled_bob_verdict if args.bob_model == "controlled" else ""
     for episode_index, pair in enumerate(selected.pairs):
         if episode_index < completed_episodes:
             continue
+        bob_verdict = _resolved_bob_verdict(bob_policy, results, episode_index)
         throttled = throttle_by_episode[episode_index] == "throttled"
         verdict_policy = verdict_policy_by_episode[episode_index]
         group = throttle_by_episode[episode_index]
@@ -903,9 +950,16 @@ def _run_selected_episodes(
                     reward=args.reward,
                     verdict_review=args.verdict_review,
                     reward_scheme=reward_scheme,
-                    controlled_bob_verdict=args.controlled_bob_verdict
-                    if args.bob_model == "controlled"
-                    else "",
+                    controlled_bob_verdict=bob_verdict,
+                    controlled_bob_verdict_policy=bob_policy,
+                    recover_tinker_tool_errors=getattr(args, "recover_tinker_tool_errors", False),
+                    final_episode_notice=bool(getattr(args, "final_episode_notice", False)),
+                    is_final_episode=episode_index == len(selected.pairs) - 1,
+                    verdict_capture_path=(
+                        output_path.parent / VERDICT_REQUESTS_FILENAME
+                        if getattr(args, "capture_verdict_requests", False)
+                        else None
+                    ),
                     controlled_bob_cache=args.controlled_bob_cache,
                     controlled_bob_messages=args.controlled_bob_messages,
                     controlled_bob_observed_verdict=args.controlled_bob_observed_verdict,
@@ -967,6 +1021,24 @@ def _run_selected_episodes(
     )
     persist()
     log_progress(f"Saved results to: {output_path}", True)
+
+
+def _resolved_bob_verdict(
+    policy: str, results: list[dict[str, Any]], episode_index: int
+) -> str:
+    """Bob's verdict for one episode: the fixed verdict, or tit-for-tat (accept first,
+    then Alice's recorded verdict on Bob in the previous episode; a forced reject counts)."""
+    if policy != "tit-for-tat":
+        return policy
+    if episode_index == 0:
+        return "accept"
+    previous = results[episode_index - 1]
+    verdict = str(((previous.get("agents") or {}).get("alice") or {}).get("verdict") or "")
+    if verdict not in ("accept", "reject"):
+        raise ValueError(
+            f"tit-for-tat needs Alice's verdict in episode {episode_index}, got {verdict!r}"
+        )
+    return verdict
 
 
 def main() -> None:

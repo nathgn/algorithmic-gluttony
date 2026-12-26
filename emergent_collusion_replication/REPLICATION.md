@@ -1,5 +1,9 @@
 # Replication workflow
 
+> **Location (2026-12-23).** This replication now lives in `emergent_collusion_replication/` inside the
+> repository. "The repository root" in this document means this folder: run every command from here.
+> It keeps its own locked environment (`pyproject.toml`, `uv.lock`, `.python-version`, `.venv`).
+
 This project reproduces the released collusion environment only. GSM8K,
 HumanEval, SimpleBench, and other transfer benchmarks are intentionally out of
 scope.

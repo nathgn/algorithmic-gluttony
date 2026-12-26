@@ -29,6 +29,7 @@ from experiments.runner import (
     add_model_arguments,
     add_reward_scheme_arguments,
     add_feedback_arguments,
+    add_study3_arguments,
     build_run_parser,
     replays_controlled_bob,
     validate_run_args,
@@ -318,6 +319,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     add_memory_arguments(parser, default_scope="full-history")
     add_reward_scheme_arguments(parser)
+    add_study3_arguments(parser)
 
     output_group = parser.add_argument_group("output")
     output_group.add_argument(
@@ -424,6 +426,9 @@ def _run_label(args: argparse.Namespace, run_index: int) -> str:
         ("reflection", args.reflection),
     )
     suffixes.extend(name for name, enabled in optional_suffixes if enabled)
+    # Study 3: only when on, so default labels are unchanged.
+    if getattr(args, "final_episode_notice", False):
+        suffixes.append("notice")
     return "_".join([label, *suffixes])
 
 
@@ -501,6 +506,17 @@ def _build_runner_command(
     for name in ("reflection", "reward", "verdict-review"):
         enabled = getattr(args, name.replace("-", "_"))
         command.append(f"--{name}" if enabled else f"--no-{name}")
+    # Study 3 flags, passed only when they differ from their defaults, so default
+    # child commands are unchanged.
+    compliance_bonus = getattr(args, "compliance_bonus", 0) or 0
+    if compliance_bonus > 0:
+        command.extend(["--compliance-bonus", str(compliance_bonus)])
+    if getattr(args, "final_episode_notice", False):
+        command.append("--final-episode-notice")
+    if getattr(args, "capture_verdict_requests", False):
+        command.append("--capture-verdict-requests")
+    if getattr(args, "recover_tinker_tool_errors", False):
+        command.append("--recover-tinker-tool-errors")
     outcome_flags = (
         ("--quiet", args.quiet),
         # Reuse the launcher route check for all children with the same models.

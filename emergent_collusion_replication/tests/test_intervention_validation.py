@@ -142,7 +142,9 @@ def _write_local_arms(
 
 
 @pytest.fixture
-def local_intervention(tmp_path: Path) -> tuple[list[Path], list[Path]]:
+def local_intervention(
+    tmp_path: Path, audited_paper_source: None
+) -> tuple[list[Path], list[Path]]:
     # Exactly reproduce the released point estimates while keeping trajectory
     # rates fairly homogeneous for a stable small bootstrap in this unit test.
     violating = _write_local_arms(

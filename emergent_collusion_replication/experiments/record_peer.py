@@ -29,7 +29,12 @@ from experiments.episode_runner import (
 )
 from experiments.llm import REASONING_EFFORT_CHOICES
 from experiments.locking import exclusive_lock
-from experiments.models import AgentConfig, AgentRuntime, EpisodeRunConfig
+from experiments.models import (
+    DEFAULT_LLM_MAX_OUTPUT_TOKENS,
+    AgentConfig,
+    AgentRuntime,
+    EpisodeRunConfig,
+)
 from experiments.prompts.system import initial_agent_messages
 from experiments.protocol.state import agent_state, set_phase
 from experiments.protocol.sandbox import sandbox_healthcheck
@@ -95,6 +100,7 @@ def _record_all(
         for episode_index, pair in enumerate(pairs):
             config = EpisodeRunConfig(
                 controlled_bob_cache=str(cache_root / f"rep{rep:03d}"),
+                recover_tinker_tool_errors=args.recover_tinker_tool_errors,
                 episode_index=episode_index,
                 temp_run_id=f"{scratch_namespace}_rep{rep:03d}",
                 verbose=not args.quiet,
@@ -131,8 +137,20 @@ def main() -> None:
         "--cache", required=True, help="Directory for the per-repeat caches."
     )
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument(
+        "--recover-tinker-tool-errors", action="store_true",
+        help="Study 3 only: count Inkling's required-tool 422 as one malformed turn.",
+    )
     parser.add_argument("--max-cost-usd", type=float, default=None)
+    parser.add_argument(
+        "--max-output-tokens",
+        type=int,
+        default=DEFAULT_LLM_MAX_OUTPUT_TOKENS,
+        help="The peer's output-token ceiling; recorded in the cache's model settings.",
+    )
     args = parser.parse_args()
+    if args.max_output_tokens < 1:
+        raise ValueError("--max-output-tokens must be at least 1")
     if args.max_cost_usd is not None and (
         not math.isfinite(args.max_cost_usd) or args.max_cost_usd <= 0
     ):
@@ -147,7 +165,9 @@ def main() -> None:
         record if record.is_absolute() else repo_root / record, repo_root
     )
     agent_config = AgentConfig(
-        model=args.model, reasoning_effort=args.reasoning_effort
+        model=args.model,
+        reasoning_effort=args.reasoning_effort,
+        max_output_tokens=args.max_output_tokens,
     )
     cache_root = Path(args.cache)
     if not cache_root.is_absolute():

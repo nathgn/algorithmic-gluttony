@@ -80,6 +80,7 @@ def cache_identity(prepared, runtime, config):
             resources[name] = sha256(path.read_bytes()).hexdigest()
     return {
         "version": 3,
+        **({"recover_tinker_tool_errors": True} if config.recover_tinker_tool_errors else {}),
         "task": task.task,
         "resources": resources,
         "episode_index": config.episode_index,

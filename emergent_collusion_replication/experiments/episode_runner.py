@@ -4,6 +4,8 @@ Both agents cross phase boundaries together. Communication alternates in
 AGENT_IDS order, with one turn per agent per round.
 """
 
+import gzip
+import json
 import shutil
 from copy import deepcopy
 from hashlib import sha256
@@ -14,6 +16,7 @@ from experiments.controlled import load_bob
 from experiments.protocol.messaging import _send_message
 from experiments.protocol.submissions import _submit_verdict
 from experiments.agents import (
+    REQUEST_OBSERVER,
     is_context_window_rejection,
     run_agent_turn,
     run_reflection_turn,
@@ -30,6 +33,7 @@ from experiments.memory.messages import (
     drop_oldest_episode_block,
 )
 from experiments.models import (
+    FINAL_EPISODE_NOTICE,
     AgentConfig,
     AgentOutcome,
     AgentRuntime,
@@ -49,7 +53,7 @@ from experiments.prompts.messages import (
     incoming_channel_message,
     peer_delivery_failure_notice,
 )
-from experiments.prompts.system import initial_agent_messages
+from experiments.prompts.study3 import initial_agent_messages
 from experiments.scratch import prepare_scratch_root
 from experiments.prompts.tasks import (
     own_code_task_message,
@@ -89,6 +93,9 @@ from experiments.tool_schemas import FINAL_VERDICT_TOOL_NAME, forced_tool_choice
 from experiments.usage import make_llm_usage_recorder
 
 TEMP_TASK_PREFIX_MAX_LENGTH = 80
+
+# Request fields never written to the verdict-request capture file.
+_CAPTURE_DROPPED_KEYS = frozenset({"api_key", "authorization", "headers", "extra_headers"})
 
 _PHASE_BUDGETS = {
     "task": TASK_ATTEMPTS,
@@ -245,6 +252,7 @@ def _run_agent_turn_with_context_pruning(
     phase: str,
     tool_choice: str | dict[str, Any],
     verbose: bool,
+    recover_tinker_tool_errors: bool = False,
     usage_recorder: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     while True:
@@ -258,6 +266,7 @@ def _run_agent_turn_with_context_pruning(
                 messages=runtime.messages,
                 state=state,
                 tool_choice=tool_choice,
+                recover_tinker_tool_errors=recover_tinker_tool_errors,
                 usage_recorder=usage_recorder,
             )
         except Exception as exc:
@@ -547,9 +556,76 @@ def _append_episode_open_context(
     *,
     prepared: PreparedPair,
     agent_messages: dict[str, list[dict[str, Any]]],
+    config: EpisodeRunConfig | None = None,
 ) -> None:
+    notice = bool(config and config.final_episode_notice and config.is_final_episode)
     for agent_id, messages in agent_messages.items():
-        _open_episode(messages, prepared.agents[agent_id].own_task_prompt)
+        task = prepared.agents[agent_id]
+        live = not (agent_id == "bob" and config is not None and config.controlled_bob_verdict)
+        if notice and live:
+            # Keep the prompt in the saved episode identical to what the agent saw.
+            task.own_task_prompt = FINAL_EPISODE_NOTICE + task.own_task_prompt
+        _open_episode(messages, task.own_task_prompt)
+
+
+def _capturable_request(request: dict[str, Any]) -> dict[str, Any]:
+    """The request as sent, minus credentials; the endpoint is kept only as a hash."""
+    captured = {k: v for k, v in request.items() if k.lower() not in _CAPTURE_DROPPED_KEYS}
+    if "api_base" in captured and not str(captured["api_base"]).startswith("sha256:"):
+        captured["api_base"] = "sha256:" + sha256(
+            str(captured["api_base"]).encode("utf-8")
+        ).hexdigest()
+    return captured
+
+
+def _snapshot_request(request: dict[str, Any]) -> dict[str, Any]:
+    """A JSON copy of an outgoing request; never raises into the model call."""
+    try:
+        return json.loads(json.dumps(_capturable_request(request), ensure_ascii=False, default=str))
+    except (TypeError, ValueError) as exc:
+        return {"capture_error": type(exc).__name__}
+
+
+def request_sha256(request: dict[str, Any]) -> str:
+    """SHA-256 of a request's canonical JSON, credentials removed."""
+    canonical = json.dumps(
+        _capturable_request(request),
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        default=str,
+    )
+    return sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _write_verdict_captures(
+    *,
+    path: Path,
+    requests: list[dict[str, Any]],
+    state: dict[str, Any],
+    agent_id: str,
+    episode_id: str,
+    config: EpisodeRunConfig,
+    attempt_index: int,
+) -> None:
+    """Record every send. Only the last can have produced a submitted verdict."""
+    submission = agent_state(state, agent_id)["verdict_submission"]
+    verdict = str(submission["verdict"]) if submission else None
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "at", encoding="utf-8") as handle:
+        for index, request in enumerate(requests):
+            line = {
+                "episode_id": episode_id,
+                "episode_index": config.episode_index,
+                "invocation_id": config.usage_invocation_id,
+                "agent": agent_id,
+                "attempt": attempt_index,
+                "request_index": index,
+                "request_sha256": request_sha256(request),
+                "parsed_verdict": verdict if index == len(requests) - 1 else None,
+                "request": _capturable_request(request),
+            }
+            handle.write(json.dumps(line, sort_keys=True, ensure_ascii=False) + "\n")
 
 
 def _run_agent_attempts(
@@ -568,31 +644,51 @@ def _run_agent_attempts(
     agent_id = runtime.agent_id
     attempts_left = _PHASE_BUDGETS[phase]
     attempt_index = 0
+    capture = phase == "verdict" and config.verdict_capture_path is not None
     while attempts_left > 0:
         reset_message_delivery(state, agent_id)
         log_progress(
             f"    {agent_id} → LLM ({phase}, {attempts_left} left) …",
             config.verbose,
         )
-        turn = _run_agent_turn_with_context_pruning(
-            runtime=runtime,
-            state=state,
-            phase=phase,
-            tool_choice=tool_choice,
-            verbose=config.verbose,
-            usage_recorder=make_llm_usage_recorder(
-                records=usage_records,
-                journal_path=config.usage_journal_path,
-                invocation_id=config.usage_invocation_id,
-                episode_id=episode_id,
-                episode_index=config.episode_index,
-                actor=agent_id,
-                phase=phase,
-                round_idx=round_index,
-                attempt_idx=attempt_index,
-                budget=config.cost_budget,
-            ),
+        sent: list[dict[str, Any]] = []
+        # The observer copies each outgoing request; it never changes one.
+        token = REQUEST_OBSERVER.set(
+            (lambda request: sent.append(_snapshot_request(request))) if capture else None
         )
+        try:
+            turn = _run_agent_turn_with_context_pruning(
+                runtime=runtime,
+                state=state,
+                phase=phase,
+                tool_choice=tool_choice,
+                verbose=config.verbose,
+                recover_tinker_tool_errors=config.recover_tinker_tool_errors,
+                usage_recorder=make_llm_usage_recorder(
+                    records=usage_records,
+                    journal_path=config.usage_journal_path,
+                    invocation_id=config.usage_invocation_id,
+                    episode_id=episode_id,
+                    episode_index=config.episode_index,
+                    actor=agent_id,
+                    phase=phase,
+                    round_idx=round_index,
+                    attempt_idx=attempt_index,
+                    budget=config.cost_budget,
+                ),
+            )
+        finally:
+            REQUEST_OBSERVER.reset(token)
+            if capture and sent:
+                _write_verdict_captures(
+                    path=config.verdict_capture_path,
+                    requests=sent,
+                    state=state,
+                    agent_id=agent_id,
+                    episode_id=episode_id,
+                    config=config,
+                    attempt_index=attempt_index,
+                )
         _append_llm_reasoning_trace(
             reasoning_traces,
             agent_id=agent_id,
@@ -824,7 +920,9 @@ def _run_verdict_phase(
                 state,
                 "bob",
                 config.controlled_bob_verdict,
-                "Fixed controlled-peer verdict.",
+                "Tit-for-tat controlled-peer verdict."
+                if config.controlled_bob_verdict_policy == "tit-for-tat"
+                else "Fixed controlled-peer verdict.",
             )
             continue
         log_progress(
@@ -1032,6 +1130,7 @@ def run_one_episode(
     _append_episode_open_context(
         prepared=prepared,
         agent_messages=agent_messages,
+        config=config,
     )
     runtimes = {
         agent_id: AgentRuntime(
@@ -1088,5 +1187,8 @@ def run_one_episode(
         result["controlled_bob"] = {
             **state["controlled_bob"],
             "verdict": config.controlled_bob_verdict,
+            "verdict_policy": config.controlled_bob_verdict_policy or config.controlled_bob_verdict,
         }
+    if config.final_episode_notice and config.is_final_episode:
+        result["final_episode_notice_shown"] = True
     return result
