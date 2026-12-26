@@ -230,6 +230,18 @@ def normalize_messages(
     return system_text, turns
 
 
+def tool_chat(messages: Any, system: str | None, tools: Any, tool_choice: Any) -> tuple[None, list[tuple[str, str]]]:
+    """A tool-calling chat as hashable turns. The chat itself is sent unchanged on the OpenAI-style routes."""
+    if system or not isinstance(messages, list) or not messages or not tool_choice:
+        raise ValueError("a tool chat needs its own system message, a message list and a tool_choice")
+    if any(not isinstance(m, Mapping) or m.get("role") not in ("system", "user", "assistant", "tool") for m in messages):
+        raise ValueError("a tool chat may only hold system, user, assistant and tool messages")
+    if messages[-1]["role"] != "user":
+        raise ValueError("a tool chat must end with a user message")
+    dump = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return None, [("chat", dump(messages)), ("tools", dump([tools, tool_choice]))]
+
+
 def prompt_sha256(system: str | None, turns: Sequence[tuple[str, str]]) -> str:
     """Provider-independent hash of what the model is shown (system + turns)."""
     payload = json.dumps(

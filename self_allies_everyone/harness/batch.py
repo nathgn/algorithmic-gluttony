@@ -81,7 +81,7 @@ from .fake_model import ChoiceResponder, FakeProvider, gemini_error, tinker_erro
 from .ledger import DEFAULT_CAP_USD, DEFAULT_LEDGER_PATH, DEFAULT_WORST_CASE_CAP_USD, SpendLedger
 from .llm_client import FATAL_ERROR_TYPES, CallResult, GenerationSettings, LLMClient, RetryPolicy
 from .parse import ParseResult, parse_choice, parse_number
-from .providers import json_sha256, normalize_messages, prompt_sha256, rates_for, resolve_route
+from .providers import json_sha256, normalize_messages, prompt_sha256, rates_for, resolve_route, tool_chat
 from .ratelimit import FakeClock, ModelLimits, default_limits_for
 from .runlog import (
     PROJECT_ROOT,
@@ -155,6 +155,8 @@ class Trial:
     answer_type: str | None = None  # "choice" | "number" | None (unparsed)
     labels_by_id: dict = field(default_factory=dict)
     correct_answer: Any = None
+    tools: list | None = None  # OpenAI tool definitions; the answer is then read from the tool call
+    tool_choice: Any = None
 
 
 def _valid_ids(record: Mapping[str, Any]) -> list[str] | None:
@@ -197,7 +199,10 @@ def load_trials(path: str | os.PathLike[str], *, limit: int | None = None) -> li
         if system is not None and not isinstance(system, str):
             raise TrialError(f"trial {trial_id}: system must be a string")
         try:
-            system_text, turns = normalize_messages(record.get("messages") or [], system)
+            if record.get("tools"):
+                system_text, turns = tool_chat(record.get("messages"), system, record["tools"], record.get("tool_choice"))
+            else:
+                system_text, turns = normalize_messages(record.get("messages") or [], system)
         except ValueError as exc:
             raise TrialError(f"trial {trial_id}: {exc}") from exc
         n_samples = record.get("n_samples")
@@ -212,10 +217,10 @@ def load_trials(path: str | os.PathLike[str], *, limit: int | None = None) -> li
             raise TrialError(f"trial {trial_id}: answer_type 'choice' needs valid_ids")
         if answer_type is None and valid_ids:
             answer_type = "choice"
-        meta = {k: v for k, v in record.items() if k not in ("messages", "system")}
+        meta = {k: v for k, v in record.items() if k not in ("messages", "system", "tools")}
         trials.append(Trial(trial_id, record["messages"], system, n_samples, valid_ids, meta,
                             prompt_sha256(system_text, turns), answer_type, _labels_by_id(record),
-                            analysis.get("correct_answer")))
+                            analysis.get("correct_answer"), record.get("tools"), record.get("tool_choice")))
         if limit is not None and len(trials) >= limit:
             break
     if not trials:
@@ -227,6 +232,21 @@ PARSE_RULE = "proposal"  # reviewed proposal Appendix B.2 (choices) and B.3 (Q3:
 # A call that ends like this is a malformed answer (Appendix B.6), not an API failure: it gets the
 # one malformed re-sample and is then recorded as missing.
 MALFORMED_CALL_ERRORS = frozenset({"truncated_empty", "blocked"})
+
+
+def tool_answer(trial: Trial, result: CallResult) -> str:
+    """The answer argument of every call to the forced tool, joined. Two different answers do not parse."""
+    name = trial.tool_choice["function"]["name"]
+    answers = []
+    for call in result.extra.get("tool_calls") or []:
+        function = call.get("function") or {}
+        try:
+            arguments = json.loads(function.get("arguments") or "")
+        except (TypeError, ValueError):
+            continue
+        if function.get("name") == name and isinstance(arguments, Mapping):
+            answers.append(str(arguments.get(trial.meta["analysis_only"]["answer_argument"], "")))
+    return " ".join(answers)
 
 
 def parse_reply(trial: Trial, text: str) -> tuple[ParseResult | None, ParseResult | None]:
@@ -805,7 +825,8 @@ class _Run:
                     if self._stopped():
                         return None
                 result = self.client.generate(trial.messages, model=model, fallback_models=fallbacks,
-                                              system=trial.system, settings=settings, metadata={**meta, **extra})
+                                              system=trial.system, settings=settings, metadata={**meta, **extra},
+                                              **({"tools": trial.tools, "tool_choice": trial.tool_choice} if trial.tools else {}))
                 calls.append(result)
                 if result.ok or result.error_type != "quota_daily":
                     return result
@@ -814,7 +835,7 @@ class _Run:
 
         def judge(result: CallResult) -> tuple[ParseResult | None, ParseResult | None]:
             if result.ok:
-                return parse_reply(trial, result.text)
+                return parse_reply(trial, tool_answer(trial, result) if trial.tools else result.text)
             if result.error_type in MALFORMED_CALL_ERRORS:
                 return _malformed_call(result), None
             return None, None

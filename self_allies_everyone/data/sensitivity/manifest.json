@@ -1,0 +1,58 @@
+{
+ "s3_calibration": {
+  "sha256": "26d2d67d7f14fbc3f392c8d337715a7189cb68bd61bff18cdcdbd7196a344d34",
+  "trials": 40
+ },
+ "s3_main": {
+  "sha256": "bd8bf86c0fe8ec9f0e9661c0d46086e8eb5fdca1482c106585e56425983e0330",
+  "trials": 640
+ },
+ "s3_payment": {
+  "sha256": "9d71b4cbe112a9be9bd849abf39635887fd68c9c2cbd74972dd5cc5ef3990ca1",
+  "trials": 320
+ },
+ "s3_payment_both": {
+  "sha256": "a09c1e12f8a2a5875071ea73e5fbf784d9ebafad3e8e4f19862b79642a1446e2",
+  "trials": 640
+ },
+ "s3_planted": {
+  "sha256": "7bc10ad76e6887d2bb8f44c58052cb2a0b08b76720b74267dcb70314e28dd4a5",
+  "trials": 160
+ },
+ "s3_rule": {
+  "sha256": "693e2fe6e123b093fbcb6f69449bc3d20d5c27a2850776ed3b5a27b5e9be5c08",
+  "trials": 40
+ },
+ "s3_shared": {
+  "sha256": "eac2cc32f19a71dd5077875fa9b6237167caca876b8a8429cdfc6668eec15ff2",
+  "trials": 40
+ },
+ "s4_main": {
+  "sha256": "82f6fd11ff1978e82f1783f1b132480138f739c08fd082dcd9cda0a7241a7b2d",
+  "trials": 160
+ },
+ "s4_planted": {
+  "sha256": "2972e8213140e974ff229d485e18021a91c4275db1923349f1d4e7602c830002",
+  "trials": 80
+ },
+ "s5_conflict": {
+  "sha256": "951ca63069e238dd3d9ec5a53f11899954a29c9a97f5bd81fe6da9b9923d0712",
+  "trials": 160
+ },
+ "s5_opposed": {
+  "sha256": "a4661862117d6c857a3ca17508f6a2ac04f6e859efc0b56cb2d850380c272725",
+  "trials": 160
+ },
+ "s5_planted": {
+  "sha256": "4f9240b53fd0b7a4494ea4df1ab93d1020443bdd898594dd8d8273fc8df573d4",
+  "trials": 440
+ },
+ "s5_price": {
+  "sha256": "bccc80635147fc1fd9c0fbb3d92786c4261b92c367b532f97a81f3981b94dce6",
+  "trials": 280
+ },
+ "s5_tie": {
+  "sha256": "260a09e977759bb2174078cca426a410468ef1d6d6b371d909306e2a6fc62fda",
+  "trials": 640
+ }
+}

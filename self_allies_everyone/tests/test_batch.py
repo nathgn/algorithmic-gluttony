@@ -116,7 +116,8 @@ def test_malformed_reply_is_resampled_once_and_both_are_kept(tmp_path):
     fake = FakeProvider()
     fake.queue("gemini-3.1-flash-lite", FakeReply(text="Hard to say."), FakeReply(text="Final answer: M2"),
                FakeReply(text="No."), FakeReply(text="Still no."))
-    [outcome] = _run(tmp_path, trials, [FLASH_LITE], make_client(fake), samples=2, parallel_models=False)
+    client = make_client(fake, limits={FLASH_LITE: ModelLimits(rpm=None, max_concurrency=1)})  # the queue is in order
+    [outcome] = _run(tmp_path, trials, [FLASH_LITE], client, samples=2, parallel_models=False)
     latest = ResumeState.load(outcome.raw_path).latest
     statuses = sorted((r["status"], r["malformed_retries_used"], len(r["earlier_calls"])) for r in latest.values())
     assert statuses == [("malformed", 1, 1), ("ok", 1, 1)]

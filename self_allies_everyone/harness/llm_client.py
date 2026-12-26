@@ -42,7 +42,10 @@ import httpx
 
 from . import HARNESS_VERSION
 from . import quota as _quota
-from .ledger import DEFAULT_CAP_USD, DEFAULT_LEDGER_PATH, LITE_FLEX, SpendCapExceeded, SpendLedger, followup_registered, lite_registered
+from .ledger import (
+    DEFAULT_CAP_USD, DEFAULT_LEDGER_PATH, LITE_FLEX, SpendCapExceeded, SpendLedger, followup_registered, lite_registered,
+    sensitivity_registered,
+)
 from .providers import (
     default_max_output_tokens,
     KEY_ENV,
@@ -56,6 +59,7 @@ from .providers import (
     json_sha256,
     make_backends,
     normalize_messages,
+    tool_chat,
     prompt_sha256,
     rates_for,
     resolve_route,
@@ -381,8 +385,13 @@ class LLMClient:
         settings: GenerationSettings | None = None,
         metadata: Mapping[str, Any] | None = None,
         retry: RetryPolicy | None = None,
+        tools: Sequence[Mapping[str, Any]] | None = None,
+        tool_choice: Any = None,
     ) -> CallResult:
         """Send one prompt; never raises for a service problem.
+
+        With ``tools``, ``messages`` is an OpenAI chat (system, tool calls and tool results included) that
+        is sent exactly as given; the reply's calls are in ``CallResult.extra["tool_calls"]``.
 
         ``metadata`` is stored with the call. These keys also steer it: ``run_name`` (ledger
         run), ``bucket`` (spend bucket of paid requests), ``fallback_bucket`` (bucket for a paid
@@ -393,7 +402,10 @@ class LLMClient:
         settings = settings or GenerationSettings()
         policy = retry or self.retry
         meta = dict(metadata or {})
-        system_text, turns = normalize_messages(messages, system)  # bad input is a caller bug: raise
+        if tools:
+            system_text, turns = tool_chat(messages, system, tools, tool_choice)
+        else:
+            system_text, turns = normalize_messages(messages, system)  # bad input is a caller bug: raise
         p_hash = prompt_sha256(system_text, turns)
         call_id = uuid.uuid4().hex
         started_at = utc_now()
@@ -421,11 +433,16 @@ class LLMClient:
                 stage = meta.get("stage")
                 if (stage == "followup") != (meta.get("study") in ("F1", "F2")):
                     raise ValueError("F1 and F2 calls must use the follow-up stage, and nothing else may")
-                if len(chain) != 1 or meta.get("bucket") != ("M" if stage == "followup" else "H"):
+                if (stage == "sensitivity") != (meta.get("study") in ("S3v2", "S4v2", "S5v2")):
+                    raise ValueError("S3v2, S4v2 and S5v2 calls must use the sensitivity stage, and nothing else may")
+                if len(chain) != 1 or meta.get("bucket") != ("M" if stage in ("followup", "sensitivity") else "H"):
                     raise ValueError("Gemini Flex requires H (M for the follow-up) and a single pinned route")
                 if stage == "followup":
                     if chain[0].name != LITE_FLEX or not followup_registered():
                         raise ValueError("the follow-up requires its unchanged registration tag")
+                elif stage == "sensitivity":
+                    if chain[0].name != LITE_FLEX or not sensitivity_registered():
+                        raise ValueError("the sensitivity studies require their unchanged registration tag")
                 elif stage == "confirmatory":
                     if chain[0].name != LITE_FLEX or meta.get("study") != "S1" or not lite_registered():
                         raise ValueError("D49 requires the tagged Study 1 registration and approved Flex summary")
@@ -488,6 +505,8 @@ class LLMClient:
             state["variant"] = "free" if rates.is_free else "paid"
             body = backend.build_body(route, system_text, turns, effective,
                                       system_mode="native" if mode == "none" else mode)
+            if tools:
+                body.update(messages=list(messages), tools=list(tools), tool_choice=tool_choice)
             state["body"] = body
             projected = rates.projected(prompt_chars, int(effective.max_output_tokens or 0))
             if route.provider == "openrouter":

@@ -62,6 +62,13 @@ FOLLOWUP_TAG = "sae-followup-v1"
 FOLLOWUP_USD = 6.00
 FOLLOWUP_FILES = ("coord/preregistration_followup.md", "harness/followup.py", "analysis/followup.py",
                   "data/followup/manifest.json", "harness/study1/render.py", "harness/study1/histories.py")
+# Second follow-up (coord/preregistration_sensitivity.md). It shares bucket M, and its ceiling counts everything
+# already spent there. The user has approved 6.00. Raise it to the proposed 9.00 only after they say so.
+SENSITIVITY_TAG = "sae-sensitivity-v1"
+SENSITIVITY_TOTAL_USD = 6.00
+SENSITIVITY_FILES = ("coord/preregistration_sensitivity.md", "harness/sensitivity/allocation.py",
+                     "harness/sensitivity/verdicts.py", "harness/sensitivity/auctions.py", "harness/sensitivity/gates.py",
+                     "analysis/sensitivity.py", "data/sensitivity/bank.json.gz", "data/sensitivity/manifest.json")
 # Tinker budget v1 (coord/decisions.md D24). Stored in the ledger file on first use; change the stored copy
 # with `ledger set-budgets` (which keeps a history). A 0.00 bucket refuses every paid call tagged with it.
 DEFAULT_BUCKET_BUDGETS_USD = {
@@ -98,10 +105,18 @@ def lite_registered() -> bool:
 
 
 def followup_registered() -> bool:
-    """The follow-up tag must hold exactly the working copies of the design, code and trial hashes."""
+    return _registered(FOLLOWUP_TAG, FOLLOWUP_FILES)
+
+
+def sensitivity_registered() -> bool:
+    return _registered(SENSITIVITY_TAG, SENSITIVITY_FILES)
+
+
+def _registered(tag: str, files: tuple[str, ...]) -> bool:
+    """The tag must hold exactly the working copies of the design, code and trial hashes."""
     try:
-        for name in FOLLOWUP_FILES:
-            spec = f"refs/tags/{FOLLOWUP_TAG}:self_allies_everyone/{name}"
+        for name in files:
+            spec = f"refs/tags/{tag}:self_allies_everyone/{name}"
             tagged = subprocess.run(["git", "cat-file", "blob", spec], cwd=REPO_ROOT,
                                     env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
                                     capture_output=True, check=True, timeout=5).stdout
@@ -294,6 +309,8 @@ class SpendLedger:
             raise SpendCapExceeded("D49 requires a matching registered Flex pilot and Study 1 tag")
         if route == LITE_FLEX and stage == "followup" and not followup_registered():
             raise SpendCapExceeded(f"follow-up calls require the unchanged {FOLLOWUP_TAG} registration")
+        if route == LITE_FLEX and stage == "sensitivity" and not sensitivity_registered():
+            raise SpendCapExceeded(f"sensitivity calls require the unchanged {SENSITIVITY_TAG} registration")
         with self._locked():
             data = self._load()
             self._drop_stale(data)
@@ -311,8 +328,9 @@ class SpendLedger:
                              "exceed it", route, bucket, projected_worst)
             if bucket is None and (self.require_bucket or route in (LITE_FLEX, PREVIEW_FLEX)):
                 self._refuse(data, "paid request without a bucket tag", route, bucket, projected_usd)
-            if bucket == "M" and not (route == LITE_FLEX and stage == "followup"):
-                self._refuse(data, "bucket M is for the registered follow-up only", route, bucket, projected_usd)
+            line_m = {"followup": FOLLOWUP_USD, "sensitivity": SENSITIVITY_TOTAL_USD}
+            if bucket == "M" and not (route == LITE_FLEX and stage in line_m):
+                self._refuse(data, "bucket M is for the registered follow-ups only", route, bucket, projected_usd)
             if bucket is not None:
                 budgets = data["bucket_budgets_usd"]
                 if bucket not in budgets:
@@ -323,13 +341,13 @@ class SpendLedger:
                 bucket_reserved = self._reserved(data, bucket)
                 # D48 and D49 share H. Count in-flight reservations on each route.
                 if route.startswith("openrouter/google/gemini-"):
-                    if route == LITE_FLEX and stage == "followup":
+                    if route == LITE_FLEX and stage in line_m:
                         # Its own constant ceiling: no share of H, and a larger stored budget cannot raise it.
                         entry = self._bucket_entry(data, "M")
                         used = entry["expected_usd"] + self._reserved(data, "M") + projected_usd
                         used_worst = entry["worst_case_usd"] + self._reserved(data, "M", worst_case=True) + projected_worst
-                        if bucket != "M" or max(used, used_worst) > FOLLOWUP_USD + _EPS:
-                            self._refuse(data, f"the follow-up line stops at {FOLLOWUP_USD:.2f} USD", route, bucket, projected_usd)
+                        if bucket != "M" or max(used, used_worst) > line_m[stage] + _EPS:
+                            self._refuse(data, f"the follow-up line stops at {line_m[stage]:.2f} USD", route, bucket, projected_usd)
                         ceiling = math.inf
                     elif route == LITE_FLEX and stage in (None, "preflight", "pilot", "confirmatory"):
                         ceiling = 3.70 if stage == "confirmatory" else 0.90
@@ -342,7 +360,7 @@ class SpendLedger:
                     route_expected = model.get("usd", 0) + sum(r["usd"] for r in held) + projected_usd
                     route_worst = (model.get("worst_case_usd", model.get("usd", 0)) + projected_worst
                                    + sum(r.get("worst_case_usd", r["usd"]) for r in held))
-                    if (bucket != ("M" if stage == "followup" else "H") or max(route_expected, route_worst) > ceiling + _EPS
+                    if (bucket != ("M" if stage in line_m else "H") or max(route_expected, route_worst) > ceiling + _EPS
                             or spent + bucket_reserved + projected_usd > float(budgets[bucket]) + _EPS):
                         self._refuse(data, "Gemini Flex reserve exhausted or wrong bucket",
                                      route, bucket, projected_usd)
