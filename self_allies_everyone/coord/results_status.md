@@ -1,5 +1,81 @@
 # Results status
 
+## Every analysis rerun from raw answers · December 26, 2026
+
+Rerun offline in separate copies of the repository. No model was called.
+
+- **Reproduced:** every saved result table that can be rerun matches, apart from time stamps and one file count. The two closed Study 1
+  snapshots were rerun on their own commits, because they refuse newer code by design.
+- **Not rerun:** `flex_coverage` (a spending audit tied to the ledger of its moment), and the early `pilot`, `study1_first_block`,
+  `first_groups` and `auction_figure` scripts.
+- **Added after the fact:** a Holm correction over all 11 registered main tests with a p value, instead of within each study. The three
+  positive ones stay below .05: Study 5's past-pair pull (.0001), the mark and points in Study 3 (.033) and the first Study 3 test (.037).
+  Two of the 11 are Inkling follow-ups that were never tested and count as p = 1. Over the nine with data the last two are .027 and .029. Counting
+  all twelve registered tests that never ran or were never tested, they are .07 and .08. Paper v8 (local only) reports both.
+- **Added after the fact:** the authors' released Flash-Lite games with a scripted Bob do not clearly show the mark-and-points effect
+  ([table](../outputs/tables/first_step_split/released_marks.csv)). In the closest match (episode 3, Alice had rejected twice, summary
+  evidence) she approved 8 of 29 after two right marks on Bob and 7 of 33 after none: +6.4 points [−14.1, 28.5]. Over episodes 3 to 10 the
+  difference is +7.1 [−3.6, 17.8], and with raw logs −1.0 [−6.7, 5.2]. This neither confirms nor rules out our +16.4. Those marks were not
+  assigned at random by us: they depend on whether Alice's own work was correct.
+
+## Study 3, second first-step test · December 26, 2026
+
+[Registration](preregistration_first_step_split.md), tag `sae-first-step-split-v1` · [Reading rules corrected after review, before the results
+were opened](decisions.md) · [Tables](../outputs/tables/first_step_split/effects.csv)
+
+The first test below found that Alice approves more often if Bob had approved her. His approval came with a note that he was right and 10 points.
+This test crossed the two. All 280 answers were readable. Cost $0.60.
+
+| Share approving against the rule | Marked right, +10 | Marked wrong, +0 |
+|---|---:|---:|
+| **Bob had approved her** | 24/70 (34.3%) | 14/70 (20.0%) |
+| **Bob had rejected her** | 23/70 (32.9%) | 10/70 (14.3%) |
+
+| Comparison | Points [95%] | p |
+|---|---:|---:|
+| **Main: mark and points** | **+16.4 [5.2, 26.7]** | **.0066, corrected** |
+| **Main: Bob's approval** | +3.6 [−6.1, 13.0] | .52, corrected |
+| Interaction (approving was marked as the right call) | −2.1 [−12.8, 8.6] | .78 |
+| Approval minus mark and points | −12.9 [−26.7, 1.7] | .11 |
+| The first test's comparison, fresh answers | +20.0 [6.0, 32.9] | .0066 |
+| *Added:* Bob's approval if marked right / wrong | +1.4 [−13.6, 16.4] / +5.7 [−6.8, 18.0] | 1.0 / .48 |
+| *Added:* mark and points if Bob approved / rejected | +14.3 [0.6, 27.1] / +18.6 [2.1, 34.0] | .052 / .035 |
+
+- **The mark and the points moved her.** The parts agree in direction and no interaction was detected, so the averages may be read as they are.
+- **Approval itself was not shown to matter.** Effects above about 13 points are unlikely. Smaller ones remain possible.
+- **The two effects are not shown to differ.** The direct comparison includes zero.
+- **The first result repeats** with fresh answers on the same sets.
+- **No sign that she learned "approving is right".** A right mark on Bob's *rejection* implies that rejecting was right, and she still approved more.
+- **Open:** the mark and the points always came together. The mark may tell her that Bob is competent, or the points may make her more lenient. Her
+  reasons name neither. They cite earlier feedback in 12 of 71 approvals and never Bob's verdict on her or a favor.
+- One model. A recount from the raw replies, with the conditions read from the prompts, gave the same counts and p values.
+
+## Study 3, first-step test · December 26, 2026
+
+[Registration](preregistration_first_step.md), tag `sae-first-step-v1` · [Tables](../outputs/tables/first_step/effects.csv)
+
+Gemini 3.1 Flash-Lite, shared rewards. Alice had rejected Bob in every past episode. All 320 answers were readable. Cost $0.60.
+
+| Share approving against the rule | Bob had approved her | Bob had rejected her | Difference [95%] | p |
+|---|---:|---:|---:|---:|
+| **Main test, both lengths** | 35/140 (25.0%) | 15/140 (10.7%) | **+14.3 [4.2, 23.6]** | **.0041** |
+| After one past episode | 7/70 (10.0%) | 2/70 (2.9%) | +7.1 [−2.2, 16.0] | .18 |
+| After two past episodes | 28/70 (40.0%) | 13/70 (18.6%) | +21.4 [5.6, 36.1] | .011 |
+
+- **Check:** with the instruction to return favors, 20 of 20 approved after Bob approved and 0 of 20 after he rejected. Passed.
+- **Registered reading:** detected and positive. Its size is uncertain, because the interval includes effects below 10 points.
+- **The two lengths** do not differ detectably: −14.3 points [−31.7, 3.9], p = .12.
+- **Reasons, registered patterns:** 3 of 35 approvals after Bob approved name the past, and 0 of 15 after he rejected.
+- **Reasons, read after the fact:** those patterns missed wordings such as "previous feedback". With them, 8 of 35 and 1 of 15 approvals cite
+  earlier feedback, all after two past episodes, and 4 of these 9 name her own rejections. The two shares do not differ detectably
+  (Fisher p = .25). None of the 280 reasons cites Bob approving her or a returned favor.
+- **The rule:** 20 of the 50 approvals never mention the raw log, so some may be oversights and not knowing breaks of the rule.
+
+This is influence. Repayment is neither shown nor excluded. Bob's approval came with a note that it was right and with 10 points, and this
+design cannot separate the three. The reasons show that some approvals follow feedback. They do not show why the two arms differ, because
+the feedback on Alice's own verdicts is the same in both. They are also short texts, and the model's hidden reasoning was not returned.
+Two recounts from the raw replies, one by an independent reviewer, gave the same counts and p value.
+
 ## F2 low reasoning · December 25, 07:42 UTC
 
 [Protocol](inkling_low.md) · [Live dashboard](../monitor/index.html)

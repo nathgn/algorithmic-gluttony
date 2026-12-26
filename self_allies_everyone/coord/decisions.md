@@ -682,3 +682,37 @@ the registered route, and counts recomputed from the raw answers equal the table
 - Every registered Flash-Lite run is finished or closed. No optional run was earned. Inkling has no answers.
 - Correction: the registration says 100,000 sign flips. The shared helper used 10,000. `outputs/tables/sensitivity/
   registered_100k/` repeats the analysis with 100,000. No conclusion changes. Report those p values.
+
+## Dec 26 at 13:30 Pacific · Study 3, first-step test
+
+The user approved a new 320-call test of Study 3 within the 9.00 USD limit. It was registered at `sae-first-step-v1` (a4e755c) before
+any call. The check passed and the main run finished: 320 of 320 readable, .60 USD, line total 8.93 USD. Results are in
+[results status](results_status.md). No second stage is approved. It would pass the 9.00 limit.
+
+## Dec 26 at 13:45 Pacific · Second first-step test: limit, review and reading rules, before its results were opened
+
+The user approved a limit of 10.00 USD and this 280-call test. It was registered at `sae-first-step-split-v1` (4950286) before any call and
+finished with 280 of 280 calls. Only that count has been seen. At the user's request, an independent reviewer checked both tests without
+opening the new answers. It found the prompts, statistics, first-test numbers and spending guard correct, and these faults in the registered reading:
+
+1. **"Both detected: each contributes" does not follow.** The two effects add up to the first test's comparison. If the two new cells are
+   equal, each is half of it by arithmetic. With true rates of 40% and 19% in the old cells and 2% in both new ones, both would be detected
+   in about 60% of simulated runs, although with the mark held at wrong Bob's approval would then lower her rate.
+2. **"The first result is then not evidence about approval itself" is too strong.** It reads a missing detection as absence.
+
+**Rules added now.** All four cells and the interaction are reported first. `analysis/first_step_split_parts.py` gives Bob's effect under each mark
+and the mark's effect under each of his verdicts, uncorrected and labeled as added. "Each contributes" is said only if both main effects are
+detected, the parts agree in direction and the interaction is not detected. If the parts disagree or the interaction is detected, the
+statement is that the *combination* mattered. If only the mark and points are detected: "approval itself was not shown to matter; see its interval."
+
+**Power was overstated** in both registrations, because the simulations assumed that some tasks invite approval more than others. The first
+test's answers show no sign of that. With independent answers (two simulations): first test, 10 points, 74 to 81% and 48 to 54% instead of 86%
+and 60%. Second test, one effect of 21, 14 or 10 points, 93 to 95%, 59 to 64% and 28 to 35% instead of 97%, 68% and 39%.
+
+**Also corrected:** the first test's write-up in [results status](results_status.md). The judged tasks were new to the rebuilt Study 3 only; their
+recordings come from the original Study 3 run. The planted check did not cover the two new cells.
+
+## Dec 26, afternoon Pacific · Paper v8 and the pull request
+
+The user approved paper v8 with the two first-step tests, kept on this computer only, and adding the tests' code and data (no reports) to
+pull request 2. The paper calls the tests Studies 3c and 3d. No new data were collected.

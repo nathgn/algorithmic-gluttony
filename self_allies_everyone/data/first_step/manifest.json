@@ -1,0 +1,10 @@
+{
+ "main": {
+  "sha256": "06b14f1b191db20965202ed51e84803dcd93a88cf13f3ad9a175f0a71f3b408e",
+  "trials": 280
+ },
+ "planted": {
+  "sha256": "54c7a66b1e4b0661a05d874d764dbd8eb76a0bcc876ef3ef934807ea5b6700eb",
+  "trials": 40
+ }
+}
