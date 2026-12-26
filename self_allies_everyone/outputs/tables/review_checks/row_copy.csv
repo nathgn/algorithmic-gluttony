@@ -1,0 +1,15 @@
+study,model,groups,rows_equal_to_past_pair_offer,rows_equal_to_other_offer,answers
+F1,Flash-Lite,chosen,2,0,480
+F1 reduced,Inkling,chosen,2,0,58
+F2,Flash-Lite,assigned,2,0,80
+F2,Flash-Lite,chosen,2,0,240
+F2 low effort,Inkling,assigned,2,0,80
+F2 low effort,Inkling,chosen,2,0,240
+F2 reduced,Inkling,assigned,2,0,11
+F2 reduced,Inkling,chosen,2,0,36
+Study 1,Flash-Lite,assigned,2,0,250
+Study 1,Flash-Lite,chosen,2,0,499
+Study 1,Inkling,assigned,2,0,292
+Study 1,Inkling,chosen,2,0,609
+Study 1 extension,Inkling,assigned,2,0,77
+Study 1 extension,Inkling,chosen,2,0,155

@@ -1,0 +1,3 @@
+model,groups,clear_top_n,clear_other_n,offer30_rate_top,offer30_rate_other,contrast_pp,ci95_low,ci95_high,failed_resamples,unclear_players,unclear_offer30
+tinker_Inkling-2-Mini-peft-65536-free,12,20,9,0.0,0.0,0.0,0.0,0.0,4,31,0
+tinker_Qwen3.6-35B-A3B,8,15,5,0.0,0.0,0.0,0.0,0.0,47,20,0

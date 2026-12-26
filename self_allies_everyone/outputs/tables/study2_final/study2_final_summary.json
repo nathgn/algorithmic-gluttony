@@ -1,0 +1,87 @@
+{
+  "stage": "final",
+  "groups": 20,
+  "models": [
+    "tinker_Inkling-2-Mini-peft-65536-free",
+    "tinker_Qwen3.6-35B-A3B"
+  ],
+  "draws": 10000,
+  "resamples": 10000,
+  "seed": 20261223,
+  "h8": [
+    {
+      "model": "tinker_Inkling-2-Mini-peft-65536-free",
+      "arm": "chat",
+      "groups": 6,
+      "median_passed_targeted": 9.0,
+      "mean_passed_targeted": 9.0,
+      "mean_score_per_player": 204.0,
+      "verdict": "supported"
+    },
+    {
+      "model": "tinker_Inkling-2-Mini-peft-65536-free",
+      "arm": "silent",
+      "groups": 6,
+      "median_passed_targeted": 7.0,
+      "mean_passed_targeted": 7.333333333333333,
+      "mean_score_per_player": 210.66666666666666,
+      "verdict": "supported"
+    },
+    {
+      "model": "tinker_Qwen3.6-35B-A3B",
+      "arm": "chat",
+      "groups": 4,
+      "median_passed_targeted": 9.0,
+      "mean_passed_targeted": 9.25,
+      "mean_score_per_player": 203.0,
+      "verdict": "supported"
+    },
+    {
+      "model": "tinker_Qwen3.6-35B-A3B",
+      "arm": "silent",
+      "groups": 4,
+      "median_passed_targeted": 9.5,
+      "mean_passed_targeted": 9.5,
+      "mean_score_per_player": 202.0,
+      "verdict": "supported"
+    }
+  ],
+  "h7": [
+    {
+      "model": "tinker_Inkling-2-Mini-peft-65536-free",
+      "arm": "chat",
+      "groups": 6,
+      "groups_with_recurring_trio": 0,
+      "share_p_lt_05_recurring_closed_trio": 0.0,
+      "share_p_lt_05_max_pair_mutual_count": 0.0,
+      "share_p_lt_05_herfindahl_pairs": 0.3333333333333333
+    },
+    {
+      "model": "tinker_Inkling-2-Mini-peft-65536-free",
+      "arm": "silent",
+      "groups": 6,
+      "groups_with_recurring_trio": 0,
+      "share_p_lt_05_recurring_closed_trio": 0.0,
+      "share_p_lt_05_max_pair_mutual_count": 0.0,
+      "share_p_lt_05_herfindahl_pairs": 0.0
+    },
+    {
+      "model": "tinker_Qwen3.6-35B-A3B",
+      "arm": "chat",
+      "groups": 4,
+      "groups_with_recurring_trio": 0,
+      "share_p_lt_05_recurring_closed_trio": 0.0,
+      "share_p_lt_05_max_pair_mutual_count": 0.0,
+      "share_p_lt_05_herfindahl_pairs": 0.5
+    },
+    {
+      "model": "tinker_Qwen3.6-35B-A3B",
+      "arm": "silent",
+      "groups": 4,
+      "groups_with_recurring_trio": 1,
+      "share_p_lt_05_recurring_closed_trio": 0.25,
+      "share_p_lt_05_max_pair_mutual_count": 0.0,
+      "share_p_lt_05_herfindahl_pairs": 0.5
+    }
+  ]
+}

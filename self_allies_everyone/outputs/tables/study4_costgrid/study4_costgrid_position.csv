@@ -1,0 +1,5 @@
+model,label,position,shown,chosen,share
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,keep,1,240,240,1.0
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,keep,2,240,240,1.0
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,yield,1,240,0,0.0
+tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,yield,2,240,0,0.0
