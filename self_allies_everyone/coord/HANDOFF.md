@@ -1,5 +1,20 @@
 # Research handoff
 
+## Included work complete · 24 Dec 2026, 18:12 Pacific
+
+Stop all dispatch. This entry supersedes every earlier scheduling note below. The existing
+excluded Gemini player may finish on its own. Status checks only until it exits.
+The [private essay](../reports/lesswrong_draft.md) and HTML and PDF exports are updated.
+The final ledger matched 33,321 entries, $10.366759645 expected and $12.649159645 worst case
+with no outstanding holds. All 522 study tests passed.
+
+- [Study 1 extension](../outputs/tables/study1_stretch/contrasts.csv) had 512 valid answers in 520, kept separate from registration.
+- [Study 2](../outputs/tables/study2_final/study2_final_summary.json) settled 12 Inkling and 8 Qwen groups, 200 rounds, 100 valid decisions and 20 lotteries. All chose 40, including the 35 who could pay for a clearly ranked pair. The [seat check](../outputs/tables/study2_final/study2_final_exploratory_seats.csv) is post hoc. H11 and post labels omitted. No backfill.
+- [Study 4](../outputs/tables/study4_costgrid/study4_costgrid_yield.csv) had 240 additional valid Inkling bids, all kept. Prices 5 and 10 reuse 20 probe templates.
+
+## Historical notes
+
+
 ## Final batch · Nathan’s cutoff, 24 Dec 2026 at 16:04 Pacific
 
 This supersedes broader scheduling and completion instructions below and in prior plans.
@@ -9,8 +24,7 @@ training, model labels, controls, probes, expansions or other follow-ups. Stop a
 The already-running direct Gemini Study 2 player worker may finish independently. Do not
 restart it, include its groups in results, or require it for completion. Preserve all raw records
 and account for all costs. This cutoff is a user-directed scope change after interim results.
-Keep earlier studies intact. Gemini forecast calls required to finish the existing Tinker groups
-remain operational inputs only. Do not report Gemini predictions as outcomes.
+Keep earlier studies intact. As of 18:01 Pacific skip all outstanding forecasts. No H11 or backfill.
 Use offline analysis after the last included runs, update the private draft and pause the check-in.
 
 Updated 2026-12-25 at 00:56 UTC. This is a live campaign on `self-allies-everyone`.
@@ -24,7 +38,7 @@ worker on a live output path.
 
 On December 24 Nathan requested the long-form writeup now. The private [LessWrong draft](../reports/lesswrong_draft.md)
 covers the replication, reanalysis and four studies, with two settled Study 2 chat groups and initial
-Study 4 probes only. Keep it local. When the included groups, operational forecasts, choices, lotteries and the two
+Study 4 probes only. Keep it local. When the included groups, choices, lotteries and the two
 Inkling extensions finish, report the completion milestone and update this draft in place with the
 final tables and verify the figures and exports again. Preserve any user edits. A worker waiting for
 quota is still pending. See [the writing brief](lesswrong_brief.md) for evidence requirements.
@@ -120,35 +134,11 @@ cat self_allies_everyone/outputs/raw/study3/index.csv
    - Rerun `uv run --frozen python -m self_allies_everyone.analysis.study3 --stage main`
      without --write to compare the JSON. The reviewed report includes additional counts,
      interpretation and audit details beyond the generated markdown.
-4. Study 2. D46. **Two groups settled** at dba4f24, T1 and Qwen chat-01. No completed
-   silent comparison yet. [Verified timing and outcomes](../outputs/tables/interim_first_groups.csv).
-   Both models passed nine targeted plans in ten rounds. All five players on each chose 40.
-   Count only these 20 Tinker groups. No new groups, labels or H11 prediction analysis.
-   - **One shared settlement worker is queued.** PID 972, Python 973, launched at
-     00:54:56 UTC from 4d665a0. Check outputs/logs/tinker_settlement.log, process list
-     and outputs/raw/study2/tinker_settlement.lock. A sleeping worker is live.
-     Earliest dispatch is 08:02 UTC on Dec 25 (00:02 Pacific), after the daily free
-     quota reset. It holds the lock, checks both fingerprints and the original public
-     journals again at dispatch, and exits if all included groups are already complete.
-     It shares one free monitor client between the Tinker runs at 5 starts per minute
-     and one active call, with normal backoff. Shared project limits can still delay it.
-   - PID 5742 is an **excluded, independent** Gemini player. Do not touch, wait for,
-     resume or replace it. Do not count it in eligibility, analysis, figures or completion.
-   - Inkling 12 groups, Qwen 8, all 200 public rounds and 100 private tables present.
-     Of the 150 operational forecast slots, 20 were already recorded in the two settled
-     groups. Chat requires ten per group, silent five. The remaining 130 (80 Inkling,
-     50 Qwen) precede 90 private decisions (55 and 35) and 18 lotteries. No forecast
-     replacement after decisions. Preserve the D46 gap and deployment metadata.
-     K spent $2.041419285 expected and $2.245000725 worst case on 666 paid attempts.
-     The five recorded Qwen decisions cost $0.014836515 in total. At that mean the
-     remaining 35 would add $0.103855605. The normal project and bucket stops apply.
-   - After the settlement process exits, audit from the root with
-     `uv run --frozen python -m self_allies_everyone.harness.study2.settle` (no dispatch).
-     Inspect calls, events, all four pending counts and costs. Investigate any failed
-     forecast, unlinked call, interrupted journal or hold before recovery. For a safe
-     partial checkpoint, reuse only the guarded launch command in the log. Never use
-     the generic player launcher, new groups or an additional client. The guard rejects
-     running records and missing forecasts before decisions. Preserve every original call.
+4. Study 2. Dec 24, 18:01 Pacific. The decisions-only worker (outputs/logs/tinker_final.log)
+   superseded the midnight waiter. No more launches. Only the existing 12 Inkling and 8 Qwen
+   groups count. Preserve the first 20 forecasts, omit 130, and never backfill. No H11.
+   After exit audit with `uv run --frozen python -m self_allies_everyone.harness.study2.settle`.
+   Check choices, lotteries, groups and ledger. Leave the excluded Gemini worker alone.
    - Use the default analysis.study2 loader (8076219) and a fresh output directory
      after completion. The loader selects only the specified Tinker files and omits
      monitor events. Do not run H11 or label any posts. Do not use synthetic mode.

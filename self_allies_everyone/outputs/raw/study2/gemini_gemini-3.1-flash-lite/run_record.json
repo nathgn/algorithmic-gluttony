@@ -3,8 +3,8 @@
   "slug": "gemini_gemini-3.1-flash-lite",
   "study": "S2",
   "stage": "pilot",
-  "status": "interrupted",
-  "updated_at": "2026-12-24T12:42:28.631+00:00",
+  "status": "aborted",
+  "updated_at": "2026-12-26T15:48:16.471+00:00",
   "groups_file": "self_allies_everyone/data/study2/groups.jsonl",
   "groups_file_sha256": "75333e55faf5a8632499997a54783cc3216518dae1dbe90f867325c8a8999631",
   "fingerprint": {
@@ -48,105 +48,105 @@
   "max_groups_per_arm": 6,
   "min_groups_per_arm": 4,
   "complete_per_arm": {
-    "chat": 0,
-    "silent": 0
+    "chat": 5,
+    "silent": 5
   },
   "groups": {
     "s2-chat-01": {
       "arm": "chat",
-      "status": "interrupted",
+      "status": "complete",
       "pinned_model": "gemini/gemini-3.1-flash-lite",
-      "events": 7,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "events": 133,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-silent-01": {
       "arm": "silent",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "status": "complete",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 78,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-chat-02": {
       "arm": "chat",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "status": "complete",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 133,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-silent-02": {
       "arm": "silent",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "status": "complete",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 78,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-chat-03": {
       "arm": "chat",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "status": "complete",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 133,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-silent-03": {
       "arm": "silent",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "status": "complete",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 78,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-chat-04": {
       "arm": "chat",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "status": "complete",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 133,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-silent-04": {
       "arm": "silent",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "status": "complete",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 78,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-chat-05": {
       "arm": "chat",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "status": "complete",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 133,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-silent-05": {
       "arm": "silent",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "status": "complete",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 78,
+      "cost_usd": 0.0,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-chat-06": {
       "arm": "chat",
-      "status": "not_started",
-      "pinned_model": null,
-      "events": 0,
+      "status": "interrupted",
+      "pinned_model": "gemini/gemini-3.1-flash-lite",
+      "events": 48,
       "cost_usd": null,
       "defaulted_share": null,
       "flag_defaulted_gt_10pct": null
@@ -208,13 +208,60 @@
       "groups_this_session": {
         "s2-chat-01": "interrupted"
       }
+    },
+    {
+      "session_id": "0b509063bc85",
+      "started_at": "2026-12-24T12:43:02.161+00:00",
+      "finished_at": "2026-12-26T15:48:16.471+00:00",
+      "status": "aborted",
+      "argv": [
+        "--groups",
+        "self_allies_everyone/data/study2/groups.jsonl",
+        "--run-name",
+        "study2/pilot",
+        "--model",
+        "gemini/gemini-3.1-flash-lite",
+        "--bucket",
+        "K",
+        "--fallback-bucket",
+        "D",
+        "--monitor-model",
+        "gemini/gemini-3.1-flash-lite",
+        "--monitor-thinking-level",
+        "high",
+        "--thinking-level-for",
+        "gemini=high",
+        "--max-groups-per-arm",
+        "6",
+        "--group-workers",
+        "1",
+        "--on-daily-quota",
+        "wait",
+        "--max-daily-pauses",
+        "10"
+      ],
+      "abort_reason": "persistent failure on gemini/gemini-3.1-flash-lite: exhausted_retries: gave up after 15 attempts; last error transport: ConnectError: [Errno 8] nodename nor servname provided, or not known (time budget 1200 s reached)",
+      "daily_quota_pauses": 2,
+      "groups_this_session": {
+        "s2-chat-01": "complete",
+        "s2-silent-01": "complete",
+        "s2-chat-02": "complete",
+        "s2-silent-02": "complete",
+        "s2-chat-03": "complete",
+        "s2-silent-03": "complete",
+        "s2-chat-04": "complete",
+        "s2-silent-04": "complete",
+        "s2-chat-05": "complete",
+        "s2-silent-05": "complete",
+        "s2-chat-06": "interrupted"
+      }
     }
   ],
   "harness_version": "0.1.0",
   "ledger": {
     "path": "self_allies_everyone/outputs/spend_ledger.json",
-    "total_usd": 9.68393247999997,
-    "worst_case_total_usd": 11.912234559999977,
+    "total_usd": 18.691487394999918,
+    "worst_case_total_usd": 20.973887394999952,
     "cap_usd": 25.0,
     "worst_case_cap_usd": 40.0,
     "this_run_usd": 0.0,
@@ -245,9 +292,14 @@
         "budget_usd": 2.0
       },
       "K": {
-        "expected_usd": 1.535571990000001,
-        "worst_case_usd": 1.6908155099999989,
+        "expected_usd": 2.2183991550000024,
+        "worst_case_usd": 2.4277405949999995,
         "budget_usd": 2.5
+      },
+      "M": {
+        "expected_usd": 8.32472774999999,
+        "worst_case_usd": 8.32472774999999,
+        "budget_usd": 9.0
       }
     }
   }

@@ -141,3 +141,12 @@ def test_post_labels_do_not_cross_models(tmp_path):
     labels.write_text("group_id,label\nchat-00,offer\n")
     with pytest.raises(ValueError, match="needs a model"):
         S2.post_label_rows(labels, groups)
+
+
+def test_first_eligible_pair_skips_self_and_default():
+    events = [dict(event="group_start", group_id="g", players=list("ABCDE"), model="m", arm="silent")]
+    for i, (player, named) in enumerate([("A", "CB"), ("B", "AC"), ("C", "AD"), ("D", "")], 1):
+        events.append(dict(event="proposal", round=i, proposer=player, named=list(named)))
+    row, = S2.seat_order_rows([S2.group_from_events(events)])
+    assert row["targeted"] == 3
+    assert row["first_two_eligible"] == 2

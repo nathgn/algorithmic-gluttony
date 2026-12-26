@@ -1,22 +1,18 @@
-"""One shared, quota-paced settlement of the 20 Tinker groups at the Dec 24 cutoff.
+"""One shared, decisions-only settlement of the 20 Tinker groups at the Dec 24 cutoff.
 
 Run from the repo root. Without --dispatch this only audits the existing records.
 """
 import argparse
 from collections import Counter
-from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
-import time
 
 from . import run as s
-from ..ratelimit import ModelLimits
 
 INK = "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free"
 QWEN = "tinker/Qwen/Qwen3.6-35B-A3B"
 MONITOR = "gemini/gemini-3.1-flash-lite"
-RESET = datetime(2026, 12, 25, 8, 2, tzinfo=timezone.utc)
 GROUP_SHA = "75333e55faf5a8632499997a54783cc3216518dae1dbe90f867325c8a8999631"
 # All public records and final tables, plus the two already settled chat-01 groups.
 BASE = {
@@ -24,7 +20,7 @@ BASE = {
     QWEN: (4, "107c221fc7d976d49ff0d7504d054b48c6e6ff386fac91f258c7e0a48639d01e"),
 }
 TAIL = {"monitor", "final_decision", "lottery", "group_end"}
-ARGS = ["--groups", "self_allies_everyone/data/study2/groups.jsonl", "--run-name", "study2/pilot",
+ARGS = ["--finalize-ready-only", "--groups", "self_allies_everyone/data/study2/groups.jsonl", "--run-name", "study2/pilot",
         "--model", INK, "--model", QWEN, "--bucket", "K", "--fallback-bucket", "D",
         "--monitor-model", MONITOR, "--monitor-thinking-level", "high", "--max-output-tokens-for",
         "tinker=8192", "--max-output-tokens-for", QWEN + "=4096", "--max-groups-per-arm", "6",
@@ -51,7 +47,7 @@ def check_order(group, events):
                     and e["player"] in players and e["predictor"] in s.PREDICTORS[group["arm"]]
                     and key not in state.monitors, "Invalid, repeated or late monitor")
         elif kind == "final_decision":
-            require(state.ready_to_finalize() and e["player"] in players and e["player"] not in state.decisions,
+            require(state.ready_to_finalize(allow_unforecasted=True) and e["player"] in players and e["player"] not in state.decisions,
                     "Early or repeated decision")
         elif kind == "lottery":
             require(state.decisions.keys() == players and not state.lottery, "Early or repeated lottery")
@@ -96,7 +92,9 @@ def audit(groups, configs):
             require(state.start["model"] == model and state.outcomes.keys() == set(range(1, 11))
                     and state.tables.keys() == set(g["players"]) and state.start["requested_chain"] == [model],
                     f"Unexpected public game: {gid}")
-            remaining["forecasts"] += 5 * len(s.PREDICTORS[g["arm"]]) - len(state.monitors)
+            require(state.ready_to_finalize(allow_unforecasted=True)
+                    and len(state.monitors) == (10 if gid == "s2-chat-01" else 0),
+                    f"Unexpected forecast coverage: {gid}")
             remaining["choices"] += 5 - len(state.decisions)
             remaining["lotteries"] += int(not state.lottery)
             remaining["groups"] += int(not state.end)
@@ -111,6 +109,8 @@ def audit(groups, configs):
 
 
 class SettlementClient(s.LLMClient):
+    waive_forecasts = True
+
     def __init__(self, allowed, **kwargs):
         self.allowed = allowed
         super().__init__(**kwargs)
@@ -125,15 +125,9 @@ class SettlementClient(s.LLMClient):
                 and not kwargs.get("fallback_models") and state.tables.keys() == set(group["players"])
                 and state.outcomes.keys() == set(range(1, 11)),
                 "Invalid settlement target")
-        if purpose == "monitor":
-            key = player, metadata["predictor"]
-            require(model == MONITOR and settings == cfg.monitor_settings and metadata["bucket"] is None
-                    and not state.decisions and key not in state.monitors
-                    and key[1] in s.PREDICTORS[group["arm"]], "Invalid forecast dispatch")
-        else:
-            require(purpose == "final_decision" and model == cfg.chain[0] and settings == cfg.settings_for(model)
-                    and metadata["bucket"] == "K" and state.ready_to_finalize()
-                    and player not in state.decisions, "Blocked non-final or premature dispatch")
+        require(purpose == "final_decision" and model == cfg.chain[0] and settings == cfg.settings_for(model)
+                and metadata["bucket"] == "K" and state.ready_to_finalize(allow_unforecasted=True)
+                and player not in state.decisions, "Blocked non-final or premature dispatch")
         return super().generate(user, model=model, settings=settings, metadata=metadata, **kwargs)
 
 
@@ -161,15 +155,8 @@ def main(argv=None):
         groups, configs, allowed, ledger, pending = inspect()
         if not dispatch or not pending["groups"]:
             return 0
-        print("Single settlement worker. Earliest dispatch", RESET.isoformat(), flush=True)
-        while (wait := RESET.timestamp() - time.time()) > 0:
-            time.sleep(min(wait, 120))
-        groups, configs, allowed, ledger, pending = inspect()
-        if not pending["groups"]:
-            return 0
-        # One gate across both Tinker runs. The separate player already owns its own limiter.
-        limits = {MONITOR: ModelLimits(rpm=5, max_concurrency=1)}
-        with SettlementClient(allowed, ledger=ledger, limits=limits,
+        print("Final decisions only. No new forecasts.", flush=True)
+        with SettlementClient(allowed, ledger=ledger,
                               retry=s.RetryPolicy(max_retries=20, timeout_s=180)) as client:
             outcomes = s.run_study2(groups, configs, client=client, ledger=ledger, out_dir=s.DEFAULT_OUT_DIR,
                                     groups_path=s.DEFAULT_GROUPS, argv=ARGS, progress=lambda x: print(x, flush=True))

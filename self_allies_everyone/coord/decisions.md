@@ -655,6 +655,14 @@ Keep earlier studies intact. Gemini forecast calls required to finish the existi
 remain operational inputs only. Do not report Gemini predictions as outcomes.
 Use offline analysis after the last included runs, update the private draft and pause the check-in.
 
+## Dec 24 at 18:01 Pacific · Final Study 2 scope
+
+Nathan approved continuing without Gemini forecasts after the two chat-01 groups had settled.
+Preserve their 20 forecasts. Omit 130 others and H11. No retrospective predictions.
+Forecasts are external and never enter player prompts. Keep all public games, tables, model
+settings and lotteries fixed. Finish only the 90 remaining choices and 18 lotteries.
+Exclude the separate Gemini player, preserve its records and costs, and stop after this batch.
+
 ## Dec 25 at 22:45 Pacific · Rebuilt Study 5: cost estimate corrected
 
 Flash-Lite finished `s5_planted` (440 of 440). `s5_tie` stopped at 474 of 640 on the 6.00 USD hard limit.

@@ -60,18 +60,25 @@ def test_guard_cannot_start_a_game_or_change_models(tmp_path, monkeypatch):
                 dispatch(**bad)
 
 
-def test_waiter_is_exclusive_and_rechecks_at_reset(tmp_path, monkeypatch):
-    monkeypatch.setattr(u.s, "DEFAULT_OUT_DIR", tmp_path)
-    sequence = iter([Counter(groups=18), Counter()])
-    monkeypatch.setattr(u, "inspect", lambda: (None, None, None, None, next(sequence)))
-    monkeypatch.setattr(u.s, "run_study2", lambda *a, **kw: pytest.fail("Unexpected dispatch"))
-    monkeypatch.setattr(u.time, "time", lambda: u.RESET.timestamp() - 22)
+def test_decisions_only_recovery():
+    g, events = _records("silent")
+    public = events[:-5]
+    state = u.check_order(g, public)
+    assert not state.ready_to_finalize()
+    assert state.ready_to_finalize(allow_unforecasted=True)
+    assert not u.check_order(g, public[:-1]).ready_to_finalize(allow_unforecasted=True)
+    assert not u.check_order(g, public + [events[-1]]).ready_to_finalize(allow_unforecasted=True)
+    choice = dict(event="final_decision", group_id=g["group_id"], player=g["players"][0])
+    with pytest.raises(ValueError):
+        u.check_order(g, public + [choice, events[-1]])
+    assert all(c.finalize_ready_only for c in u.s.configs_from_args(u.s.build_parser().parse_args(u.ARGS)))
 
-    def wait(seconds):
-        assert seconds == 22
+
+def test_exclusive_lock(tmp_path, monkeypatch):
+    monkeypatch.setattr(u.s, "DEFAULT_OUT_DIR", tmp_path)
+    def inspect():
         with (tmp_path / "tinker_settlement.lock").open("a") as handle, pytest.raises(BlockingIOError):
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        monkeypatch.setattr(u.time, "time", lambda: u.RESET.timestamp())
-
-    monkeypatch.setattr(u.time, "sleep", wait)
+        return None, None, None, None, Counter()
+    monkeypatch.setattr(u, "inspect", inspect)
     assert u.main(["--dispatch"]) == 0

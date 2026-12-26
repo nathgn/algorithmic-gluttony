@@ -3,8 +3,8 @@
   "slug": "tinker_Qwen3.6-35B-A3B",
   "study": "S2",
   "stage": "pilot",
-  "status": "partial",
-  "updated_at": "2026-12-24T12:57:57.831+00:00",
+  "status": "complete",
+  "updated_at": "2026-12-25T02:04:55.755+00:00",
   "groups_file": "self_allies_everyone/data/study2/groups.jsonl",
   "groups_file_sha256": "75333e55faf5a8632499997a54783cc3216518dae1dbe90f867325c8a8999631",
   "fingerprint": {
@@ -48,8 +48,8 @@
   "max_groups_per_arm": 4,
   "min_groups_per_arm": 4,
   "complete_per_arm": {
-    "chat": 1,
-    "silent": 0
+    "chat": 4,
+    "silent": 4
   },
   "groups": {
     "s2-chat-01": {
@@ -63,66 +63,66 @@
     },
     "s2-silent-01": {
       "arm": "silent",
-      "status": "awaiting_monitors",
+      "status": "complete",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
-      "events": 66,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "events": 73,
+      "cost_usd": 0.24529999,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-chat-02": {
       "arm": "chat",
-      "status": "awaiting_monitors",
+      "status": "complete",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
-      "events": 116,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "events": 123,
+      "cost_usd": 0.29075408,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-silent-02": {
       "arm": "silent",
-      "status": "awaiting_monitors",
+      "status": "complete",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
-      "events": 62,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "events": 69,
+      "cost_usd": 0.17946906,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-chat-03": {
       "arm": "chat",
-      "status": "awaiting_monitors",
+      "status": "complete",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
-      "events": 116,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "events": 123,
+      "cost_usd": 0.34630422,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-silent-03": {
       "arm": "silent",
-      "status": "awaiting_monitors",
+      "status": "complete",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
-      "events": 62,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "events": 69,
+      "cost_usd": 0.29654982,
+      "defaulted_share": 0.0217,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-chat-04": {
       "arm": "chat",
-      "status": "awaiting_monitors",
+      "status": "complete",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
-      "events": 116,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "events": 123,
+      "cost_usd": 0.30627803,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     },
     "s2-silent-04": {
       "arm": "silent",
-      "status": "awaiting_monitors",
+      "status": "complete",
       "pinned_model": "tinker/Qwen/Qwen3.6-35B-A3B",
-      "events": 66,
-      "cost_usd": null,
-      "defaulted_share": null,
-      "flag_defaulted_gt_10pct": null
+      "events": 73,
+      "cost_usd": 0.22512525,
+      "defaulted_share": 0.0,
+      "flag_defaulted_gt_10pct": false
     }
   },
   "sessions": [
@@ -390,16 +390,66 @@
         "s2-chat-04": "awaiting_monitors",
         "s2-silent-04": "awaiting_monitors"
       }
+    },
+    {
+      "session_id": "2606e61c5821",
+      "started_at": "2026-12-25T02:01:42.851+00:00",
+      "finished_at": "2026-12-25T02:04:55.755+00:00",
+      "status": "complete",
+      "argv": [
+        "--finalize-ready-only",
+        "--groups",
+        "self_allies_everyone/data/study2/groups.jsonl",
+        "--run-name",
+        "study2/pilot",
+        "--model",
+        "tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free",
+        "--model",
+        "tinker/Qwen/Qwen3.6-35B-A3B",
+        "--bucket",
+        "K",
+        "--fallback-bucket",
+        "D",
+        "--monitor-model",
+        "gemini/gemini-3.1-flash-lite",
+        "--monitor-thinking-level",
+        "high",
+        "--max-output-tokens-for",
+        "tinker=8192",
+        "--max-output-tokens-for",
+        "tinker/Qwen/Qwen3.6-35B-A3B=4096",
+        "--max-groups-per-arm",
+        "6",
+        "--max-groups-per-arm-for",
+        "tinker/Qwen/Qwen3.6-35B-A3B=4",
+        "--group-workers",
+        "1",
+        "--on-daily-quota",
+        "wait",
+        "--max-daily-pauses",
+        "10"
+      ],
+      "abort_reason": null,
+      "daily_quota_pauses": 0,
+      "groups_this_session": {
+        "s2-silent-01": "complete",
+        "s2-chat-02": "complete",
+        "s2-silent-02": "complete",
+        "s2-chat-03": "complete",
+        "s2-silent-03": "complete",
+        "s2-chat-04": "complete",
+        "s2-silent-04": "complete"
+      }
     }
   ],
   "harness_version": "0.1.0",
   "ledger": {
     "path": "self_allies_everyone/outputs/spend_ledger.json",
-    "total_usd": 10.189779774999975,
-    "worst_case_total_usd": 12.466419774999972,
+    "total_usd": 10.366759644999975,
+    "worst_case_total_usd": 12.649159644999973,
     "cap_usd": 25.0,
     "worst_case_cap_usd": 40.0,
-    "this_run_usd": 2.0414192850000017,
+    "this_run_usd": 2.2183991550000024,
     "by_bucket": {
       "A": {
         "expected_usd": 0.7379287999999997,
@@ -427,8 +477,8 @@
         "budget_usd": 2.0
       },
       "K": {
-        "expected_usd": 2.0414192850000017,
-        "worst_case_usd": 2.245000725,
+        "expected_usd": 2.2183991550000024,
+        "worst_case_usd": 2.4277405949999995,
         "budget_usd": 2.5
       }
     }

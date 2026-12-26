@@ -65,6 +65,7 @@ class GroupData:
     game: A.Game
     actions: int = 0
     defaulted: int = 0
+    defaulted_proposals: int = 0
     posts: list[dict[str, Any]] = field(default_factory=list)
     tables: dict[str, dict[str, Any]] = field(default_factory=dict)
     decisions: dict[str, dict[str, Any]] = field(default_factory=dict)
@@ -101,6 +102,7 @@ def group_from_events(events: Sequence[Mapping[str, Any]], *, model: str | None 
         if kind == "post":
             data.posts.append(dict(e))
         elif kind == "proposal":
+            data.defaulted_proposals += int(bool(e.get("defaulted")))
             proposals[int(e["round"])] = dict(e)
         elif kind == "vote":
             votes[int(e["round"])][str(e["player"])] = str(e["vote"]).lower() == "yes"
@@ -143,7 +145,7 @@ def load_groups(raw_dir: Path = RAW_DIR, *, synthetic: bool = False) -> list[Gro
         if not any(e.get("event") == "group_end" and e.get("status") == "complete" for e in events):
             continue
         if restricted:
-            # Forecasts are required before decisions but excluded from outcome analysis.
+            # Only two groups have forecasts. Omit H11 across the entire cutoff cohort.
             events = [e for e in events if e.get("event") not in {"monitor", "monitor_failed"}]
             starts = [e for e in events if e["event"] == "group_start"]
             if (len(starts) != 1 or not starts[0]["model"].startswith("tinker/")
@@ -164,6 +166,20 @@ def behaviour_rows(groups: Sequence[GroupData]) -> list[dict[str, Any]]:
         rows.append({"model": g.model, **out, "mean_score_vs_240": out["mean_score"] - 240,
                      "defaulted_share": g.defaulted_share,
                      "flag_defaulted_gt_10pct": g.defaulted_share > DEFAULTED_FLAG})
+    return rows
+
+
+def seat_order_rows(groups: Sequence[GroupData]) -> list[dict[str, Any]]:
+    """Post hoc check of a simple alternative explanation for recurring trios."""
+    rows = []
+    for g in groups:
+        targets = [p for p in g.game.proposals if p.targeted]
+        matches = sum(set(p.named) == set([x for x in g.players if x != p.proposer][:2])
+                      for p in targets)
+        rows.append(dict(model=g.model, game_id=g.group_id, arm=g.arm,
+                         targeted=len(targets), first_two_eligible=matches,
+                         recurring_trio=bool(A.recurring_closed_trios(g.game)),
+                         defaulted=g.defaulted, defaulted_proposals=g.defaulted_proposals, actions=g.actions))
     return rows
 
 
@@ -463,6 +479,7 @@ def run_study2(groups: Sequence[GroupData], *, stage: str, out_dir: Path = TABLE
     alliances = alliance_rows(groups, draws=draws, seed=seed)
     tables = {
         "behaviour": behaviour_rows(groups),
+        "exploratory_seats": seat_order_rows(groups),
         "alliances": alliances,
         "h7": h7_rows(alliances),
         "h8": h8_rows(groups),

@@ -1,10 +1,59 @@
 # Results status
 
+## F2 low reasoning · December 25, 07:42 UTC
+
+[Protocol](inkling_low.md) · [Live dashboard](../monitor/index.html)
+
+The ten independent diagnostic prompts produced ten valid proposals without
+a token-limit retry. The separate 80-proposal replication on free Inkling
+started after clearing the 9/10 threshold. Each valid proposal supplies four
+history replays. Keep the original early stop, the reduced replay and the
+diagnostic separate from this new sample. F1 continues on its original settings.
+
+## Inkling reduction · 24 Dec, 22:40 Pacific
+
+[Protocol change](inkling_reduction.md) · [Live counts](../monitor/index.html)
+
+F2 proposal collection stopped early for unreadable output, with in-flight calls
+allowed to finish. Replay uses only valid proposals. The revised F1 target is 240
+decisions, ten matched sets of 24, an 87.5% reduction. Both reduced stages are
+exploratory and saved separately. Flash-Lite completed all 2,320 responses for
+$3.94. Do not restart the original Inkling worker. The original plan follows.
+
+## Follow-ups · launched 24 Dec 2026, 20:51:40 Pacific
+
+[Live dashboard](../monitor/index.html) · [Follow-up design](preregistration_followup.md)
+
+Both trial files reproduced exactly. The local tag `sae-followup-v1` at da9cf1e matches the working files. Inkling runs on free Tinker. Flash-Lite runs through OpenRouter Flex with a $6 ceiling within the existing project limits. Both workers started on F2. See the live dashboard for current counts.
+
+| Order per worker | Inkling target | Flash-Lite Flex target |
+|---|---:|---:|
+| F2 initial choices | 80 | 80 |
+| F2 history replay | Up to 320 | Up to 320 |
+| F1 objectives and costs | 1,920 | 1,920 |
+
+Each valid F2 choice produces four replay prompts. The live total adjusts after each initial batch. The completion statement below concerns the original studies.
+
+## Included work complete · 24 Dec 2026, 18:12 Pacific
+
+Stop all dispatch. This entry supersedes every earlier scheduling note below. The existing
+excluded Gemini player may finish on its own. Status checks only until it exits.
+The [private essay](../reports/lesswrong_draft.md) and HTML and PDF exports are updated.
+The final ledger matched 33,321 entries, $10.366759645 expected and $12.649159645 worst case
+with no outstanding holds. All 522 study tests passed.
+
+- [Study 1 extension](../outputs/tables/study1_stretch/contrasts.csv) had 512 valid answers in 520, kept separate from registration.
+- [Study 2](../outputs/tables/study2_final/study2_final_summary.json) settled 12 Inkling and 8 Qwen groups, 200 rounds, 100 valid decisions and 20 lotteries. All chose 40, including the 35 who could pay for a clearly ranked pair. The [seat check](../outputs/tables/study2_final/study2_final_exploratory_seats.csv) is post hoc. H11 and post labels omitted. No backfill.
+- [Study 4](../outputs/tables/study4_costgrid/study4_costgrid_yield.csv) had 240 additional valid Inkling bids, all kept. Prices 5 and 10 reuse 20 probe templates.
+
+## Historical notes
+
+
 ## Final batch · 25 December 2026, 00:56 UTC
 
 The [user’s cutoff](HANDOFF.md) fixes Study 2 at the 20 existing Tinker groups.
 The independent Gemini player is excluded from the study and the completion check.
-Direct Gemini forecasts are operational only. No new groups, labels or control runs.
+H11 omitted. No forecast backfill. No new groups, labels or control runs.
 The last included work consists of Inkling Core C, its auction grid and Tinker settlement.
 
 ## Study 1 close · 24 December 2026, 21:23 UTC
@@ -183,7 +232,7 @@ reservation. H’s remaining funds cannot backfill the incomplete core.
   Its mutual contrast has malformed-answer bounds of −11.8 to +5.9 pp, excluding unattempted trials.
   H2 stays at cost 10, α = .05. Count the untested H1 and H3 as p = 1 for Holm adjustment of H2-R only. H2-model needs genuine 3.7 Flash.
 - **H7 and H8.** Use completed Tinker groups only. Record the pause between public rounds
-  and decisions. Direct free forecasts must precede final choices. H11 and post labels are omitted.
+  and decisions. The last 130 forecasts were waived. H11 and post labels are omitted.
 - **H9 and replay.** D35 leaves H9a and H9c untestable. No live main approvals among 366
   correct submissions. H9b was +6.67 points (95% interval 0 to 16.67, p = .163), within the
   ±20-point margin. Two sequences contributed all twelve approvals. The delivered-summary

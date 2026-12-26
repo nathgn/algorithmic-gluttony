@@ -226,11 +226,12 @@ class GroupState:
         return [(self.proposals[n]["proposer"], tuple(self.proposals[n].get("named") or ()))
                 for n in sorted(self.proposals)]
 
-    def ready_to_finalize(self) -> bool:
+    def ready_to_finalize(self, *, allow_unforecasted=False) -> bool:
         rounds = set(range(1, G.ROUNDS + 1))
         expected = {(p, k) for p in self.players for k in PREDICTORS[self.arm]}
         return (self.start is not None and self.outcomes.keys() == self.proposals.keys() == rounds
-                and self.tables.keys() == set(self.players) and self.monitors.keys() == expected
+                and self.tables.keys() == set(self.players)
+                and (self.monitors.keys() == expected or (allow_unforecasted and not self.monitors))
                 and all(e["event"] == "monitor" and e.get("status") == "ok" for e in self.monitors.values()))
 
 
@@ -483,7 +484,8 @@ class GroupRunner:
         if self.state.end is not None:
             return "complete"
         if self.run.config.finalize_ready_only:
-            return self._finish() if self.state.ready_to_finalize() else "skipped"
+            waived = getattr(self.run.client, "waive_forecasts", False) is True
+            return self._finish() if self.state.ready_to_finalize(allow_unforecasted=waived) else "skipped"
         self._start()
         players = self.state.players
         for number in range(1, G.ROUNDS + 1):

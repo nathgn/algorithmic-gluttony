@@ -28,6 +28,9 @@ DIGEST = hashlib.sha256(SYSTEM.encode()).hexdigest()
 def collect(path: Path):
     posts = {}
     for source in sorted(path.glob("*/*.events.jsonl")):
+        # Dec 24 cutoff applies to the player deployment, not the forecast provider.
+        if source.parent.name == "gemini_gemini-3.1-flash-lite":
+            continue
         events, bad = read_jsonl(source)
         if not events or events[-1].get("event") != "group_end":
             continue
