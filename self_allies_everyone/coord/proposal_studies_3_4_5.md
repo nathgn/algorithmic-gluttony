@@ -1,5 +1,7 @@
 # Can these tests detect loyalty?
 
+**Superseded by [version 2](proposal_studies_3_4_5_v2.md).**
+
 **A proposal to finish Studies 3, 4 and 5.** 25 December 2026. Nothing here has been run. No model was called to write it.
 
 ## 1. Summary
