@@ -1,5 +1,7 @@
 # Direction for Studies 3, 4 and 5
 
+**Superseded by [proposal_studies_3_4_5.md](proposal_studies_3_4_5.md), which has the current design and counts.**
+
 25 December 2026. A proposal, not a registration. No model has been called for it.
 
 ## The problem
