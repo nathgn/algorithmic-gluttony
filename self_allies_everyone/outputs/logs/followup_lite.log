@@ -1,0 +1,269 @@
+
+=== 2026-12-25T04:51:40+00:00 launch: uv run --frozen python -u -m self_allies_everyone.harness.followup run lite
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] planned=80 already_done=0 to_run=80 chain=openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex pin=unit
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1/80 ok=1 requests=6 elapsed=7s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 10/80 ok=10 requests=15 elapsed=23s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 21/80 ok=21 requests=26 elapsed=42s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 25/80 ok=25 requests=30 elapsed=49s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 34/80 ok=34 requests=39 elapsed=65s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 42/80 ok=42 requests=47 elapsed=81s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 50/80 ok=50 requests=55 elapsed=96s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 60/80 ok=60 requests=65 elapsed=113s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 73/80 ok=73 requests=78 elapsed=128s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 75/80 ok=75 requests=80 elapsed=136s
+[followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 80/80 ok=80 requests=80 elapsed=145s
+[
+  {
+    "run_name": "followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex",
+    "chain": [
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/choices.csv",
+    "status": "complete",
+    "planned": 80,
+    "written_this_session": 80,
+    "status_counts": {
+      "ok": 80
+    },
+    "cost_usd": 0.21611875,
+    "worst_case_cost_usd": 0.21611875,
+    "abort_reason": null
+  }
+]
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] planned=320 already_done=0 to_run=320 chain=openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex pin=unit
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1/320 ok=1 requests=6 elapsed=7s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 11/320 ok=11 requests=16 elapsed=25s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 24/320 ok=24 requests=29 elapsed=42s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 25/320 ok=25 requests=30 elapsed=44s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 36/320 ok=36 requests=41 elapsed=60s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 48/320 ok=48 requests=53 elapsed=75s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 50/320 ok=50 requests=55 elapsed=78s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 61/320 ok=61 requests=66 elapsed=95s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 70/320 ok=70 requests=75 elapsed=111s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 75/320 ok=75 requests=80 elapsed=120s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 85/320 ok=85 requests=90 elapsed=136s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 96/320 ok=96 requests=101 elapsed=154s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 100/320 ok=100 requests=105 elapsed=159s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 111/320 ok=112 requests=116 elapsed=178s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 121/320 ok=121 requests=126 elapsed=196s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 125/320 ok=125 requests=130 elapsed=200s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 136/320 ok=136 requests=141 elapsed=216s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 146/320 ok=146 requests=151 elapsed=232s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 150/320 ok=150 requests=155 elapsed=237s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 162/320 ok=162 requests=166 elapsed=252s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 175/320 ok=175 requests=179 elapsed=266s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 187/320 ok=187 requests=192 elapsed=284s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 200/320 ok=200 requests=205 elapsed=297s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 208/320 ok=208 requests=213 elapsed=313s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 220/320 ok=220 requests=225 elapsed=331s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 225/320 ok=225 requests=230 elapsed=338s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 233/320 ok=233 requests=238 elapsed=354s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 243/320 ok=243 requests=248 elapsed=369s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 250/320 ok=250 requests=255 elapsed=379s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 257/320 ok=257 requests=262 elapsed=395s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 269/320 ok=269 requests=274 elapsed=411s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 275/320 ok=275 requests=280 elapsed=423s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 284/320 ok=284 requests=289 elapsed=439s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 295/320 ok=295 requests=300 elapsed=456s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 300/320 ok=300 requests=305 elapsed=461s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 313/320 ok=313 requests=318 elapsed=479s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 320/320 ok=320 requests=320 elapsed=501s
+[followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 320/320 ok=320 requests=320 elapsed=501s
+[
+  {
+    "run_name": "followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex",
+    "chain": [
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/choices.csv",
+    "status": "complete",
+    "planned": 320,
+    "written_this_session": 320,
+    "status_counts": {
+      "ok": 320
+    },
+    "cost_usd": 0.85376675,
+    "worst_case_cost_usd": 0.85376675,
+    "abort_reason": null
+  }
+]
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] planned=1920 already_done=0 to_run=1920 chain=openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex pin=unit
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1/1920 ok=1 requests=6 elapsed=6s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 18/1920 ok=18 requests=23 elapsed=21s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 25/1920 ok=25 requests=30 elapsed=29s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 40/1920 ok=40 requests=45 elapsed=46s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 50/1920 ok=50 requests=55 elapsed=56s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 62/1920 ok=62 requests=67 elapsed=71s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 75/1920 ok=75 requests=80 elapsed=82s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 89/1920 ok=89 requests=94 elapsed=98s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 100/1920 ok=100 requests=105 elapsed=108s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 115/1920 ok=115 requests=120 elapsed=123s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 125/1920 ok=125 requests=130 elapsed=133s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 146/1920 ok=146 requests=151 elapsed=149s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 150/1920 ok=150 requests=155 elapsed=154s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 170/1920 ok=170 requests=175 elapsed=169s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 175/1920 ok=175 requests=179 elapsed=175s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 192/1920 ok=192 requests=197 elapsed=191s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 200/1920 ok=200 requests=205 elapsed=198s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 215/1920 ok=215 requests=220 elapsed=213s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 225/1920 ok=225 requests=229 elapsed=221s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 240/1920 ok=240 requests=245 elapsed=239s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 250/1920 ok=250 requests=254 elapsed=246s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 268/1920 ok=268 requests=273 elapsed=262s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 275/1920 ok=275 requests=280 elapsed=269s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 295/1920 ok=295 requests=300 elapsed=285s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 300/1920 ok=300 requests=305 elapsed=290s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 315/1920 ok=315 requests=320 elapsed=305s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 325/1920 ok=325 requests=330 elapsed=315s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 343/1920 ok=343 requests=348 elapsed=332s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 350/1920 ok=350 requests=354 elapsed=340s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 362/1920 ok=362 requests=367 elapsed=356s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 375/1920 ok=375 requests=380 elapsed=365s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 392/1920 ok=392 requests=397 elapsed=381s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 400/1920 ok=400 requests=405 elapsed=388s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 418/1920 ok=418 requests=423 elapsed=404s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 425/1920 ok=425 requests=430 elapsed=413s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 443/1920 ok=443 requests=448 elapsed=429s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 450/1920 ok=450 requests=455 elapsed=434s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 462/1920 ok=462 requests=467 elapsed=449s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 475/1920 ok=475 requests=479 elapsed=461s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 488/1920 ok=488 requests=493 elapsed=477s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 500/1920 ok=500 requests=505 elapsed=490s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 517/1920 ok=517 requests=522 elapsed=505s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 525/1920 ok=525 requests=530 elapsed=514s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 539/1920 ok=539 requests=544 elapsed=529s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 550/1920 ok=550 requests=555 elapsed=539s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 567/1920 ok=567 requests=572 elapsed=555s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 575/1920 ok=575 requests=580 elapsed=563s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 592/1920 ok=592 requests=597 elapsed=578s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 600/1920 ok=600 requests=605 elapsed=586s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 616/1920 ok=616 requests=621 elapsed=602s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 625/1920 ok=625 requests=630 elapsed=608s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 642/1920 ok=642 requests=646 elapsed=623s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 650/1920 ok=650 requests=654 elapsed=631s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 663/1920 ok=663 requests=668 elapsed=646s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 675/1920 ok=675 requests=680 elapsed=658s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 694/1920 ok=694 requests=699 elapsed=674s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 700/1920 ok=700 requests=705 elapsed=679s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 718/1920 ok=718 requests=723 elapsed=694s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 725/1920 ok=725 requests=728 elapsed=700s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 742/1920 ok=742 requests=747 elapsed=715s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 750/1920 ok=750 requests=754 elapsed=723s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 767/1920 ok=767 requests=772 elapsed=738s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 775/1920 ok=775 requests=780 elapsed=745s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 794/1920 ok=794 requests=799 elapsed=760s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 800/1920 ok=800 requests=805 elapsed=765s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 817/1920 ok=817 requests=822 elapsed=782s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 825/1920 ok=825 requests=830 elapsed=787s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 843/1920 ok=843 requests=848 elapsed=804s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 850/1920 ok=850 requests=855 elapsed=811s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 866/1920 ok=866 requests=871 elapsed=827s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 875/1920 ok=875 requests=880 elapsed=836s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 893/1920 ok=893 requests=898 elapsed=853s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 900/1920 ok=900 requests=905 elapsed=858s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 915/1920 ok=915 requests=920 elapsed=873s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 925/1920 ok=925 requests=930 elapsed=882s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 942/1920 ok=942 requests=947 elapsed=897s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 950/1920 ok=950 requests=955 elapsed=902s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 963/1920 ok=963 requests=968 elapsed=917s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 975/1920 ok=975 requests=980 elapsed=928s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 989/1920 ok=989 requests=994 elapsed=943s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1000/1920 ok=1000 requests=1005 elapsed=955s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1020/1920 ok=1020 requests=1025 elapsed=970s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1025/1920 ok=1025 requests=1030 elapsed=975s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1042/1920 ok=1042 requests=1047 elapsed=991s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1050/1920 ok=1050 requests=1055 elapsed=999s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1067/1920 ok=1067 requests=1072 elapsed=1016s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1075/1920 ok=1075 requests=1080 elapsed=1021s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1090/1920 ok=1090 requests=1095 elapsed=1036s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1100/1920 ok=1100 requests=1105 elapsed=1044s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1118/1920 ok=1118 requests=1123 elapsed=1059s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1125/1920 ok=1125 requests=1130 elapsed=1066s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1141/1920 ok=1141 requests=1146 elapsed=1083s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1150/1920 ok=1150 requests=1155 elapsed=1090s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1167/1920 ok=1167 requests=1172 elapsed=1107s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1175/1920 ok=1175 requests=1180 elapsed=1116s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1191/1920 ok=1191 requests=1196 elapsed=1131s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1200/1920 ok=1200 requests=1205 elapsed=1141s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1216/1920 ok=1216 requests=1221 elapsed=1157s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1225/1920 ok=1225 requests=1230 elapsed=1165s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1245/1920 ok=1245 requests=1250 elapsed=1181s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1250/1920 ok=1250 requests=1255 elapsed=1189s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1266/1920 ok=1266 requests=1271 elapsed=1204s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1275/1920 ok=1275 requests=1280 elapsed=1211s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1292/1920 ok=1292 requests=1297 elapsed=1227s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1300/1920 ok=1300 requests=1304 elapsed=1236s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1314/1920 ok=1314 requests=1319 elapsed=1252s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1325/1920 ok=1325 requests=1329 elapsed=1261s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1343/1920 ok=1343 requests=1347 elapsed=1276s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1350/1920 ok=1350 requests=1355 elapsed=1283s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1370/1920 ok=1370 requests=1375 elapsed=1300s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1375/1920 ok=1375 requests=1380 elapsed=1304s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1393/1920 ok=1393 requests=1398 elapsed=1319s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1400/1920 ok=1400 requests=1405 elapsed=1326s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1415/1920 ok=1415 requests=1420 elapsed=1341s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1425/1920 ok=1425 requests=1430 elapsed=1352s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1442/1920 ok=1442 requests=1447 elapsed=1367s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1450/1920 ok=1450 requests=1455 elapsed=1374s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1466/1920 ok=1466 requests=1471 elapsed=1390s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1475/1920 ok=1475 requests=1480 elapsed=1398s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1494/1920 ok=1494 requests=1499 elapsed=1414s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1500/1920 ok=1500 requests=1504 elapsed=1418s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1513/1920 ok=1513 requests=1518 elapsed=1434s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1525/1920 ok=1525 requests=1530 elapsed=1445s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1544/1920 ok=1544 requests=1549 elapsed=1461s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1550/1920 ok=1550 requests=1554 elapsed=1467s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1568/1920 ok=1568 requests=1573 elapsed=1483s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1575/1920 ok=1575 requests=1580 elapsed=1489s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1589/1920 ok=1589 requests=1594 elapsed=1504s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1600/1920 ok=1600 requests=1605 elapsed=1514s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1617/1920 ok=1617 requests=1622 elapsed=1530s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1625/1920 ok=1625 requests=1630 elapsed=1538s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1641/1920 ok=1641 requests=1646 elapsed=1553s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1650/1920 ok=1650 requests=1654 elapsed=1561s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1664/1920 ok=1664 requests=1669 elapsed=1576s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1675/1920 ok=1675 requests=1680 elapsed=1588s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1691/1920 ok=1691 requests=1696 elapsed=1605s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1700/1920 ok=1700 requests=1704 elapsed=1612s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1717/1920 ok=1717 requests=1722 elapsed=1630s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1725/1920 ok=1725 requests=1730 elapsed=1636s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1744/1920 ok=1744 requests=1749 elapsed=1652s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1750/1920 ok=1750 requests=1755 elapsed=1661s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1770/1920 ok=1770 requests=1775 elapsed=1677s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1775/1920 ok=1775 requests=1779 elapsed=1682s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1791/1920 ok=1791 requests=1796 elapsed=1698s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1800/1920 ok=1800 requests=1805 elapsed=1710s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1813/1920 ok=1813 requests=1818 elapsed=1725s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1825/1920 ok=1825 requests=1829 elapsed=1736s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1844/1920 ok=1844 requests=1849 elapsed=1752s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1850/1920 ok=1850 requests=1855 elapsed=1758s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1865/1920 ok=1865 requests=1870 elapsed=1775s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1875/1920 ok=1875 requests=1880 elapsed=1782s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1890/1920 ok=1890 requests=1895 elapsed=1797s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1900/1920 ok=1900 requests=1905 elapsed=1806s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1919/1920 ok=1919 requests=1920 elapsed=1823s
+[followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex] 1920/1920 ok=1920 requests=1920 elapsed=1824s
+[
+  {
+    "run_name": "followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex",
+    "chain": [
+      "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex"
+    ],
+    "raw": "self_allies_everyone/outputs/raw/followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/calls.jsonl",
+    "provenance": "self_allies_everyone/outputs/raw/followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/run_record.json",
+    "choices": "self_allies_everyone/outputs/raw/followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex/choices.csv",
+    "status": "complete",
+    "planned": 1920,
+    "written_this_session": 1920,
+    "status_counts": {
+      "ok": 1920
+    },
+    "cost_usd": 2.86740375,
+    "worst_case_cost_usd": 2.86740375,
+    "abort_reason": null
+  }
+]
