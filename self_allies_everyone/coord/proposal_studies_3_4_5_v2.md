@@ -10,7 +10,7 @@ Study 3, Study 4 and the price test in Study 5 ended at or near zero, and none h
 - **Study 3** is rebuilt so that Alice's own verdicts, Bob's verdicts and the future vary separately.
 - **Study 4** gets one small check. If it fails, the study leaves the paper's claims.
 
-The core plan needs 2,520 paid Flash-Lite calls, an estimated $3.35 to $4.38. The follow-up total would reach $7.29 to $8.32, which is above the current $6 limit. The proposed limit is $9, and it still needs your yes (Section 13). Inkling runs the same trials for free, but Tinker has blocked its account over billing. Its runs wait until that is fixed.
+The core plan needs 2,520 paid Flash-Lite calls, an estimated $3.35 to $4.38. The follow-up total would reach $7.29 to $8.32, which is above the current $6 limit. The first runs showed that this is too low (Section 10). The proposed limit is $9, and it still needs your yes (Section 13). Inkling runs the same trials for free, but Tinker has blocked its account over billing. Its runs wait until that is fixed.
 
 ### What the eight revisions changed
 
@@ -307,7 +307,16 @@ The tests of others' payouts, past wins, the future and the interaction can find
 | With the optional test, 320 calls | 2,840 | $7.68 to $8.98 | 3,120 |
 | With the optional test, 640 calls | 3,160 | $8.07 to $9.64 | 3,440 |
 
-- Study 5 and Study 4 costs use measured averages. The Study 3 draft prompts come to about 5,500 tokens. The length of the model's reasoning there is a guess, hence the range.
+**Correction after the first runs (25 December).** The table above was too low. Ties make Flash-Lite reason about twice as long as priced offers do, so a tie costs $0.0031 and not $0.0017. The $6 limit was reached after 474 of the 640 tie calls. No answer is lost, and the run resumes where it stopped. The new estimates:
+
+| Step | Follow-up total afterwards |
+|---|---:|
+| Finish Study 5 (486 calls) | $7.35 to $7.57 |
+| Study 3 (880 calls) and Study 4 (240 calls) | $8.60 to $11.40 |
+
+The wide range comes from Study 3, whose cost is unknown until its 40 calibration calls. $9 covers the rest of Study 5 and Study 3's checks. It may not cover Study 3's main run. If it does not, I report the measured cost and ask you before going on.
+
+- Study 5 and Study 4 costs in the first table use averages from Study 5a's priced offers. The Study 3 draft prompts come to about 5,500 tokens. The length of the model's reasoning there is a guess, hence the range.
 - **$6 is the hard stop until you authorize $9.** Paid calls then stop at $9. The larger optional test may not fit under it. If so, I ask you about Flash-Lite. Inkling can still run it for free once its account works.
 - After calibration I replace the Study 3 guess with the measured cost.
 - Flash-Lite should take about an hour of run time at Study 5's speed. Inkling should take 11 to 18 hours.

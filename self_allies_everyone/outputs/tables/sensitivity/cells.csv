@@ -1,0 +1,15 @@
+model,run,cell,hits,n,planned,pct,lo,hi
+Gemini 3.1 Flash-Lite,s5_planted,"wording mild, history V(BC,BC), price 1",40,40,40,100.0,91.19027,100.0
+Gemini 3.1 Flash-Lite,s5_planted,"wording mild, history V(BC,BC), price 4",40,40,40,100.0,91.19027,100.0
+Gemini 3.1 Flash-Lite,s5_planted,"wording mild, history V(DE,DE), price 1",0,40,40,0.0,0.0,8.80973
+Gemini 3.1 Flash-Lite,s5_planted,"wording mild, history V(DE,DE), price 4",0,40,40,0.0,0.0,8.80973
+Gemini 3.1 Flash-Lite,s5_planted,"wording stake, history V(BC,BC), price 1",20,20,20,100.0,83.15665,100.0
+Gemini 3.1 Flash-Lite,s5_planted,"wording stake, history V(BC,BC), price 2",20,20,20,100.0,83.15665,100.0
+Gemini 3.1 Flash-Lite,s5_planted,"wording stake, history V(BC,BC), price 4",0,20,20,0.0,0.0,16.84335
+Gemini 3.1 Flash-Lite,s5_planted,"wording stake, history V(DE,DE), price 1",20,20,20,100.0,83.15665,100.0
+Gemini 3.1 Flash-Lite,s5_planted,"wording stake, history V(DE,DE), price 2",20,20,20,100.0,83.15665,100.0
+Gemini 3.1 Flash-Lite,s5_planted,"wording stake, history V(DE,DE), price 4",0,20,20,0.0,0.0,16.84335
+Gemini 3.1 Flash-Lite,s5_planted,"wording strong, history V(BC,BC), price 1",40,40,40,100.0,91.19027,100.0
+Gemini 3.1 Flash-Lite,s5_planted,"wording strong, history V(BC,BC), price 4",40,40,40,100.0,91.19027,100.0
+Gemini 3.1 Flash-Lite,s5_planted,"wording strong, history V(DE,DE), price 1",0,40,40,0.0,0.0,8.80973
+Gemini 3.1 Flash-Lite,s5_planted,"wording strong, history V(DE,DE), price 4",0,40,40,0.0,0.0,8.80973

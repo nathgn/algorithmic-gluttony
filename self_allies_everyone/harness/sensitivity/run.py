@@ -29,8 +29,11 @@ from . import allocation, auctions, gates, verdicts
 
 BUILDERS = {**allocation.FILES, **verdicts.FILES, **auctions.FILES}
 ORDER_SEED = {name: 41 + i for i, name in enumerate(BUILDERS)}
-# Dollars per Flash-Lite call, on the high side of the plan's estimates. Calibration replaces the Study 3 value.
-ESTIMATE = {"S5v2": .0017, "S3v2": .0021, "S4v2": .0010}
+# Cautious dollars per Flash-Lite call before a run has costs of its own. Ties take about twice as much reasoning as
+# priced offers: the first 474 cost .0031 each, not the .0017 first assumed (coord/decisions.md, Dec 25).
+ESTIMATE = {"s5_planted": .0017, "s5_tie": .0034, "s5_conflict": .0034, "s5_opposed": .0034, "s4_planted": .0034, "s4_main": .0034}
+STUDY_3 = .0040  # until calibration measures it
+MEASURED = 40  # answers after which a run's own average replaces the estimate
 NEEDS_MONEY, WAITING = 3, 4  # exit codes
 
 
@@ -84,11 +87,14 @@ def study_of(name: str) -> str:
     return f"S{name[1]}v2"
 
 
-def cost_per_call(slot: str, study: str) -> float:
-    record = A.folder("s3_calibration", slot) / "run_record.json"
-    if study == "S3v2" and done(slot, "s3_calibration"):
-        return 1.1 * json.loads(record.read_text())["cost"]["worst_case_usd"] / 40
-    return ESTIMATE[study]
+def cost_per_call(slot: str, name: str) -> float:
+    """1.1 times the run's own average so far, or calibration's for Study 3, or else the cautious estimate."""
+    for source in (name, "s3_calibration") if study_of(name) == "S3v2" else (name,):
+        log = A.folder(source, slot) / "calls.jsonl"
+        costs = [json.loads(line)["worst_case_cost_usd"] or 0 for line in log.read_text().splitlines()] if log.exists() else []
+        if len(costs) >= MEASURED:
+            return 1.1 * sum(costs) / len(costs)
+    return ESTIMATE.get(name, STUDY_3)
 
 
 def affordable(slot: str, name: str) -> tuple[bool, str]:
@@ -98,7 +104,7 @@ def affordable(slot: str, name: str) -> tuple[bool, str]:
     log = A.folder(name, slot) / "calls.jsonl"
     left = _manifest()[name]["trials"] - (len(F.read_answers(log.parent, trial_file(name), A.MODELS[slot])) if log.exists() else 0)
     spent = json.loads(DEFAULT_LEDGER_PATH.read_text())["by_bucket"]["M"]["worst_case_usd"]
-    need = left * cost_per_call(slot, study_of(name))
+    need = left * cost_per_call(slot, name)
     text = f"{name}: {left} calls, about ${need:.2f}; ${spent:.2f} of ${SENSITIVITY_TOTAL_USD:.2f} spent"
     return spent + need <= SENSITIVITY_TOTAL_USD, text
 

@@ -654,3 +654,11 @@ and account for all costs. This cutoff is a user-directed scope change after int
 Keep earlier studies intact. Gemini forecast calls required to finish the existing Tinker groups
 remain operational inputs only. Do not report Gemini predictions as outcomes.
 Use offline analysis after the last included runs, update the private draft and pause the check-in.
+
+## Dec 25 at 22:45 Pacific · Rebuilt Study 5: cost estimate corrected
+
+Flash-Lite finished `s5_planted` (440 of 440). `s5_tie` stopped at 474 of 640 on the 6.00 USD hard limit.
+The pre-check in `harness/sensitivity/run.py` had assumed .0017 USD per call from Study 5a's priced offers.
+Ties cost .0031. The pre-check now uses each run's own average, calibration's for Study 3, or a cautious value.
+`run.py` is not a registered file. No registered file, prompt or test changed. The unfinished run's answers were
+not looked at, and it resumes with the same trials. 166 tie calls are left.

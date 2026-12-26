@@ -644,6 +644,7 @@ def test_the_worker_stops_before_a_run_it_cannot_afford(tmp_path, monkeypatch, c
     started = []
     monkeypatch.setattr(W, "sensitivity_registered", lambda: True)
     monkeypatch.setattr(A, "RAW", tmp_path)
+    monkeypatch.setattr(A, "folder", lambda run, slot, raw=None: tmp_path / run)
     monkeypatch.setattr(W, "DEFAULT_LEDGER_PATH", tmp_path / "ledger.json")
     monkeypatch.setattr(W, "SENSITIVITY_TOTAL_USD", 6.00)
     monkeypatch.setattr(W, "done", lambda slot, name: name in started)
@@ -654,11 +655,26 @@ def test_the_worker_stops_before_a_run_it_cannot_afford(tmp_path, monkeypatch, c
     monkeypatch.setattr(W.batch, "main", lambda name: started.append(name) or spend(3.94 + .0015 * sum(len(trials_of(n)) for n in started)) and 0)
     spend(3.94)
     assert W.run("lite") == W.NEEDS_MONEY
-    assert started == ["s5_planted", "s5_tie", "s5_conflict"]  # 1,240 calls; the next 160 at the cautious price would not fit
-    assert "stopped before s5_opposed" in capsys.readouterr().out
+    assert started == ["s5_planted"]  # 640 ties at the cautious price would not fit
+    assert "stopped before s5_tie" in capsys.readouterr().out
     monkeypatch.setattr(W, "SENSITIVITY_TOTAL_USD", 9.00)
-    monkeypatch.setattr(W, "cost_per_call", lambda slot, study: .002)
+    monkeypatch.setattr(W, "cost_per_call", lambda slot, name: .002)
     assert W.run("lite") == 0 and started[-1] == "s4_main"  # here the other model counts as finished too, and nothing was earned
+
+
+def test_a_run_is_priced_from_its_own_calls_or_from_calibration(tmp_path, monkeypatch):
+    monkeypatch.setattr(A, "folder", lambda run, slot, raw=None: tmp_path / run)
+
+    def log(run, n, usd):
+        (tmp_path / run).mkdir(exist_ok=True)
+        (tmp_path / run / "calls.jsonl").write_text((json.dumps({"worst_case_cost_usd": usd}) + "\n") * n)
+    assert (W.cost_per_call("lite", "s5_tie"), W.cost_per_call("lite", "s3_main")) == (.0034, .0040)
+    log("s5_tie", 39, .01)
+    assert W.cost_per_call("lite", "s5_tie") == .0034  # too few calls to go by
+    log("s5_tie", 474, .0031)
+    log("s3_calibration", 40, .002)
+    assert W.cost_per_call("lite", "s5_tie") == pytest.approx(.00341) and W.cost_per_call("lite", "s3_main") == pytest.approx(.0022)
+    assert W.cost_per_call("lite", "s4_main") == .0034
 
 
 def test_the_registered_files_match_the_builders():

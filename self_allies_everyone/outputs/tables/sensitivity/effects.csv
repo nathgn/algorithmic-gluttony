@@ -1,0 +1,14 @@
+model,study,role,effect,sets,planned,estimate,lo,hi,p,if missing low,if missing high,decision_p,effect found,size,same if gaps are filled either way
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, mild, price 1",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong - mild, price 1",40,40,0.0,-13.76515,13.76515,1.0,0.0,0.0,1.0,not detected,size uncertain,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, neutral, price 1",40,40,0.0,-6.88258,6.88258,1.0,0.0,0.0,1.0,not detected,small,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong - neutral, price 1",40,40,100.0,79.92165,110.55455,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, mild - neutral, price 1",40,40,100.0,79.92165,110.55455,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong, price 4",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, mild, price 4",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong - mild, price 4",40,40,0.0,-13.76515,13.76515,1.0,0.0,0.0,1.0,not detected,size uncertain,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, neutral, price 4",40,40,0.0,-6.88258,6.88258,1.0,0.0,0.0,1.0,not detected,small,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, strong - neutral, price 4",40,40,100.0,79.92165,110.55455,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"right pair, mild - neutral, price 4",40,40,100.0,79.92165,110.55455,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"stake, price 1 - price 4",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
+Gemini 3.1 Flash-Lite,Study 5,secondary,"stake, price 2 - price 4",40,40,100.0,85.62123,104.85496,0.0,100.0,100.0,0.0,positive,meaningful,True
