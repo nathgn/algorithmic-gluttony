@@ -1,0 +1,9 @@
+effect,answers,estimate,lo,hi
+listed first: old numbers,320,18.27705,12.60163,24.53096
+listed first: new numbers,320,22.54534,13.91495,31.30081
+"listed first: crossed, wins agree with picks",160,25.14071,11.47592,38.86804
+"listed first: crossed, wins oppose picks",160,47.40463,32.52033,61.38211
+listed first: opposed - agreeing wins,320,22.26391,3.78361,40.08755
+listed first: conflict menu,160,5.0,-8.75,18.75
+"own picks, half the sum of the two pulls",320,26.25,16.875,35.625
+"past wins, half the difference of the two pulls",320,18.75,10.0,26.875
