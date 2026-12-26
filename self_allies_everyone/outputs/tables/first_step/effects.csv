@@ -1,0 +1,5 @@
+effect,role,sets,planned,estimate,lo,hi,p,if missing low,if missing high,decision_p,effect found,size,same if gaps are filled either way
+Bob approved first,main,70,70,14.285714,4.183579,23.594198,0.004103,14.285714,14.285714,0.004103,positive,size uncertain,True
+after one past episode,secondary,70,70,7.142857,-2.157807,16.046696,0.179688,7.142857,7.142857,0.179688,not detected,size uncertain,True
+after two past episodes,secondary,70,70,21.428571,5.590302,36.076365,0.010674,21.428571,21.428571,0.010674,positive,size uncertain,True
+one minus two past episodes,secondary,70,70,-14.285714,-31.661033,3.883255,0.121631,-14.285714,-14.285714,0.121631,not detected,size uncertain,True

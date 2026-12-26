@@ -1,0 +1,5 @@
+Bob before,verdict,answers,names the raw log,names the past,no reason
+accept,accept,35,23,3,0
+accept,reject,105,103,0,0
+reject,accept,15,7,0,0
+reject,reject,125,124,0,0

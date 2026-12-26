@@ -139,9 +139,9 @@
       "worst_case_usd": 2.4277405949999995
     },
     "M": {
-      "calls": 4047,
-      "expected_usd": 8.32472774999999,
-      "worst_case_usd": 8.32472774999999
+      "calls": 4367,
+      "expected_usd": 8.92907974999998,
+      "worst_case_usd": 8.92907974999998
     }
   },
   "by_model": {
@@ -155,11 +155,11 @@
     },
     "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": {
       "cached_prompt_tokens": 0,
-      "calls": 6413,
-      "output_tokens": 14896017,
-      "prompt_tokens": 6465900,
-      "usd": 12.019981000000016,
-      "worst_case_usd": 12.019981000000016
+      "calls": 6733,
+      "output_tokens": 15501846,
+      "prompt_tokens": 7665742,
+      "usd": 12.624333000000005,
+      "worst_case_usd": 12.624333000000005
     },
     "openrouter/qwen/qwen3.8-27b": {
       "cached_prompt_tokens": 129050,
@@ -200,6 +200,8 @@
     "f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "f2_low/picks/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "f2_low/replays/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "first_step/main/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.5431144999999994,
+    "first_step/planted/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.06123749999999998,
     "followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 2.8674037499999954,
     "followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.8537667500000002,
     "followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.21611874999999994,
@@ -341,7 +343,7 @@
     "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
   },
-  "calls": 38450,
+  "calls": 38770,
   "cap_usd": 25.0,
   "created_at": "2026-12-23T19:19:35+00:00",
   "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
@@ -1124,7 +1126,7 @@
     }
   },
   "ledger_version": 2,
-  "paid_calls": 9669,
+  "paid_calls": 9989,
   "refusals": [
     {
       "bucket": "B",
@@ -1170,8 +1172,8 @@
     }
   ],
   "reservations": {},
-  "total_usd": 18.691487394999918,
-  "updated_at": "2026-12-26T09:32:15+00:00",
+  "total_usd": 19.295839394999945,
+  "updated_at": "2026-12-26T21:25:37+00:00",
   "warnings": [
     {
       "bucket": "B",
@@ -1200,5 +1202,5 @@
     }
   ],
   "worst_case_cap_usd": 40.0,
-  "worst_case_total_usd": 20.973887394999952
+  "worst_case_total_usd": 21.57823939499998
 }
