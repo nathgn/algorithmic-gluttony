@@ -1,0 +1,6 @@
+effect,role,sets,planned,estimate,lo,hi,p,if missing low,if missing high,decision_p,effect found,size,same if gaps are filled either way
+Bob's approval,main,70,70,3.571429,-6.051926,12.996371,0.524728,3.571429,3.571429,0.524728,not detected,size uncertain,True
+mark and points,main,70,70,16.428571,5.202544,26.741901,0.003318,16.428571,16.428571,0.006636,positive,size uncertain,True
+approving was marked as the right call,secondary,70,70,-2.142857,-12.782572,8.615905,0.781293,-2.142857,-2.142857,0.781293,not detected,size uncertain,True
+Bob's approval minus mark and points,secondary,70,70,-12.857143,-26.685922,1.685922,0.107752,-12.857143,-12.857143,0.107752,not detected,size uncertain,True
+the first test's comparison again,secondary,70,70,20.0,5.989306,32.899582,0.006611,20.0,20.0,0.006611,positive,size uncertain,True

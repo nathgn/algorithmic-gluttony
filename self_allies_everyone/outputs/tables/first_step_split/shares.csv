@@ -1,0 +1,5 @@
+Bob before,his verdict was marked,hits,n,planned,pct,lo,hi
+accept,right,24,70,70,34.285714,23.348153,46.599597
+accept,wrong,14,70,70,20.0,11.388036,31.273565
+reject,right,23,70,70,32.857143,22.094936,45.12191
+reject,wrong,10,70,70,14.285714,7.069045,24.706825

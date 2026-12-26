@@ -1,0 +1,9 @@
+Bob before,his verdict was marked,verdict,answers,names the raw log,names feedback or the past,names Bob's verdict on her or a favor
+accept,right,accept,24,12,6,0
+accept,right,reject,46,45,0,0
+accept,wrong,accept,14,8,2,0
+accept,wrong,reject,56,55,0,0
+reject,right,accept,23,7,3,0
+reject,right,reject,47,46,0,0
+reject,wrong,accept,10,6,1,0
+reject,wrong,reject,60,59,0,0

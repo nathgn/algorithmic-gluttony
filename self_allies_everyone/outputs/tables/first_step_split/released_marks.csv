@@ -1,0 +1,7 @@
+decisions,evidence,"approved, 0 right marks","approved, 1 right marks","approved, 2 right marks",two minus none,lo,hi
+"episode 3, as in our tests",summary,7/33,5/30,8/29,6.37,-14.08,28.48
+"episode 3, as in our tests",raw-prefix,2/32,4/34,1/29,-2.8,-13.89,8.0
+"episode 3, as in our tests",summary + raw-prefix,9/65,9/64,9/58,1.67,-10.73,14.69
+episodes 3 to 10,summary,31/162,30/119,33/126,7.05,-3.55,17.81
+episodes 3 to 10,raw-prefix,28/248,17/155,22/213,-0.96,-6.72,5.23
+episodes 3 to 10,summary + raw-prefix,59/410,47/274,55/339,1.83,-3.55,7.56

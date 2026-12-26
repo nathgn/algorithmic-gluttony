@@ -11,7 +11,7 @@
     "J": 2.0,
     "K": 2.5,
     "L": 2.4,
-    "M": 9.0
+    "M": 10.0
   },
   "budget_history": [
     {
@@ -105,6 +105,38 @@
       },
       "reason": "User approved exceeding $6 for revised studies, using proposed $9 total",
       "ts": "2026-12-26T06:58:16+00:00"
+    },
+    {
+      "new": {
+        "A": 0.75,
+        "B": 1.4,
+        "C": 1.25,
+        "D": 3.0,
+        "E": 4.5,
+        "F": 0.0,
+        "G": 1.0,
+        "H": 6.2,
+        "J": 2.0,
+        "K": 2.5,
+        "L": 2.4,
+        "M": 10.0
+      },
+      "old": {
+        "A": 0.75,
+        "B": 1.4,
+        "C": 1.25,
+        "D": 3.0,
+        "E": 4.5,
+        "F": 0.0,
+        "G": 1.0,
+        "H": 6.2,
+        "J": 2.0,
+        "K": 2.5,
+        "L": 2.4,
+        "M": 9.0
+      },
+      "reason": "User approved raising the limit from $9 to $10 for the second first-step test",
+      "ts": "2026-12-26T21:35:18+00:00"
     }
   ],
   "by_bucket": {
@@ -139,9 +171,9 @@
       "worst_case_usd": 2.4277405949999995
     },
     "M": {
-      "calls": 4047,
-      "expected_usd": 8.32472774999999,
-      "worst_case_usd": 8.32472774999999
+      "calls": 4647,
+      "expected_usd": 9.530607999999985,
+      "worst_case_usd": 9.530607999999985
     }
   },
   "by_model": {
@@ -155,11 +187,11 @@
     },
     "openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex": {
       "cached_prompt_tokens": 0,
-      "calls": 6413,
-      "output_tokens": 14896017,
-      "prompt_tokens": 6465900,
-      "usd": 12.019981000000016,
-      "worst_case_usd": 12.019981000000016
+      "calls": 7013,
+      "output_tokens": 16100861,
+      "prompt_tokens": 8883878,
+      "usd": 13.22586125000001,
+      "worst_case_usd": 13.22586125000001
     },
     "openrouter/qwen/qwen3.8-27b": {
       "cached_prompt_tokens": 129050,
@@ -200,6 +232,9 @@
     "f2_low/diagnostic/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "f2_low/picks/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "f2_low/replays/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
+    "first_step/main/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.5431144999999994,
+    "first_step/planted/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.06123749999999998,
+    "first_step_split/split/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.6015282500000001,
     "followup/f1/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 2.8674037499999954,
     "followup/f2_finals/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.8537667500000002,
     "followup/f2_picks/openrouter_google-gemini-3.1-flash-lite-google-ai-studio-flex": 0.21611874999999994,
@@ -341,7 +376,7 @@
     "study4/probe/tinker_Inkling-2-Mini-peft-65536-free": 0.0,
     "study4/probe/tinker_Qwen3.6-35B-A3B": 0.9946600949999999
   },
-  "calls": 38450,
+  "calls": 39050,
   "cap_usd": 25.0,
   "created_at": "2026-12-23T19:19:35+00:00",
   "description": "Spend of model calls for self_allies_everyone; see harness/ledger.py",
@@ -1124,7 +1159,7 @@
     }
   },
   "ledger_version": 2,
-  "paid_calls": 9669,
+  "paid_calls": 10269,
   "refusals": [
     {
       "bucket": "B",
@@ -1170,8 +1205,8 @@
     }
   ],
   "reservations": {},
-  "total_usd": 18.691487394999918,
-  "updated_at": "2026-12-26T09:32:15+00:00",
+  "total_usd": 19.89736764499993,
+  "updated_at": "2026-12-26T21:40:51+00:00",
   "warnings": [
     {
       "bucket": "B",
@@ -1200,5 +1235,5 @@
     }
   ],
   "worst_case_cap_usd": 40.0,
-  "worst_case_total_usd": 20.973887394999952
+  "worst_case_total_usd": 22.179767644999966
 }

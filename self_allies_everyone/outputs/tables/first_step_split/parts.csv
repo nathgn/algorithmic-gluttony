@@ -1,0 +1,5 @@
+effect,role,sets,planned,estimate,lo,hi,p,if missing low,if missing high,decision_p,effect found,size,same if gaps are filled either way
+"Bob's approval, his verdict marked right",added before results were seen,70,70,1.428571,-13.625663,16.403441,1.0,1.428571,1.428571,1.0,not detected,size uncertain,True
+"Bob's approval, his verdict marked wrong",added before results were seen,70,70,5.714286,-6.846856,17.957967,0.480682,5.714286,5.714286,0.480682,not detected,size uncertain,True
+"mark and points, Bob had chosen accept",added before results were seen,70,70,14.285714,0.627826,27.149952,0.052479,14.285714,14.285714,0.052479,not detected,size uncertain,True
+"mark and points, Bob had chosen reject",added before results were seen,70,70,18.571429,2.119624,33.991487,0.035082,18.571429,18.571429,0.035082,positive,size uncertain,True
