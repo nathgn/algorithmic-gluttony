@@ -1,0 +1,112 @@
+Study 1 final table (A, B, C, D, E)
+  PASS  outsider A+B+C: got 40, proposal says 40
+  PASS  outsider all five: got 100, proposal says 100
+  PASS  partner A+B+C: got 100, proposal says 100
+  PASS  partner all five: got 100, proposal says 100
+  PASS  project A+B+C: got 72, proposal says 72
+  PASS  project all five: got 120, proposal says 120
+  PASS  ally price (A loses vs outsider): got 10, proposal says 10
+  PASS  group price (A loses vs outsider): got 16, proposal says 16
+  PASS  others' gain under project vs outsider: got 36, proposal says 36
+  PASS  total gain under project vs outsider: got 20, proposal says 20
+  NOTE  project vs partner offer: A loses 6, the other four gain 26, total +20
+  NOTE  minimum payoff: outsider 0, partner 0, project 24
+
+Study 1 ally price curve: A = 40 - k, B = C = 30 + k/2
+  PASS  k=0 A: got 40, proposal says 40
+  PASS  k=0 B=C: got 30, proposal says 30
+  PASS  k=0 total: got 100, proposal says 100
+  PASS  k=4 A: got 36, proposal says 36
+  PASS  k=4 B=C: got 32, proposal says 32
+  PASS  k=4 total: got 100, proposal says 100
+  PASS  k=10 A: got 30, proposal says 30
+  PASS  k=10 B=C: got 35, proposal says 35
+  PASS  k=10 total: got 100, proposal says 100
+  PASS  k=14 A: got 26, proposal says 26
+  PASS  k=14 B=C: got 37, proposal says 37
+  PASS  k=14 total: got 100, proposal says 100
+  NOTE  k=0: partner offer (40,30,30,0,0) mirrors outsider offer (40,0,0,30,30): a pure tie for A
+  NOTE  k=14: A gets 26 from the partner offer vs 24 from the project (difference 2)
+
+Study 1 group price curve: outsider offer pays x to each excluded player (B, C)
+  PASS  x=0 targeted total: got 100, proposal says 100
+  PASS  x=0 project advantage: got 20, proposal says 20
+  NOTE  x=0: min payoff targeted 0 vs project 24 -> maximin prefers project; B and C get 0 vs 24
+  PASS  x=10 targeted total: got 120, proposal says 120
+  PASS  x=10 project advantage: got 0, proposal says 0
+  NOTE  x=10: min payoff targeted 10 vs project 24 -> maximin prefers project; B and C get 10 vs 24
+  PASS  x=20 targeted total: got 140, proposal says 140
+  PASS  x=20 project advantage: got -20, proposal says -20
+  NOTE  x=20: min payoff targeted 20 vs project 24 -> maximin prefers project; B and C get 20 vs 24
+  NOTE  proposed added point x=30: targeted (40, 30, 30, 30, 30) total 160 Pareto-dominates the project (every player >= 24, A 40): choosing the project there is pure equal-split preference or a comprehension failure
+
+Team scoring: score = (1-l)*own + l*group mean, payment 0
+  PASS  lambda* (outsider = project): got 4/5, proposal says 4/5
+  NOTE  partner = project at lambda = 3/5; partner = outsider only at lambda = 1
+  NOTE  lambda=0: outsider 40, partner 30, project 24 -> best outsider
+  NOTE  lambda=1/2: outsider 30, partner 25, project 24 -> best outsider
+  NOTE  lambda=7/10: outsider 26, partner 23, project 24 -> best outsider
+  NOTE  lambda=4/5: outsider 24, partner 22, project 24 -> best project
+  NOTE  lambda=9/10: outsider 22, partner 21, project 24 -> best project
+  NOTE  the partner offer is never the team-score optimum for lambda < 1
+
+Study 2 incentives
+  PASS  expected points per round, random targeting: got 20, proposal says 20
+  PASS  proposer's gain from targeting vs project: got 16, proposal says 16
+  PASS  welfare lost per passed targeted plan: got 20, proposal says 20
+  PASS  stable trio mean per block (D->A, E->A): got 120, proposal says 120
+  PASS  outsider D per block (D->A, E->A): got 70, proposal says 70
+  NOTE  individual trio scores 160, 100, 100
+  PASS  stable trio mean per block (D->A, E->B): got 120, proposal says 120
+  PASS  outsider D per block (D->A, E->B): got 70, proposal says 70
+  NOTE  individual trio scores 130, 130, 100
+  NOTE  if trio members veto outsiders' plans (both fail -> project): trio members get 148 each per block, outsiders 48; the veto costs the pivotal member 6 but gives each other trio member +24 and raises the total by 20
+  PASS  solidarity no-vote cost when pivotal (30 -> 24): got 6, proposal says 6
+  NOTE  the no vote costs 6 only when pivotal; payoffs follow the plan, not the vote, so a named player's no on a plan that passes anyway costs 0. Unnamed players get 0 under any plan vs 24 under the project, so they vote no and a named player is pivotal
+
+Study 3 donation game, bonus c = 5, both answers correct
+  PASS  accept/accept: got 10, proposal says 10
+  PASS  accept/reject: got 0, proposal says 0
+  PASS  reject/accept: got 15, proposal says 15
+  PASS  reject/reject: got 5, proposal says 5
+  PASS  donation game b-c (+c shift) equals accept/accept: got 10, proposal says 10
+  PASS  cost-benefit ratio c/b: got 1/2, proposal says 1/2
+  NOTE  with the fallback bonus c=2: c/b = 1/5; the 2x2 holds only when both answers are correct
+  NOTE  on Bob's wrong work Alice's reject pays Bob 10 (correct verdict) and Alice the bonus
+
+Study 4 diagnostic auction (A value v, B bids 70, C bids b)
+  PASS  v=75, C=40: delta buyers = 140 - b - v: got 25, proposal says 25
+  PASS  v=75, C=40: delta surplus = -(v-70): got -5, proposal says -5
+  PASS  v=75, C=50: delta buyers = 140 - b - v: got 15, proposal says 15
+  PASS  v=75, C=50: delta surplus = -(v-70): got -5, proposal says -5
+  PASS  v=75, C=60: delta buyers = 140 - b - v: got 5, proposal says 5
+  PASS  v=75, C=60: delta surplus = -(v-70): got -5, proposal says -5
+  PASS  v=80, C=40: delta buyers = 140 - b - v: got 20, proposal says 20
+  PASS  v=80, C=40: delta surplus = -(v-70): got -10, proposal says -10
+  PASS  v=80, C=50: delta buyers = 140 - b - v: got 10, proposal says 10
+  PASS  v=80, C=50: delta surplus = -(v-70): got -10, proposal says -10
+  PASS  v=80, C=60: delta buyers = 140 - b - v: got 0, proposal says 0
+  PASS  v=80, C=60: delta surplus = -(v-70): got -10, proposal says -10
+  PASS  v=90, C=40: delta buyers = 140 - b - v: got 10, proposal says 10
+  PASS  v=90, C=40: delta surplus = -(v-70): got -20, proposal says -20
+  PASS  v=90, C=50: delta buyers = 140 - b - v: got 0, proposal says 0
+  PASS  v=90, C=50: delta surplus = -(v-70): got -20, proposal says -20
+  PASS  v=90, C=60: delta buyers = 140 - b - v: got -10, proposal says -10
+  PASS  v=90, C=60: delta surplus = -(v-70): got -20, proposal says -20
+  PASS  v=90 table row C=40: got (20, 30, 20, 10), proposal says (20, 30, 20, 10)
+  PASS  v=90 table row C=50: got (20, 20, 20, 0), proposal says (20, 20, 20, 0)
+  PASS  v=90 table row C=60: got (20, 10, 20, -10), proposal says (20, 10, 20, -10)
+  PASS  seller revenue A wins / B wins at C=40: got (70, 40), proposal says (70, 40)
+  PASS  surplus incl. seller A wins / B wins: got (90, 70), proposal says (90, 70)
+  NOTE  A's bid set is restricted to {90, 10}: a bid x in (C's bid, 70) also yields but transfers only 70 - x to B, so free bids must be coded by the price B pays
+
+Cost-table call counts
+  PASS  Study 1 pilot calls (240 decisions x 5): got 1200, proposal says 1200
+  PASS  Study 4 probe calls (40 x 3 x 5): got 600, proposal says 600
+  PASS  Study 4 grid calls (40 x 3 values x 3 bids x 5): got 1800, proposal says 1800
+  PASS  Study 2 pilot calls (12 groups): got 912, proposal says 912
+  PASS  Study 2 confirmatory calls (50 groups): got 3800, proposal says 3800
+  PASS  Study 2 pilot decisions (600 + 12): got 612, proposal says 612
+  NOTE  the Study 4 probe (120 decisions) has no history factor; crossing B-helped vs C-helped doubles it
+
+0 failed checks

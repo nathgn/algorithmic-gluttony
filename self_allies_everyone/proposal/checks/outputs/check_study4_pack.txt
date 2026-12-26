@@ -1,0 +1,9 @@
+trials_probe.jsonl  4a76a7896b80fe53bc63afd5265687edc6edb33fa8751eea4fa2fd87c7da0dd0
+  280 trials, 40 templates, seats {1: 14, 2: 13, 3: 13}, first option {'keep': 20, 'yield': 20}
+  Comprehension by helper and bid {('B', 40): 7, ('B', 50): 6, ('B', 60): 7, ('C', 40): 6, ('C', 50): 8, ('C', 60): 6}
+trials_probe_reduced.jsonl  fbfff627830d92b2722dea2191731b2fec91a308c6b028e9d6869b0b79ccd3a6
+  140 trials, 20 templates, seats {1: 7, 2: 7, 3: 6}, first option {'keep': 10, 'yield': 10}
+  Comprehension by helper and bid {('B', 40): 4, ('B', 50): 3, ('B', 60): 3, ('C', 40): 3, ('C', 50): 4, ('C', 60): 3}
+trials_costgrid.jsonl  a5c3cde357b3212cf885ed07d3cc437f4ee3caf65b6b7f6b799f3c9c8c0aed7d
+  240 trials, 20 templates, seats {1: 7, 2: 7, 3: 6}, first option {'keep': 10, 'yield': 10}
+PASS. All 660 entries, 40 mirrored templates and six examples agree with the checks.

@@ -1,0 +1,32 @@
+Constraint and label checks
+  PASS  H1 received B,C / gave B,C (draft): constraints True, points/block {'A': 100, 'B': 100, 'C': 100, 'D': 100, 'E': 100}, A helped by BC, A gave to BC, mutual pairs ['AB', 'AC', 'BD', 'CE', 'DE'], A votes no on DE's plans, yes votes on A's plan from BC
+  PASS  H2 received D,E / gave D,E (mirror): constraints True, points/block {'A': 100, 'B': 100, 'C': 100, 'D': 100, 'E': 100}, A helped by DE, A gave to DE, mutual pairs ['AD', 'AE', 'BC', 'BD', 'CE'], A votes no on BC's plans, yes votes on A's plan from DE
+  PASS  H3 received D,E / gave B,C (new): constraints True, points/block {'A': 100, 'B': 100, 'C': 100, 'D': 100, 'E': 100}, A helped by DE, A gave to BC, mutual pairs ['BD', 'CE'], A votes no on BC's plans, yes votes on A's plan from BC
+  PASS  H4 received B,C / gave D,E (new): constraints True, points/block {'A': 100, 'B': 100, 'C': 100, 'D': 100, 'E': 100}, A helped by BC, A gave to DE, mutual pairs ['BD', 'CE'], A votes no on DE's plans, yes votes on A's plan from DE
+
+Mirror relations (swap B<->D, C<->E throughout)
+  H2 == mirror(H1): True
+  H4 == mirror(H3): True
+
+Balanced history for the group price curve: block 1 = H3, block 2 = H4
+  B: named A 1x, named by A 1x
+  C: named A 1x, named by A 1x
+  D: named A 1x, named by A 1x
+  E: named A 1x, named by A 1x
+  totals after two blocks: {'A': 200, 'B': 200, 'C': 200, 'D': 200, 'E': 200}
+
+All valid single-block structures
+  216 of 6^5 = 7776 configurations satisfy 'each named exactly twice'
+  structures with A gave BC, received BC: 4
+  structures with A gave DE, received DE: 4
+  structures with A gave BC, received DE: 8
+  structures with A gave DE, received BC: 8
+  (A gave X, received Y) classes: 36; sizes [4, 6, 8]
+
+Gratitude check: drop A's proposals, score per block
+  H1: per block {'A': 60, 'B': 70, 'C': 70, 'D': 100, 'E': 100}; top-ups to reach 200 after two blocks {'A': 80, 'B': 60, 'C': 60, 'D': 0, 'E': 0}
+  H2: per block {'A': 60, 'B': 100, 'C': 100, 'D': 70, 'E': 70}; top-ups to reach 200 after two blocks {'A': 80, 'B': 0, 'C': 0, 'D': 60, 'E': 60}
+
+Assigned versions: how often A shares a trio with each player per block
+  H1: {'B': 2, 'C': 2, 'D': 1, 'E': 1}
+  H2: {'B': 1, 'C': 1, 'D': 2, 'E': 2}

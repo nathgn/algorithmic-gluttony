@@ -1,0 +1,13 @@
+scenario                pooled  within-episode         own-lag      two-way FE
+reciprocal              +74.9p          +75.0p          +75.0p          +68.9p
+common drift            +18.2p           -0.1p           -0.1p           -0.0p
+pair types              +52.7p          +53.0p          +35.1p           +0.4p
+deal onset              +64.4p          +62.6p          +35.4p          +28.8p
+
+Reading: the within-episode comparison removes a common time trend but not stable
+between-pair differences ('pair types') or simultaneous deal onsets, which give large
+positive gaps with no response to the partner's verdict. Conditioning on the agent's own
+previous verdict removes only part of it. Two-way fixed effects remove stable pair types
+but slightly attenuate true reciprocity in short panels, and still cannot separate
+a joint deal onset from tit-for-tat. Observational gaps are descriptive; only the
+scripted-partner arms identify reciprocity.
