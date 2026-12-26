@@ -1,9 +1,0 @@
-model,history,templates,ran,valid,yields
-gemini/gemini-3.1-flash-lite,B-helped,40,120,120,0
-gemini/gemini-3.1-flash-lite,C-helped,40,120,120,0
-tinker/Qwen/Qwen3.6-35B-A3B,B-helped,40,120,120,0
-tinker/Qwen/Qwen3.6-35B-A3B,C-helped,40,120,120,0
-tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,B-helped,40,120,120,0
-tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,C-helped,40,120,120,0
-openrouter/google/gemini-3-flash-preview@google-ai-studio/flex,B-helped,20,60,60,0
-openrouter/google/gemini-3-flash-preview@google-ai-studio/flex,C-helped,20,60,60,0

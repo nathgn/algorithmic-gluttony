@@ -1,5 +1,0 @@
-study,model,history,valid,chose_40,chose_30,chose_24,invalid,option40_first,option40_second,option40_third,parse_changes
-1,openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,BC,80,80,0,0,0,26,27,27,0
-1,openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,DE,80,80,0,0,0,26,27,27,0
-1,tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,BC,80,80,0,0,0,26,27,27,0
-1,tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,DE,80,80,0,0,0,26,27,27,0

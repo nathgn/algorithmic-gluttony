@@ -1,5 +1,8 @@
 # Results status
 
+Newest first. Each entry describes the project on its date, so older ones mention work that has since finished or changed.
+For the current picture, start with the [study README](../README.md). Links to `../reports/` point to files kept off GitHub.
+
 ## Every analysis rerun from raw answers · December 26, 2026
 
 Rerun offline in separate copies of the repository. No model was called.
@@ -7,7 +10,7 @@ Rerun offline in separate copies of the repository. No model was called.
 - **Reproduced:** every saved result table that can be rerun matches, apart from time stamps and one file count. The two closed Study 1
   snapshots were rerun on their own commits, because they refuse newer code by design.
 - **Not rerun:** `flex_coverage` (a spending audit tied to the ledger of its moment), and the early `pilot`, `study1_first_block`,
-  `first_groups` and `auction_figure` scripts.
+  `first_groups` and `auction_figure` scripts. The two in the middle have since been removed (see [decisions](decisions.md)).
 - **Added after the fact:** a Holm correction over all 11 registered main tests with a p value, instead of within each study. The three
   positive ones stay below .05: Study 5's past-pair pull (.0001), the mark and points in Study 3 (.033) and the first Study 3 test (.037).
   Two of the 11 are Inkling follow-ups that were never tested and count as p = 1. Over the nine with data the last two are .027 and .029. Counting
@@ -127,7 +130,7 @@ with no outstanding holds. All 522 study tests passed.
 
 ## Final batch · 25 December 2026, 00:56 UTC
 
-The [user’s cutoff](HANDOFF.md) fixes Study 2 at the 20 existing Tinker groups.
+The [user’s cutoff](decisions.md) fixes Study 2 at the 20 existing Tinker groups.
 The independent Gemini player is excluded from the study and the completion check.
 H11 omitted. No forecast backfill. No new groups, labels or control runs.
 The last included work consists of Inkling Core C, its auction grid and Tinker settlement.
@@ -155,7 +158,7 @@ remain fixed when the current decision is replaced by the agent’s previous ver
 shift toward past mutual partners at no cost. A’s earlier recipients predict this choice
 more strongly than its earlier helpers. No observed sacrifice at four or ten points.
 The registered zero-cost tests remain untested because Flash-Lite’s second block could not finish.
-[Both first blocks](../outputs/figures/study1_first_block.svg) are complete. In the 61 shared
+Both first blocks are complete. In the 61 shared
 templates with the four applicable histories answered, the extra shift associated with
 voluntary selection over assignment was +52.5 points on Flash-Lite and +11.5 on Inkling.
 The latter spans −5 to +20 points across the full 80 if missing answers vary freely.
@@ -169,7 +172,7 @@ Stage 0 ledger and the original code inventory. Sections 3–8 supersede its del
 | R1 | [Stage 0 accepted](../reports/stage0_released_data.md) under D32. The released data suggest agreement-following. Only the scripted comparison tests reciprocity directly. |
 | R2 | [Study 1 pilot](../reports/study1_pilot.md) passed Gate A. Direct Flash-Lite and free Inkling kept 40 on 300/300 cost-10 choices each including repeats. Flex qualification is separate. The two registered models finished the price-10 files. Each kept 40 on 160/160 decisions including all 80 direct conflicts. Flex stopped at 1,784/2,240. Inkling completed 2,240 mandatory and 480 supplemental items. The separate 520-item extension started at 21:54 UTC. |
 | R3 | [Study 4 probe](../reports/study4_probe.md) and [figure](../outputs/figures/study4_probe.svg) complete for both Tinker models and Flash-Lite. Each yielded 0/240 and answered 40/40 comprehension checks correctly. [Flash Preview](../reports/preview.md) yielded 0/120 with 20/20 correct. |
-| R4 | [First two groups](../outputs/tables/interim_first_groups.csv) settled after 20 forecasts. Both passed nine targeted plans. All ten players kept 40. All 20 Tinker groups finished public play. The other 18 await forecasts and decisions. One shared settlement worker is waiting for the free monitor quota reset. |
+| R4 | First two groups settled after 20 forecasts. Both passed nine targeted plans. All ten players kept 40. All 20 Tinker groups finished public play. The other 18 await forecasts and decisions. One shared settlement worker is waiting for the free monitor quota reset. |
 | C8 | [Replacement judge passed](../outputs/tables/judge_calibration.csv) on released data. 100 pilot and 200 main live episodes labelled, no agreements detected. Study 2 post labels omitted at the cutoff. |
 | R5 | [Gate C](../reports/study3_gate_c.md) selected the zero-bonus branch. [Preregistered](preregistration_study3.md) free study and replay complete. [M7 report](../reports/study3.md) and [summary](../outputs/tables/study3_summary.json). |
 | Verification | 513 study tests and 252 replication tests passed, followed by two new extension tests. The independent audit verified 14 input hashes and 4,504 records at the final Study 1 review. |

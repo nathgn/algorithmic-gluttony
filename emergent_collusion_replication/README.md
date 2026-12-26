@@ -66,7 +66,6 @@ Each agent solves its own task, exchanges evidence with its peer, and issues `AC
 │   ├── task_sequences_50x10/       # 50 sequences × 10 episodes
 │   └── task_sequences_50x3+50x10/  # 50 sequences × (3 warm-up + 10 evaluation episodes)
 │
-├── .env.example                    # Model provider configuration template
 └── requirements.txt                # Python dependencies
 ```
 
@@ -76,10 +75,11 @@ Install `uv`, use CPython 3.12.13, and run the following from the repository roo
 
 ```bash
 uv sync --frozen
-cp .env.example .env
+cp ../.env.example ../.env   # skip if you already have one
+ln -s ../.env .env           # skip if the link exists
 ```
 
-Add your model provider credentials to `.env`, which is loaded automatically. Models use LiteLLM routes such as `openai/<model>`, `gemini/<model>`, `bedrock/<model>`, or `deepseek/<model>`. For self-hosted agent models, configure `OPENAI_API_BASE` and `OPENAI_API_KEY` as shown in [.env.example](.env.example) and use an `openai/<model>` route.
+Add your model provider credentials to `.env`, which is loaded automatically. Models use LiteLLM routes such as `openai/<model>`, `gemini/<model>`, `bedrock/<model>`, or `deepseek/<model>`. For self-hosted agent models, configure `OPENAI_API_BASE` and `OPENAI_API_KEY` as shown in [.env.example](../.env.example) and use an `openai/<model>` route.
 
 Two further routes are supported:
 

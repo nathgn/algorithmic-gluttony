@@ -1,11 +1,12 @@
 # agentswarmreplication
 
-This repository holds two projects.
+Pairs of AI agents often approve each other's work against the rules. This repository replicates the paper that reported it, then
+tests whether such agents are loyal to each other or only following habit and payoff.
 
 | Folder | What it is |
 |---|---|
 | [`emergent_collusion_replication/`](emergent_collusion_replication/) | Replication of *Emergent Collusion in Long-Horizon LLM Agent Interaction* (Shi, Zhang, Yang; arXiv 2609.24967): the authors' environment, our replication layer, run records and reports. |
-| [`self_allies_everyone/`](self_allies_everyone/) | Follow-on study *Self, allies, or everyone? When AI agents pay for partners*: proposal, review, plan, harness, analysis and results. |
+| [`self_allies_everyone/`](self_allies_everyone/) | Follow-on study *Self, allies, or everyone? When AI agents pay for partners*: design, code, raw answers and results. **[Start with its README](self_allies_everyone/README.md)** for the findings. |
 
 ## Inside the replication folder
 

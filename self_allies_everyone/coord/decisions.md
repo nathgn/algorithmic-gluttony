@@ -716,3 +716,17 @@ recordings come from the original Study 3 run. The planted check did not cover t
 
 The user approved paper v8 with the two first-step tests, kept on this computer only, and adding the tests' code and data (no reports) to
 pull request 2. The paper calls the tests Studies 3c and 3d. No new data were collected.
+
+## Dec 26, evening Pacific · Repository cleanup
+
+The user asked to remove what is unused, old or outdated. Everything below can still be read at commit 291af27.
+
+- **Notes replaced by later ones:** `HANDOFF.md` (its cutoff is recorded above), `study1_registration_draft.md`,
+  `direction_studies_3_4_5.md` and version 1 of `proposal_studies_3_4_5.md`.
+- **Interim analyses replaced by the final ones,** with their tables, figure and tests: `interim_checks.py`, `first_groups.py`,
+  `study1_first_block.py` and `persistence.py`.
+- **Duplicate figures:** `study1_group_curve.svg` and `study1_price_curve.svg`. The same files are in `outputs/tables/study1_close/`.
+- **Paper tools, now local only:** `render_paper.py`, `render_report.py` and `lesswrong_brief.md`.
+
+Kept although they look old: the tickets (the code cites them, and one check reads C4), `interim_study3_pairs_20261224.csv` (the frozen
+Study 3b code loads it), the reviews of paper v6 (the current paper relies on them), and harness scripts that produced saved data.
