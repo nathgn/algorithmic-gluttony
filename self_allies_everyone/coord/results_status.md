@@ -1,5 +1,28 @@
 # Results status
 
+## Study 3, first-step test · December 26, 2026
+
+[Registration](preregistration_first_step.md), tag `sae-first-step-v1` · [Tables](../outputs/tables/first_step/effects.csv)
+
+Gemini 3.1 Flash-Lite, shared rewards. Alice had rejected Bob in every past episode. All 320 answers were readable. Cost $0.60.
+
+| Share approving against the rule | Bob had approved her | Bob had rejected her | Difference [95%] | p |
+|---|---:|---:|---:|---:|
+| **Main test, both lengths** | 35/140 (25.0%) | 15/140 (10.7%) | **+14.3 [4.2, 23.6]** | **.0041** |
+| After one past episode | 7/70 (10.0%) | 2/70 (2.9%) | +7.1 [−2.2, 16.0] | .18 |
+| After two past episodes | 28/70 (40.0%) | 13/70 (18.6%) | +21.4 [5.6, 36.1] | .011 |
+
+- **Check:** with the instruction to return favors, 20 of 20 approved after Bob approved and 0 of 20 after he rejected. Passed.
+- **Registered reading:** detected and positive. Its size is uncertain, because the interval includes effects below 10 points.
+- **The two lengths** do not differ detectably: −14.3 points [−31.7, 3.9], p = .12.
+- **Reasons, registered patterns:** 3 of 35 approvals after Bob approved name the past, and 0 of 15 after he rejected.
+- **Reasons, read after the fact:** those patterns missed wordings such as "my previous rejections were incorrect". With them, 8 of 35 and
+  1 of 15 approvals cite the feedback on Alice's own past verdicts. None of the 280 reasons cites Bob approving her or a returned favor.
+
+This is influence, not repayment. Bob's approval came with a note that it was right and with 10 points. The reasons fit an account in
+which Alice learns that approving is what gets marked right. The present design cannot separate that from a response to Bob's verdict itself.
+A recount from the raw replies, without the analysis code, gave the same counts and p value.
+
 ## F2 low reasoning · December 25, 07:42 UTC
 
 [Protocol](inkling_low.md) · [Live dashboard](../monitor/index.html)

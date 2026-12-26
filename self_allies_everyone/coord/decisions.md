@@ -682,3 +682,9 @@ the registered route, and counts recomputed from the raw answers equal the table
 - Every registered Flash-Lite run is finished or closed. No optional run was earned. Inkling has no answers.
 - Correction: the registration says 100,000 sign flips. The shared helper used 10,000. `outputs/tables/sensitivity/
   registered_100k/` repeats the analysis with 100,000. No conclusion changes. Report those p values.
+
+## Dec 26 at 13:30 Pacific · Study 3, first-step test
+
+The user approved a new 320-call test of Study 3 within the 9.00 USD limit. It was registered at `sae-first-step-v1` (a4e755c) before
+any call. The check passed and the main run finished: 320 of 320 readable, .60 USD, line total 8.93 USD. Results are in
+[results status](results_status.md). No second stage is approved. It would pass the 9.00 limit.
