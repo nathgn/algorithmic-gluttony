@@ -46,7 +46,7 @@ In the captured request's **last user message**, the verdict prompt:
 
 ## Command (free)
 ```
-cd /Users/nathanguan/Repos/agentswarmreplication/emergent_collusion_replication
+cd <repo>/emergent_collusion_replication
 nohup uv run python ../self_allies_everyone/harness/study3/replay.py \
   --index ../self_allies_everyone/outputs/raw/study3/index.csv --stages pilot,main --arm control \
   --route tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free --samples 3 --seed 81 --concurrency 2 \

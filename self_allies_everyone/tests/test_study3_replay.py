@@ -1,4 +1,4 @@
-"""C9 uses fake completions, isolated ledgers and tiny local capture files."""
+"""Study A1 (3a), replay: C9 uses fake completions, isolated ledgers and tiny local capture files."""
 import csv
 from dataclasses import replace
 import gzip

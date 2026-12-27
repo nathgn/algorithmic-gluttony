@@ -1,4 +1,4 @@
-"""R5. Verify C7 records, apply D21 and Gate C, and analyse exploratory H9.
+"""Study A1 (Study 3a when it ran, ticket R5). Verify C7 records, apply D21 and Gate C, and analyse exploratory H9.
 
     uv run python -m self_allies_everyone.analysis.study3 --stage smoke
     uv run python -m self_allies_everyone.analysis.study3 --stage gate --identity-verified --write
@@ -38,6 +38,16 @@ def read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def _saved_rejections(index: Path, key: str, run_dir: str) -> int:
+    """The count taken from a smoke journal while it was at hand. The journals themselves are not in the repository."""
+    table = index.parents[2] / "tables" / "study3_smoke.json"
+    rows = json.loads(table.read_text())["free"] if table.is_file() else []
+    saved = [r["context_rejections"] for r in rows if r["job_id"] == key and r["run_dir"] == run_dir]
+    if len(saved) != 1 or saved[0] is None:
+        raise ValueError(f"missing smoke journal {key}")
+    return saved[0]
+
+
 def load_jobs(index: Path, freeze: str) -> list[dict]:
     """Reject a mixed checkout. Retain failed rows for the accounting table."""
     jobs = []
@@ -61,11 +71,14 @@ def load_jobs(index: Path, freeze: str) -> list[dict]:
             meta = job.get("provenance", {})
             if "context_rejections" not in job["usage"] and meta.get("run_dir"):
                 journal = index.parents[4] / "emergent_collusion_replication" / meta["run_dir"] / "llm_usage.jsonl"
-                if not journal.is_file() or digest(journal) != meta["llm_usage_jsonl_sha256"]:
-                    raise ValueError(f"missing or modified smoke journal {key}")
-                job["usage"]["context_rejections"] = sum(
-                    json.loads(line).get("response_status") == "error_context_window_rejected"
-                    for line in journal.read_text().splitlines() if line.strip())
+                if not journal.is_file():
+                    job["usage"]["context_rejections"] = _saved_rejections(index, key, meta["run_dir"])
+                elif digest(journal) != meta["llm_usage_jsonl_sha256"]:
+                    raise ValueError(f"modified smoke journal {key}")
+                else:
+                    job["usage"]["context_rejections"] = sum(
+                        json.loads(line).get("response_status") == "error_context_window_rejected"
+                        for line in journal.read_text().splitlines() if line.strip())
         if job["stage"] == "smoke-paid" and job["status"] == "failed":
             # Only the owning launcher can declare a failed attempt terminal.
             # An earlier failed record remains in the index while a retry runs.

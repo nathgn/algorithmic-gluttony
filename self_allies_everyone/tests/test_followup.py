@@ -1,4 +1,4 @@
-"""Follow-up experiments: prompts differ only where intended, the gate holds, the analysis recovers known answers."""
+"""Studies C1 and C4 (5a, 5b): prompts differ only where intended, the gate holds, the analysis recovers known answers."""
 import json
 import random
 import re

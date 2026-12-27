@@ -1,1 +1,1 @@
-"""Study 3 queues, sandboxed replication jobs and tracked trajectory records."""
+"""Study A1 (Study 3a when it ran): queues, sandboxed replication jobs and tracked trajectory records."""

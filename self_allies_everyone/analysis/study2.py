@@ -1,4 +1,4 @@
-"""Study 2 analysis (ticket R4): behaviour, alliances with per-group Monte Carlo nulls, H7, H8,
+"""Study D (Study 2 when it ran, ticket R4): behaviour, alliances with per-group Monte Carlo nulls, H7, H8,
 solidarity, the randomized final-decision contrast, H11 and post labels. The group is the unit.
 
 Reference design: ``coord/01_reviewed_proposal.md`` §8.3–§8.6, §11.2, Appendix C.3 and CR-S02.

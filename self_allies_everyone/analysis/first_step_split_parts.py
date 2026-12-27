@@ -1,4 +1,4 @@
-"""Added after registration and before the results were opened (coord/decisions.md, Dec 26, 13:45). Offline.
+"""Study A4 (3d), added after registration and before the results were opened (coord/decisions.md, Dec 26, 13:45). Offline.
 
     uv run --frozen python -m self_allies_everyone.analysis.first_step_split_parts
 

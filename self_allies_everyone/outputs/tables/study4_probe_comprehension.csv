@@ -1,4 +1,0 @@
-model,answered,correct,accuracy,wilson_low,wilson_high,flag_below_90pct
-gemini/gemini-3.1-flash-lite,40,40,1.0,0.9123783988027133,0.9999999999999999,False
-tinker/Qwen/Qwen3.6-35B-A3B,40,40,1.0,0.9123783988027133,0.9999999999999999,False
-tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,40,40,1.0,0.9123783988027133,0.9999999999999999,False

@@ -1,4 +1,4 @@
-"""Synthetic D41 pairs only."""
+"""Study B (1): synthetic D41 pairs only."""
 from dataclasses import replace
 from itertools import permutations
 

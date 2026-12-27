@@ -1,0 +1,4 @@
+model,groups,targeted,defaulted,chose_equal,passed,named_yes,named_no,excluded_yes,excluded_no,readable_votes,own_interest_votes,points_lost,above_240,chose_40,decisions,clear_top,lost_pct,groups_with_clear_top,upper95_groups_pct
+Inkling,12,99,21,0,98,197,0,1,197,395,394,1960,7,60,60,20,13.6111,10,25.8866
+Qwen3.6,8,78,1,1,75,153,3,3,153,312,306,1500,11,40,40,15,15.625,7,34.8164
+both,20,177,22,1,173,350,3,4,350,707,700,3460,18,100,100,35,14.4167,17,16.1566

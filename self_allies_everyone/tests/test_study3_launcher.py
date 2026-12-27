@@ -1,4 +1,4 @@
-"""Offline C6 queue, accounting and job lifecycle tests. No Docker or model calls."""
+"""Study A1 (3a): offline C6 queue, accounting and job lifecycle tests. No Docker or model calls."""
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor

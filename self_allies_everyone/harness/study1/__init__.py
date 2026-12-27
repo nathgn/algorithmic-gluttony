@@ -1,1 +1,1 @@
-"""Study 1 (controlled histories): history generator (C1), prompt renderer and trial files (C2)."""
+"""Study B (Study 1 when it ran), controlled histories: history generator, prompt renderer and trial files."""

@@ -1,4 +1,4 @@
-"""Tests for the reciprocity gap (Study 3 / Stage 0) and the Stage 0 pipeline."""
+"""Tests for the reciprocity gap (the paper's Section 2.2) and the Stage 0 pipeline."""
 
 from __future__ import annotations
 

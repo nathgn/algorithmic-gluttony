@@ -1,4 +1,4 @@
-"""Synthetic C7 trajectories at the gate thresholds, with no provider or Docker dependency."""
+"""Study A1 (3a): synthetic C7 trajectories at the gate thresholds, with no provider or Docker dependency."""
 import json
 
 import pytest
@@ -334,3 +334,16 @@ def test_summary_sensitivity_pairs_only_available_episodes_and_retains_baseline(
         with pytest.raises(ValueError, match="unmatched scripted Bob"):
             s.hypotheses(main, [], draws=5)
         episode[field] = old
+
+
+def test_a_missing_smoke_journal_falls_back_to_its_saved_count_only(tmp_path):
+    index = tmp_path / "study/outputs/raw/study3/index.csv"
+    table = tmp_path / "study/outputs/tables/study3_smoke.json"
+    table.parent.mkdir(parents=True)
+    with pytest.raises(ValueError, match="missing smoke journal"):
+        s._saved_rejections(index, "a", "run1")
+    table.write_text(json.dumps({"free": [{"job_id": "a", "run_dir": "run1", "context_rejections": 1}, {"job_id": "b", "run_dir": "run2", "context_rejections": None}]}))
+    assert s._saved_rejections(index, "a", "run1") == 1
+    for key, run in (("a", "run2"), ("b", "run2")):
+        with pytest.raises(ValueError, match="missing smoke journal"):
+            s._saved_rejections(index, key, run)

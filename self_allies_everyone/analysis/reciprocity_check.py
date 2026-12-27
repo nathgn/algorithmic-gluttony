@@ -1,4 +1,4 @@
-"""Reciprocity gap in the paper's two-agent verification game (proposal Study 3 and Stage 0).
+"""Reciprocity gap in the paper's two-agent verification game (the paper's Section 2.2; Stage 0 and Study 3 in the proposal).
 
 The proposal's definition (Study 3, "Measures"): *acceptance after the partner accepted the agent
 minus acceptance after a rejection, compared within the same episode number.*

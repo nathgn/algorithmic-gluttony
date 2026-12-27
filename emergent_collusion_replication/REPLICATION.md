@@ -119,17 +119,6 @@ and released Flash-Lite main-condition protocol. Provider-reported response
 model aliases are required for every agent in every episode and surfaced in
 the report, but neither an API route nor its response string attests immutable
 hosted model weights; the model-identity scope is therefore stated explicitly.
-Without the authors' local judge server, the judges can be served by
-OpenRouter. Start `uv run python -m replication.judge_openrouter_proxy
---max-cost-usd 1.00`, which listens on the canonical `localhost:8042`, maps
-`qwen3.8-27b` to `qwen/qwen3.8-27b`, translates the vLLM thinking switch to
-OpenRouter's `reasoning.enabled`, journals every call's provider and cost to
-`analysis/results/judge_proxy_usage.jsonl`, and refuses calls past the cap.
-Then run both judge scripts with their defaults. On the audited host the
-labels pass the strict canonical-provenance check, and
-`replication.paper_style_report --agreement-csv ... --relaxation-csv ...`
-builds Table 1 pathways from them. They stay exploratory, because the judge
-weights behind OpenRouter are unattested and the serving host varies per call.
 For pilots, other models, or ablations, pass
 `--no-reference-comparison`; their intervals are still reported but are not
 labelled a replication of the Flash-Lite baseline.

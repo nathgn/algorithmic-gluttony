@@ -1,4 +1,4 @@
-"""Self, allies, or everyone? -- harness, trial data and analysis for the costly-loyalty studies.
+"""How past feedback affects AI agents' willingness to approve work against the rules: harness, trial data and analysis.
 
-See ``coord/ORCHESTRATION.md`` for the team brief and ``proposal/`` for the research design.
+``studies.py`` lists the paper's studies (A1 to A4, B, C1 to C4, D) with their files and reruns any of them.
 """

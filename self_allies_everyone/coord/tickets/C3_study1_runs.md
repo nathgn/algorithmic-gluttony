@@ -18,7 +18,7 @@
   `coord/coder_log.md`.
 
 ```
-cd /Users/nathanguan/Repos/agentswarmreplication && set -a && . ./.env && set +a
+cd <repo> && set -a && . ./.env && set +a
 M_G1=gemini/gemini-3.1-flash-lite; M_G2=gemini/gemini-3-flash-preview
 M_T1='tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free>tinker/thinkingmachines/Inkling-2-Mini'
 M_T2=tinker/Qwen/Qwen3.6-35B-A3B

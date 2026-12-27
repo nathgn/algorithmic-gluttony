@@ -7,9 +7,9 @@
   ticket's "State and resume" section and needs nothing else.
 
 **Working directories:**
-- Repo root `/Users/nathanguan/Repos/agentswarmreplication` for everything under `self_allies_everyone/` (harness,
+- Repo root `<repo>` for everything under `self_allies_everyone/` (harness,
   analysis, data, outputs).
-- `/Users/nathanguan/Repos/agentswarmreplication/emergent_collusion_replication` for the paper's environment
+- `<repo>/emergent_collusion_replication` for the paper's environment
   (Study 3, `record_peer`, the preflight, the sandbox), always run with `uv run`.
 - Keys load from the root `.env` and are never printed.
 

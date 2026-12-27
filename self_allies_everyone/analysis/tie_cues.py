@@ -1,4 +1,4 @@
-"""Exploratory, written after the results were seen: which cues move Flash-Lite's tied choices in the rebuilt Study 5?
+"""Exploratory, written after the results were seen: which cues move Flash-Lite's tied choices in Study C3 (5d)?
 
     uv run --frozen python -m self_allies_everyone.analysis.tie_cues
 

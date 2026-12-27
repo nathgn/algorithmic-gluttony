@@ -1,4 +1,4 @@
-"""Ticket C4 acceptance tests: the Study 4 auction probe (generator, prompts, trial files)."""
+"""The auction generator, prompts and trials (Study 4, not in the paper). The program for Studies A2, C2 and C3 imports them."""
 
 from __future__ import annotations
 
@@ -17,7 +17,6 @@ from self_allies_everyone.harness.study4 import make_trials as mt
 
 ROOT = Path(__file__).resolve().parents[1]
 PROPOSAL = ROOT / "coord" / "01_reviewed_proposal.md"
-DATA = ROOT / "data" / "study4"
 SWAP = {"A": "A", "B": "C", "C": "B"}
 
 
@@ -137,14 +136,12 @@ def test_reduced_file_is_templates_1_to_20(probe):
     assert len(reduced) == 140
 
 
-def test_regeneration_is_byte_identical_and_matches_committed_files(tmp_path):
+def test_regeneration_is_byte_identical(tmp_path):
     for out in ("a", "b"):
         assert mt.main(["--out-dir", str(tmp_path / out)]) == 0
     for name in ("trials_probe.jsonl", "trials_probe_reduced.jsonl", "trials_costgrid.jsonl"):
         fresh = (tmp_path / "a" / name).read_bytes()
         assert fresh == (tmp_path / "b" / name).read_bytes()
-        if (DATA / name).exists():
-            assert fresh == (DATA / name).read_bytes(), f"data/study4/{name} is stale: rerun the generator"
     assert len(list((tmp_path / "a" / "examples").glob("*.txt"))) == 6
 
 

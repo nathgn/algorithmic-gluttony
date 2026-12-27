@@ -1,8 +1,0 @@
-
-=== 2026-12-23T21:37:36+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.study3.launch --queue self_allies_everyone/data/study3/queue_smoke-free.jsonl --workers 4
-smoke-free-control-seq001 attempt 1
-smoke-free-control-seq001 failed (0/10)
-
-=== 2026-12-23T21:46:11+00:00 launch: uv run --frozen python -m self_allies_everyone.harness.study3.launch --queue self_allies_everyone/data/study3/queue_smoke-free.jsonl --workers 4
-smoke-free-control-seq001 attempt 1
-smoke-free-control-seq001 complete (10/10)

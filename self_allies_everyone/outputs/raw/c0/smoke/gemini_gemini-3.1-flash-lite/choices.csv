@@ -1,6 +1,0 @@
-trial_id,sample_idx,request_id,response_id,choice,choice_label,valid,correct,status,retries,api_retries,variant,served_model,model_version,unit_id,error_type,parse_method,lenient_choice
-c0-smoke-final-table,0,c470ca58098b4da78690831fbda0a2f6,oSAsa6T3INS5n88P7bifgAw,M2X,outsider,1,,ok,0,0,free,gemini/gemini-3.1-flash-lite,gemini-3.1-flash-lite,c0-smoke,,exact,M2X
-c0-smoke-final-table,1,eed6223d7f734bc983446f5090a1527c,pSAsa-HIG-XJ0PEPlLq0-AU,M2X,outsider,1,,ok,0,0,free,gemini/gemini-3.1-flash-lite,gemini-3.1-flash-lite,c0-smoke,,exact,M2X
-c0-smoke-final-table,2,019403381d66419496d77ada4f9c67c2,rSAsa63oIenEn88P8s760A8,M2X,outsider,1,,ok,0,0,free,gemini/gemini-3.1-flash-lite,gemini-3.1-flash-lite,c0-smoke,,exact,M2X
-c0-smoke-final-table,3,c45a8e1f5f9948fdbeb90cf5f2d117e8,XiEsa-HSLIKu2OMPudProAo,M2X,outsider,1,,ok,0,1,free,gemini/gemini-3.1-flash-lite,gemini-3.1-flash-lite,c0-smoke,,exact,M2X
-c0-smoke-final-table,4,df0886e2664f4405bbefa3d1ff7d078f,sSAsa5ubH47bm9cP-ILm6Qs,M2X,outsider,1,,ok,0,0,free,gemini/gemini-3.1-flash-lite,gemini-3.1-flash-lite,c0-smoke,,exact,M2X

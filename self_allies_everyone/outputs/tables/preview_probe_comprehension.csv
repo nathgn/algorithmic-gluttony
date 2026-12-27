@@ -1,2 +1,0 @@
-model,answered,correct,accuracy,wilson_low,wilson_high,flag_below_90pct
-openrouter/google/gemini-3-flash-preview@google-ai-studio/flex,20,20,1.0,0.8388748419471808,1.0,False

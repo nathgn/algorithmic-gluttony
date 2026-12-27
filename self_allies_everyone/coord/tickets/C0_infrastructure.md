@@ -7,7 +7,7 @@ acceptance tests.
 - **Owner:** Coder.
 - **Serves:** every single-call study, plus C8 and C9.
 - **Blocks:** W1.
-- **Working directory:** repo root `/Users/nathanguan/Repos/agentswarmreplication`.
+- **Working directory:** repo root `<repo>`.
 
 ## What exists
 - **`self_allies_everyone/harness/`:**

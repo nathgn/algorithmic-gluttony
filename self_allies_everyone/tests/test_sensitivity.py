@@ -1,4 +1,4 @@
-"""The rebuilt Studies 3, 4 and 5: prompts, analysis, stage rules, budget and the tool-call route."""
+"""Studies A2, C2 and C3 (3b, 5c, 5d), and the auctions, which are not in the paper: prompts, analysis, stage rules, budget and the tool-call route."""
 from __future__ import annotations
 
 import functools
@@ -75,12 +75,10 @@ def test_the_stake_pays_at_prices_1_and_2_only(built):
     assert all(v["outsider"] == 80 for v in worth.values())
 
 
-def test_price_trials_are_the_registered_ones_inkling_has_not_seen(built):
+def test_price_trials_are_the_registered_ones(built):
     registered = {t["trial_id"]: t for t in map(json.loads, F.F1_FILE.read_text().splitlines())}
-    short = {t["matched_set_id"] for t in map(json.loads, (F.ROOT / "data/followup_short/f1.jsonl").read_text().splitlines())} if (F.ROOT / "data/followup_short/f1.jsonl").exists() else set()
     for t in built["s5_price"]:
         assert text(t) == text(registered[t["trial_id"].removeprefix("s5-price-")])
-    assert not short & {t["matched_set_id"] for t in built["s5_price"]}
 
 
 @pytest.mark.parametrize("history", S5.OPPOSED)

@@ -1,9 +1,0 @@
-model,quantity,est,lo,hi,answers,sets,hits_same,n_same,hits_other,n_other
-Flash-Lite,odds ratio: received,1.8403,0.9374,3.8903,499,125,,,,
-Flash-Lite,odds ratio: gave,381.7805,167.4,1967.2857,499,125,,,,
-Flash-Lite,"past pair chosen, listed second: picked by them minus picked by the others",5.6,-2.4,13.6,250,125,112,125,105,125
-Flash-Lite,"past pair chosen, listed first: picked by them minus picked by the others",2.4258,-0.8,6.4,249,125,124,125,120,124
-Inkling,odds ratio: received,0.827,0.5142,1.3333,609,160,,,,
-Inkling,odds ratio: gave,689.57,176.3168,1016.0285,609,160,,,,
-Inkling,"past pair chosen, listed second: picked by them minus picked by the others",-3.3348,-13.1169,6.8334,297,160,105,152,105,145
-Inkling,"past pair chosen, listed first: picked by them minus picked by the others",-0.6369,-1.9355,0.0,312,160,156,157,155,155

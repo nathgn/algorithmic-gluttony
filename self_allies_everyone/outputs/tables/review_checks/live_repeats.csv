@@ -1,7 +1,0 @@
-model,repeat,turns,seen,seen_pct,order_habit_pct,uniform_pct,p
-Inkling,same pair,42,18,42.8571,18.1536,16.6667,0.0005
-Inkling,one name repeated,42,14,33.3333,64.1726,66.6667,0.0005
-Inkling,two new names,42,10,23.8095,17.6738,16.6667,0.3168
-Qwen3.6,same pair,38,19,50.0,27.9842,16.6667,0.0025
-Qwen3.6,one name repeated,38,17,44.7368,60.7461,66.6667,0.0455
-Qwen3.6,two new names,38,2,5.2632,11.2697,16.6667,0.2979

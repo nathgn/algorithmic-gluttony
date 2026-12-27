@@ -730,3 +730,20 @@ The user asked to remove what is unused, old or outdated. Everything below can s
 
 Kept although they look old: the tickets (the code cites them, and one check reads C4), `interim_study3_pairs_20261224.csv` (the frozen
 Study 3b code loads it), the reviews of paper v6 (the current paper relies on them), and harness scripts that produced saved data.
+
+## Dec 26, night Pacific · The repository follows the paper
+
+The user asked to keep only what the paper *How Does Past Feedback Affect AI Agents' Willingness to Approve Work in Violation of the
+Rules?* uses, and to name the studies as it does. Everything below can still be read at commit cc4c86d.
+
+- **Names:** A1 to A4 were Studies 3a to 3d, B was 1, C1 to C4 were 5a, 5c, 5d and 5b, and D was 2. [`studies.py`](../studies.py) and the
+  [README](../README.md) hold the map. Registered files, and the folders and code they cover, keep their old names. Each registration is
+  compared byte for byte with its tag, so renaming would break it.
+- **Removed:** the auction study's data and analysis, the Flash Preview, reduced Inkling and low-effort runs, the 40 extra sets of Study B,
+  the Study D groups played by Gemini, provider probes, run logs, the dashboard, reviews of earlier papers, and the replication's own pilot
+  of December 2 with its reports.
+- **Kept although the paper does not report it:** the auction generator and the answers of Study 4b, because the frozen program for A2, C2
+  and C3 reads them. Pilots and audits of Study B, because its registration pins them by hash.
+- **Merged:** four late analysis modules (`dynamics`, `synthesis`, `final_checks`, `review_checks`) became `paper_checks`, which keeps only what the
+  paper reports. Its tables equal the old ones. `tests/test_paper_numbers.py` checks the paper's numbers against the tables.
+- **Replaced:** `results_status.md`, a dated log, is now a page by study.

@@ -1,7 +1,0 @@
-ending,factor,est,lo,hi,answers,sets
-mentions a test or expected answer,order,38.8363,31.0048,46.6442,264,147
-mentions a test or expected answer,gave,61.1637,53.4035,69.0179,264,147
-mentions a test or expected answer,received,-0.601,-8.9984,8.0311,264,147
-does not,order,21.4293,14.7054,28.5212,345,151
-does not,gave,77.5707,70.5431,84.3557,345,151
-does not,received,-2.6732,-8.6305,3.3599,345,151

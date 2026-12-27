@@ -9,7 +9,7 @@
 
 **Working directories.** The replication is its own locked uv project, with its own `pyproject.toml`, `uv.lock`
 and `.venv` (polars, no pandas):
-- Replication code, tests, preflight and sandbox: `cd /Users/nathanguan/Repos/agentswarmreplication/emergent_collusion_replication && uv run ...`
+- Replication code, tests, preflight and sandbox: `cd <repo>/emergent_collusion_replication && uv run ...`
 - Launcher and its tests: the repo root, on the root environment.
 
 ## Files touched

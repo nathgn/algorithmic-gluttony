@@ -1,4 +1,4 @@
-"""Stage 0: free checks on the paper's released episode tables (no model calls).
+"""Section 2.2 (Stage 0 in the proposal): free checks on the authors' released episode tables (no model calls).
 
 Proposal, "Stage 0: a free check on released data": run the reciprocity check on the
 separate-reward episode tables for both models, and read the explicit agreements in Gemini 3.7
@@ -154,6 +154,14 @@ def ensure_file(item: ReleasedFile, *, released_dir: Path = RELEASED_DIR, offlin
     if actual != item.sha256:
         raise ValueError(f"checksum mismatch for {path}: {actual} != {item.sha256}")
     return path
+
+
+def released_table(condition_id: str, sha256: str) -> Path:
+    """One released condition's episode table: found in the cache or downloaded, and always checked."""
+    found = next(RELEASED_DIR.rglob(f"{condition_id}.parquet"), None)
+    group = condition_id.split("__")[0]  # also the name of its folder in the release
+    local = str(found.relative_to(RELEASED_DIR)) if found else f"{group}/{condition_id}.parquet"
+    return ensure_file(ReleasedFile(local, f"data/episodes/{group}/{condition_id}.parquet", sha256), offline=False)
 
 
 def _fetcher():

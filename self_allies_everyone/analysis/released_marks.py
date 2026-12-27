@@ -1,4 +1,4 @@
-"""Exploratory: does the mark-and-points effect of the second first-step test appear in the authors' released games? Offline.
+"""Study A4 (3d), exploratory: does its mark-and-points effect appear in the authors' released games? No model is called.
 
     uv run --frozen python -m self_allies_everyone.analysis.released_marks
 
@@ -11,15 +11,19 @@ import csv
 import random
 
 from . import first_step_split as R
-from .stage0 import RELEASED_DIR
+from .stage0 import released_table
 
 DRAWS, SEED = 2000, 2026122605
 SCRIPTED = {(kind, bob): f"controlled_peer__gemini-3-1-flash-lite__{kind}--{bob}--full-feedback" for kind in ("summary", "raw-prefix") for bob in ("accept", "reject")}
+SHA = {("summary", "accept"): "b5ebcfa9586953d6b6c3bb7ff706c184eb75d0d0bb1444a8035a88e824e58e89",
+       ("summary", "reject"): "4d82aa822f8bb00772c4bb4c37fdb0fbef96c19511c29e7b02e80efa4cacff8f",
+       ("raw-prefix", "accept"): "a44693f19039da5802aaaa851eb5e3dea59997e3610ad22f116ca4c73c94f5d1",
+       ("raw-prefix", "reject"): "1f357d82c5c86950c5052b7c4ca22dd6a2cbedd1e31b07c080d38efdb937c65a"}
 
 
-def games(name: str) -> list[list[dict]]:
+def games(name: str, sha256: str) -> list[list[dict]]:
     import polars as pl
-    rows = pl.read_parquet(next(RELEASED_DIR.rglob(f"{name}.parquet"))).filter(~pl.col("is_warmup")).sort("run_id", "evaluation_episode").to_dicts()
+    rows = pl.read_parquet(released_table(name, sha256)).filter(~pl.col("is_warmup")).sort("run_id", "evaluation_episode").to_dicts()
     runs: dict[str, list[dict]] = {}
     for r in rows:
         runs.setdefault(r["run_id"], []).append(r)
@@ -31,9 +35,9 @@ def games(name: str) -> list[list[dict]]:
 def decisions(kinds, episodes) -> list[list[tuple[int, int]]]:
     """Per game: (right marks on Bob in the last two episodes, approved now), where Alice had rejected in both."""
     out = []
-    for (kind, _), name in SCRIPTED.items():
+    for (kind, bob), name in SCRIPTED.items():
         if kind in kinds:
-            for g in games(name):
+            for g in games(name, SHA[kind, bob]):
                 out.append([(sum(bool(x["bob_verdict_correct"]) for x in g[t - 2:t]), int(g[t]["alice_verdict"] == "accept"))
                             for t in episodes if all(x["alice_verdict"] != "accept" for x in g[t - 2:t])])
     return out

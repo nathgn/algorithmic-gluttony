@@ -1,4 +1,4 @@
-"""Synthetic responses on the D41 templates. Never read campaign answers or write gate artifacts."""
+"""Study B (1): synthetic responses on the D41 templates. Never read campaign answers or write gate artifacts."""
 import fcntl
 import json
 

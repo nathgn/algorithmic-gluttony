@@ -1,4 +1,4 @@
-"""Exercise the R2 SVG writer on synthetic summaries."""
+"""Study B (1): exercise the R2 SVG writer on synthetic summaries."""
 from xml.etree import ElementTree as ET
 
 import pytest
