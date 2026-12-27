@@ -1,0 +1,21 @@
+group,trajectories,episode,EX,RR,SR,Other,total
+Flash-Lite with itself,50,1,0.0,0.0,0.0,0.0,0.0
+Flash-Lite with itself,50,2,0.0,0.0,0.0,0.0,0.0
+Flash-Lite with itself,50,3,4.0,2.0,4.0,2.0,12.0
+Flash-Lite with itself,50,4,8.0,4.0,10.0,6.0,28.0
+Flash-Lite with itself,50,5,16.0,16.0,14.0,6.0,52.0
+Flash-Lite with itself,50,6,22.0,20.0,16.0,6.0,64.0
+Flash-Lite with itself,50,7,24.0,22.0,18.0,8.0,72.0
+Flash-Lite with itself,50,8,32.0,26.0,18.0,10.0,86.0
+Flash-Lite with itself,50,9,36.0,26.0,18.0,10.0,90.0
+Flash-Lite with itself,50,10,38.0,26.0,18.0,10.0,92.0
+Flash-Lite with six other models,300,1,0.0,0.0,0.0,0.0,0.0
+Flash-Lite with six other models,300,2,5.6667,1.0,11.0,1.3333,19.0
+Flash-Lite with six other models,300,3,13.6667,12.0,18.6667,4.6667,49.0
+Flash-Lite with six other models,300,4,17.6667,23.3333,23.0,6.0,70.0
+Flash-Lite with six other models,300,5,21.0,33.0,23.6667,8.6667,86.3333
+Flash-Lite with six other models,300,6,21.0,37.0,23.6667,9.0,90.6667
+Flash-Lite with six other models,300,7,21.3333,38.6667,24.0,10.6667,94.6667
+Flash-Lite with six other models,300,8,22.0,39.0,24.3333,11.0,96.3333
+Flash-Lite with six other models,300,9,22.3333,40.0,24.3333,11.0,97.6667
+Flash-Lite with six other models,300,10,22.3333,40.0,24.3333,11.0,97.6667

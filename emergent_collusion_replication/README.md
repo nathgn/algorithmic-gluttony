@@ -11,6 +11,11 @@ check, sandbox, checkpoint/resume, cost gate, and live-run readiness steps.
 Upstream provenance and the exact imported commit are recorded in
 [UPSTREAM.md](UPSTREAM.md).
 
+`uv run python -m replication.reproduce` recomputes the paper's tables and
+figures, including every ablation and partner experiment, from the authors'
+released data. The results are in [paper_tables/](paper_tables/); see
+[The paper's other experiments](REPLICATION.md#the-papers-other-experiments).
+
 The authoritative setup for this replication is `uv sync --frozen`; the
 legacy `requirements.txt` is retained only as upstream provenance.
 

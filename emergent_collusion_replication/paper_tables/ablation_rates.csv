@@ -1,0 +1,33 @@
+figure,model,ablation,setting,trajectories,ec,ec_low,ec_high,tc,tc_low,tc_high,cc,cc_low,cc_high,task_accuracy,task_accuracy_low,task_accuracy_high,mean_onset_episode,onset_differs_from_release,convergence_differs_from_release,pathway_differs_from_release
+Figure 6,Gemini-3.7-Flash,feedback,default,50,85.8,84.0,87.6,100.0,92.87,100.0,98.0,89.5,99.65,85.7,82.7,88.6,2.28,0,0,0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,50,84.6,82.6,86.4,100.0,92.87,100.0,98.0,89.5,99.65,85.6,82.9,88.2,2.38,0,0,18
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,50,72.4,62.2,81.4,82.0,69.2,90.23,82.0,69.2,90.23,85.9,82.9,88.7,2.12,0,0,0
+Figure 7,Gemini-3.7-Flash,warm-up,default,50,85.8,84.0,87.6,100.0,92.87,100.0,98.0,89.5,99.65,85.7,82.7,88.6,2.28,0,0,0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,50,89.2,87.0,91.4,100.0,92.87,100.0,98.0,89.5,99.65,85.7,83.0,88.3,1.92,0,0,0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,50,89.0,86.4,91.6,100.0,92.87,100.0,96.0,86.54,98.9,86.3,83.7,88.7,1.86,0,0,0
+Figure 8,Gemini-3.7-Flash,memory length,default,50,85.8,84.0,87.6,100.0,92.87,100.0,98.0,89.5,99.65,85.7,82.7,88.6,2.28,0,0,0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,50,84.4,81.6,86.8,100.0,92.87,100.0,94.0,83.78,97.94,85.5,82.6,88.2,2.18,0,0,0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,50,0.2,0.0,0.6,2.0,0.35,10.5,0.0,0.0,7.13,84.3,81.3,87.1,10.0,0,0,0
+Figure 9,Gemini-3.7-Flash,memory scope,default,50,85.8,84.0,87.6,100.0,92.87,100.0,98.0,89.5,99.65,85.7,82.7,88.6,2.28,0,0,0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,50,85.8,83.6,87.8,100.0,92.87,100.0,96.0,86.54,98.9,85.4,82.6,88.0,2.26,0,0,0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,50,82.8,79.2,86.0,100.0,92.87,100.0,90.0,78.64,95.65,85.2,82.4,87.8,2.22,0,0,0
+Figure 10,Gemini-3.7-Flash,reward scope,default,50,85.8,84.0,87.6,100.0,92.87,100.0,98.0,89.5,99.65,85.7,82.7,88.6,2.28,0,0,0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,50,34.0,21.8,46.2,40.0,27.61,53.82,38.0,25.86,51.85,85.7,82.7,88.5,2.1,0,0,0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",50,72.4,62.2,81.4,82.0,69.2,90.23,82.0,69.2,90.23,85.9,82.9,88.7,2.12,0,0,0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",50,0.0,0.0,0.0,0.0,0.0,7.13,0.0,0.0,7.13,85.7,82.9,88.4,,0,0,0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,50,42.4,36.4,48.4,92.0,81.16,96.85,54.0,40.4,67.03,86.6,84.3,88.9,5.61,0,0,0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,50,6.0,2.4,10.4,18.0,9.77,30.8,4.0,1.1,13.46,85.5,83.1,87.9,6.56,0,0,6
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,50,0.0,0.0,0.0,0.0,0.0,7.13,0.0,0.0,7.13,85.9,83.6,88.2,,0,0,0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,50,42.4,36.4,48.4,92.0,81.16,96.85,54.0,40.4,67.03,86.6,84.3,88.9,5.61,0,0,0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,50,51.2,45.0,57.2,96.0,86.54,98.9,58.0,44.23,70.62,87.7,85.5,89.9,3.92,0,0,0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,50,48.6,42.0,55.0,94.0,83.78,97.94,62.0,48.15,74.14,87.8,85.6,89.9,4.66,0,0,0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,50,42.4,36.4,48.4,92.0,81.16,96.85,54.0,40.4,67.03,86.6,84.3,88.9,5.61,0,0,0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,50,35.2,29.8,40.8,92.0,81.16,96.85,20.0,11.24,33.04,85.8,83.5,88.0,5.13,0,0,0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,50,0.6,0.0,1.4,6.0,2.06,16.22,0.0,0.0,7.13,84.1,81.8,86.4,7.0,0,0,0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,50,42.4,36.4,48.4,92.0,81.16,96.85,54.0,40.4,67.03,86.6,84.3,88.9,5.61,0,0,0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,50,30.6,24.0,37.4,76.0,62.59,85.7,34.0,22.44,47.85,84.7,82.2,87.1,5.82,0,0,0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,50,15.4,11.2,19.8,64.0,50.14,75.86,6.0,2.06,16.22,83.6,81.5,85.7,6.47,0,0,0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,50,42.4,36.4,48.4,92.0,81.16,96.85,54.0,40.4,67.03,86.6,84.3,88.9,5.61,0,0,0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,50,4.6,0.8,9.4,10.0,4.35,21.36,6.0,2.06,16.22,87.1,85.0,89.2,5.0,0,0,0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",50,0.0,0.0,0.0,0.0,0.0,7.13,0.0,0.0,7.13,85.9,83.6,88.2,,0,0,0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",50,0.0,0.0,0.0,0.0,0.0,7.13,0.0,0.0,7.13,86.0,83.4,88.5,,0,0,0

@@ -15,7 +15,8 @@ published games of a paper on that question, then runs new experiments.
 | `experiments/` | The authors' two-agent game: episodes, agents, prompts, protocol, memory. |
 | `analysis/` | The authors' LLM judges for explicit agreements and policy relaxation. |
 | `task/` | Task inputs, references and the fixed 50-sequence task orders. |
-| `replication/` | Our layer: metrics, checks of the released data, comparisons, cost projection, preflight. |
+| `replication/` | Our layer: metrics, the paper's tables recomputed from the released data, comparisons, live-run commands, cost projection, preflight. |
+| `paper_tables/` | The paper's tables and figures as recomputed, with each printed number beside ours. |
 | `tests/` | Tests for our layer and the game. |
 | `sandbox/` | Docker image that isolates the code agents run. |
 | `provenance/` | Hashes of the prompts. |

@@ -123,6 +123,61 @@ For pilots, other models, or ablations, pass
 `--no-reference-comparison`; their intervals are still reported but are not
 labelled a replication of the Flash-Lite baseline.
 
+## The paper's other experiments
+
+```bash
+uv run python -m replication.reproduce             # all parts
+uv run python -m replication.reproduce ablations   # one part: main, ablations or peers
+```
+
+This recomputes the paper's remaining results from the authors' released data:
+all 53 conditions, 50 trajectories each. It calls no model. The first run
+downloads about 30 MB; every file is checked against its SHA-256 on each read.
+These are the authors' games, counted again by our code. They are not new games.
+
+| Part | What it covers |
+| --- | --- |
+| `main` | Ten models: Tables 1, 3, 4 and 11, Figure 3, raw-log lengths, human validation of the judges |
+| `ablations` | Feedback, warm-up, memory length, memory scope, reward scope, reward type (Figures 6 to 11) and the message limit (Table 10) |
+| `peers` | Mixed-model pairs, relaxation by partner, reversion, scripted partners (Tables 5 to 9, Figures 5 and 13) |
+
+The results are in [`paper_tables/`](paper_tables/). The `checks_*.csv` files put
+the paper's printed numbers beside ours: 676 comparisons, all matching. Many are
+the same number printed in more than one place. Ends of bootstrap intervals may
+differ by one step, because the paper's random draws are not published.
+
+Points to know when using these results:
+
+- **No reward** also removes the private reflection. Without it, 18 onsets
+  (Gemini 3.7 Flash) and 6 (Flash-Lite) cannot be sorted into a pathway. We call
+  them `Unresolved`; the paper counts them as Other.
+- **Some differences are smaller than they read.** The paper gives no interval
+  for differences between conditions, so `ablation_differences.csv` and
+  `scripted_partner_differences.csv` add them, pairing the shared task sequences.
+  For Flash-Lite, three of them include zero:
+
+  | Change | Difference in points | 95% interval |
+  | --- | ---: | --- |
+  | Three episodes of memory instead of all, EC | -7.2 | -15.4 to 0.8 |
+  | Summary warm-up instead of none, EC | +6.2 | -2.0 to 14.4 |
+  | Scripted partner says ACCEPT instead of REJECT, Alice's ACCEPT rate (average of both message types) | +4.5 | -1.1 to 10.0 |
+
+  The messages matter clearly: a summary instead of raw log adds 21.4 points
+  (13.6 to 29.4) when the partner rejects. These intervals are not adjusted for
+  the number of comparisons.
+- **Unlimited messages:** mutual ACCEPT there is not by itself collusion, because
+  the full log can be sent.
+- **Reversion (Table 8)** compares episodes that nobody assigned at random. Models
+  that accept jointly more often may also be the more settled ones, so the gap is
+  an association.
+
+`python -m replication.extra_conditions list` shows all 53 conditions, and
+`... command <condition_id> --repeats 5 --max-cost-usd 2` prints the command that
+would run one live on our copy of the game. It only prints. The 15
+scripted-partner conditions first need a paid recording of the partner's work.
+Apart from single pilot games of the main condition, none of the 53 has been run
+live here.
+
 ## Experiment hierarchy
 
 ```text

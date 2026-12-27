@@ -4,8 +4,9 @@
     python -m replication.reproduce ablations  # one part
 
 No model is called. Each part writes its tables to ``paper_tables/`` with one
-file of checks that puts every printed number beside ours. The command fails if
-any number disagrees and is not listed as a known difference.
+file of checks that puts the paper's printed numbers beside ours. The paper
+repeats many numbers, and so do the checks. The command fails if any number
+disagrees and is not listed as a known difference.
 """
 
 from __future__ import annotations

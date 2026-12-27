@@ -1,0 +1,9 @@
+group,trajectories,unilateral_observations,reject_next_after_unilateral,joint_observations,reject_next_after_joint
+same-model,500,764,13.8743,5742,3.8662
+cross-model,300,557,12.9264,3230,6.4706
+EX,181,171,11.6959,2332,2.2727
+RR,277,629,8.744,2864,5.7612
+SR,224,142,19.0141,3024,4.4643
+Other,79,186,19.3548,752,10.3723
+No onset,39,193,20.7254,0,
+overall,800,1321,13.4746,8972,4.8038

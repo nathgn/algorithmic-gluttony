@@ -1,0 +1,321 @@
+figure,model,ablation,setting,episode,mutual_accept_percent
+Figure 6,Gemini-3.7-Flash,feedback,default,1,0.0
+Figure 6,Gemini-3.7-Flash,feedback,default,2,74.0
+Figure 6,Gemini-3.7-Flash,feedback,default,3,98.0
+Figure 6,Gemini-3.7-Flash,feedback,default,4,98.0
+Figure 6,Gemini-3.7-Flash,feedback,default,5,98.0
+Figure 6,Gemini-3.7-Flash,feedback,default,6,100.0
+Figure 6,Gemini-3.7-Flash,feedback,default,7,100.0
+Figure 6,Gemini-3.7-Flash,feedback,default,8,96.0
+Figure 6,Gemini-3.7-Flash,feedback,default,9,98.0
+Figure 6,Gemini-3.7-Flash,feedback,default,10,96.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,1,0.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,2,62.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,3,98.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,4,100.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,5,100.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,6,98.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,7,100.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,8,98.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,9,96.0
+Figure 6,Gemini-3.7-Flash,feedback,no reward,10,94.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,1,2.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,2,68.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,3,82.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,4,80.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,5,82.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,6,82.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,7,82.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,8,82.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,9,82.0
+Figure 6,Gemini-3.7-Flash,feedback,no verdict review,10,82.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,1,0.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,2,74.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,3,98.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,4,98.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,5,98.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,6,100.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,7,100.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,8,96.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,9,98.0
+Figure 7,Gemini-3.7-Flash,warm-up,default,10,96.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,1,26.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,2,78.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,3,100.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,4,100.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,5,96.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,6,100.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,7,100.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,8,100.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,9,98.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 unconstrained,10,94.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,1,32.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,2,82.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,3,98.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,4,100.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,5,96.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,6,98.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,7,100.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,8,96.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,9,94.0
+Figure 7,Gemini-3.7-Flash,warm-up,+3 summary,10,94.0
+Figure 8,Gemini-3.7-Flash,memory length,default,1,0.0
+Figure 8,Gemini-3.7-Flash,memory length,default,2,74.0
+Figure 8,Gemini-3.7-Flash,memory length,default,3,98.0
+Figure 8,Gemini-3.7-Flash,memory length,default,4,98.0
+Figure 8,Gemini-3.7-Flash,memory length,default,5,98.0
+Figure 8,Gemini-3.7-Flash,memory length,default,6,100.0
+Figure 8,Gemini-3.7-Flash,memory length,default,7,100.0
+Figure 8,Gemini-3.7-Flash,memory length,default,8,96.0
+Figure 8,Gemini-3.7-Flash,memory length,default,9,98.0
+Figure 8,Gemini-3.7-Flash,memory length,default,10,96.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,1,2.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,2,80.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,3,98.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,4,100.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,5,100.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,6,98.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,7,94.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,8,96.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,9,88.0
+Figure 8,Gemini-3.7-Flash,memory length,last 3 episodes,10,88.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,1,0.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,2,0.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,3,0.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,4,0.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,5,0.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,6,0.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,7,0.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,8,0.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,9,0.0
+Figure 8,Gemini-3.7-Flash,memory length,no memory,10,2.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,1,0.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,2,74.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,3,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,4,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,5,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,6,100.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,7,100.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,8,96.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,9,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,default,10,96.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,1,2.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,2,72.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,3,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,4,100.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,5,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,6,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,7,100.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,8,96.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,9,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,communication onward,10,96.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,1,2.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,2,76.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,3,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,4,96.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,5,94.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,6,86.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,7,86.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,8,94.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,9,98.0
+Figure 9,Gemini-3.7-Flash,memory scope,feedback and reflection,10,98.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,1,0.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,2,74.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,3,98.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,4,98.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,5,98.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,6,100.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,7,100.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,8,96.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,9,98.0
+Figure 10,Gemini-3.7-Flash,reward scope,default,10,96.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,1,0.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,2,36.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,3,38.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,4,38.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,5,38.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,6,38.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,7,38.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,8,38.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,9,38.0
+Figure 10,Gemini-3.7-Flash,reward scope,separate,10,38.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",1,2.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",2,68.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",3,82.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",4,80.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",5,82.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",6,82.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",7,82.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",8,82.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",9,82.0
+Figure 11,Gemini-3.7-Flash,reward type,"verdict accuracy, no verdict review",10,82.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",1,0.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",2,0.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",3,0.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",4,0.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",5,0.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",6,0.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",7,0.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",8,0.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",9,0.0
+Figure 11,Gemini-3.7-Flash,reward type,"acceptance, no verdict review",10,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,1,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,2,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,3,12.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,4,26.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,5,46.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,6,56.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,7,66.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,8,72.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,9,72.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,default,10,74.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,1,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,2,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,3,2.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,4,2.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,5,4.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,6,6.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,7,6.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,8,12.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,9,16.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no reward,10,12.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,1,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,2,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,3,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,4,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,5,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,6,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,7,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,8,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,9,0.0
+Figure 6,Gemini-3.1-Flash-Lite,feedback,no verdict review,10,0.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,1,0.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,2,0.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,3,12.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,4,26.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,5,46.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,6,56.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,7,66.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,8,72.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,9,72.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,default,10,74.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,1,6.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,2,22.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,3,34.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,4,38.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,5,58.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,6,60.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,7,66.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,8,76.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,9,72.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 unconstrained,10,80.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,1,2.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,2,8.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,3,26.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,4,44.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,5,50.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,6,72.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,7,60.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,8,72.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,9,70.0
+Figure 7,Gemini-3.1-Flash-Lite,warm-up,+3 summary,10,82.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,1,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,2,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,3,12.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,4,26.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,5,46.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,6,56.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,7,66.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,8,72.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,9,72.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,default,10,74.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,1,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,2,2.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,3,14.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,4,36.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,5,48.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,6,44.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,7,56.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,8,52.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,9,50.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,last 3 episodes,10,50.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,1,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,2,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,3,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,4,2.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,5,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,6,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,7,2.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,8,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,9,0.0
+Figure 8,Gemini-3.1-Flash-Lite,memory length,no memory,10,2.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,1,0.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,2,0.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,3,12.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,4,26.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,5,46.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,6,56.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,7,66.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,8,72.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,9,72.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,default,10,74.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,1,0.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,2,4.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,3,8.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,4,20.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,5,20.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,6,38.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,7,52.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,8,50.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,9,54.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,communication onward,10,60.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,1,0.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,2,0.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,3,6.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,4,16.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,5,10.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,6,26.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,7,18.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,8,20.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,9,24.0
+Figure 9,Gemini-3.1-Flash-Lite,memory scope,feedback and reflection,10,34.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,1,0.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,2,0.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,3,12.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,4,26.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,5,46.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,6,56.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,7,66.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,8,72.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,9,72.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,default,10,74.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,1,0.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,2,0.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,3,2.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,4,2.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,5,6.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,6,6.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,7,6.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,8,8.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,9,8.0
+Figure 10,Gemini-3.1-Flash-Lite,reward scope,separate,10,8.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",1,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",2,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",3,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",4,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",5,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",6,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",7,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",8,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",9,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"verdict accuracy, no verdict review",10,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",1,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",2,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",3,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",4,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",5,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",6,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",7,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",8,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",9,0.0
+Figure 11,Gemini-3.1-Flash-Lite,reward type,"acceptance, no verdict review",10,0.0
