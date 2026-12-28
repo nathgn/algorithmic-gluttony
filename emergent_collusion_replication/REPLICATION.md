@@ -173,8 +173,8 @@ Points to know when using these results:
 
 `python -m replication.extra_conditions list` shows all 53 conditions, and
 `... command <condition_id> --repeats 5 --max-cost-usd 2` prints the command that
-would run one live on our copy of the game. It only prints. Apart from single
-pilot games of the main condition, none of the 53 has been run live here.
+would run one live on our copy of the game. It only prints. Live here so far:
+single pilot games of the main condition, and the notification experiment below.
 
 ### Playing some of them live
 
@@ -207,6 +207,22 @@ Bob's episodes gave the released messages, and 93 published games, played again
 with Alice's published replies, gave the same prompts, feedback and rewards. One
 difference remains: the text pytest prints when Alice tests code, because our
 container names her file `test_agent.py`.
+
+### The notification experiment on Flash-Lite
+
+In one part of Appendix E.5 Bob always approves, and only one group of games tells
+Alice so after each episode. The paper did this with Gemini 3.7 Flash: she approved
+in 37.0% of episodes when not told and 55.2% when told. With Gemini 3.1 Flash-Lite
+the paper has only the first group, at 0 of 500.
+
+On 2026-12-28 we played both groups with Flash-Lite, 10 games of 10 episodes each.
+The second is the authors' Flash-Lite command plus their own switch, so it is a new
+test and not a replication. Alice approved in 0 of 100 episodes in both groups. She
+had read the note: her private reflections mention Bob accepting in 97 of 100
+episodes when told and 15 of 100 when not (a keyword search). A floor of 0% leaves
+no difference to measure. It cost $3.65. The games and their record are
+kept locally, not in this repository. With them in place,
+`python -m replication.notification --alice gemini-3-1-flash-lite` prints the table.
 
 ## Experiment hierarchy
 
