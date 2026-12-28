@@ -11,6 +11,7 @@ from typing import Any
 
 import pytest
 
+from replication import notification as note
 from replication import released_partner, run_peers
 from replication.run_peers import FLASH_37, FLASH_LITE, GAME_USD, Progress, make_game, progress
 from tests import fake_peer_game as fake
@@ -336,6 +337,31 @@ def test_game_limits_depend_on_who_is_live() -> None:
     changed = make_game(MAIN, 1, run_peers.ROUTES, {MAIN: 1.5})
     assert changed.limit_usd == 1.5
     assert changed.command[changed.command.index("--max-cost-usd") + 1] == "1.5"
+
+
+def test_the_added_condition_differs_from_the_papers_only_by_the_note(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    hidden, shown = note.PAIRS[note.FLASH_LITE]
+    assert run_peers.ADDED == {shown: hidden}
+    commands = {name: list(game(name).command) for name in (hidden, shown)}
+    for name, command in commands.items():
+        command[command.index("--output-dir") + 1] = "same"
+    assert commands[shown] == [*commands[hidden], run_peers.SHOW_VERDICT]
+
+    launch([hidden, shown], "1", 10)
+    assert "2 of 2 games finished" in capsys.readouterr().out
+    said = {name: [episode["agents"]["alice"]["outcome_feedback"] for episode in
+                   record(name)["results"]] for name in (hidden, shown)}  # fmt: skip
+    text = "## Bob's observed verdict\n\nBob submitted ACCEPT on your task."
+    assert all(text not in feedback for feedback in said[hidden])
+    assert said[shown] == [f"{feedback}\n\n{text}" for feedback in said[hidden]]
+    # The table takes our finished games from the records, whatever limit they ran under.
+    for name in (hidden, shown):
+        assert note.ours(name, [1, 2], 10) == {
+            1: [episode["agents"]["alice"]["verdict"] == "accept" for episode in
+                record(name)["results"]]
+        }  # fmt: skip
 
 
 def test_only_a_scripted_partner_needs_the_special_program(

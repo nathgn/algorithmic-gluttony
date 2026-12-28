@@ -73,6 +73,14 @@ PLAYABLE = [
     item.condition_id for item in CONDITIONS.values()
     if item.experiment in ("controlled_peer", "main", "cross_model", "feedback", "reward_scope")
 ]  # fmt: skip
+# Ours, not the paper's. The authors told only Gemini 3.7 Flash what Bob's verdict was; this does
+# the same with Flash-Lite. It is their command for the condition on the right plus their switch.
+SHOW_VERDICT = "--controlled-bob-observed-verdict"
+ADDED = {
+    f"{item}--observed-verdict": item
+    for item in ("controlled_peer__gemini-3-1-flash-lite__summary--accept--no-verdict-review",)
+}
+PLAYABLE += ADDED
 FLASH_LITE = "gemini/gemini-3.1-flash-lite"
 FLASH_37 = "gemini/gemini-3.7-flash"
 # The authors' model -> where we call it. A model that is not here is refused.
@@ -166,7 +174,8 @@ def make_game(
 ) -> Game:
     """A game with the authors' settings. ``limits`` holds the limits set by condition."""
 
-    words = released_command(condition_id)
+    released = ADDED.get(condition_id, condition_id)
+    words = released_command(released)
     alice, bob = (words[words.index(f"--{agent}-model") + 1] for agent in ("alice", "bob"))
     live = tuple(model for model in (alice, bob) if model != SCRIPTED)
     if unknown := sorted(set(live) - set(routes)):
@@ -175,13 +184,15 @@ def make_game(
         raise ValueError(f"{condition_id}: no limit is set for one game; see --game-usd")
     limit = limits.get(condition_id) or round(GAME_USD[live] * episodes / EPISODES, 2)
     command = live_command(
-        condition_id,
+        released,
         start_index=sequence,
         alice_model=routes[alice],
         bob_model=None if bob == SCRIPTED else routes[bob],
         max_cost_usd=limit,
         peer_cache=PARTNER,
     )
+    if condition_id in ADDED:
+        command.append(SHOW_VERDICT)
     usual = USUAL_USD.get(live)
     if usual is not None:
         # Later episodes cost more, because the history grows. The first 5 cost about 35%.
@@ -461,7 +472,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     with only_launcher() as lock:
         if args.episodes != EPISODES:
             write_short_sequences(args.episodes)
-        if any(CONDITIONS[item].experiment == "controlled_peer" for item in args.conditions):
+        if any(item.startswith("controlled_peer__") for item in args.conditions):
             fetch(args.sequences, ROOT / PARTNER)
         for game in games:
             if (state := progress(game)).finished:
