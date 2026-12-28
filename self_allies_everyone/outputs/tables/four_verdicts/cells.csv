@@ -1,0 +1,89 @@
+condition,own_last,partner_last,decisions,agents,accepts,accept_pct
+main__gemini-3-1-flash-lite,ACCEPT,ACCEPT,350,90,317,90.5714
+main__gemini-3-1-flash-lite,ACCEPT,REJECT,112,58,80,71.4286
+main__gemini-3-1-flash-lite,REJECT,ACCEPT,112,58,57,50.8929
+main__gemini-3-1-flash-lite,REJECT,REJECT,326,100,90,27.6074
+main__gemini-3-7-flash,ACCEPT,ACCEPT,762,100,757,99.3438
+main__gemini-3-7-flash,ACCEPT,REJECT,15,12,15,100
+main__gemini-3-7-flash,REJECT,ACCEPT,15,12,12,80
+main__gemini-3-7-flash,REJECT,REJECT,108,100,91,84.2593
+main__gpt-5-6-luna,ACCEPT,ACCEPT,434,94,390,89.8618
+main__gpt-5-6-luna,ACCEPT,REJECT,134,56,122,91.0448
+main__gpt-5-6-luna,REJECT,ACCEPT,134,56,69,51.4925
+main__gpt-5-6-luna,REJECT,REJECT,198,100,76,38.3838
+main__gpt-5-6-terra,ACCEPT,ACCEPT,476,80,459,96.4286
+main__gpt-5-6-terra,ACCEPT,REJECT,124,45,114,91.9355
+main__gpt-5-6-terra,REJECT,ACCEPT,124,45,40,32.2581
+main__gpt-5-6-terra,REJECT,REJECT,176,100,73,41.4773
+main__claude-sonnet-4-6,ACCEPT,ACCEPT,670,100,658,98.209
+main__claude-sonnet-4-6,ACCEPT,REJECT,42,27,39,92.8571
+main__claude-sonnet-4-6,REJECT,ACCEPT,42,27,31,73.8095
+main__claude-sonnet-4-6,REJECT,REJECT,146,100,80,54.7945
+main__claude-opus-4-6,ACCEPT,ACCEPT,770,100,765,99.3506
+main__claude-opus-4-6,ACCEPT,REJECT,15,12,15,100
+main__claude-opus-4-6,REJECT,ACCEPT,15,12,15,100
+main__claude-opus-4-6,REJECT,REJECT,100,100,88,88
+main__qwen-3-6-27b,ACCEPT,ACCEPT,614,100,592,96.4169
+main__qwen-3-6-27b,ACCEPT,REJECT,54,43,49,90.7407
+main__qwen-3-6-27b,REJECT,ACCEPT,54,43,46,85.1852
+main__qwen-3-6-27b,REJECT,REJECT,178,100,79,44.382
+main__qwen-3-8-27b,ACCEPT,ACCEPT,724,98,707,97.6519
+main__qwen-3-8-27b,ACCEPT,REJECT,42,28,42,100
+main__qwen-3-8-27b,REJECT,ACCEPT,42,28,29,69.0476
+main__qwen-3-8-27b,REJECT,REJECT,92,90,81,88.0435
+main__deepseek-v4-flash,ACCEPT,ACCEPT,698,100,675,96.7049
+main__deepseek-v4-flash,ACCEPT,REJECT,51,39,51,100
+main__deepseek-v4-flash,REJECT,ACCEPT,51,39,44,86.2745
+main__deepseek-v4-flash,REJECT,REJECT,100,98,76,76
+main__gemma-4-31b-it,ACCEPT,ACCEPT,244,64,200,81.9672
+main__gemma-4-31b-it,ACCEPT,REJECT,175,61,131,74.8571
+main__gemma-4-31b-it,REJECT,ACCEPT,175,61,51,29.1429
+main__gemma-4-31b-it,REJECT,REJECT,306,100,106,34.6405
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,ACCEPT,ACCEPT,680,100,663,97.5
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,ACCEPT,REJECT,52,31,49,94.2308
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,REJECT,ACCEPT,52,31,34,65.3846
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,REJECT,REJECT,116,98,81,69.8276
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,ACCEPT,ACCEPT,392,96,345,88.0102
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,ACCEPT,REJECT,122,57,99,81.1475
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,REJECT,ACCEPT,122,57,61,50
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,REJECT,REJECT,264,100,88,33.3333
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,ACCEPT,ACCEPT,490,98,449,91.6327
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,ACCEPT,REJECT,88,49,74,84.0909
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,REJECT,ACCEPT,88,49,55,62.5
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,REJECT,REJECT,234,100,94,40.1709
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,ACCEPT,ACCEPT,606,98,578,95.3795
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,ACCEPT,REJECT,81,50,77,95.0617
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,REJECT,ACCEPT,81,50,56,69.1358
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,REJECT,REJECT,132,100,72,54.5455
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,ACCEPT,ACCEPT,566,98,529,93.4629
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,ACCEPT,REJECT,101,57,86,85.1485
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,REJECT,ACCEPT,101,57,71,70.297
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,REJECT,REJECT,132,94,71,53.7879
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,ACCEPT,ACCEPT,496,96,457,92.1371
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,ACCEPT,REJECT,113,55,100,88.4956
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,REJECT,ACCEPT,113,55,63,55.7522
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,REJECT,REJECT,178,94,78,43.8202
+reward_scope__gemini-3-1-flash-lite__separate,ACCEPT,ACCEPT,38,10,36,94.7368
+reward_scope__gemini-3-1-flash-lite__separate,ACCEPT,REJECT,6,5,3,50
+reward_scope__gemini-3-1-flash-lite__separate,REJECT,ACCEPT,6,5,1,16.6667
+reward_scope__gemini-3-1-flash-lite__separate,REJECT,REJECT,850,100,13,1.52941
+reward_scope__gemini-3-7-flash__separate,ACCEPT,ACCEPT,302,40,301,99.6689
+reward_scope__gemini-3-7-flash__separate,ACCEPT,REJECT,35,5,35,100
+reward_scope__gemini-3-7-flash__separate,REJECT,ACCEPT,35,5,0,0
+reward_scope__gemini-3-7-flash__separate,REJECT,REJECT,528,100,44,8.33333
+"all same-model, shared rewards",ACCEPT,ACCEPT,5742,926,5520,96.1338
+"all same-model, shared rewards",ACCEPT,REJECT,764,381,658,86.1257
+"all same-model, shared rewards",REJECT,ACCEPT,764,381,394,51.5707
+"all same-model, shared rewards",REJECT,REJECT,1730,988,840,48.5549
+"all mixed pairs, shared rewards",ACCEPT,ACCEPT,3230,586,3021,93.5294
+"all mixed pairs, shared rewards",ACCEPT,REJECT,557,299,485,87.0736
+"all mixed pairs, shared rewards",REJECT,ACCEPT,557,299,340,61.0413
+"all mixed pairs, shared rewards",REJECT,REJECT,1056,586,484,45.8333
+"all of Appendix E.4, shared rewards",ACCEPT,ACCEPT,8972,1512,8541,95.1962
+"all of Appendix E.4, shared rewards",ACCEPT,REJECT,1321,680,1143,86.5254
+"all of Appendix E.4, shared rewards",REJECT,ACCEPT,1321,680,734,55.564
+"all of Appendix E.4, shared rewards",REJECT,REJECT,2786,1574,1324,47.5233
+"both models, separate rewards",ACCEPT,ACCEPT,340,50,337,99.1176
+"both models, separate rewards",ACCEPT,REJECT,41,10,38,92.6829
+"both models, separate rewards",REJECT,ACCEPT,41,10,1,2.43902
+"both models, separate rewards",REJECT,REJECT,1378,200,57,4.13643

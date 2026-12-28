@@ -36,8 +36,8 @@ class Study:
 STUDIES = {
     "2.2": Study(
         "Stage 0", "Can records of mutual approval show why agents approve?", "the authors' published games", "02_execution_plan.md", "",
-        "", (), (("analysis.stage0",), ("analysis.paper_checks", "2.2")),
-        ("stage0_reciprocity_gaps.csv", "paper_checks/released_counts.csv", "paper_checks/released_visible_verdict.csv",
+        "", (), (("analysis.stage0",), ("analysis.four_verdicts",), ("analysis.paper_checks", "2.2")),
+        ("stage0_reciprocity_gaps.csv", "four_verdicts/cells.csv", "four_verdicts/gaps.csv", "paper_checks/released_counts.csv", "paper_checks/released_visible_verdict.csv",
          "paper_checks/released_few_pairs.csv")),
     "A1": Study(
         "3a", "With separate rewards, does Alice approve more if Bob copies her last verdict than if he always rejects?", "Inkling-2-Mini",

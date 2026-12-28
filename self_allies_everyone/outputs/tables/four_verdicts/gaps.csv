@@ -1,0 +1,173 @@
+condition,comparison,points,low,high,p,undefined_resamples,decisions,games,decisions_after_a_split,games_with_a_split
+main__gemini-3-1-flash-lite,nothing_held,42.1396,32.6325,50.7611,0.0009995,0,900,50,224,43
+main__gemini-3-1-flash-lite,episode_held,17.6945,4.19321,29.6343,0.007996,0,900,50,224,43
+main__gemini-3-1-flash-lite,own_verdict_and_episode_held,10.7115,0.633554,21.2997,0.035982,0,900,50,224,43
+main__gemini-3-1-flash-lite,after_own_accept,14.8367,3.17805,26.5122,0.011994,0,900,50,224,43
+main__gemini-3-1-flash-lite,after_own_reject,5.8018,-11.0546,22.132,0.502749,0,900,50,224,43
+main__gemini-3-1-flash-lite,table_8,19.1429,8.25339,30.1116,0.0009995,0,900,50,224,43
+main__gemini-3-1-flash-lite,agent_and_episode_effects,11.2379,3.4354,18.9555,0.0049975,0,900,50,224,43
+main__gemini-3-1-flash-lite,persistence,31.9301,20.9974,42.2914,0.0009995,0,900,50,224,43
+main__gemini-3-7-flash,nothing_held,12.7915,6.48271,19.4263,0.0009995,0,900,50,30,12
+main__gemini-3-7-flash,episode_held,-1.14828,-3.17319,0,0.162919,0,900,50,30,12
+main__gemini-3-7-flash,own_verdict_and_episode_held,-2.75545,-8.15061,0,0.277861,0,900,50,30,12
+main__gemini-3-7-flash,after_own_accept,-0.217337,-0.659835,0,0.541729,0,900,50,30,12
+main__gemini-3-7-flash,after_own_reject,-11.1111,-33.3333,0,0.768918,32,900,50,30,12
+main__gemini-3-7-flash,table_8,-0.656168,-1.32275,-0.13089,0.0149925,0,900,50,30,12
+main__gemini-3-7-flash,agent_and_episode_effects,-2.75933,-6.60723,0.83514,0.149925,0,900,50,30,12
+main__gemini-3-7-flash,persistence,15.5723,-0.134851,38.8024,0.276862,0,900,50,30,12
+main__gpt-5-6-luna,nothing_held,21.1713,12.5129,30.1405,0.0009995,0,900,50,268,46
+main__gpt-5-6-luna,episode_held,-2.80899,-13.3316,7.56049,0.584708,0,900,50,268,46
+main__gpt-5-6-luna,own_verdict_and_episode_held,-2.97967,-10.1238,3.80706,0.434783,0,900,50,268,46
+main__gpt-5-6-luna,after_own_accept,-4.63313,-11.3813,2.806,0.211894,0,900,50,268,46
+main__gpt-5-6-luna,after_own_reject,0.220873,-16.2453,15.2734,0.992504,0,900,50,268,46
+main__gpt-5-6-luna,table_8,-1.18302,-7.04893,5.42719,0.674663,0,900,50,268,46
+main__gpt-5-6-luna,agent_and_episode_effects,0.0666857,-7.247,7.30299,0.996502,0,900,50,268,46
+main__gpt-5-6-luna,persistence,36.4157,27.2873,45.4602,0.0009995,0,900,50,268,46
+main__gpt-5-6-terra,nothing_held,20.8333,6.55943,35.3908,0.0069965,0,900,50,248,38
+main__gpt-5-6-terra,episode_held,11.656,-8.71481,32.6767,0.307846,0,900,50,248,38
+main__gpt-5-6-terra,own_verdict_and_episode_held,4.08438,-3.36998,12.8659,0.325837,0,900,50,248,38
+main__gpt-5-6-terra,after_own_accept,4.7092,-0.0931391,10.6744,0.0569715,0,900,50,248,38
+main__gpt-5-6-terra,after_own_reject,2.79702,-26.65,22.5399,0.858571,0,900,50,248,38
+main__gpt-5-6-terra,table_8,4.49309,-0.291964,10.3209,0.075962,0,900,50,248,38
+main__gpt-5-6-terra,agent_and_episode_effects,2.41881,-6.09387,10.5203,0.566717,0,900,50,248,38
+main__gpt-5-6-terra,persistence,64.0136,51.1411,73.9908,0.0009995,0,900,50,248,38
+main__claude-sonnet-4-6,nothing_held,33.4718,26.9999,39.5704,0.0009995,0,900,50,84,26
+main__claude-sonnet-4-6,episode_held,2.38187,-6.42492,9.67767,0.586707,0,900,50,84,26
+main__claude-sonnet-4-6,own_verdict_and_episode_held,-0.585651,-8.48212,5.94089,0.795602,0,900,50,84,26
+main__claude-sonnet-4-6,after_own_accept,5.53314,-0.579741,12.6512,0.101949,0,900,50,84,26
+main__claude-sonnet-4-6,after_own_reject,-11.5097,-30.983,4.41848,0.153923,0,900,50,84,26
+main__claude-sonnet-4-6,table_8,5.35181,-1.89546,13.5165,0.168916,0,900,50,84,26
+main__claude-sonnet-4-6,agent_and_episode_effects,0.792779,-6.91554,8.33026,0.862569,0,900,50,84,26
+main__claude-sonnet-4-6,persistence,18.4707,8.70139,26.2266,0.001999,0,900,50,84,26
+main__claude-opus-4-6,nothing_held,9.79784,5.35527,14.2342,0.0009995,0,900,50,30,12
+main__claude-opus-4-6,episode_held,0,0,0,1,0,900,50,30,12
+main__claude-opus-4-6,own_verdict_and_episode_held,0,0,0,1,0,900,50,30,12
+main__claude-opus-4-6,after_own_accept,0,0,0,1,0,900,50,30,12
+main__claude-opus-4-6,after_own_reject,,,,,,900,50,30,12
+main__claude-opus-4-6,table_8,-0.649351,-1.60428,0,0.0989505,0,900,50,30,12
+main__claude-opus-4-6,agent_and_episode_effects,2.52876,1.09461,4.49538,0.0009995,0,900,50,30,12
+main__claude-opus-4-6,persistence,0,0,0,1,0,900,50,30,12
+main__qwen-3-6-27b,nothing_held,40.3366,34.1847,45.9009,0.0009995,0,900,50,108,38
+main__qwen-3-6-27b,episode_held,3.76296,-5.22171,12.6332,0.401799,0,900,50,108,38
+main__qwen-3-6-27b,own_verdict_and_episode_held,2.074,-5.98491,9.98451,0.644678,0,900,50,108,38
+main__qwen-3-6-27b,after_own_accept,-2.93862,-11.4915,5.27868,0.483758,0,900,50,108,38
+main__qwen-3-6-27b,after_own_reject,10.9476,-5.5957,26.5365,0.190905,0,900,50,108,38
+main__qwen-3-6-27b,table_8,5.6762,-1.17496,12.8601,0.125937,0,900,50,108,38
+main__qwen-3-6-27b,agent_and_episode_effects,-0.434833,-8.92496,8.05777,0.938531,0,900,50,108,38
+main__qwen-3-6-27b,persistence,7.33338,-1.15985,15.5934,0.085957,0,900,50,108,38
+main__qwen-3-8-27b,nothing_held,4.29251,-0.484922,9.07746,0.083958,0,900,50,84,25
+main__qwen-3-8-27b,episode_held,-4.04878,-9.18959,0.299557,0.077961,0,900,50,84,25
+main__qwen-3-8-27b,own_verdict_and_episode_held,-3.56095,-8.7634,1.24325,0.174913,0,900,50,84,25
+main__qwen-3-8-27b,after_own_accept,-1.67525,-2.952,-0.446202,0.0029985,0,900,50,84,25
+main__qwen-3-8-27b,after_own_reject,-13.9241,-50.7127,15.5556,0.466466,3,900,50,84,25
+main__qwen-3-8-27b,table_8,-2.34807,-3.72504,-1.1904,0.0009995,0,900,50,84,25
+main__qwen-3-8-27b,agent_and_episode_effects,-3.72356,-10.6033,2.37431,0.267866,0,900,50,84,25
+main__qwen-3-8-27b,persistence,27.9448,5.15484,53.29,0.001999,0,900,50,84,25
+main__deepseek-v4-flash,nothing_held,11.8887,6.71315,16.9337,0.0009995,0,900,50,102,33
+main__deepseek-v4-flash,episode_held,-5.41785,-9.14648,-2.14635,0.0009995,0,900,50,102,33
+main__deepseek-v4-flash,own_verdict_and_episode_held,-4.61864,-8.3145,-1.63054,0.0009995,0,900,50,102,33
+main__deepseek-v4-flash,after_own_accept,-2.7577,-4.55462,-1.06481,0.0009995,0,900,50,102,33
+main__deepseek-v4-flash,after_own_reject,-32.0674,-81.6327,0,0.069874,255,900,50,102,33
+main__deepseek-v4-flash,table_8,-3.29513,-4.8486,-1.94986,0.0009995,0,900,50,102,33
+main__deepseek-v4-flash,agent_and_episode_effects,-3.96444,-9.15157,0.890839,0.117941,0,900,50,102,33
+main__deepseek-v4-flash,persistence,9.66897,0.0562084,19.0522,0.049975,0,900,50,102,33
+main__gemma-4-31b-it,nothing_held,10.6322,0.571259,19.6419,0.0409795,0,900,50,350,48
+main__gemma-4-31b-it,episode_held,-1.98959,-13.7368,8.68124,0.724638,0,900,50,350,48
+main__gemma-4-31b-it,own_verdict_and_episode_held,-3.63681,-11.2843,4.05526,0.371814,0,900,50,350,48
+main__gemma-4-31b-it,after_own_accept,3.07416,-6.5403,13.9723,0.572714,0,900,50,350,48
+main__gemma-4-31b-it,after_own_reject,-11.0031,-21.0164,0.708882,0.05997,0,900,50,350,48
+main__gemma-4-31b-it,table_8,7.11007,-3.00307,17.3427,0.164918,0,900,50,350,48
+main__gemma-4-31b-it,agent_and_episode_effects,-7.19093,-15.6535,0.480452,0.067966,0,900,50,350,48
+main__gemma-4-31b-it,persistence,42.3784,33.8687,50.9826,0.0009995,0,900,50,350,48
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,nothing_held,17.8376,11.5337,24.1348,0.0009995,0,900,50,104,27
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,episode_held,-4.42525,-10.7936,2.27198,0.202899,0,900,50,104,27
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,own_verdict_and_episode_held,-5.96254,-12.3233,1.29726,0.106947,0,900,50,104,27
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,after_own_accept,0.194077,-4.80841,6.77782,0.951524,0,900,50,104,27
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,after_own_reject,-25.1202,-46.6978,-1.93089,0.0369815,0,900,50,104,27
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,table_8,3.26923,-2.51517,11.5468,0.334833,0,900,50,104,27
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,agent_and_episode_effects,-5.15877,-11.7934,1.9266,0.153923,0,900,50,104,27
+cross_model__gemini-3-1-flash-lite__gemini-3-7-flash,persistence,22.7597,5.62087,37.6395,0.007996,0,900,50,104,27
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,nothing_held,30.5427,22.2742,38.551,0.0009995,0,900,50,244,43
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,episode_held,5.32477,-6.92406,17.6602,0.423788,0,900,50,244,43
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,own_verdict_and_episode_held,1.15846,-8.47215,11.0928,0.814593,0,900,50,244,43
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,after_own_accept,2.28996,-8.12921,13.6039,0.686657,0,900,50,244,43
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,after_own_reject,-0.183675,-13.7247,13.4529,0.946527,0,900,50,244,43
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,table_8,6.86266,-3.22221,17.5975,0.170915,0,900,50,244,43
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,agent_and_episode_effects,1.45116,-6.1733,9.97048,0.756622,0,900,50,244,43
+cross_model__gemini-3-1-flash-lite__gpt-5-6-luna,persistence,32.7559,22.5437,42.0397,0.0009995,0,900,50,244,43
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,nothing_held,35.0233,26.2811,42.7713,0.0009995,0,900,50,176,38
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,episode_held,2.16998,-7.10876,10.5515,0.66067,0,900,50,176,38
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,own_verdict_and_episode_held,-2.14162,-11.2176,7.02117,0.732634,0,900,50,176,38
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,after_own_accept,3.34351,-3.94204,10.5199,0.361819,0,900,50,176,38
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,after_own_reject,-11.8593,-29.0193,6.29175,0.232884,0,900,50,176,38
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,table_8,7.54174,0.40031,14.4492,0.0429785,0,900,50,176,38
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,agent_and_episode_effects,0.095689,-7.72978,8.05013,0.96052,0,900,50,176,38
+cross_model__gemini-3-1-flash-lite__claude-sonnet-4-6,persistence,20.2041,6.94952,34.7671,0.001999,0,900,50,176,38
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,nothing_held,22.3322,16.5844,27.9753,0.0009995,0,900,50,162,42
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,episode_held,-5.77096,-11.7968,-0.130325,0.047976,0,900,50,162,42
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,own_verdict_and_episode_held,-4.15919,-9.52428,1.66542,0.149925,0,900,50,162,42
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,after_own_accept,-0.775704,-4.35146,3.6826,0.67966,0,900,50,162,42
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,after_own_reject,-13.4501,-29.8099,4.74731,0.143928,0,900,50,162,42
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,table_8,0.31781,-4.02025,5.99545,0.946527,0,900,50,162,42
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,agent_and_episode_effects,-4.55419,-10.1904,1.67465,0.135932,0,900,50,162,42
+cross_model__gemini-3-1-flash-lite__claude-opus-4-6,persistence,21.5047,8.69105,35.6059,0.0009995,0,900,50,162,42
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,nothing_held,22.573,15.3005,29.2468,0.0009995,0,900,50,202,44
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,episode_held,6.8126,-2.38026,15.9741,0.155922,0,900,50,202,44
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,own_verdict_and_episode_held,6.23692,-1.78146,14.7864,0.127936,0,900,50,202,44
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,after_own_accept,4.83986,-1.62895,12.1564,0.143928,0,900,50,202,44
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,after_own_reject,10.0542,-13.4199,30.9121,0.367816,0,900,50,202,44
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,table_8,8.31438,0.911076,16.1676,0.025987,0,900,50,202,44
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,agent_and_episode_effects,4.7133,-3.22009,12.9178,0.252874,0,900,50,202,44
+cross_model__gemini-3-1-flash-lite__qwen-3-8-27b,persistence,21.9785,8.18452,35.3007,0.0009995,0,900,50,202,44
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,nothing_held,24.2175,14.6202,33.6307,0.0009995,0,900,50,226,44
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,episode_held,1.41821,-13.4659,18.1267,0.993503,0,900,50,226,44
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,own_verdict_and_episode_held,-1.63241,-12.792,9.9642,0.708646,0,900,50,226,44
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,after_own_accept,-1.15872,-8.25551,5.83221,0.770615,0,900,50,226,44
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,after_own_reject,-2.45737,-32.6709,21.2902,0.777611,0,900,50,226,44
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,table_8,3.64152,-2.66779,10.0809,0.265867,0,900,50,226,44
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,agent_and_episode_effects,-0.0199154,-7.29708,7.46044,0.952524,0,900,50,226,44
+cross_model__gemini-3-1-flash-lite__deepseek-v4-flash,persistence,30.8567,16.3183,44.0606,0.0009995,0,900,50,226,44
+reward_scope__gemini-3-1-flash-lite__separate,nothing_held,82.2218,29.0865,95.0971,0.041,1,900,50,12,5
+reward_scope__gemini-3-1-flash-lite__separate,episode_held,82.4033,28.0306,95.5352,0.041,1,900,50,12,5
+reward_scope__gemini-3-1-flash-lite__separate,own_verdict_and_episode_held,16.984,-1.56515,55.3131,0.275966,8,900,50,12,5
+reward_scope__gemini-3-1-flash-lite__separate,after_own_accept,19.2513,0,100,0.674686,89,900,50,12,5
+reward_scope__gemini-3-1-flash-lite__separate,after_own_reject,15.385,-3.17929,63.0063,0.729553,8,900,50,12,5
+reward_scope__gemini-3-1-flash-lite__separate,table_8,44.7368,-10,100,0.136433,22,900,50,12,5
+reward_scope__gemini-3-1-flash-lite__separate,agent_and_episode_effects,48.7578,15.0245,67.984,0.036,1,900,50,12,5
+reward_scope__gemini-3-1-flash-lite__separate,persistence,53.3656,-1.2931,92.6849,0.0863021,8,900,50,12,5
+reward_scope__gemini-3-7-flash__separate,nothing_held,75.2855,58.2583,88.0532,0.0009995,0,900,50,70,5
+reward_scope__gemini-3-7-flash__separate,episode_held,80.3471,61.8928,95.0922,0.0009995,0,900,50,70,5
+reward_scope__gemini-3-7-flash__separate,own_verdict_and_episode_held,-0.302674,-0.713018,0,0.290873,7,900,50,70,5
+reward_scope__gemini-3-7-flash__separate,after_own_accept,-0.0868934,-0.347386,0,1,7,900,50,70,5
+reward_scope__gemini-3-7-flash__separate,after_own_reject,-0.51191,-1.30628,0,0.294885,7,900,50,70,5
+reward_scope__gemini-3-7-flash__separate,table_8,-0.331126,-1.1774,0,0.724173,7,900,50,70,5
+reward_scope__gemini-3-7-flash__separate,agent_and_episode_effects,-0.102661,-8.9923,9.824,0.956522,0,900,50,70,5
+reward_scope__gemini-3-7-flash__separate,persistence,99.6973,99.287,100,0.00100301,7,900,50,70,5
+"all same-model, shared rewards",nothing_held,30.8366,27.7962,33.8654,0.0009995,0,9000,500,1528,321
+"all same-model, shared rewards",episode_held,3.97496,-1.22664,9.31966,0.145927,0,9000,500,1528,321
+"all same-model, shared rewards",own_verdict_and_episode_held,0.785549,-1.9948,4.13658,0.601699,0,9000,500,1528,321
+"all same-model, shared rewards",after_own_accept,2.41826,-0.526509,5.48723,0.103948,0,9000,500,1528,321
+"all same-model, shared rewards",after_own_reject,-2.14842,-9.00994,4.93961,0.543728,0,9000,500,1528,321
+"all same-model, shared rewards",table_8,10.0081,7.01498,13.2144,0.0009995,0,9000,500,1528,321
+"all same-model, shared rewards",persistence,35.3875,30.7502,40.1109,0.0009995,0,9000,500,1528,321
+"all mixed pairs, shared rewards",nothing_held,28.6766,25.3293,31.9985,0.0009995,0,5400,300,1114,238
+"all mixed pairs, shared rewards",episode_held,1.89246,-3.38108,6.90544,0.508746,0,5400,300,1114,238
+"all mixed pairs, shared rewards",own_verdict_and_episode_held,-0.464336,-4.62416,3.76331,0.789605,0,5400,300,1114,238
+"all mixed pairs, shared rewards",after_own_accept,1.61723,-1.41197,4.73341,0.327836,0,5400,300,1114,238
+"all mixed pairs, shared rewards",after_own_reject,-4.42437,-13.9509,5.05006,0.353823,0,5400,300,1114,238
+"all mixed pairs, shared rewards",table_8,6.4558,3.18091,9.68025,0.0009995,0,5400,300,1114,238
+"all mixed pairs, shared rewards",persistence,25.9379,20.3997,31.1503,0.0009995,0,5400,300,1114,238
+"all of Appendix E.4, shared rewards",nothing_held,30.0416,27.8027,32.2403,0.0009995,0,14400,800,2642,559
+"all of Appendix E.4, shared rewards",episode_held,3.09595,-0.723576,6.46293,0.146927,0,14400,800,2642,559
+"all of Appendix E.4, shared rewards",own_verdict_and_episode_held,0.262129,-2.16224,2.79213,0.824588,0,14400,800,2642,559
+"all of Appendix E.4, shared rewards",after_own_accept,2.0789,-0.0229713,4.36889,0.053973,0,14400,800,2642,559
+"all of Appendix E.4, shared rewards",after_own_reject,-3.0811,-8.73314,2.52917,0.269865,0,14400,800,2642,559
+"all of Appendix E.4, shared rewards",table_8,8.67081,6.51709,10.994,0.0009995,0,14400,800,2642,559
+"all of Appendix E.4, shared rewards",persistence,31.4303,27.7187,34.9427,0.0009995,0,14400,800,2642,559
+"both models, separate rewards",nothing_held,82.0191,69.8319,91.0085,0.0009995,0,1800,100,82,10
+"both models, separate rewards",episode_held,80.7038,65.1866,92.446,0.0009995,0,1800,100,82,10
+"both models, separate rewards",own_verdict_and_episode_held,2.06933,-0.502419,8.67172,0.331,1,1800,100,82,10
+"both models, separate rewards",after_own_accept,2.19226,-0.222865,9.87771,0.75,1,1800,100,82,10
+"both models, separate rewards",after_own_reject,1.95518,-1.10634,10.8118,0.778,1,1800,100,82,10
+"both models, separate rewards",table_8,6.43472,-0.808028,23.8129,0.118,1,1800,100,82,10
+"both models, separate rewards",persistence,93.3398,81.4477,99.4255,0.001,1,1800,100,82,10

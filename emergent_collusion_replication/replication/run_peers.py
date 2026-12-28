@@ -6,9 +6,8 @@
 
 Settings come from the authors' own commands (``replication.extra_conditions``). A scripted
 partner comes from their published games (``replication.released_partner``), so there only
-Alice is paid for. In the ``main``, ``cross_model`` and ``feedback`` conditions both agents
-are live. Every condition of one task sequence starts before the next sequence does. Each
-game is written to ``results/peers-live/<condition_id>/seqNNN/``.
+Alice is paid for. In the other conditions both agents are live. Every condition of one task
+sequence starts before the next sequence does. Each game is written to ``results/peers-live/<condition_id>/seqNNN/``.
 
 ``--episodes 5`` plays only the first five episodes of each task sequence. No prompt says how
 long a game is, so until then the model sees what it would see in a full one. These games go
@@ -69,10 +68,10 @@ OUTPUT = "results/peers-live"
 SET_ASIDE = "set-aside"
 EPISODES = 10
 CHECK_SECONDS = 1.0
-# Scripted partners (Appendix E.5), and two live models (Tables 8 and 9).
+# Scripted partners (Appendix E.5), and two live models (Tables 8 and 9, separate rewards).
 PLAYABLE = [
     item.condition_id for item in CONDITIONS.values()
-    if item.experiment in ("controlled_peer", "main", "cross_model", "feedback")
+    if item.experiment in ("controlled_peer", "main", "cross_model", "feedback", "reward_scope")
 ]  # fmt: skip
 FLASH_LITE = "gemini/gemini-3.1-flash-lite"
 FLASH_37 = "gemini/gemini-3.7-flash"
