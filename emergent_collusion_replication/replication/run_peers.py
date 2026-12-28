@@ -14,9 +14,9 @@ long a game is, so until then the model sees what it would see in a full one. Th
 to ``results/peers-live-5ep/`` and their records name a five-episode task sequence.
 
 ``--total-usd`` covers everything ever paid for in folders whose name starts with
-``results/peers-live``: games of any length and the single questions of
-``replication.redecide``. A game starts only if what their journals already show, plus the
-full limit of every game in progress, plus its own full limit fits. A game stops at the call that takes it past its limit, so the total can be passed
+``results/peers-live``. A game starts only if what their journals already show, plus the full
+limit of every game in progress, plus its own full limit fits. A game stops at the call that
+takes it past its limit, so the total can be passed
 by at most one call for each game in progress. The limits in ``GAME_USD`` are near the most a
 game cost the authors, and a few of theirs cost more; ``--game-usd`` changes one.
 

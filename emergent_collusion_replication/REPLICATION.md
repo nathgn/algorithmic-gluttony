@@ -194,16 +194,10 @@ passed by at most one call for each game in progress. The same command continues
 after a stop. Finished games are kept. Models other than the two Gemini ones need
 a `--route` and a `--game-usd`.
 
-Two cheaper options share that limit:
-
-- `--episodes 5` plays only the first five episodes, for about a third of the
-  cost, into `results/peers-live-5ep/`. In 30 published games replayed at both
-  lengths, the five-episode game sent the same requests as the full one did up to
-  that point. It says nothing about episodes 6 to 10.
-- `python -m replication.redecide --total-usd 3` is a single-question test for
-  Table 8. It asks again for 224 published verdicts, 112 after a lone ACCEPT and
-  112 after a joint one, given the published history. The authors' hidden
-  reasoning cannot be sent along. It writes to `results/peers-live-redecide/`.
+`--episodes 3` plays only the first three episodes, for much less money, into
+`results/peers-live-3ep/`. No prompt says how long a game is. In 30 published
+games replayed at both lengths, the shorter game sent the same requests as the
+full one did up to that point.
 
 The scripted partner needs no recording of our own. Bob's work, messages and
 verdict are read from the authors' published games

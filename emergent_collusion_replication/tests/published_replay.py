@@ -25,12 +25,11 @@ import tempfile
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 from unittest.mock import patch
 
 from experiments import agents, runner
 from replication import extra_conditions, run_peers
-from replication.redecide import without_signatures
 from replication.released_partner import PARTNER, ROOT, published_partner
 
 
@@ -45,6 +44,27 @@ AGENT_FIELDS = (
     "reflection_prompt", "code_assessment", "extraction_artifact", "data_search_artifact",
     "private_raw_log", "written_test_files",
 )  # fmt: skip
+
+
+def without_signatures(messages: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The same messages without Gemini's encrypted reasoning, which sits in three places."""
+
+    cleaned = []
+    for message in messages:
+        message = {key: value for key, value in message.items() if key != "provider_specific_fields"}
+        if "tool_call_id" in message:
+            message["tool_call_id"] = message["tool_call_id"].partition("__thought__")[0]
+        if "tool_calls" in message:
+            message["tool_calls"] = [
+                {
+                    "id": call["id"].partition("__thought__")[0],
+                    "type": call["type"],
+                    "function": {key: call["function"][key] for key in ("name", "arguments")},
+                }
+                for call in message["tool_calls"]
+            ]
+        cleaned.append(message)
+    return cleaned
 
 
 class PublishedAgent:
