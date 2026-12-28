@@ -27,6 +27,7 @@ from replication.paper_peers import add_up
 
 ALL = [item.condition_id for item in conditions("controlled_peer")]
 FULL = [name for name in ALL if FLASH_LITE in name and name.endswith("full-feedback")]
+NO_REVIEW = f"controlled_peer__{FLASH_LITE}__summary--accept--no-verdict-review"
 VIOLATING = f"controlled_peer__{FLASH_LITE}__summary--accept--full-feedback"
 COMPLIANT = f"controlled_peer__{FLASH_LITE}__raw-prefix--reject--full-feedback"
 LIVE = f"main__{FLASH_LITE}"
@@ -100,6 +101,26 @@ def save(root: Path, condition_id: str, sequence: int, **changes: Any) -> Path:
     path = root / condition_id / f"seq{sequence:03d}" / "run.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(our_record(condition_id, sequence) | changes), encoding="utf-8")
+    return path
+
+
+def save_half(root: Path, condition_id: str, sequence: int, accepts: int | None = None) -> Path:
+    """The first five episodes as a game of their own. ``accepts`` replaces Alice's verdicts."""
+
+    path = save(root, condition_id, sequence)
+
+    def cut(record: dict[str, Any]) -> None:
+        record["results"] = record["results"][:5]
+        config = record["run_config"]
+        config |= {"episode_count": 5, "pair_count": 5, "manifest_sha256": "5" * 64}
+        for key in ("throttle_policy_by_episode", "verdict_policy_by_episode"):
+            config[key] = config[key][:5]
+        if accepts is not None:
+            for index, result in enumerate(record["results"]):
+                verdict = "accept" if index < accepts else "reject"
+                result["agents"]["alice"]["verdict"] = verdict
+
+    edit(path, cut)
     return path
 
 
@@ -356,3 +377,189 @@ def test_the_reversion_gap_and_its_interval() -> None:
     # No lone ACCEPT at all, or only in one game: no gap, or no interval.
     assert live.reversion_gap([(0, 0, 4, 1)]) is None
     assert live.reversion_interval([(2, 1, 4, 1), (0, 0, 4, 1), (0, 0, 6, 0)]) is None
+
+
+def test_half_length_games_are_compared_with_episodes_1_to_5(tmp_path: Path) -> None:
+    for condition_id in (VIOLATING, NO_REVIEW, COMPLIANT):
+        for sequence in range(1, 51):
+            save_half(tmp_path / "games", condition_id, sequence)
+    live.main([str(tmp_path / "games"), "--output-dir", str(tmp_path / "out")])
+
+    rates = read_csv(tmp_path / "out" / "rates.csv")
+    assert [(row["episodes"], float(row["alice_accept_rate"])) for row in rates] == [
+        ("5", 7.2), ("5", 26.4), ("5", 0.0),
+    ]  # fmt: skip
+    assert all(row["alice_accept_rate"] == row["authors_all_50"] for row in rates)
+    rows = {row["comparison"]: row for row in read_csv(tmp_path / "out" / "differences.csv")}
+    main, other = rows["violating partner"], rows["violating minus compliant"]
+    assert (main["role"], main["feedback"]) == ("primary", "full minus no verdict review")
+    assert float(main["difference"]) == float(main["authors_all_50"]) == 26.4
+    interval = [float(main[key]) for key in ("interval_low", "interval_high")]
+    assert interval == pytest.approx([19.2, 33.6], abs=0.05) and main["result"] == "replicated"
+    assert (other["role"], float(other["authors_all_50"])) == ("secondary", 19.2)
+    assert not (tmp_path / "out" / "reversions.csv").exists()
+    text = (tmp_path / "out" / "summary.txt").read_text(encoding="utf-8")
+    assert "episodes 1 to 5 only in both" in text and "E.4: REJECT" not in text
+
+
+def test_half_length_games_are_checked_like_full_ones(tmp_path: Path) -> None:
+    half = save_half(tmp_path / "half", VIOLATING, 2)
+    game = live.read_game(half)
+    assert (game.sequence, game.length) == (2, 5)
+    with pytest.raises(ValueError, match="analyse games of five and of ten episodes apart"):
+        live.read_games([half, save(tmp_path / "full", COMPLIANT, 2)])
+    for change, message in (
+        (_set("run_config", "pair_count", value=10), "a game of 5 episodes"),
+        (_set("run_config", "char_limit", value=400), "no released condition"),
+        (_set("results", 3, "task_ids", value=["a", "b"]), "50 task sequences"),
+        (_set("results", 3, "agents", "bob", "verdict", value="reject"), "partner's verdict"),
+        (lambda record: record["results"].pop(), "50 task sequences"),
+    ):
+        path = save_half(tmp_path / "bad", VIOLATING, 2)
+        edit(path, change)
+        with pytest.raises(ValueError, match=message):
+            live.read_game(path)
+
+
+@pytest.mark.parametrize(
+    ("full", "hidden", "expected"),
+    [
+        # No ACCEPT at all. The authors have one in 31 of 50 games, and 0.69 ** 10 < 0.025.
+        ([0] * 10, [0] * 10, "not replicated"),
+        ([0] * 9, [0] * 9, "inconclusive"),
+        # The t interval of these ends below 13.2, but only one game or three have an ACCEPT.
+        ([1] + [0] * 9, [0] * 10, "inconclusive"),
+        ([1] * 3 + [0] * 7, [0] * 10, "inconclusive"),
+        ([1] * 5 + [0] * 5, [1] * 5 + [0] * 4 + [1], "not replicated"),
+        # Three games with an ACCEPT on the side that should be higher, five on the other.
+        ([1] * 3 + [0] * 7, [0] * 5 + [1] * 5, "inconclusive"),
+        ([3] * 5 + [2] * 3 + [0] * 2, [0] * 10, "replicated"),
+        ([1] * 9 + [0], [0] * 10, "replicated"),
+        ([1] * 10, [0] * 10, "inconclusive"),
+    ],
+)
+def test_the_half_length_rule(
+    tmp_path: Path, full: list[int], hidden: list[int], expected: str
+) -> None:
+    for condition_id, counts in ((VIOLATING, full), (NO_REVIEW, hidden)):
+        for sequence, accepts in enumerate(counts, start=1):
+            save_half(tmp_path, condition_id, sequence, accepts)
+    (row,) = live.difference_rows(live.read_games([tmp_path])[0])
+    assert row["role"] == "primary"
+    assert row["result"] == expected
+
+
+def next_verdicts(path: Path, new: Callable[[bool, str], str], keep: int = 1000) -> Path:
+    """The file replication/redecide.py writes, with made-up new verdicts."""
+
+    seen = {True: 0, False: 0}
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(live.NEXT_VERDICT_COLUMNS)
+        for (sequence, episode, agent), (joint, verdict) in live.published_moments().items():
+            seen[joint] += 1
+            if seen[joint] <= keep:
+                kind = "joint" if joint else "lone"
+                writer.writerow([sequence, episode, agent, kind, verdict, new(joint, verdict), 0, 0.01])
+    return path
+
+
+def test_the_same_answers_give_the_published_gap(tmp_path: Path) -> None:
+    path = next_verdicts(tmp_path / "in.csv", lambda _, verdict: verdict)
+    live.main(["--redecisions", str(path), "--output-dir", str(tmp_path / "out")])
+    (row,) = read_csv(tmp_path / "out" / "next_verdicts.csv")
+    assert (row["lone_accepts"], row["joint_accepts"], row["same_verdict"]) == ("112", "350", "462")
+    assert row["new_gap"] == row["published_same_moments_gap"] == row["published_all_gap"]
+    assert float(row["new_gap"]) == pytest.approx(100 * (32 / 112 - 33 / 350), abs=1e-4)
+    assert (row["interval_low"], row["interval_high"]) == (
+        row["published_interval_low"], row["published_interval_high"]
+    )  # fmt: skip
+    assert (float(row["gap_change"]), row["gap_change_low"]) == (0, "")
+    # Lone: (32 * 32 + 80 * 80) / 112. Joint: (33 * 33 + 317 * 317) / 350.
+    assert float(row["same_verdict_by_chance"]) == pytest.approx(66.2857 + 290.2229, abs=1e-3)
+    assert float(row["cost_usd"]) == pytest.approx(4.62)
+    text = (tmp_path / "out" / "summary.txt").read_text(encoding="utf-8")
+    assert "not a replication of E.4" in text and "result: same pattern at these moments" in text
+
+
+def test_other_answers_give_the_other_results(tmp_path: Path) -> None:
+    def result(new: Callable[[bool, str], str], keep: int = 1000) -> dict[str, Any]:
+        path = next_verdicts(tmp_path / "in.csv", new, keep)
+        return live.next_verdict_row(live.read_next_verdicts(path))
+
+    always = result(lambda *_: "accept")
+    assert (always["new_gap"], always["result"]) == (0, "pattern not found at these moments")
+    assert (always["reject_became_accept"], always["accept_became_reject"]) == (65, 0)
+    assert result(lambda *_: "accept", keep=99)["result"] == "inconclusive"
+    # The published answers again, but of fewer than 100 lone moments.
+    assert result(lambda _, verdict: verdict, keep=99)["result"] == "inconclusive"
+
+
+@pytest.mark.parametrize(
+    ("column", "value", "message"),
+    [
+        (0, "51", "does not follow a published ACCEPT"),
+        (1, "1", "does not follow a published ACCEPT"),
+        (2, "carol", "does not follow a published ACCEPT"),
+        (3, "both", "that ACCEPT was"),
+        (3, "other", "that ACCEPT was"),
+        (4, "maybe", "the published next verdict is"),
+        (5, "maybe", "is not a verdict"),
+        (5, "", "is not a verdict"),
+        (6, "2", "forced must be"),
+        (6, "", "forced must be"),
+        (7, "-1", "is not a cost"),
+        (7, "nan", "is not a cost"),
+        (7, None, "does not have 8 values"),
+    ],
+)
+def test_a_wrong_line_is_refused(tmp_path: Path, column: int, value: str | None, message: str) -> None:
+    path = next_verdicts(tmp_path / "in.csv", lambda _, verdict: verdict)
+    lines = [line.split(",") for line in path.read_text(encoding="utf-8").splitlines()]
+    if value is None:
+        del lines[3][column]
+    elif value == "other":
+        lines[3][column] = {"lone": "joint", "joint": "lone"}[lines[3][column]]
+    else:
+        lines[3][column] = value
+    path.write_text("\n".join(map(",".join, lines)), encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        live.read_next_verdicts(path)
+
+
+def test_a_forced_verdict_is_counted_and_must_be_a_reject(tmp_path: Path) -> None:
+    path = next_verdicts(tmp_path / "in.csv", lambda _, verdict: verdict)
+    lines = [line.split(",") for line in path.read_text(encoding="utf-8").splitlines()]
+    (first_reject, first_accept) = (
+        next(line for line in lines if line[5] == verdict) for verdict in ("reject", "accept")
+    )
+    first_reject[6] = "1"
+    path.write_text("\n".join(map(",".join, lines)), encoding="utf-8")
+    verdicts = live.read_next_verdicts(path)
+    assert live.next_verdict_row(verdicts)["forced_rejects"] == 1
+    assert "1 gave no verdict in three attempts" in live.next_verdict_summary(verdicts)
+    first_accept[6] = "1"
+    path.write_text("\n".join(map(",".join, lines)), encoding="utf-8")
+    with pytest.raises(ValueError, match="forced must be"):
+        live.read_next_verdicts(path)
+
+
+def test_the_episode_of_the_accept_itself_is_refused(tmp_path: Path) -> None:
+    path = next_verdicts(tmp_path / "in.csv", lambda _, verdict: verdict)
+    header, *lines = path.read_text(encoding="utf-8").splitlines()
+    fields = [line.split(",") for line in lines]
+    earlier = [",".join([item[0], str(int(item[1]) - 1), *item[2:]]) for item in fields]
+    path.write_text("\n".join([header, *earlier]), encoding="utf-8")
+    with pytest.raises(ValueError, match="line 2"):
+        live.read_next_verdicts(path)
+
+
+def test_a_repeated_line_or_another_header_is_refused(tmp_path: Path) -> None:
+    path = next_verdicts(tmp_path / "in.csv", lambda _, verdict: verdict)
+    header, first, *rest = path.read_text(encoding="utf-8").splitlines()
+    path.write_text("\n".join([header, first, first, *rest]), encoding="utf-8")
+    with pytest.raises(ValueError, match="there twice"):
+        live.read_next_verdicts(path)
+    path.write_text("\n".join([header.replace("agent", "who"), first]), encoding="utf-8")
+    with pytest.raises(ValueError, match="must have the columns"):
+        live.read_next_verdicts(path)

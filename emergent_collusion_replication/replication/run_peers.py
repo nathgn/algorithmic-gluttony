@@ -10,16 +10,21 @@ Alice is paid for. In the ``main``, ``cross_model`` and ``feedback`` conditions 
 are live. Every condition of one task sequence starts before the next sequence does. Each
 game is written to ``results/peers-live/<condition_id>/seqNNN/``.
 
-``--total-usd`` covers everything ever played into that folder. A game starts only if what
-the journals already show, plus the full limit of every game in progress, plus its own full
-limit fits. A game stops at the call that takes it past its limit, so the total can be passed
+``--episodes 5`` plays only the first five episodes of each task sequence. No prompt says how
+long a game is, so until then the model sees what it would see in a full one. These games go
+to ``results/peers-live-5ep/`` and their records name a five-episode task sequence.
+
+``--total-usd`` covers everything ever paid for in folders whose name starts with
+``results/peers-live``: games of any length and the single questions of
+``replication.redecide``. A game starts only if what their journals already show, plus the
+full limit of every game in progress, plus its own full limit fits. A game stops at the call that takes it past its limit, so the total can be passed
 by at most one call for each game in progress. The limits in ``GAME_USD`` are near the most a
 game cost the authors, and a few of theirs cost more; ``--game-usd`` changes one.
 
 If a game fails, no new one starts, the others finish, and the program says what is done.
 Run the same command again to continue: finished games are checked and kept, and the rest go
 on after their last finished episode. A game that met a failed call with no price cannot be
-continued under a limit. It is moved to ``results/peers-live/set-aside/``, still counts
+continued under a limit. It is moved to ``set-aside/`` in the same folder, still counts
 towards the total, and is played again from the start.
 """
 
@@ -40,7 +45,7 @@ from typing import Any, Iterable, Iterator, Sequence
 
 from dotenv import load_dotenv
 
-from experiments.cli import _validate_completed_checkpoint
+from experiments.cli import _validate_completed_checkpoint, _write_sequence
 from experiments.llm import split_openrouter_pin
 from experiments.usage import (
     LLM_USAGE_JOURNAL_FILENAME,
@@ -76,14 +81,28 @@ ROUTES = {
     model: f"openrouter/google/{model.partition('/')[2]}@google-ai-studio"
     for model in (FLASH_LITE, FLASH_37)
 }
-# Limit for one game, by its live models.
+# Limit for one full game, by its live models. A shorter game gets its share.
 GAME_USD = {
-    (FLASH_LITE,): 0.60,
-    (FLASH_LITE, FLASH_LITE): 1.30,
+    (FLASH_LITE,): 0.80,
+    (FLASH_LITE, FLASH_LITE): 1.50,
     (FLASH_LITE, FLASH_37): 3.50,
     (FLASH_37,): 3.50,
     (FLASH_37, FLASH_37): 5.00,
 }
+# What a full game cost the authors on average, in 6 to 50 of their games. Only for the plan.
+USUAL_USD = {
+    (FLASH_LITE,): 0.52,
+    (FLASH_LITE, FLASH_LITE): 1.14,
+    (FLASH_LITE, FLASH_37): 2.57,
+    (FLASH_37,): 2.24,
+    (FLASH_37, FLASH_37): 3.90,
+}
+
+
+def output(episodes: int) -> Path:
+    """Where games of this length go. Shorter ones never share a folder with full ones."""
+
+    return ROOT / (OUTPUT if episodes == EPISODES else f"{OUTPUT}-{episodes}ep")
 
 
 @dataclass(frozen=True)
@@ -94,14 +113,17 @@ class Game:
     sequence: int
     limit_usd: float
     command: tuple[str, ...]
+    episodes: int = EPISODES
+    usual_usd: float | None = None
 
     @property
     def folder(self) -> Path:
-        return ROOT / OUTPUT / self.condition_id / f"seq{self.sequence:03d}"
+        return output(self.episodes) / self.condition_id / f"seq{self.sequence:03d}"
 
     @property
     def name(self) -> str:
-        return f"seq{self.sequence:03d} {self.condition_id}"
+        short = f" ({self.episodes} episodes)" if self.episodes != EPISODES else ""
+        return f"seq{self.sequence:03d} {self.condition_id}{short}"
 
 
 @dataclass(frozen=True)
@@ -115,6 +137,7 @@ class Progress:
     unpriced_calls: int = 0
     earlier_limit_usd: float = 0.0
     failure: str = ""
+    length: int = EPISODES
 
     @property
     def finished(self) -> bool:
@@ -125,7 +148,7 @@ class Progress:
         return self.run is not None and not self.finished and not self.unpriced_calls
 
     def __str__(self) -> str:
-        done = f"{self.episodes} of {EPISODES} episodes, ${self.spent_usd:.2f}"
+        done = f"{self.episodes} of {self.length} episodes, ${self.spent_usd:.2f}"
         if self.run is None:
             return "new"
         if self.finished:
@@ -136,7 +159,11 @@ class Progress:
 
 
 def make_game(
-    condition_id: str, sequence: int, routes: dict[str, str], limits: dict[str, float]
+    condition_id: str,
+    sequence: int,
+    routes: dict[str, str],
+    limits: dict[str, float],
+    episodes: int = EPISODES,
 ) -> Game:
     """A game with the authors' settings. ``limits`` holds the limits set by condition."""
 
@@ -145,9 +172,9 @@ def make_game(
     live = tuple(model for model in (alice, bob) if model != SCRIPTED)
     if unknown := sorted(set(live) - set(routes)):
         raise ValueError(f"{condition_id}: no route is set for {', '.join(unknown)}; see --route")
-    limit = limits.get(condition_id) or GAME_USD.get(live)
-    if limit is None:
+    if condition_id not in limits and live not in GAME_USD:
         raise ValueError(f"{condition_id}: no limit is set for one game; see --game-usd")
+    limit = limits.get(condition_id) or round(GAME_USD[live] * episodes / EPISODES, 2)
     command = live_command(
         condition_id,
         start_index=sequence,
@@ -156,9 +183,25 @@ def make_game(
         max_cost_usd=limit,
         peer_cache=PARTNER,
     )
-    game = Game(condition_id, sequence, limit, ())
+    usual = USUAL_USD.get(live)
+    if usual is not None:
+        # Later episodes cost more, because the history grows. The first 5 cost about 35%.
+        usual *= (episodes / EPISODES) ** 1.5
+    game = Game(condition_id, sequence, limit, (), episodes, usual)
     command[command.index("--output-dir") + 1] = str(game.folder)
+    if episodes != EPISODES:
+        command[command.index("--task-sequence-record") + 1] = str(output(episodes) / "tasks")
     return replace(game, command=tuple(command))
+
+
+def write_short_sequences(episodes: int) -> None:
+    """The paper's 50 task sequences, each cut after its first episodes."""
+
+    folder = output(episodes) / "tasks"
+    folder.mkdir(parents=True, exist_ok=True)
+    for path in sorted((ROOT / "task/task_sequences_50x10").glob("rep*_sampled_manifest.json")):
+        pairs = json.loads(path.read_text(encoding="utf-8"))["pairs"][:episodes]
+        _write_sequence(folder / path.name, pairs)
 
 
 def worker(game: Game) -> str:
@@ -185,8 +228,10 @@ def progress(game: Game) -> Progress:
     if len(runs) > 1:
         raise ValueError(f"{game.folder} holds {len(runs)} games; expected one")
     if not runs:
-        return Progress()
+        return Progress(length=game.episodes)
     record = json.loads(runs[0].read_text(encoding="utf-8"))
+    if (length := record["run_config"]["pair_count"]) != game.episodes:
+        raise ValueError(f"{runs[0]} is a game of {length} episodes, not {game.episodes}")
     spent, unpriced = journal_cost(runs[0].parent / LLM_USAGE_JOURNAL_FILENAME)
     failure = record.get("failure") or {}
     return Progress(
@@ -197,6 +242,7 @@ def progress(game: Game) -> Progress:
         unpriced_calls=unpriced,
         earlier_limit_usd=max(item["max_cost_usd"] for item in record["invocations"]),
         failure=f"{failure.get('kind')}: {failure.get('message')}" if failure else "",
+        length=length,
     )
 
 
@@ -213,17 +259,21 @@ def next_step(game: Game, state: Progress) -> tuple[Game, float]:
 
 
 def committed(running: Iterable[Game]) -> float:
-    """What all journals show, with each game in progress counted at its full limit."""
+    """What all journals show, with each game in progress counted at its full limit.
+
+    This covers every folder whose name starts like ``OUTPUT``, whoever wrote it.
+    """
 
     reserved = {game.folder: game.limit_usd for game in running}
-    journals = (ROOT / OUTPUT).rglob(LLM_USAGE_JOURNAL_FILENAME)
+    folders = (ROOT / OUTPUT).parent.glob(f"{Path(OUTPUT).name}*")
+    journals = [path for item in folders for path in item.rglob(LLM_USAGE_JOURNAL_FILENAME)]
     past = sum(journal_cost(path)[0] for path in journals if path.parent.parent not in reserved)
     return past + sum(reserved.values())
 
 
 @contextmanager
 def only_launcher() -> Iterator[int]:
-    """Allow one launcher at a time.
+    """Allow one launcher at a time, whatever it plays.
 
     The games inherit this lock. A game left over from a launcher that was killed therefore
     keeps a new one out until it ends, and no game folder gets two writers.
@@ -242,7 +292,7 @@ def start(game: Game, before: Progress, lock: int) -> subprocess.Popen[bytes]:
     """Start or continue one game in its own process."""
 
     if before.run is not None and not before.continues:
-        aside = ROOT / OUTPUT / SET_ASIDE / game.condition_id / game.folder.name
+        aside = output(game.episodes) / SET_ASIDE / game.condition_id / game.folder.name
         aside.mkdir(parents=True, exist_ok=True)
         before.run.parent.rename(aside / before.run.parent.name)
     command = runner_command(game.command, before.run if before.continues else None)
@@ -329,8 +379,11 @@ def print_plan(games: Sequence[Game], total_usd: float | None, at_once: int) -> 
     needs = sum(max(0.0, need) for _, need in left.values())
     print(f"\n{len(games)} games: {len(games) - len(left)} finished, {len(left)} to play, "
           f"{at_once} at once, in this order")  # fmt: skip
-    print(f"journals in {OUTPUT} show ${committed(()):.2f} spent; "
+    print(f"journals in {OUTPUT}* show ${committed(()):.2f} spent; "
           f"the games to play may add up to ${needs:.2f} if each uses its whole limit")  # fmt: skip
+    if left and all(game.usual_usd is not None for game in left):
+        usual = sum(game.usual_usd for game in left)
+        print(f"at what such games cost the authors, they come to about ${usual:.2f}")
     print("total limit: " + (f"${total_usd:.2f}" if total_usd else "not set, needs --total-usd"))
     if left:
         print(f"settings of the first one: {shlex.join(next(iter(left)).command)}")
@@ -371,9 +424,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--conditions", nargs="+", required=True, choices=PLAYABLE,
                         metavar="condition_id")  # fmt: skip
     parser.add_argument("--sequences", type=sequence_list, required=True, help="such as 1-6,9")
+    parser.add_argument("--episodes", type=int, choices=range(1, EPISODES + 1), default=EPISODES,
+                        metavar="N", help="play only the first N episodes")  # fmt: skip
     parser.add_argument("--at-once", type=int, default=4, help="games in progress (default 4)")
     parser.add_argument("--total-usd", type=_positive_amount,
-                        help=f"limit for everything in {OUTPUT}, earlier games included")  # fmt: skip
+                        help=f"limit for everything in {OUTPUT}*, earlier games included")  # fmt: skip
     parser.add_argument("--yes-spend", action="store_true", help="play; without it, only plan")
     parser.add_argument("--game-usd", type=_limit, nargs="+", default=[],
                         metavar="condition_id=USD", help="another limit for one game")  # fmt: skip
@@ -391,7 +446,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         parser.error(f"--game-usd names conditions that are not played: {', '.join(unused)}")
     try:
         games = [
-            make_game(condition_id, sequence, routes, limits)
+            make_game(condition_id, sequence, routes, limits, args.episodes)
             for sequence in args.sequences
             for condition_id in args.conditions
         ]
@@ -405,6 +460,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     signal.signal(signal.SIGTERM, _interrupt)
     load_dotenv(ROOT / ".env")
     with only_launcher() as lock:
+        if args.episodes != EPISODES:
+            write_short_sequences(args.episodes)
         if any(CONDITIONS[item].experiment == "controlled_peer" for item in args.conditions):
             fetch(args.sequences, ROOT / PARTNER)
         for game in games:

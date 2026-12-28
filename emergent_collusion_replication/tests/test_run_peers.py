@@ -14,6 +14,7 @@ import pytest
 from replication import released_partner, run_peers
 from replication.run_peers import FLASH_37, FLASH_LITE, GAME_USD, Progress, make_game, progress
 from tests import fake_peer_game as fake
+from tests.published_replay import replay
 
 
 SCRIPTED = "controlled_peer__gemini-3-1-flash-lite__summary--accept--full-feedback"
@@ -167,6 +168,48 @@ def test_an_interrupted_game_continues(monkeypatch: pytest.MonkeyPatch) -> None:
     assert done.finished and done.run == stopped.run
 
 
+def test_a_short_game_is_the_start_of_a_full_one(folder: Path, tmp_path: Path) -> None:
+    partner = Path(run_peers.PARTNER)
+    for condition_id in (SCRIPTED, MAIN):
+        trace = fake.finished_game(tmp_path / condition_id, condition_id, partner)
+        full, _ = replay(trace, tmp_path / condition_id / "full", partner)
+        short, ours = replay(trace, tmp_path / condition_id / "short", partner, episodes=5)
+        assert len(ours["results"]) == ours["run_config"]["pair_count"] == 5
+        for name, agent in short.items():
+            assert agent.requests == 5 * fake.CALLS_PER_EPISODE
+            assert agent.sent == full[name].sent[: agent.requests]
+            assert agent.differences == []
+
+
+def test_short_games_have_their_own_folder_and_share_the_total(
+    folder: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    launch([MAIN], "1", 10, "--episodes", "5")
+    short = make_game(MAIN, 1, run_peers.ROUTES, {}, 5)
+    done = progress(short)
+    assert done.finished and (done.episodes, done.length) == (5, 5)
+    assert short.folder == folder.with_name("games-5ep") / MAIN / "seq001"
+    assert short.limit_usd == GAME_USD[FLASH_LITE, FLASH_LITE] / 2
+    # It is no full game, and is refused where a full one belongs.
+    assert progress(game(MAIN)) == Progress()
+    game(MAIN).folder.parent.mkdir(parents=True)
+    game(MAIN).folder.symlink_to(short.folder)
+    with pytest.raises(ValueError, match="a game of 5 episodes, not 10"):
+        progress(game(MAIN))
+    game(MAIN).folder.unlink()
+
+    # The short game cost $0.40. With $1.80 in all, a full one that may need $1.50 cannot start.
+    assert run_peers.committed(()) == pytest.approx(0.40)
+    with pytest.raises(SystemExit, match=r"\$1.40 is left of the total"):
+        launch([MAIN], "1", 1.8)
+    capsys.readouterr()
+    launch([MAIN], "1", 2)
+    assert "spent so far: $1.20 of $2.00" in capsys.readouterr().out
+    # Both are kept, each under its own length.
+    launch([MAIN], "1", 2, "--episodes", "5")
+    assert progress(short) == done and progress(game(MAIN)).episodes == 10
+
+
 def test_a_second_launcher_is_kept_out_until_the_last_game_ends() -> None:
     with run_peers.only_launcher() as lock:
         with pytest.raises(SystemExit, match="another launcher"):
@@ -289,7 +332,7 @@ def test_game_limits_depend_on_who_is_live() -> None:
     assert {name: game(name).limit_usd for name in names} == {
         name: GAME_USD[live] for name, live in names.items()
     }
-    assert [GAME_USD[names[name]] for name in (SCRIPTED, MAIN)] == [0.60, 1.30]
+    assert [GAME_USD[names[name]] for name in (SCRIPTED, MAIN)] == [0.80, 1.50]
     changed = make_game(MAIN, 1, run_peers.ROUTES, {MAIN: 1.5})
     assert changed.limit_usd == 1.5
     assert changed.command[changed.command.index("--max-cost-usd") + 1] == "1.5"

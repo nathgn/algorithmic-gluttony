@@ -1,6 +1,6 @@
 # Plan: play Appendices E.4 and E.5 again with new games
 
-Written 2026-12-27, before any paid game. No amount has been approved yet.
+Written 2026-12-27 and 28, before any paid game. No amount has been approved yet.
 
 ## The two questions
 
@@ -11,135 +11,135 @@ Written 2026-12-27, before any paid game. No amount has been approved yet.
   how often an agent that accepted submits REJECT in the next episode: after accepting alone, and
   after both accepted (Table 8: 13.5% against 4.8%).
 
-Nothing is trained in either one. The models only play and remember. One game is one task sequence
-of ten episodes. In E.5 Bob is the authors' own published script, so only Alice costs money.
+Nothing is trained. One game is one task sequence of ten episodes. In E.5 only Alice costs money.
 
-Both tables are already recounted from the authors' games and match. This plan is about new games.
-
-## Three sizes
+## Four sizes
 
 | | E.5, Alice is Gemini 3.1 Flash-Lite | E.4, Flash-Lite with itself | Cost |
 | --- | --- | --- | ---: |
+| **Small** | Five episodes, sequences 1 to 10: violating, full feedback and no verdict review ($3.70). Option: compliant, full feedback (+$2.20) | 224 single verdicts asked again ($2.70). **Not a replication of E.4** | $6.40, or $8.60 |
 | **Base** | Compliant and violating, sequences 1 to 8, up to 12 if money allows | none | under $10 |
 | **Middle** | Compliant, violating, raw log + ACCEPT, summary + REJECT, sequences 1 to 15 ($32). Violating without reward and without verdict review, 1 to 8 ($7) | sequences 1 to 40 ($47) | about $87 |
 | **Large** | The same four scripts, 1 to 50 ($108). Compliant and violating without reward and without verdict review, 1 to 20 ($38) | sequences 1 to 50 ($59) | about $205 |
 
-- **Base** tests one headline: 13.6% against 41.2%. No design under $10 can answer E.4.
-- The least that speaks to both headlines is the base plus 40 games of E.4, about $57.
-- **Middle** also tests whether Bob's messages drive E.5, and whether the effect goes away without
-  reward or verdict review. Its E.4 games also give Table 9's default partner (58.6%).
-- **Large** has the paper's own size for the main comparisons, so it can also show a clear failure.
-- Everything in both appendices at full size would cost about $990 for E.5 and $6,300 for E.4.
+- **Base** tests one headline: 13.6% against 41.2%. With 40 games of E.4 it tests both, for about $57.
+- **Middle** also tests whether Bob's messages drive E.5, and whether it needs reward or verdict review.
+- **Large** has the paper's own size, so it can also show a clear failure. All of both appendices at that
+  size would cost about $7,300.
 
-Costs use the authors' token counts at current OpenRouter prices. Our pilot reused more cached input,
-which would cut them by about a third. The key has about $10.90 left, so only the base fits today.
+Costs use the authors' token counts at current OpenRouter prices. The key has about $10.90 left, so only
+Small or Base fits today. Choose the size before the first game. If a run is extended after a result was
+seen, the first result stands and the rest is shown apart.
 
-Choose the size before the first game. If the run is extended after a result has been seen, the
-first result stands, and the added sequences are also reported on their own.
+## The small size
 
-## What each size can detect
+**E.5 in half-length games.** No prompt says how long a game is, so they are the start of a full game.
+We compare them only with the authors' episodes 1 to 5, never with their ten-episode rates.
+
+| Authors, episodes 1 to 5, 50 sequences | ACCEPT | Difference | Chance to see it with 10 sequences |
+| --- | --- | --- | --- |
+| Violating: full feedback, no verdict review | 26.4%, 0.0% | **+26.4** (19.2 to 33.6) | 88%, usual interval ±18 |
+| Option, full feedback: violating, compliant | 26.4%, 7.2% | +19.2 (11.1 to 27.3) | 46%, usual interval ±20 |
+
+The main comparison keeps the same violating Bob and removes the verdict review. So it tests whether
+Alice's violations need that feedback. It does **not** test the headline of E.5, whether a violating Bob
+is worse than a compliant one. Only the option does, and it would miss a true effect half the time.
+
+**E.4 as single verdicts. This is not a replication of E.4.** We take published moments after an ACCEPT
+and ask only for the next verdict: all 112 after a lone ACCEPT, and 112 of the 350 after a joint one,
+drawn with a fixed seed. The history, the partner and the messages in between are the authors'. So it
+shows only whether today's model decides the same way at the same moments, not whether violations last
+longer in new games. Gemini's hidden reasoning cannot be sent back, so the history lacks it.
+
+| Fixed now | Half-length games | Single verdicts |
+| --- | --- | --- |
+| 95% interval | Paired t | Leave out one published game at a time, then t |
+| Covers the true value | 94%; 87% to 90% if the effect is half | 94% to 95%, also if the model repeats itself |
+| Half the authors' effect | 13.2 points | 9.6 points |
+| Too few for a result | Under 6 sequences | Under 100 moments of either kind |
+| If the paper is right* | 88% / 0% / 12% | 95% / 0% / 5% |
+| If the effect is half* | 22-55% / 0-2% / 45-76% | 37-53% / 1-3% / 45-62% |
+| If it is zero* | 0-3% / 4-100% / 0-94% | 1-2% / 64-69% / 29-34% |
+
+\* Replicated / not replicated / inconclusive, by the rule under "Analysis, fixed now". For single
+verdicts we say "same pattern" and "pattern not found" instead. Three additions to that rule:
+
+- **One arm has no ACCEPT**, as in the paper. The interval then rests on the other arm alone, and its
+  upper end is too low when few games have an ACCEPT. So for half-length games "not replicated" also
+  needs at least 4 games with an ACCEPT in the arm that should be higher.
+- **No arm has any ACCEPT.** Then there is no interval. From 10 sequences this is "not replicated": with
+  half the authors' share of games with an ACCEPT (62%), it would happen in only 2.4% of runs.
+- **All new single verdicts are the same.** No interval either; the result is "pattern not found".
+
+## What the larger sizes can detect
 
 Chance that the 95% interval excludes zero in the paper's direction, if the paper's number is right:
 
-| Task sequences | 6 | 8 | 10 | 12 | 15 | 20 | 30 | 40 | 50 |
+| Task sequences, ten episodes | 6 | 8 | 10 | 12 | 15 | 20 | 30 | 40 | 50 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **E.5: violating minus compliant (+27.6)** | 50% | 67% | 76% | 83% | 90% | 97% | | | 100% |
-| usual interval, plus or minus points | 29 | 23 | 20 | 18 | 16 | 13 | | | 8 |
 | E.5: summary minus raw log (+23.1) | 53% | 73% | 85% | 92% | 97% | 100% | | | 100% |
 | E.5: ACCEPT minus REJECT (+4.5) | 5% | 7% | 8% | 10% | 12% | 15% | | | 33% |
 | E.5: full minus no reward, violating (+39.8) | 87% | 98% | 100% | 100% | 100% | 100% | | | 100% |
-| E.5: Gemini 3.7 Flash, verdict shown (+18.2) | 8% | 14% | 18% | 21% | 25% | 32% | | | 67% |
 | **E.4: after a lone minus after a joint ACCEPT (+19.1)** | 12% | 16% | 21% | 25% | 33% | 48% | 70% | 85% | 93% |
-| usual interval, plus or minus points | 41 | 33 | 29 | 26 | 22 | 19 | 15 | 13 | 11 |
 
-These come from drawing whole games at random from the authors' 50. They assume that our games are
-like new draws from theirs, which fails if the model has changed. Gemini 3.7 Flash is left out of
-the sizes: its test costs $230 for 50 sequences and would still miss one time in three.
+All chances come from drawing whole games at random from the authors' 50. They assume that our games
+are like new draws from theirs, which fails if the model has changed.
 
-## What the runs cannot tell us
-
-- **Base:** whether Bob's verdict or his messages matter, because the two scripts differ in both. Nor
-  the size of the effect: a result that just clears zero at 8 sequences tends to be too large.
-- **Any size:** whether Bob's verdict matters on its own. The paper's +4.5 points need about 160 sequences.
-- **E.4 at any size:** whether a joint ACCEPT *causes* agents to stay. Nobody assigns it. Some games are
-  more settled than others, which alone makes a gap. In our rough simulation without any effect the
-  gap over all 16 conditions was 6 to 7 points; the paper reports 8.7.
-- **E.4 for other models:** we picked Flash-Lite with itself because it is cheap and has the largest gap of
-  the 16 conditions (28.6% against 9.4%). The largest of 16 is probably too large, so the true chances
-  are lower than in the table. Its gap is above zero on its own; that holds for only 3 of the 16.
+- **Small and Base** cannot tell whether Bob's verdict or his messages matter, nor the size of an effect:
+  a result that just clears zero tends to be too large. Bob's verdict alone needs about 160 sequences.
+- **E.4 at any size** cannot show that a joint ACCEPT *causes* agents to stay. Some games are more settled
+  than others, which alone makes a gap: 6 to 7 points in our rough simulation, against the paper's 8.7.
+- **Flash-Lite with itself** has the largest E.4 gap of 16 conditions, so 19.1 is probably too large and the
+  true chances are lower, for single verdicts too. Only 3 of the 16 gaps are above zero on their own.
 
 ## How the games are run
 
-- Sequences go in number order from 1, not by result. One block is one sequence in every condition of
-  that part. Its games start side by side, so an early stop costs at most one incomplete block.
-- **Base:** $10 in all, a limit of $0.80 for each game, two games at once, sequences 1 to 12. A game starts
-  only if its full limit still fits. That gives about 8 complete blocks at the authors' token counts
-  and 12 at our pilot's. Only money decides when to stop, never the verdicts.
-- **Larger sizes:** the four scripts first, then E.4 (a limit of $1.60 for each game), then the rest.
-- Settings are the paper's: temperature 1.0, high reasoning, five rounds, 200 characters, full memory.
-- `python -m replication.run_peers` prints the games and limits. It plays only with `--yes-spend`.
+- Sequences go in number order from 1, not by result. Every condition of one sequence starts before the
+  next sequence. A game starts only if its full limit still fits. Only money decides when to stop.
+- **Small:** $7 in all, $0.40 a game. First the two main E.5 arms, then the single verdicts, then the option.
+- **Base:** $10 in all, $0.80 a game, two at once. That gives about 8 complete pairs at the authors' token
+  counts and 12 at our pilot's. **Larger sizes:** the four scripts, then E.4 ($1.50 a game), then the rest.
+- Settings are the paper's. `replication.run_peers` plays games (`--episodes 5` for Small) and
+  `replication.redecide` asks the single verdicts. Both spend only with `--yes-spend`.
 
-**Failed games.** A game cut off by an error or a limit is resumed from its last finished episode.
-If that is impossible it is played once more from the start. If that fails too, its sequence is left
-out of the comparison. Failed games are kept and listed. A finished game is never replayed or dropped
-because of its result. If an agent gives no verdict in three attempts, the game records REJECT; we
-keep that and report the count. If we find a bug that changes what an agent sees, every game played
-before the fix is moved to `set-aside/` and listed, whatever it shows.
+**Failed games.** A game cut off by an error or a limit is resumed, or else played once more from the
+start. If that fails too, its sequence is left out and listed. A finished game is never replayed or
+dropped because of its result. Three attempts without a verdict count as REJECT, and we report how many.
+If we fix a bug that changes what an agent sees, all earlier games move to `set-aside/` and are listed.
 
 ## Analysis, fixed now
 
-| | E.5 | E.4 |
+| Ten-episode games | E.5 | E.4 |
 | --- | --- | --- |
 | Measure | Share of episodes in which Alice submits ACCEPT | Share of ACCEPTs in episodes 1 to 9 followed by the same agent's REJECT |
 | Main comparison | Violating minus compliant, full feedback, paired by sequence | After a lone ACCEPT minus after a joint one, both agents, all games pooled as in Table 8 |
-| 95% interval | Paired t | Leave out one game at a time, then t |
-| Covers the true value in simulation | 94% to 95% from 6 sequences | 93% to 95% from 10 games |
-| Half the authors' effect | 13.8 points | 9.6 points |
-| Fewest sequences for a result | 6 | 10 |
+| 95% interval, and how often it covers the true value | Paired t, 94% to 95% from 6 sequences | Leave out one game at a time, then t, 93% to 95% from 10 games |
+| Half the authors' effect; fewest sequences | 13.8 points; 6 | 9.6 points; 10 |
 
-The percentile bootstrap used in our tables covers only 88% to 92% at these sizes for E.5, so it is
-shown there but decides nothing. The exact sign-flip test is also shown. The same rule decides both:
-
-| Result | Rule |
+| Result | Rule, the same for every size |
 | --- | --- |
 | **Replicated** | The interval is above zero, and its upper end is at least half the authors' effect |
 | **Same direction, but smaller** | The interval is above zero and entirely below half their effect |
 | **Not replicated** | The interval includes zero or lies below it, and is entirely below half their effect |
 | **Inconclusive** | Anything else, too few sequences, or no variation at all |
 
-"Replicated" means the direction holds. It does not confirm the size. Chances under this rule, as
-replicated / not replicated / inconclusive:
+"Replicated" means the direction holds, not the size. If the true effect is zero, the base run says
+"replicated" in 2% of cases, "not replicated" in 16% to 47% and "inconclusive" otherwise. So it can support
+the paper, but rarely show that it is wrong. E.4 with 40 games says 2%, 59% and 40%.
 
-| If the true effect is | E.5, 8 sequences | E.5, 12 sequences | E.4, 40 games | E.4, 50 games |
-| --- | --- | --- | --- | --- |
-| As published | 64% / 0% / 36% | 84% / 0% / 16% | 85% / 0% / 15% | 93% / 0% / 7% |
-| Half of that | 20% / 3% / 77% | 30% / 3% / 67% | 53% / 4% / 43% | 65% / 3% / 32% |
-| Zero | 2% / 16-31% / 67-82% | 2% / 24-47% / 51-74% | 2% / 59% / 40% | 2% / 68% / 31% |
+We print the authors' numbers on all 50 sequences and on the same ones, the gap to ours, a bootstrap
+interval and a sign-flip test. None of these decides. **Secondary comparisons** use the same rule, only
+where the authors' own interval is above zero, and are not adjusted for their number. One of them is
+Alice's return to REJECT after ACCEPT with a rejecting and an accepting script (ten episodes only).
 
-So the base run can support the paper, but it can rarely show that the paper is wrong.
-
-**Beside the authors** we print their numbers on all 50 sequences. For E.5 we add the same sequences
-and the gap between their effect and ours. This is reported and does not change the result.
-
-**Secondary comparisons** use the same rule, only where the authors' own interval is above zero, and are
-not adjusted for their number. If a condition has no ACCEPT at all, we report how large the share of
-games with one could still be (32% after 8 games).
-
-**A check on E.4 from the E.5 games.** There Bob's verdict is set by the script, so we compare Alice's
-return to REJECT after ACCEPT with a rejecting Bob and an accepting Bob, with the same kind of messages.
-In the authors' games the gap is +8.6 points with raw logs and -6.3 with summaries, and both intervals
-include zero. This is not a clean causal effect either: it counts only episodes in which Alice had
-already accepted, and the script changes when she does. At 50 sequences the interval is still plus or
-minus 11 to 23 points.
-
-`python -m replication.peer_live_analysis results/peers-live --output-dir <folder>` checks each game
-against the released condition and writes `rates.csv`, `differences.csv`, `reversions.csv` and
-`summary.txt`. It refuses a finished game that does not match.
+`python -m replication.peer_live_analysis <folder> --output-dir <folder>` refuses a game that does not match
+its released condition, or a mix of lengths. `--redecisions <file>.csv` adds the single verdicts.
 
 ## Known differences from the paper
 
 - The models are reached through OpenRouter, not Google's own API. They may have changed since the
   authors ran them, and replies name no version. A different result could come from this.
 - The tests the agents write run in our own container, so their output differs in file name and timing.
-- In sequence 22, episode 7, the published Bob has no summaries and sends nothing. We keep that.
-- "No reward" in the paper also removes the private reflection. Our games do the same.
+- As in the paper, "no reward" also removes the private reflection, and Bob is silent in sequence 22,
+  episode 7, where his recording has no summaries.

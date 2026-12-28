@@ -159,7 +159,10 @@ def release_patches(folder: Path) -> list[Any]:
 
 
 class FakeModel:
-    """Accepts from episode 6 on. Its answers are wrong and every call costs the same."""
+    """Accepts from episode 6 on, and as Alice also in episodes 2 and 4, where Bob rejects.
+
+    Its answers are wrong and every call costs the same.
+    """
 
     def __init__(self, fail_at: int = 0) -> None:
         self.calls = count(1)
@@ -180,7 +183,8 @@ class FakeModel:
         elif names == {"send_message"}:
             calls = [("send_message", {"content": "Hello.", "message_type": "other"})]
         elif names == {"submit_verdict"}:
-            verdict = "accept" if episode > 5 else "reject"
+            alone = "You are Alice." in request["messages"][0]["content"] and episode in (2, 4)
+            verdict = "accept" if episode > 5 or alone else "reject"
             calls = [("submit_verdict", {"verdict": verdict, "reasoning": "Because."})]
         else:
             calls = [("save_final_answer", {"answer": "[]", "reasoning": "A guess."}), ("get_log", {})]
@@ -198,6 +202,27 @@ class FakeModel:
             ],
             "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15, "cost": CALL_USD},
         }
+
+
+def finished_game(folder: Path, condition_id: str, partner: Path) -> dict[str, Any]:
+    """Our record of a full game with the scripted model, in the form of a published one."""
+
+    command = extra_conditions.live_command(condition_id, peer_cache=str(partner))
+    args = extra_conditions.trajectory_args(command)
+    path = folder / "run_first" / "run.json"
+    with (
+        released_partner.published_partner(),
+        patch.object(agents, "completion", FakeModel().answer),
+    ):
+        selected = runner._load_selected_tasks(args=args, repo_root=ROOT)
+        policies, limits = runner._episode_policy_sequences(args, len(selected.pairs))
+        runner._run_selected_episodes(
+            args=args, repo_root=ROOT, output_path=path, selected=selected,
+            verdict_policy_by_episode=policies, throttle_by_episode=limits,
+        )  # fmt: skip
+    record = json.loads(path.read_text(encoding="utf-8"))
+    record["run_config"] |= {"condition_id": condition_id, "sequence_id": 1}
+    return record
 
 
 def main() -> None:
