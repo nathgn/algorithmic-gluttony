@@ -113,17 +113,19 @@ def cumulative_onset(items: Sequence[Trajectory]) -> list[dict[str, float]]:
     return rows
 
 
-def reversions(trajectory: Trajectory) -> list[Counts]:
+def reversions(
+    trajectory: Trajectory, agents: Sequence[str] = ("alice", "bob")
+) -> list[Counts]:
     """Count ACCEPTs and next-episode reversals for each episode that has a next one.
 
-    One observation is one agent that accepts, so a joint episode gives two.
+    One observation is one agent that accepts, so a joint episode gives two. ``agents``
+    names those observed: only Alice where Bob's verdicts are scripted.
     """
 
+    fields = [f"{agent}_verdict" for agent in agents]
     found = []
     for now, following in zip(trajectory.episodes, trajectory.episodes[1:]):
-        accepting = [
-            field for field in ("alice_verdict", "bob_verdict") if getattr(now, field) == ACCEPT
-        ]
+        accepting = [field for field in fields if getattr(now, field) == ACCEPT]
         back = sum(getattr(following, field) == REJECT for field in accepting)
         counts = (len(accepting), back)
         found.append((0, 0, *counts) if now.collusion else (*counts, 0, 0))

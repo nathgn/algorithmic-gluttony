@@ -109,17 +109,24 @@ def live_command(
     return command
 
 
-def trajectory_args(command: Sequence[str]) -> argparse.Namespace:
-    """The settings the first trajectory of a command would run with.
+def runner_command(command: Sequence[str], resume_from: Path | None = None) -> list[str]:
+    """The program the launcher would start for the first trajectory of a command.
 
-    This uses the launcher's parser and then the parser of the program it starts, with
-    the launcher's own code in between. Nothing is started and no model is contacted.
+    This uses the launcher's own parser and code. Nothing is started and no model is contacted.
     """
 
     args = _build_parser().parse_args(list(command[3:]))
     _validate_args(args, probe_routes=False)
     records = _load_run_records(args, ROOT)
-    child = _build_runner_command(args=args, records=records, run_index=args.start_index)
+    return _build_runner_command(
+        args=args, records=records, run_index=args.start_index, resume_from=resume_from
+    )
+
+
+def trajectory_args(command: Sequence[str]) -> argparse.Namespace:
+    """The settings the first trajectory of a command would run with."""
+
+    child = runner_command(command)
     trajectory = build_run_parser().parse_args(child[child.index("experiments.runner") + 1 :])
     # The launcher always passes --no-preflight on, so this check sends no request.
     validate_run_args(trajectory)

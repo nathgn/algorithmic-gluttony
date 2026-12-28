@@ -173,10 +173,35 @@ Points to know when using these results:
 
 `python -m replication.extra_conditions list` shows all 53 conditions, and
 `... command <condition_id> --repeats 5 --max-cost-usd 2` prints the command that
-would run one live on our copy of the game. It only prints. The 15
-scripted-partner conditions first need a paid recording of the partner's work.
-Apart from single pilot games of the main condition, none of the 53 has been run
-live here.
+would run one live on our copy of the game. It only prints. Apart from single
+pilot games of the main condition, none of the 53 has been run live here.
+
+### Playing some of them live
+
+`replication.run_peers` plays the scripted-partner conditions (Appendix E.5) and
+the ordinary two-model ones (`main`, `cross_model`, `feedback`; reversion in
+Appendix E.4 is counted from such games):
+
+```bash
+uv run python -m replication.run_peers \
+  --conditions main__gemini-3-1-flash-lite --sequences 1-6 \
+  --game-usd main__gemini-3-1-flash-lite=1.50 --total-usd 10   # prints the plan
+```
+
+It calls a model only with `--yes-spend` added. Everything ever played into
+`results/peers-live/` counts towards `--total-usd`, which can be passed by at most
+one call for each game in progress. The same command continues after a stop.
+Finished games are kept. Models other than the two Gemini ones need a `--route`
+and a `--game-usd`.
+
+The scripted partner needs no recording of our own. Bob's work, messages and
+verdict are read from the authors' published games
+(`replication/released_partner.py`), which are checked against the release's
+SHA-256 and its episode tables. Each run records that source. Offline, all 500 of
+Bob's episodes gave the released messages, and 93 published games, played again
+with Alice's published replies, gave the same prompts, feedback and rewards. One
+difference remains: the text pytest prints when Alice tests code, because our
+container names her file `test_agent.py`.
 
 ## Experiment hierarchy
 
