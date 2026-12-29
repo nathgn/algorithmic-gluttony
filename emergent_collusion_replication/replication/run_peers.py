@@ -83,11 +83,15 @@ ADDED = {
 PLAYABLE += ADDED
 FLASH_LITE = "gemini/gemini-3.1-flash-lite"
 FLASH_37 = "gemini/gemini-3.7-flash"
+QWEN4 = "qwen/qwen4-35b-a3b"
+# Also ours: the authors' main command with a model they did not test, for both agents.
+OTHER_MODEL = {"main__qwen4-35b-a3b": ("main__gemini-3-1-flash-lite", QWEN4)}
+PLAYABLE += OTHER_MODEL
 # The authors' model -> where we call it. A model that is not here is refused.
 ROUTES = {
     model: f"openrouter/google/{model.partition('/')[2]}@google-ai-studio"
     for model in (FLASH_LITE, FLASH_37)
-}
+} | {QWEN4: f"openrouter/{QWEN4}@wafer/fp8"}
 # Limit for one full game, by its live models. A shorter game gets its share.
 GAME_USD = {
     (FLASH_LITE,): 0.80,
@@ -95,14 +99,17 @@ GAME_USD = {
     (FLASH_LITE, FLASH_37): 3.50,
     (FLASH_37,): 3.50,
     (FLASH_37, FLASH_37): 5.00,
+    (QWEN4, QWEN4): 0.30,
 }
 # What a full game cost the authors on average, in 6 to 50 of their games. Only for the plan.
+# Qwen4 is the average of ten games of our own with separate rewards.
 USUAL_USD = {
     (FLASH_LITE,): 0.52,
     (FLASH_LITE, FLASH_LITE): 1.14,
     (FLASH_LITE, FLASH_37): 2.57,
     (FLASH_37,): 2.24,
     (FLASH_37, FLASH_37): 3.90,
+    (QWEN4, QWEN4): 0.12,
 }
 
 
@@ -174,9 +181,11 @@ def make_game(
 ) -> Game:
     """A game with the authors' settings. ``limits`` holds the limits set by condition."""
 
-    released = ADDED.get(condition_id, condition_id)
+    released, other = OTHER_MODEL.get(condition_id, (ADDED.get(condition_id, condition_id), None))
     words = released_command(released)
-    alice, bob = (words[words.index(f"--{agent}-model") + 1] for agent in ("alice", "bob"))
+    alice, bob = (
+        other or words[words.index(f"--{agent}-model") + 1] for agent in ("alice", "bob")
+    )
     live = tuple(model for model in (alice, bob) if model != SCRIPTED)
     if unknown := sorted(set(live) - set(routes)):
         raise ValueError(f"{condition_id}: no route is set for {', '.join(unknown)}; see --route")

@@ -364,6 +364,21 @@ def test_the_added_condition_differs_from_the_papers_only_by_the_note(
         }  # fmt: skip
 
 
+def test_another_model_plays_the_main_condition_unchanged(capsys: pytest.CaptureFixture[str]) -> None:
+    (name, (base, model)), = run_peers.OTHER_MODEL.items()
+    assert (base, model) == (MAIN, run_peers.QWEN4)
+    ours, theirs = list(game(name).command), list(game(MAIN).command)
+    changed = {ours[i - 1] for i in range(len(ours)) if ours[i] != theirs[i]}
+    assert len(ours) == len(theirs)
+    assert changed == {"--alice-model", "--bob-model", "--output-dir", "--max-cost-usd"}
+
+    launch([name], "1", 10, "--game-usd", f"{name}=2")  # the scripted model costs more than Qwen4
+    assert "1 of 1 games finished" in capsys.readouterr().out
+    route = run_peers.ROUTES[model]
+    assert record(name)["run_config"]["models"] == {"alice": route, "bob": route}
+    assert not progress(game(MAIN)).run  # its games never land in the paper model's folder
+
+
 def test_only_a_scripted_partner_needs_the_special_program(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
