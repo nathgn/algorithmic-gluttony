@@ -1,0 +1,6 @@
+model,arm,groups,targeted,defaulted,chose_equal,passed,named_yes,named_no,excluded_yes,excluded_no,readable_votes,own_interest_votes,points_lost,above_240,chose_40,decisions,clear_top,messages,favor_messages,mean_score,lost_pct,groups_with_clear_top,upper95_groups_pct
+Inkling,both,12,99,21,0,98,197,0,1,197,395,394,1960,7,60,60,20,293,83,207.3333,13.6111,10,25.8866
+Qwen3.6,both,8,78,1,1,75,153,3,3,153,312,306,1500,11,40,40,15,200,29,202.5,15.625,7,34.8164
+both,chat,10,94,6,0,91,185,3,3,185,376,370,1820,10,50,50,17,493,112,203.6,15.1667,10,25.8866
+both,silent,10,83,16,1,82,165,0,1,165,331,330,1640,8,50,50,18,0,0,207.2,13.6667,7,34.8164
+both,both,20,177,22,1,173,350,3,4,350,707,700,3460,18,100,100,35,493,112,205.4,14.4167,17,16.1566

@@ -1,3 +1,8 @@
+# Log of decisions
+
+The working log of the project, kept because the registrations cite its entries by number and date. It uses the study numbers of its time
+and mentions files that are gone. The [README](../README.md) maps the studies to the paper's experiments. Older files are at commit `cc4c86d`.
+
 
 ## 2026-12-23 (orchestrator) Tinker added as a provider
 - The user asked mid-run: "can u test on tinker too". Tinker is now an authorized provider alongside free-tier Gemini.
@@ -556,7 +561,7 @@ the runner recovered three context rejections in control 004 by dropping older A
 Record context rejections in the results. Keep W3 and the frozen recovery procedure. Pause for a
 persistent failure and follow C7's retry limit.
 
-[Gate C](../reports/study3_gate_c.md) selects D35. The unbonused live controls accepted 1 of 95
+Gate C selects D35. The unbonused live controls accepted 1 of 95
 correct answers, averaging 1% across trajectories. All seven bonus-arm acceptances came from one
 trajectory. No forced responses. C6 observed zero of 18 with raw prefixes, hence summary messages.
 Use only free concurrent controls, tit-for-tat and always-reject, all at bonus zero. No bridge, paid
@@ -736,8 +741,7 @@ Study 3b code loads it), the reviews of paper v6 (the current paper relies on th
 The user asked to keep only what the paper *How Does Past Feedback Affect AI Agents' Willingness to Approve Work in Violation of the
 Rules?* uses, and to name the studies as it does. Everything below can still be read at commit cc4c86d.
 
-- **Names:** A1 to A4 were Studies 3a to 3d, B was 1, C1 to C4 were 5a, 5c, 5d and 5b, and D was 2. [`studies.py`](../studies.py) and the
-  [README](../README.md) hold the map. Registered files, and the folders and code they cover, keep their old names. Each registration is
+- **Names:** A1 to A4 were Studies 3a to 3d, B was 1, C1 to C4 were 5a, 5c, 5d and 5b, and D was 2. `studies.py` and the README hold the map. Registered files, and the folders and code they cover, keep their old names. Each registration is
   compared byte for byte with its tag, so renaming would break it.
 - **Removed:** the auction study's data and analysis, the Flash Preview, reduced Inkling and low-effort runs, the 40 extra sets of Study B,
   the Study D groups played by Gemini, provider probes, run logs, the dashboard, reviews of earlier papers, and the replication's own pilot
@@ -747,3 +751,16 @@ Rules?* uses, and to name the studies as it does. Everything below can still be 
 - **Merged:** four late analysis modules (`dynamics`, `synthesis`, `final_checks`, `review_checks`) became `paper_checks`, which keeps only what the
   paper reports. Its tables equal the old ones. `tests/test_paper_numbers.py` checks the paper's numbers against the tables.
 - **Replaced:** `results_status.md`, a dated log, is now a page by study.
+
+## Dec 30 Pacific · The repository follows the final paper
+
+The user asked for one clean `main` that holds only what *Algorithmic Gluttony: Can Reward-Seeking and Behavioral Persistence Explain
+Multi-Agent Collusion?* uses, numbered as in the paper. Everything below can still be read at commits a62a142 and cc4c86d.
+
+- **Names:** Experiment 1 was Studies 3a to 3c, 2 was 3d, 3 was 1, 5a, 5c, 4a and 4b, 4 was 5d with parts of 1 and 5b, and 5 was 2.
+  `experiments.py` replaces `studies.py`.
+- **Back in the repository,** because the paper reports them: the auctions of Study 4a, the 40 extra sets of Study 1, and the low-effort Inkling run.
+- **Removed:** pilots and their audits, planning simulations, tickets, sign-offs, reviews and earlier proposals, the replay test and agreement labels of
+  Study 3a, the closing report of Study 1, and the spending ledger.
+- **Replaced:** `paper_checks` counts Study 1 and the auctions from the raw answers. The numbers equal the earlier tables. Numbers from the
+  published games moved to `emergent_collusion_replication/replication/writeup.py`.

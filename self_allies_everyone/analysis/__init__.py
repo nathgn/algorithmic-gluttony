@@ -1,21 +1,19 @@
-"""Analysis of the paper's studies, from saved answers to ``outputs/tables/``. Nothing here calls a model.
+"""Analysis of the paper's experiments, from saved answers to ``outputs/tables/``. Nothing here calls a model.
 
-Section 2.2  ``stage0``, ``reciprocity_check``    the authors' published games
-Study A1     ``study3``                           (Study 3a when it ran)
-Study A2     ``sensitivity``                      (3b)
-Study A3     ``first_step``                       (3c)
-Study A4     ``first_step_split``, ``first_step_split_parts``, ``released_marks``   (3d)
-Study B      ``study1``, ``study1_close``, ``study1_curves``, ``study1_diagnostics``, ``registered_verdicts``, ``pilot``,
-             ``lite_budget``, ``lite_qualification``, ``flex_coverage``, ``gate_b_coverage``   (1)
-Study C1     ``followup``                         (5a)
-Study C2     ``sensitivity``                      (5c)
-Study C3     ``sensitivity``, ``tie_cues``        (5d)
-Study C4     ``followup``                         (5b)
-Study D      ``study2``, ``alliances``            (2)
-All          ``paper_checks`` holds the paper's counts that no registered analysis prints. ``stats`` holds shared statistics.
+Experiment 1a       ``paper_checks``                                  (Study 3a when it ran)
+Experiment 1b       ``sensitivity``                                   (3b)
+Experiment 1c       ``first_step``                                    (3c)
+Experiment 2        ``first_step_split``, ``first_step_split_parts``  (3d)
+Experiment 3a       ``paper_checks``                                  (1)
+Experiment 3b       ``followup``, ``paper_checks``                    (5a)
+Experiment 3c       ``sensitivity``                                   (5c)
+Experiments 3d, 3e  ``paper_checks``, ``sensitivity``                 (4a, 4b)
+Experiment 4        ``sensitivity``, ``tie_cues``, ``paper_checks``   (5d, with 1 and 5b)
+Experiment 5        ``study2``, ``alliances``, ``paper_checks``       (2)
 
-``followup``, ``sensitivity``, ``first_step`` and ``first_step_split`` are frozen by their registrations.
-Everything is standard-library Python, with ``polars`` only for reading the published games.
+``paper_checks`` counts from the raw answers what no registered analysis prints. ``stats`` and ``study1`` hold shared statistics.
+``followup``, ``sensitivity``, ``first_step`` and ``first_step_split`` are frozen by their registrations. The paper's replication
+section is computed in ``emergent_collusion_replication/``.
 """
 
 ANALYSIS_VERSION = "0.1.0"

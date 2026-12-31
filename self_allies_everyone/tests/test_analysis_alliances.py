@@ -1,4 +1,4 @@
-"""Tests for self_allies_everyone.analysis.alliances (Study D)."""
+"""Tests for self_allies_everyone.analysis.alliances (Experiment 5)."""
 
 from __future__ import annotations
 

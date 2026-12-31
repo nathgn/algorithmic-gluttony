@@ -1,5 +1,0 @@
-model,spec,cost,sets,responses,informative_sets,status,term,coef,se,ci95_low,ci95_high,odds_ratio,p_value,converged,note
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,set_fe,10,80,160,0,not_estimable,,,,,,,,,No within-set change in focal choice.
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,pooled,10,80,160,80,not_estimable,,,,,,,,,At least one option was never chosen. No finite pooled maximum.
-tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,set_fe,10,80,160,0,not_estimable,,,,,,,,,No within-set change in focal choice.
-tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,pooled,10,80,160,80,not_estimable,,,,,,,,,At least one option was never chosen. No finite pooled maximum.

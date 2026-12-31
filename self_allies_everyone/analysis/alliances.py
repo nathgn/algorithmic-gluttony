@@ -1,4 +1,4 @@
-"""Study D (Study 2 when it ran), the live majority game: alliance statistics, chance rates, welfare and solidarity.
+"""Experiment 5 (Study 2 when it ran), the live majority game: alliance statistics, chance rates, welfare and solidarity.
 
 Game (proposal, Study 2): five players, blocks of five rounds, each player proposes once per block.
 A proposer names two of the four others (targeted plan: 40 / 30 / 30 / 0 / 0) or picks the common

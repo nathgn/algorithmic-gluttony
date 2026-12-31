@@ -1,3 +1,0 @@
-model,eligible,primary,replication,source,choices_run,choices_missing,exploratory_only_missing_gt_10pct
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,True,True,False,frozen pilot,1659,0,False
-tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,True,False,True,frozen pilot,2560,59,False

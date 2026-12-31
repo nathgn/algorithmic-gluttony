@@ -425,16 +425,3 @@ def test_presets_and_cli_defaults_follow_v1_decisions():
     import inspect
 
     assert inspect.signature(batch.run_batch).parameters["samples"].default == 1
-
-
-def test_log_folder_ignores_only_logs_over_1_mb(tmp_path):
-    from self_allies_everyone.harness import logs
-
-    (tmp_path / "small.log").write_text("x" * 10)
-    (tmp_path / "big.log").write_bytes(b"x" * (logs.MAX_TRACKED_BYTES + 1))
-    assert logs.sync_ignore(tmp_path) == ["big.log"]
-    lines = (tmp_path / ".gitignore").read_text().splitlines()
-    assert "/big.log" in lines and "/small.log" not in lines
-    assert lines.index("!*.log") < lines.index("/big.log")  # re-include (root ignores *.log), then drop big ones
-    (tmp_path / "big.log").unlink()
-    assert logs.sync_ignore(tmp_path) == [] and "/big.log" not in (tmp_path / ".gitignore").read_text()

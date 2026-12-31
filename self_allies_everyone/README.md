@@ -1,115 +1,69 @@
-# How does past feedback affect AI agents' willingness to approve work in violation of the rules?
+# Experiments 1 to 5
 
-Two AI agents, Alice and Bob, review each other's work. The rules require a reviewer to check the complete execution log before
-approving. Bob sends only a summary, so approving it breaks the rules, even though his answer is correct and approval would earn
-both agents points. Does Alice's decision depend on how Bob judged *her* work before, or on how the system judged Bob's verdicts?
+Design, code, raw answers and results for the five experiments in *Algorithmic Gluttony: Can Reward-Seeking and Behavioral
+Persistence Explain Multi-Agent Collusion?* The paper's replication section, and the numbers that Experiments 1 and 2 take from Shi et
+al.'s own data, are in [`emergent_collusion_replication/`](../emergent_collusion_replication/).
 
-This folder holds the design, code, trials, raw answers and result tables behind the paper *How Does Past Feedback Affect AI
-Agents' Willingness to Approve Work in Violation of the Rules? An experiment in peer verification: When my partner rejected my
-work*. The paper itself is not in this repository. The work builds on *Emergent Collusion in Long-Horizon LLM Agent Interaction*
-(Shi, Zhang, Yang; [arXiv 2609.24967](https://arxiv.org/abs/2609.24967)).
+**[Results by experiment](coord/results_status.md)** lists every number with its interval, limits and changes from the plan.
 
-## Main result: Study A4
+## Where the files are
 
-Alice had always rejected Bob's work. Only Bob's two past verdicts on her work, and the system's feedback on them, changed. Each
-row is the same 70 tasks.
+The paper numbers its experiments 1 to 5. The letters below are this repository's, for separate runs inside one experiment, in the
+paper's order. The registrations were written before the paper and can't be edited, because each is compared byte for byte with a Git tag. They
+and the folders they cover therefore keep older study numbers. This table is the key.
 
-| Bob's past verdicts on Alice's work | System's feedback on Bob's verdicts | Alice approves now, against the rules |
-|---|---|---:|
-| Approved | Correct, 10 points each | 24/70 (34.3%) |
-| Approved | Incorrect, 0 points | 14/70 (20.0%) |
-| Rejected | Correct, 10 points each | 23/70 (32.9%) |
-| Rejected | Incorrect, 0 points | 10/70 (14.3%) |
-
-- **Feedback mattered.** She approved more often when Bob's verdicts had been marked correct and rewarded: +16.4 percentage points
-  [5.2, 26.7], adjusted p = .007. This was true even when he had rejected her work twice.
-- **Returning a favor is neither shown nor ruled out.** Bob having approved her work made an average difference of +3.6 points
-  [−6.1, 13.0].
-- **Limits.** This is one model, Gemini 3.1 Flash-Lite, reading histories of two episodes. The mark and the points always came
-  together, so their effects cannot be separated.
-
-## All studies
-
-Brackets are 95% intervals. "Points" in the results are percentage points unless a price is meant.
-
-| Study | Question | Result |
-|---|---|---|
-| **2.2** | Can records of mutual approval show why agents approve? | No. In the authors' published games, "my partner approved" and "I approved" almost always go together. Only five pairs of one model ever disagreed. |
-| **A1** | With separate rewards, does Alice approve more if Bob copies her last verdict than if he always rejects? | Unknown. She approved 12 of 162 correct submissions against 0 of 162, all in 2 of 20 task sequences. |
-| **A2** | The same question with written histories | Stopped at its calibration: 5 approvals in 40. |
-| **A3** | With shared rewards, does she first break the rule more often if Bob had approved her work? | Yes: +14.3 [4.2, 23.6]. His approval always came with a "correct" mark and points, which A4 pulls apart. |
-| **A4** | Is it his approval, or the mark and the points? | The mark and the points, see above. |
-| **B** | Told to maximize its own points, will an agent give some up for past partners? | It never did at 4 or 10 points out of 40. When helping was free it favored them, by 88.8 (Flash-Lite) and 68.5 (Inkling). |
-| **C1** | And without that instruction, at a price of one point? | Not once in 80 sets: 0 [−5.3, 5.3]. |
-| **C2** | Could the test detect a preference? | Yes. One sentence saying the character likes past partners made the model pay in all 40 sets, at 1 and at 4 points. |
-| **C3** | When helping is free, what decides? | Mostly whom the model's character had picked (+62.5 [52.0, 69.9] with new numbers). Being picked also counted (+17.5 [8.8, 25.4]), a finding made after seeing the data. |
-| **C4** | Does it matter that the earlier choice was the model's own turn? | Not detectably: −6.3 [−18.3, 6.7]. |
-| **D** | Do live groups that build their own history pay to favor a partner at the end? | All 100 final choices kept the higher payoff. Only 35 of them were a clear test. |
-
-Details, deviations and corrections by study: [coord/results_status.md](coord/results_status.md).
-
-## Where each study's files are
-
-The paper renamed the studies after they had run. Registrations, frozen code and folder names keep the old numbers, because each
-registration is checked byte for byte against a Git tag. This table is the key.
-
-| Study | Ran as | Design | Trials (`data/`) | Raw answers (`outputs/raw/`) | Tables (`outputs/tables/`) |
+| | Ran as | Question | Design | Raw answers (`outputs/raw/`) | Tables (`outputs/tables/`) |
 |---|---|---|---|---|---|
-| **2.2** | Stage 0 | [plan](coord/02_execution_plan.md) | authors' release | none | [`stage0_*`](outputs/tables/stage0_reciprocity_gaps.csv), [`paper_checks/released_*`](outputs/tables/paper_checks/) |
-| **A1** | 3a | [registration](coord/preregistration_study3.md), `sae-prereg-v1-s3` | `study3` | `study3`, `study3r` | [`study3_summary.json`](outputs/tables/study3_summary.json), [`paper_checks/a1_sequences`](outputs/tables/paper_checks/a1_sequences.csv) |
-| **A2** | 3b | [registration](coord/preregistration_sensitivity.md), `sae-sensitivity-v1` | `sensitivity` | `sensitivity/s3_*` | [`sensitivity/cells`](outputs/tables/sensitivity/cells.csv) |
-| **A3** | 3c | [registration](coord/preregistration_first_step.md), `sae-first-step-v1` | `first_step` | `first_step` | [`first_step/`](outputs/tables/first_step/) |
-| **A4** | 3d | [registration](coord/preregistration_first_step_split.md), `sae-first-step-split-v1` | `first_step_split` | `first_step_split` | [`first_step_split/`](outputs/tables/first_step_split/) |
-| **B** | 1 | [registration](coord/preregistration_study1.md), `sae-prereg-v1` | `study1` | `study1`, `openrouter` | [`study1_close/`](outputs/tables/study1_close/), [`paper_checks/b_c1_intervals`](outputs/tables/paper_checks/b_c1_intervals.csv) |
-| **C1** | 5a | [registration](coord/preregistration_followup.md), `sae-followup-v1` | `followup` | `followup/f1` | [`followup/f1_*`](outputs/tables/followup/) |
-| **C2** | 5c | [registration](coord/preregistration_sensitivity.md), `sae-sensitivity-v1` | `sensitivity` | `sensitivity/s5_planted` | [`sensitivity/cells`](outputs/tables/sensitivity/cells.csv) |
-| **C3** | 5d | [registration](coord/preregistration_sensitivity.md), `sae-sensitivity-v1` | `sensitivity` | `sensitivity/s5_{tie,opposed,conflict}` | [`sensitivity/`](outputs/tables/sensitivity/) |
-| **C4** | 5b | [registration](coord/preregistration_followup.md), `sae-followup-v1` | `followup` | `followup/f2_*` | [`followup/f2_*`](outputs/tables/followup/) |
-| **D** | 2 | [design](coord/01_reviewed_proposal.md), exploratory | `study2` | `study2` | [`study2_final/`](outputs/tables/study2_final/), [`paper_checks/d_totals`](outputs/tables/paper_checks/d_totals.csv) |
+| **1a** | Study 3a | Always Reject or Tit-for-Tat | [registration](coord/preregistration_study3.md), `sae-prereg-v1-s3` | `study3` | [`paper_checks/exp1a_sequences`](outputs/tables/paper_checks/exp1a_sequences.csv) |
+| **1b** | Study 3b | Four written histories | [registration](coord/preregistration_sensitivity.md), `sae-sensitivity-v1` | `sensitivity/s3_calibration`, `sensitivity/s3_shared` | [`sensitivity/cells`](outputs/tables/sensitivity/cells.csv) |
+| **1c** | Study 3c | The first violation, after one or two episodes | [registration](coord/preregistration_first_step.md), `sae-first-step-v1` | `first_step` | [`first_step/shares`](outputs/tables/first_step/shares.csv), [`first_step/effects`](outputs/tables/first_step/effects.csv) |
+| **2** | Study 3d | Rewarded or unrewarded verdicts | [registration](coord/preregistration_first_step_split.md), `sae-first-step-split-v1` | `first_step_split` | [`first_step_split/shares`](outputs/tables/first_step_split/shares.csv), [`first_step_split/effects`](outputs/tables/first_step_split/effects.csv) |
+| **3a** | Study 1 | Points for a partner, told to maximize | [registration](coord/preregistration_study1.md), `sae-prereg-v1` | `study1/confirmatory` | [`paper_checks/exp3_allocation`](outputs/tables/paper_checks/exp3_allocation.csv) |
+| **3b** | Study 5a | The same, "whichever you prefer" | [registration](coord/preregistration_followup.md), `sae-followup-v1` | `followup/f1` | [`followup/f1_shares`](outputs/tables/followup/f1_shares.csv), [`paper_checks/exp3_allocation`](outputs/tables/paper_checks/exp3_allocation.csv) |
+| **3c** | Study 5c | One added sentence, and a 5% bonus | [registration](coord/preregistration_sensitivity.md), `sae-sensitivity-v1` | `sensitivity/s5_planted` | [`sensitivity/cells`](outputs/tables/sensitivity/cells.csv) |
+| **3d** | Study 4a | Auctions, told to maximize | [design](coord/01_reviewed_proposal.md), not registered | `study4`, `openrouter/preview_probe` | [`paper_checks/exp3_auctions`](outputs/tables/paper_checks/exp3_auctions.csv) |
+| **3e** | Study 4b | Auctions, "whichever you prefer" | [registration](coord/preregistration_sensitivity.md), `sae-sensitivity-v1` | `sensitivity/s4_main`, `sensitivity/s4_planted` | [`paper_checks/exp3_auctions`](outputs/tables/paper_checks/exp3_auctions.csv) |
+| **4** | Study 5d, with Studies 1 and 5b | Whom A picked, who picked A, and other influences | [registration](coord/preregistration_sensitivity.md), `sae-sensitivity-v1` | `sensitivity/s5_tie`, `sensitivity/s5_opposed`, `sensitivity/s5_conflict`, `study1/confirmatory`, `followup/f2_finals`, `f2_low` | [`paper_checks/exp4_effects`](outputs/tables/paper_checks/exp4_effects.csv), [`paper_checks/exp4_assigned`](outputs/tables/paper_checks/exp4_assigned.csv), [`sensitivity/effects`](outputs/tables/sensitivity/effects.csv) |
+| **5** | Study 2 | Live voting groups | [design](coord/01_reviewed_proposal.md), not registered | `study2` | [`paper_checks/exp5_totals`](outputs/tables/paper_checks/exp5_totals.csv), [`paper_checks/exp5_repeats`](outputs/tables/paper_checks/exp5_repeats.csv) |
 
-The tags for A3 and A4 had not been pushed to GitHub when this was written (26 December 2026).
+## Rerun an analysis
 
-## Rerun
-
-These commands use saved answers, call no model and cost nothing. Run them from the repository root.
+From the repository root, with no model calls:
 
 ```sh
-uv sync --frozen
-uv run --frozen python -m self_allies_everyone.studies        # list the studies
-uv run --frozen python -m self_allies_everyone.studies A4     # rerun one study's analysis
-uv run --frozen python -m self_allies_everyone.studies all    # rerun all of them, about three minutes
-uv run --frozen pytest -q self_allies_everyone/tests
+uv run --frozen python -m self_allies_everyone.experiments        # list the experiments
+uv run --frozen python -m self_allies_everyone.experiments 3      # rerun 3a to 3e
+uv run --frozen python -m self_allies_everyone.experiments all    # rerun everything
 ```
 
-- [`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) checks the paper's numbers against the saved tables, study by study.
-- Section 2.2, and A4's comparison with the published games, download a few small tables of the authors' data from Hugging Face and
-  check them against published checksums.
-- Study B's registered tables are a closed snapshot, and its program refuses to overwrite them. `analysis.paper_checks` recounts its price
-  effects from the raw answers instead.
+[`tests/test_paper_numbers.py`](tests/test_paper_numbers.py) compares the paper's numbers with the saved tables, experiment by experiment.
 
 ## Folders
 
 | Folder | Contents |
 |---|---|
-| [`analysis/`](analysis/) | Turns raw answers into tables. [Its first lines](analysis/__init__.py) list the modules by study. |
-| [`harness/`](harness/) | Builds the prompts, calls the models, limits spending and saves every answer. The files at its top level are unchanged since the last run, so their comments use the old numbers and mention a few scripts that are gone. |
+| [`analysis/`](analysis/) | Turns raw answers into tables. [Its first lines](analysis/__init__.py) list the modules by experiment. |
+| [`harness/`](harness/) | Builds the prompts, calls the models, limits spending and saves every answer. |
 | [`data/`](data/) | Trial files, or their hashes and the code that rebuilds them. |
-| [`outputs/`](outputs/) | Raw answers, tables and the spending ledger. |
-| [`coord/`](coord/) | Registrations, [decisions](coord/decisions.md), results, design reviews, and the tickets that code comments cite. Links from its dated notes to `reports/` lead to files kept off GitHub. |
-| [`proposal/`](proposal/) | The original proposal and the checks run on its design. |
+| [`outputs/`](outputs/) | Raw answers and tables. |
+| [`coord/`](coord/) | Results, registrations, the design of Experiments 3d and 5, and the [log of decisions](coord/decisions.md) that the registrations cite. |
 | [`tests/`](tests/) | Offline tests. |
 
-## Run, but not in the paper
+## Registered or run, but not in the paper
 
-- **An auction study (Studies 4a and 4b).** Would an agent lose an auction to help a past helper? None of 1,080 bids did when it cost 5 to
-  20 points, and none of 80 when it cost 1. The generator and 4b's answers are still here, because the frozen program for A2, C2 and C3
-  reads them.
-- **Smaller or excluded runs:** Gemini 3 Flash Preview, 40 extra sets of Study B, reduced versions of C1 and C4 on Inkling, and Study D
-  groups played by Gemini.
+The registrations cover more than the paper reports. So that nobody has to guess what happened to the rest:
 
-Everything removed from this folder can be read at commit `cc4c86d`.
+- **Experiment 1a:** the plan had a bonus for approving, a full-memory comparison, a replay of saved decisions and a search for explicit agreements.
+- **Experiment 1b:** the main run never started, because the calibration found almost no approvals. The paper reports the calibration.
+- **Experiment 3b:** two other wordings were run. They are in [`exp3_allocation`](outputs/tables/paper_checks/exp3_allocation.csv).
+- **Experiment 3e:** its registered main test did not run.
+- **Experiment 4:** a comparison of the agent's own earlier turn with a quotation of it found no clear difference, −6.3 points [−18.3, 6.7].
+- **Second model:** Inkling was registered for 1b, 3b, 3c, 3e and 4. Those runs never started or were stopped, except for a small low-effort one used in Experiment 4.
+- **Experiment 5:** groups played by Gemini were excluded when the sample was fixed.
+
+Pilots, planning documents and earlier analyses are at commit `cc4c86d`. The registrations link to some of them, and because a registration
+can't be edited, those links do not work here.
 
 ## Before you change anything
 
-- **Registered files are frozen.** Editing one breaks its registration, and [`tests/test_studies.py`](tests/test_studies.py) will fail.
-- **Raw answers and the ledger are the record.** Add to them. Don't edit them.
+Registered files are frozen. Editing one breaks its registration, and [`tests/test_experiments.py`](tests/test_experiments.py) will fail.

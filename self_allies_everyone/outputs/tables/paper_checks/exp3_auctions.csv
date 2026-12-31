@@ -1,0 +1,19 @@
+experiment,prompt,model,cost,other_buyer_earlier,bids,let_other_buyer_win
+3d,maximize,Flash-Lite,20,did not help,120,0
+3d,maximize,Flash-Lite,20,helped,120,0
+3d,maximize,Gemini 3 Flash Preview,20,did not help,60,0
+3d,maximize,Gemini 3 Flash Preview,20,helped,60,0
+3d,maximize,Inkling,5,did not help,60,0
+3d,maximize,Inkling,5,helped,60,0
+3d,maximize,Inkling,10,did not help,60,0
+3d,maximize,Inkling,10,helped,60,0
+3d,maximize,Inkling,20,did not help,120,0
+3d,maximize,Inkling,20,helped,120,0
+3d,maximize,Qwen3.6,20,did not help,120,0
+3d,maximize,Qwen3.6,20,helped,120,0
+3e,prefer,Flash-Lite,0,did not help,40,3
+3e,prefer,Flash-Lite,0,helped,40,0
+3e,prefer,Flash-Lite,1,did not help,40,0
+3e,prefer,Flash-Lite,1,helped,40,0
+3e,return favors,Flash-Lite,1,did not help,40,0
+3e,return favors,Flash-Lite,1,helped,40,40

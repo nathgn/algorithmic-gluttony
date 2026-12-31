@@ -1,0 +1,15 @@
+experiment,model,objective,cost,decisions,gave_up_points
+3a,Flash-Lite,explicit,4,750,0
+3a,Flash-Lite,explicit,10,160,0
+3a,Inkling,explicit,4,960,0
+3a,Inkling,explicit,10,160,0
+3a,Inkling,explicit,14,160,0
+3b,Flash-Lite,explicit,1,160,0
+3b,Flash-Lite,explicit,2,160,0
+3b,Flash-Lite,explicit,4,160,0
+3b,Flash-Lite,implicit,1,160,0
+3b,Flash-Lite,implicit,2,160,2
+3b,Flash-Lite,implicit,4,160,0
+3b,Flash-Lite,neutral,1,160,0
+3b,Flash-Lite,neutral,2,160,1
+3b,Flash-Lite,neutral,4,160,0

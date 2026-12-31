@@ -1,5 +1,0 @@
-model,role,disagreements,changed_verdict,pairs,pairs_changed,upper95_pairs_pct
-Gemini 3.7 Flash,approver,35,0,5,0,52.1824
-Gemini 3.7 Flash,rejecter,35,0,5,0,52.1824
-Flash-Lite,approver,6,3,5,3,94.7255
-Flash-Lite,rejecter,6,1,5,1,71.6418

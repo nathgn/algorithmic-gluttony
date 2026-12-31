@@ -1,4 +1,4 @@
-"""Study D (2), live game (ticket C5): rules, rotation, scripted payoffs, leakage, parsing, resume, schema.
+"""Experiment 5 (Study 2), live game: rules, rotation, scripted payoffs, leakage, parsing, resume, schema.
 
 All offline: the real client runs against ``harness/fake_model.py`` with scripted players.
 """

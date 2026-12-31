@@ -1,7 +1,0 @@
-model,spec,cost,responses,sets,term,note,informative_sets,converged,log_likelihood,coef,se,p_value,ci95_low,ci95_high,odds_ratio
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,set_fe,10,160,80,,not estimable: no identified coefficients,,,,,,,,,
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,pooled,10,160,80,"partner:V(BC,BC)",,160,False,-2.5745627851845462e-11,1.4990512266683844e-15,1.7692895556738632e-16,2.3994106000254458e-17,1.1522768459340198e-15,1.845825607402749e-15,1.0000000000000016
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,pooled,10,160,80,position_2,,160,False,-2.5745627851845462e-11,-0.0003462503137471874,0.1378032277590667,0.9979952030637604,-0.27043561367488805,0.2697431130473937,0.9996538096239747
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,pooled,10,160,80,position_3,,160,False,-2.5745627851845462e-11,-0.0003462503137472172,0.1378032277590667,0.9979952030637602,-0.2704356136748881,0.2697431130473936,0.9996538096239747
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,pooled,10,160,80,asc_partner,,160,False,-2.5745627851845462e-11,-30.151317977713234,0.1125468621852535,0.0,-30.371905774169324,-29.930730181257143,8.043572491205552e-14
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,pooled,10,160,80,asc_project,,160,False,-2.5745627851845462e-11,-30.151309320891066,0.11250877802585431,0.0,-30.37182247376635,-29.93079616801578,8.043642123283596e-14

@@ -1,4 +1,4 @@
-"""Study A4 (3d): prompts, contrasts and registration."""
+"""Experiment 2 (Study 3d): prompts, contrasts and registration."""
 from __future__ import annotations
 
 import hashlib

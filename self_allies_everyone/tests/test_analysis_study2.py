@@ -1,4 +1,4 @@
-"""Tests for self_allies_everyone.analysis.study2 (Study D, ticket R4), on fake live-game events."""
+"""Tests for self_allies_everyone.analysis.study2 (Experiment 5), on fake live-game events."""
 
 from __future__ import annotations
 

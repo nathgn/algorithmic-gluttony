@@ -91,7 +91,7 @@ class ModelLimits:
 
 
 # Conservative defaults; the first rule whose pattern is a substring of the lower-cased
-# route wins. Measured limits are in coord/coder_log.md; override with --rpm/--concurrency.
+# route wins. Override with --rpm/--concurrency.
 DEFAULT_LIMIT_RULES: tuple[tuple[str, ModelLimits], ...] = (
     (":free", ModelLimits(rpm=20, max_concurrency=4)),  # free Tinker variants are rate-limited
     ("tinker/", ModelLimits(rpm=60, max_concurrency=8)),

@@ -35,3 +35,6 @@ emergent_collusion_replication/reference/agent-collusion/
 /self_allies_everyone/analysis/render_essay.py
 /self_allies_everyone/coord/lesswrong_brief.md
 /self_allies_everyone/outputs/figures/essay_*.png
+
+# Local spending records
+/self_allies_everyone/outputs/spend_ledger*

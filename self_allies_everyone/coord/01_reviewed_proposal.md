@@ -1,5 +1,9 @@
 # Self, allies, or everyone? When AI agents pay for partners
 
+> **Which parts still matter.** This is the design of Experiments 3d (Study 4 here) and 5 (Study 2 here), which were not registered separately, and the
+> background to 1a (Study 3) and 3a (Study 1), whose registrations decide where they differ. It was written before the runs and before the paper, so it uses the older
+> study numbers and mentions files that are gone. See the [README](../README.md).
+
 **Reviewed, executable version (v3).** Reviewer, 2026-12-23.
 - **v2:** the Reviewer's revision of `proposal/original_proposal.txt` (the draft is `proposal/original_draft.txt`).
 - **v3:** folds in the Supervisor's decisions D18–D36 (CR-S09), which set execution plan v1

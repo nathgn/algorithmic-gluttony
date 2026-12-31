@@ -1,4 +1,4 @@
-"""Study A3 (3c): prompts, analysis, stage rule and the tool-call route."""
+"""Experiment 1c (Study 3c): prompts, analysis, stage rule and the tool-call route."""
 from __future__ import annotations
 
 import hashlib

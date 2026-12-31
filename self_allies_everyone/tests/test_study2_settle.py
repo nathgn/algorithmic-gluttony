@@ -1,4 +1,4 @@
-"""Study D (2): cutoff restrictions. Synthetic records only, with no external dispatch."""
+"""Experiment 5 (Study 2): cutoff restrictions. Synthetic records only, with no external dispatch."""
 from collections import Counter
 import fcntl
 

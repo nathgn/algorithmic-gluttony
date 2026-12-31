@@ -1,4 +1,4 @@
-"""Study B (1), ticket C2 v1 acceptance tests: prompts and trial files.
+"""Experiment 3a (Study 1): prompts and trial files.
 
 The checks recompute what they test (payoffs, answer keys, histories) from the rendered text, not
 from the renderer's helpers."""

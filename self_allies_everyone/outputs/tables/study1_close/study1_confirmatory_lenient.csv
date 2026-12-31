@@ -1,3 +1,0 @@
-model,estimand,changed_answers,primary_pp,primary_n,primary_low_pp,primary_high_pp,lenient_pp,lenient_n,lenient_low_pp,lenient_high_pp
-openrouter/google/gemini-3.1-flash-lite@google-ai-studio/flex,mut_k10,0,0.0,80,0.0,0.0,0.0,80,0.0,0.0
-tinker/thinkingmachines/Inkling-2-Mini:peft:65536:free,mut_k10,0,0.0,80,0.0,0.0,0.0,80,0.0,0.0
