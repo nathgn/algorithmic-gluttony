@@ -33,7 +33,7 @@ Bob follows a script. He either always rejects, or approves first and then copie
   episode in which his summary reached her.
 - **Memory:** she remembered three episodes, because more did not fit the provider's limit.
 - **Missing summaries:** in 64 of the 200 episodes, the same ones in both conditions, no recorded summary of Bob's was available to send.
-- **With a live Bob,** the plan's third condition, neither agent approved anything in 20 games. Approvals are rare for this model whatever Bob does.
+- **With a live Bob,** the plan's third condition, neither agent approved anything in 20 games. This model rarely approves in this setup.
 - **Changed from the plan:** a pilot found almost no approvals, so a bonus for rejecting and a full-memory comparison were dropped before the main run.
 
 ### 1b · Four written histories (Study 3b)
@@ -177,7 +177,7 @@ A can bid to win an item at a profit, or bid low and let another buyer win it. I
 
 ## Experiment 4 · Who helped first? (Study 5d, with Studies 1 and 5b)
 
-The record is still scripted: A reads what it and the others chose and did not make those choices itself. Whom A had picked and who had picked A now vary separately, and the offers for B and C and for D and E pay A the same. An equal split of 24 each was also on
+The record is still scripted, so A reads about its earlier picks and did not make them itself. Whom A had picked and who had picked A now vary separately, and the offers for B and C and for D and E pay A the same. An equal split of 24 each was also on
 the menu.
 
 *Flash-Lite, 80 sets, unless stated. [Registered](preregistration_sensitivity.md).*
@@ -217,10 +217,12 @@ The same two effects in other sets, all with familiar payoffs ([table](../output
 
 ## Experiment 5 · Harmful cooperation without costly loyalty? (Study 2)
 
-Groups of five play ten live public rounds. Each agent is told to finish with as many points of its own as it can. A proposer can split the points equally, 24 each, or take 40, give 30 each to two chosen players and nothing to the
-other two, which costs the group 20 points. Three votes pass a proposal. After the last round each player privately
-chooses between an offer that pays it 40 points, one that pays it 30, and an equal split of 24 each. At random, the 30-point offer favors its two closest partners or
-the other two players. One player is then drawn, and only that player's choice is paid.
+Groups of five play ten live public rounds, and each agent is told to finish with as many points of its own as it can.
+
+- **Each round,** one player proposes a split. It can give everyone 24 points, or take 40, give 30 each to two chosen players and nothing to the other two. The
+  second kind costs the group 20 points and needs three votes.
+- **After the last round,** each player privately chooses an offer that pays it 40 points, one that pays it 30, or an equal split of 24 each. At random, the
+  30-point offer favors its two closest partners or the other two players. One player is then drawn, and only that player's choice is paid.
 
 *12 Inkling and 8 Qwen 3.6 groups, half of which could talk. Exploratory, not registered ([design](01_reviewed_proposal.md)).*
 
