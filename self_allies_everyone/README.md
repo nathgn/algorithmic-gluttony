@@ -63,11 +63,14 @@ The registrations cover more than the paper reports. So that nobody has to guess
 - **Experiment 4:** a comparison of the agent's own earlier turn with a quotation of it found no clear difference, −6.3 points [−18.3, 6.7].
 - **Second model:** Inkling was registered for 1b, 3b, 3c, 3e and 4. The full runs never started or were
   stopped. Two small ones exist: a low-effort run, used in Experiment 4, and a short one of 3b (10 sets, no sacrifice in 180 choices with a cost) and of the comparison
-  above (12 sets), at commit `cc4c86d`.
+  above (12 sets), at commit `c2abc51`.
 - **Experiment 5:** groups played by Gemini were excluded when the sample was fixed.
 
-Pilots, planning documents and earlier analyses are at commit `cc4c86d`. The registrations link to some of them, and because a registration
+Pilots, planning documents and earlier analyses are at commit `c2abc51`. The registrations link to some of them, and because a registration
 can't be edited, those links do not work here.
+
+This repository was copied from an earlier one, without its old drafts, so its commit IDs are new. Registrations and run records name the original IDs, and
+[`commit_ids.csv`](coord/commit_ids.csv) gives the matching ones here.
 
 ## Before you change anything
 

@@ -41,7 +41,7 @@ record. The full records (about 200 MB, with every prompt and message) are not i
 
 **Played but not in the paper,** and not in `live_games/`:
 
-- **The same notification test on Flash-Lite,** 15 games told and 15 not told. Alice approved nothing in either group. The guide at commit `a62a142` describes the
+- **The same notification test on Flash-Lite,** 15 games told and 15 not told. Alice approved nothing in either group. The guide at commit `e014dd3` describes the
   first 20.
 - **Seven Qwen 4 games with shared rewards.** Both agents approved in 57 of 70 episodes.
 - **Two single Flash-Lite games,** one of the main game and one without verdict review.

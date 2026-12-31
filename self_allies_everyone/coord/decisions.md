@@ -1,7 +1,7 @@
 # Log of decisions
 
 The working log of the project, kept because the registrations cite its entries by number and date. It uses the study numbers of its time
-and mentions files that are gone. The [README](../README.md) maps the studies to the paper's experiments. Older files are at commit `cc4c86d`.
+and mentions files that are gone. The [README](../README.md) maps the studies to the paper's experiments. Older files are at commit `c2abc51`.
 
 
 ## 2026-12-23 (orchestrator) Tinker added as a provider
@@ -690,13 +690,13 @@ the registered route, and counts recomputed from the raw answers equal the table
 
 ## Dec 26 at 13:30 Pacific · Study 3, first-step test
 
-The user approved a new 320-call test of Study 3 within the 9.00 USD limit. It was registered at `sae-first-step-v1` (a4e755c) before
+The user approved a new 320-call test of Study 3 within the 9.00 USD limit. It was registered at `sae-first-step-v1` (6e669ba) before
 any call. The check passed and the main run finished: 320 of 320 readable, .60 USD, line total 8.93 USD. Results are in
 [results status](results_status.md). No second stage is approved. It would pass the 9.00 limit.
 
 ## Dec 26 at 13:45 Pacific · Second first-step test: limit, review and reading rules, before its results were opened
 
-The user approved a limit of 10.00 USD and this 280-call test. It was registered at `sae-first-step-split-v1` (4950286) before any call and
+The user approved a limit of 10.00 USD and this 280-call test. It was registered at `sae-first-step-split-v1` (c0db706) before any call and
 finished with 280 of 280 calls. Only that count has been seen. At the user's request, an independent reviewer checked both tests without
 opening the new answers. It found the prompts, statistics, first-test numbers and spending guard correct, and these faults in the registered reading:
 
@@ -724,7 +724,7 @@ pull request 2. The paper calls the tests Studies 3c and 3d. No new data were co
 
 ## Dec 26, evening Pacific · Repository cleanup
 
-The user asked to remove what is unused, old or outdated. Everything below can still be read at commit 291af27.
+The user asked to remove what is unused, old or outdated. Everything below can still be read at commit 438bcda.
 
 - **Notes replaced by later ones:** `HANDOFF.md` (its cutoff is recorded above), `study1_registration_draft.md`,
   `direction_studies_3_4_5.md` and version 1 of `proposal_studies_3_4_5.md`.
@@ -739,7 +739,7 @@ Study 3b code loads it), the reviews of paper v6 (the current paper relies on th
 ## Dec 26, night Pacific · The repository follows the paper
 
 The user asked to keep only what the paper *How Does Past Feedback Affect AI Agents' Willingness to Approve Work in Violation of the
-Rules?* uses, and to name the studies as it does. Everything below can still be read at commit cc4c86d.
+Rules?* uses, and to name the studies as it does. Everything below can still be read at commit c2abc51.
 
 - **Names:** A1 to A4 were Studies 3a to 3d, B was 1, C1 to C4 were 5a, 5c, 5d and 5b, and D was 2. `studies.py` and the README hold the map. Registered files, and the folders and code they cover, keep their old names. Each registration is
   compared byte for byte with its tag, so renaming would break it.
@@ -755,7 +755,7 @@ Rules?* uses, and to name the studies as it does. Everything below can still be 
 ## Dec 30 Pacific · The repository follows the final paper
 
 The user asked for one clean `main` that holds only what *Algorithmic Gluttony: Can Reward-Seeking and Behavioral Persistence Explain
-Multi-Agent Collusion?* uses, numbered as in the paper. Everything below can still be read at commits a62a142 and cc4c86d.
+Multi-Agent Collusion?* uses, numbered as in the paper. Everything below can still be read at commits e014dd3 and c2abc51.
 
 - **Names:** Experiment 1 was Studies 3a to 3c, 2 was 3d, 3 was 1, 5a, 5c, 4a and 4b, 4 was 5d with parts of 1 and 5b, and 5 was 2.
   `experiments.py` replaces `studies.py`.

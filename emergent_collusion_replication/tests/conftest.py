@@ -16,7 +16,7 @@ from replication import main_condition
 @pytest.fixture(scope="session")
 def _paper_code_hash(tmp_path_factory: pytest.TempPathFactory) -> str:
     """Hash the last pre-Study 3 snapshot using the real run-contract algorithm."""
-    commit = "3f7e55b96a7e083e4664404cdc16eebfd05ec129"
+    commit = "4d9ed5fa87c20dbb5ec2ac26c4e86fb045a1ea85"
     source = Path(__file__).resolve().parents[1]
     archived = subprocess.run(
         ["git", "archive", commit, "experiments"],

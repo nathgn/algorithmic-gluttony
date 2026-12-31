@@ -1,7 +1,7 @@
 """Changes made for Experiment 1a (Study 3 when it ran): identity at the defaults, the new arms, capture and compatibility.
 
 The golden files in ``tests/fixtures/study3_golden/`` were rendered by ``tests/study3_golden.py``
-from the code before any Study 3 edit (commit 3f7e55b); the two ``cli_dry_run_*.txt`` files are the
+from the code before any Study 3 edit (commit 4d9ed5f); the two ``cli_dry_run_*.txt`` files are the
 batch CLI's dry-run output from that same pre-edit code.
 """
 

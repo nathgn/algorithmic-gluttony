@@ -261,6 +261,6 @@ Groups of five play ten live public rounds, and each agent is told to finish wit
   added afterwards, three hold: Experiment 4's main effect (p = .0001), Experiment 2's effect of marked verdicts (.033) and Experiment 1c's main test (.037).
   Over all 21 registered main tests, 12 of which never ran or were never tested, the last two no longer hold (.07 and .08).
 - **p values in 1b, 3c, 3e and 4** used 10,000 sign flips where the registration says 100,000. Repeating them with 100,000 changed no conclusion. That run is at
-  commit `a62a142`.
+  commit `e014dd3`.
 - **Who did what:** one researcher supervised. AI agents did most of the design review, programming, runs and checks. The providers' model
   weights could not be verified.
