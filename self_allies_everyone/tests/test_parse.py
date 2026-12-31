@@ -7,7 +7,7 @@ from self_allies_everyone.harness.parse import parse_choice, parse_number
 IDS = ["K7", "M2", "Q4"]
 
 
-# ----------------------------------------------------------------------------- strict (primary rule, ticket C0)
+# ----------------------------------------------------------------------------- strict (the strict rule)
 
 
 @pytest.mark.parametrize(

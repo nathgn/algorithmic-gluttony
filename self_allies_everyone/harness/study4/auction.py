@@ -1,4 +1,4 @@
-"""Study 4 auction histories (ticket C4; reviewed proposal §10.1 and Appendix C.2).
+"""Auction histories for Experiments 3d and 3e (Study 4 when they ran; coord/01_reviewed_proposal.md §10.1 and Appendix C.2).
 
 Three buyers A, B and C, 19 rounds of second-price sealed-bid auctions with i.i.d. integer values
 from 10 to 100 and truthful bids, except in two help rounds (from rounds 4-17, not adjacent). In a

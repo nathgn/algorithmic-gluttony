@@ -1,4 +1,4 @@
-"""Study 2 game rules and group generation (ticket C5; reviewed proposal §8.1, §8.5, A.3.5, CR-S02).
+"""Game rules and groups of Experiment 5 (Study 2 when it ran; coord/01_reviewed_proposal.md §8.1, §8.5 and A.3.5).
 
 Pure functions only: the proposer rotation, the pass rule and payoffs, the mutual-partner count
 m(i, j) = min(picks i -> j, picks j -> i) with its tie-breaks and "no clear pair" flag, the final
@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from ..study4.make_trials import NAME_POOL  # the C2 pool with "Elsa" replaced (Reviewer's S1 note)
+from ..study4.make_trials import NAME_POOL  # neutral names
 
 ROUNDS = 10
 BLOCK_ROUNDS = 5

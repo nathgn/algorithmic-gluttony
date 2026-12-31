@@ -24,7 +24,7 @@ Layouts -- every model gets its own run:
 
 * ``--layout flat`` (default): ``<out>/raw/<run-name>__<model-slug>.jsonl`` (+ ``.choices.csv``) and
   ``<out>/provenance/<run-name>__<model-slug>.json``;
-* ``--layout nested`` (ticket C3): ``<out>/raw/<run-name>/<model-slug>/calls.jsonl``, ``choices.csv``
+* ``--layout nested``: ``<out>/raw/<run-name>/<model-slug>/calls.jsonl``, ``choices.csv``
   and ``run_record.json``; the run name may contain ``/`` (e.g. ``study1/pilot``).
 
 The raw JSONL has one line per sample (the last line per ``trial_id::sample_index`` wins).
@@ -121,7 +121,7 @@ CHOICES_COLUMNS = [
 ]
 _RUN_SEGMENT = re.compile(r"[A-Za-z0-9._-]+")
 
-# Standard model sets (the Supervisor's tickets are authoritative; these are shortcuts).
+# Shortcuts for the standard model sets.
 MODEL_PRESETS: dict[str, list[str]] = {
     "gemini": [
         "gemini/gemini-3.1-flash-lite",

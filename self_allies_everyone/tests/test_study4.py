@@ -1,4 +1,4 @@
-"""The auction generator, prompts and trials (Study 4, not in the paper). The program for Studies A2, C2 and C3 imports them."""
+"""The auction generator, prompts and trials of Experiment 3d (Study 4a when it ran). The program for 1b, 3c, 3e and 4 imports them."""
 
 from __future__ import annotations
 

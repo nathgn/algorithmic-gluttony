@@ -39,7 +39,7 @@ def test_gemini_request_shape_and_logged_fields(fake):
     assert body["generationConfig"] == {"temperature": 1.0, "maxOutputTokens": 8192}
     assert "thinkingConfig" not in body["generationConfig"]
     assert request.headers["x-goog-api-key"] == GEMINI_KEY
-    # everything the ticket asks to log
+    # everything a log line must hold
     assert result.requested_model == FLASH_LITE and result.served_model == FLASH_LITE
     assert result.model_version == "gemini-3.1-flash-lite"
     assert result.settings["temperature"] == 1.0 and result.settings["thinking_level"] is None

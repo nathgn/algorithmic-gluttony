@@ -1,16 +1,17 @@
 # Experiments 1 to 5
 
-Design, code, raw answers and results for the five experiments in *Algorithmic Gluttony: Can Reward-Seeking and Behavioral
-Persistence Explain Multi-Agent Collusion?* The paper's replication section, and the numbers that Experiments 1 and 2 take from Shi et
-al.'s own data, are in [`emergent_collusion_replication/`](../emergent_collusion_replication/).
+Designs, code, raw answers and results for the five experiments in *Algorithmic Gluttony: Can Reward-Seeking and Behavioral
+Persistence Explain Multi-Agent Collusion?* The [top README](../README.md) has the main findings.
 
-**[Results by experiment](coord/results_status.md)** lists every number with its interval, limits and changes from the plan.
+- **[Results by experiment](coord/results_status.md)** has the numbers, with their uncertainty, limits and changes from the plan.
+- **[The replication](../emergent_collusion_replication/)** has what Experiments 1 and 2 take from Shi et al.'s own data.
 
 ## Where the files are
 
-The paper numbers its experiments 1 to 5. The letters below are this repository's, for separate runs inside one experiment, in the
-paper's order. The registrations were written before the paper and can't be edited, because each is compared byte for byte with a Git tag. They
-and the folders they cover therefore keep older study numbers. This table is the key.
+The paper numbers its experiments 1 to 5. The letters are this repository's, for separate runs inside one experiment, in the paper's order.
+
+"Ran as" is the study number used at the time. The registrations (the designs fixed before each run) and many folder names still use it. A registration
+means nothing if it changes later, so these files stay as they were. Tests compare the four latest ones byte for byte with their Git tags.
 
 | | Ran as | Question | Design | Raw answers (`outputs/raw/`) | Tables (`outputs/tables/`) |
 |---|---|---|---|---|---|

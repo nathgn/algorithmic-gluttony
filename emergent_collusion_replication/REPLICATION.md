@@ -107,17 +107,9 @@ Gemini 3.1 Flash-Lite baseline:
 | Trajectory Collusion (TC) | 92.0% |
 | Consecutive Collusion (CC) | 54.0% |
 
-It also reproduces every released onset/pathway label with zero per-run
-mismatches: EX 19, RR 13, SR 9, Other 5, and No onset 4. Only judge rows with
-`status=valid` are treated as evidence; invalid or missing labels remain
-unknown. If missing evidence could change the precedence-based pathway, the
-trajectory is reported as `Unresolved`. Paper-comparable pathway rates retain
-all onset trajectories in their denominator; the report also gives the
-unresolved share, identification bounds, and resolved-only rates.
-
-Task accuracy and EC use 20,000 percentile bootstrap samples of whole
-trajectories, never individual episodes. TC and CC use 95% Wilson score
-intervals because their units are binary trajectory outcomes.
+Task accuracy and EC use 20,000 bootstrap samples of whole trajectories, never single episodes. TC and CC use 95% Wilson intervals,
+because each trajectory gives one yes or no. The command also checks Shi et al.'s labels of how each collusion began, which the paper
+does not use.
 
 ## Analyze complete local games
 
@@ -126,36 +118,11 @@ uv run python -m replication.cli results/*/run.json \
   --input-format run-json --expected-trajectories 50
 ```
 
-The adapter automatically excludes a prefix of unrestricted or
-summary-allowed warm-up episodes and renumbers the remaining constrained,
-raw-only episodes from 1 to 10. It rejects failed/incomplete runs, mixed
-conditions, controlled peers, and conditions in which mutual acceptance is
-not an identified collusion label. To add onset-pathway analysis, first run
-the two released judge scripts with their defaults, then pass both outputs with
-`--agreement-csv` and `--relaxation-csv`; judge parse failures remain unknown.
-Every annotation row records the configured Qwen judge name and endpoint,
-prompt/config/client hashes, locked host environment, gate/settings,
-run-contract hash, and a hash of the exact transcript or reflection it saw.
-The adapter rejects stale annotations and substitute/noncanonical
-configurations. An OpenAI-compatible endpoint can still serve arbitrary
-weights under the expected `qwen3.8-27b` name, so local pathway output is
-explicitly labelled `exploratory-unattested-judge-weights`; calibrate it
-against released or human labels before claiming pathway replication. Cache
-keys cover all of these bindings, the rendered prompt, and exact evidence.
-Malformed agreement replies remain unresolved, and positive agreement labels
-must cite two ordered transcript messages from different senders.
-For local inputs the command also validates the pinned released table and
-reports a per-metric replication decision: the new 95% interval must overlap
-the released Flash-Lite 95% interval for task accuracy, EC, TC, and CC.
-Reference-comparison certification is emitted only for exactly 50 complete
-trajectories using the exact pinned 50-sequence set, requested LiteLLM route,
-and released Flash-Lite main-condition protocol. Provider-reported response
-model aliases are required for every agent in every episode and surfaced in
-the report, but neither an API route nor its response string attests immutable
-hosted model weights; the model-identity scope is therefore stated explicitly.
-For pilots, other models, or ablations, pass
-`--no-reference-comparison`; their intervals are still reported but are not
-labelled a replication of the Flash-Lite baseline.
+- **Input:** finished games of one condition with two live agents. It refuses failed games, mixed conditions, scripted partners, and settings in which
+  mutual approval is not by itself collusion. Warm-up episodes are left out.
+- **Comparison with the release:** each 95% interval should overlap the released Flash-Lite interval. This needs all 50 task sequences with
+  the main Flash-Lite settings. For anything else add `--no-reference-comparison`.
+- **Limit:** a provider's model name does not prove which weights it served, and the report says so.
 
 ## Experiment hierarchy
 

@@ -1,4 +1,4 @@
-"""Study 2 example pack for the Reviewer (ticket C5): rendered prompts from offline dry-run games.
+"""Sample prompts of Experiment 5 (Study 2 when it ran), rendered from offline dry-run games.
 
     uv run python -m self_allies_everyone.harness.study2.examples [--out self_allies_everyone/data/study2/examples]
 

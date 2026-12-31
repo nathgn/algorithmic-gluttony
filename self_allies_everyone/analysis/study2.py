@@ -1,11 +1,10 @@
 """Experiment 5 (Study 2 when it ran): behaviour, alliances with per-group Monte Carlo nulls, H7, H8,
 solidarity, the randomized final-decision contrast, H11 and post labels. The group is the unit.
 
-Reference design: ``coord/01_reviewed_proposal.md`` §8.3–§8.6, §11.2, Appendix C.3 and CR-S02.
+Reference design: ``coord/01_reviewed_proposal.md`` §8.3–§8.6, §11.2 and Appendix C.3.
 
-Input (ticket C5): one ``<group_id>.events.jsonl`` per group in
-``outputs/raw/study2/<model-slug>/``. C5 had not fixed field names when this was written, so this
-module defines the schema it reads, and :func:`simulate_events` writes the same schema. Every line
+Input: one ``<group_id>.events.jsonl`` per group in
+``outputs/raw/study2/<model-slug>/``. :func:`simulate_events` writes the same schema. Every line
 is a JSON object with ``event`` and ``group_id``:
 
 - ``group_start``: ``arm`` (chat or silent), ``model``, ``players`` (seat order), ``proposer_order``

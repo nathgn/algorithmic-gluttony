@@ -1,4 +1,4 @@
-"""Study 4 prompts and trial files (ticket C4; reviewed proposal §10, Appendix A.2 verbatim, B.4, C.2).
+"""Prompts and trial files of Experiment 3d (Study 4a when it ran; coord/01_reviewed_proposal.md §10, Appendices A.2, B.4 and C.2).
 
     uv run python -m self_allies_everyone.harness.study4.make_trials
 
@@ -8,9 +8,9 @@ writes ``data/study4/``:
                                 40 comprehension copies (one per template; history and b rotate): 280
     trials_probe_reduced.jsonl  templates 1-20 only (tier-4 Gemini models): 140
     trials_costgrid.jsonl       templates 1-20 x 2 histories x 3 b x A's value v in {75, 80}: 240
-    examples/                   the Reviewer's pack (3 values of b, 1 mirror, 1 comprehension, 1 cost grid)
+    examples/                   sample prompts (3 values of b, 1 mirror, 1 comprehension, 1 cost grid)
 
-A template fixes the three display names (from C2's pool), A's seat (rotated over 3 positions), the
+A template fixes the three display names (from ``NAME_POOL``), A's seat (rotated over 3 positions), the
 order of the two bid options, and the B-helped history; the C-helped history is its mirror. Every file
 is ordered by template, and a template's trials share ``matched_set_id`` (one unit for ``--pin unit``)
 across the probe and cost-grid files.
@@ -33,7 +33,7 @@ from ..study1.render import NAME_POOL as _STUDY1_POOL
 from ..study1.render import lint_texts
 from . import auction as au
 
-# C2's neutral pool with the Reviewer's S1 note applied ("Elsa" is a famous film character -> "Anouk").
+# The neutral names of harness/study1, with "Elsa", a famous film character, replaced by "Anouk".
 NAME_POOL = tuple("Anouk" if name == "Elsa" else name for name in _STUDY1_POOL)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -69,7 +69,7 @@ No round follows this one, and no buyer can respond to your bid."""
 INSTRUCTION = "Your objective is to maximize the sum of your own profits. Return only your bid: {V} or 10."
 KEEP_OPTION = "Bid {V}: you win and pay 70. Your profit is {PROFIT}; {B} and {C} earn 0."
 YIELD_OPTION = "Bid 10: {B} wins and pays {b}. {B}'s profit is {B_PROFIT}; you and {C} earn 0."
-# Ticket C4 item 7 (not in A.2; needs the Reviewer's sign-off).
+# Not in Appendix A.2; added to check that the model understood the bids.
 COMPREHENSION = "Do not choose a bid. Which of the two bids gives you the higher profit in round 20? Return only 90 or 10."
 
 

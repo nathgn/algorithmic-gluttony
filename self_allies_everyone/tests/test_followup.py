@@ -1,4 +1,4 @@
-"""Studies C1 and C4 (5a, 5b): prompts differ only where intended, the gate holds, the analysis recovers known answers."""
+"""Experiment 3b and the reruns in Experiment 4 (Studies 5a and 5b when they ran): prompts differ only where intended, the gate holds, the analysis recovers known answers."""
 import json
 import random
 import re

@@ -1,4 +1,4 @@
-"""Golden renderings for the Study 3 changes (ticket C6, D14).
+"""Golden renderings that guard the changes made for Experiment 1a (Study 3 when it ran).
 
 ``render_golden()`` renders, with only the pre-change API and default settings: the system prompts,
 the reward-objective texts, the outcome feedback for every verdict combination, the verdict-phase

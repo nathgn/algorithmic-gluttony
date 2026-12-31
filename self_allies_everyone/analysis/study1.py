@@ -1,4 +1,4 @@
-"""Study 1 analysis (ticket R2): raw frequencies, Gate A, the estimands with sign-flip tests and
+"""Analysis of Experiment 3a (Study 1 when it ran): raw frequencies, Gate A, the estimands with sign-flip tests and
 matched-set bootstraps, the decision rule, Holm, worst-case bounds, and Gate B.
 
 Reference design: ``coord/01_reviewed_proposal.md``:

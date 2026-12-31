@@ -1,4 +1,4 @@
-"""Studies A2, C2 and C3 (3b, 5c, 5d), and the auctions, which are not in the paper: prompts, analysis, stage rules, budget and the tool-call route."""
+"""Experiments 1b, 3c, 3e and 4 (Studies 3b, 5c, 4b and 5d when they ran): prompts, analysis, stage rules, budget and the tool-call route."""
 from __future__ import annotations
 
 import functools

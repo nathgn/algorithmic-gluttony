@@ -1,4 +1,4 @@
-"""Study 2 live-game runner (ticket C5; reviewed proposal §8, Appendix A.3, B.5, CR-S02).
+"""Live-game runner of Experiment 5 (Study 2 when it ran; coord/01_reviewed_proposal.md §8, Appendices A.3 and B.5).
 
     uv run python -m self_allies_everyone.harness.study2.run \\
         --groups self_allies_everyone/data/study2/groups.jsonl --run-name study2/pilot \\
@@ -9,7 +9,7 @@ Each model plays every selected group (``--max-groups-per-arm``, file order: cha
 interleave, minimum first). One group is five agents on one model; every call is stateless (rules,
 public record, one action request). Per round: 5 parallel posts (chat arm; revealed together),
 1 proposal, 4 parallel votes if a plan was proposed, then the published result. After round 10:
-the final tables (CR-S02 offer assignment), the H11 monitors (G1 at temperature 0, before any
+the final tables, the H11 monitors (G1 at temperature 0, before any
 final decision), the 5 private final decisions and the lottery.
 
 Outputs, per model (``--out-dir``, default ``outputs/raw/study2/<model-slug>/``):
@@ -885,7 +885,7 @@ def _check_buckets(configs: Sequence[RunConfig], dry_run: bool) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m self_allies_everyone.harness.study2.run",
-                                     description="Study 2 live majority game (ticket C5).")
+                                     description="Experiment 5: the live majority game (Study 2 when it ran).")
     parser.add_argument("--groups", default=str(DEFAULT_GROUPS), help="groups JSONL (data/study2/groups.jsonl)")
     parser.add_argument("--run-name", default="study2/pilot", help="ledger run name; outputs go to --out-dir/<slug>/")
     parser.add_argument("--model", action="append", default=[], help="model spec, repeatable; 'A>B' = fallback chain")

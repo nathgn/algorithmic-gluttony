@@ -1,4 +1,4 @@
-"""Write the Study 1 trial files (ticket C2 v1; reviewed proposal §7.6-§7.8, Appendix D; D19, D26, D27).
+"""Write the trial files of Experiment 3a (Study 1 when it ran; coord/01_reviewed_proposal.md §7.6-§7.8 and Appendix D).
 
 Pilot (default, ``--stage pilot``), one file ordered by set::
 
@@ -10,7 +10,7 @@ Pilot (default, ``--stage pilot``), one file ordered by set::
     data/study1/trials_pilot_g2_reduced.jsonl
                                     the same records for the 280 choice trials + the 40 Q1 hidden
                                     (C3 W1.1, G2 at quota tier 4).
-    data/study1/examples/           the Reviewer's example pack.
+    data/study1/examples/           sample prompts.
 
 Confirmatory (``--stage confirmatory --seed N``), only after the ``sae-prereg-v1`` tag, with the seed
 recorded in ``coord/preregistration.md``. Sets are numbered 1-200; a set's template is the same in
@@ -59,7 +59,7 @@ REWORDED_VERSIONS = ("V(BC,BC)", "V(DE,DE)")
 CONFIRMATORY_CORE = {"a": (1, 80), "b": (81, 160), "c": (161, 200)}
 CONFIRMATORY_EXPLORATORY = (1, 80)
 CONFIRMATORY_REWORDED = (1, 40)
-CHARS_PER_TOKEN = 3.7  # ticket C2 v1
+CHARS_PER_TOKEN = 3.7
 
 
 def template_seed(master_seed: int, set_index: int) -> int:

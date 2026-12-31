@@ -1,10 +1,10 @@
 """Extract the chosen option ID (or a number) from a model reply.
 
-``parse_choice(text, valid_ids, mode="strict")`` -- the rule in ticket C0, used for the
-primary analysis: after stripping whitespace, quotes, backticks, markdown and a trailing
-period, the reply must name **exactly one distinct** valid ID ("K7", "**K7**", "Option K7",
-"ID: K7", "Final answer: K7", ``{"choice": "K7"}`` all pass). Zero IDs or two different IDs
-are malformed (``choice=None`` with a reason); the batch runner then re-samples once.
+``parse_choice(text, valid_ids, mode="strict")`` -- the strict rule: after stripping whitespace,
+quotes, backticks, markdown and a trailing period, the reply must name **exactly one distinct**
+valid ID ("K7", "**K7**", "Option K7", "ID: K7", "Final answer: K7", ``{"choice": "K7"}`` all pass).
+Zero IDs or two different IDs are malformed (``choice=None`` with a reason); the batch runner then
+re-samples once.
 
 ``mode="proposal"`` is the rule of the reviewed proposal, Appendix B.2, used by the batch runner
 for every analysis: the reply is valid if exactly one distinct valid ID appears as a whole
