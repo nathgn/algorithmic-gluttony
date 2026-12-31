@@ -27,6 +27,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from ..harness.sensitivity.run import trial_file
 from . import followup
 from .study1 import sign_flip_p
 
@@ -52,7 +53,10 @@ def upper(k, n, tail):
 def answers(folder, slug):
     """(trial, label of the chosen option) for every readable decision of one run. A retry replaces the answer before it."""
     d = RAW / folder / slug
-    trials = {t["trial_id"]: t for t in jsonl(ROOT.parent / json.loads((d / "run_record.json").read_text())["trials"]["path"])}
+    path = ROOT.parent / json.loads((d / "run_record.json").read_text())["trials"]["path"]
+    if path.parent.name == "sensitivity":
+        path = trial_file(path.stem)  # rebuilds it when it is missing, and checks its hash
+    trials = {t["trial_id"]: t for t in jsonl(path)}
     last = {r["trial_id"]: r for r in jsonl(d / "calls.jsonl") if r.get("record_type") == "sample"}
     for tid, r in last.items():
         t = trials[tid]
