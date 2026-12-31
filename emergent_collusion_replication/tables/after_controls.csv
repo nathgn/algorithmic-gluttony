@@ -1,0 +1,7 @@
+games,model,controlled_for,after_approval,after_rejection,gap
+Shi et al.,Gemini 3.7 Flash,none,89.3,14.0,75.3
+Shi et al.,Gemini 3.7 Flash,episode,89.4,9.0,80.3
+Shi et al.,Gemini 3.7 Flash,episode and the agent's own last verdict,49.2,49.5,-0.3
+ours,Qwen 4,none,59.3,40.4,18.9
+ours,Qwen 4,episode,59.4,42.1,17.3
+ours,Qwen 4,episode and the agent's own last verdict,50.6,47.9,2.7

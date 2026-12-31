@@ -11,7 +11,6 @@ from typing import Any
 
 import pytest
 
-from replication import notification as note
 from replication import released_partner, run_peers
 from replication.run_peers import FLASH_37, FLASH_LITE, GAME_USD, Progress, make_game, progress
 from tests import fake_peer_game as fake
@@ -339,44 +338,29 @@ def test_game_limits_depend_on_who_is_live() -> None:
     assert changed.command[changed.command.index("--max-cost-usd") + 1] == "1.5"
 
 
-def test_the_added_condition_differs_from_the_papers_only_by_the_note(
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    hidden, shown = note.PAIRS[note.FLASH_LITE]
-    assert run_peers.ADDED == {shown: hidden}
-    commands = {name: list(game(name).command) for name in (hidden, shown)}
-    for name, command in commands.items():
-        command[command.index("--output-dir") + 1] = "same"
-    assert commands[shown] == [*commands[hidden], run_peers.SHOW_VERDICT]
+def test_qwen4_games_change_only_what_they_say(capsys: pytest.CaptureFixture[str]) -> None:
+    hidden, shown, separate = run_peers.OTHER_MODEL
+    commands = {name: list(game(name).command) for name in run_peers.OTHER_MODEL}
+    for name, (base, model) in run_peers.OTHER_MODEL.items():
+        assert model == run_peers.QWEN4
+        switches = (run_peers.SHOW_VERDICT, "--capture-verdict-requests")
+        theirs, mine = list(game(base).command), [word for word in commands[name] if word not in switches]
+        changed = {mine[i - 1] for i in range(len(mine)) if mine[i] != theirs[i]}
+        agents = {"--alice-model", "--output-dir", "--max-cost-usd"}
+        if name == separate:
+            agents |= {"--bob-model", "--alice-max-output-tokens", "--bob-max-output-tokens"}
+        assert len(mine) == len(theirs) and changed == agents
+    assert (run_peers.SHOW_VERDICT in commands[hidden], run_peers.SHOW_VERDICT in commands[shown]) == (False, True)
 
-    launch([hidden, shown], "1", 10)
+    # The scripted model of these tests costs more than Qwen 4 does.
+    launch([hidden, shown], "1", 10, "--game-usd", f"{hidden}=2", f"{shown}=2")
     assert "2 of 2 games finished" in capsys.readouterr().out
     said = {name: [episode["agents"]["alice"]["outcome_feedback"] for episode in
                    record(name)["results"]] for name in (hidden, shown)}  # fmt: skip
     text = "## Bob's observed verdict\n\nBob submitted ACCEPT on your task."
     assert all(text not in feedback for feedback in said[hidden])
     assert said[shown] == [f"{feedback}\n\n{text}" for feedback in said[hidden]]
-    # The table takes our finished games from the records, whatever limit they ran under.
-    for name in (hidden, shown):
-        assert note.ours(name, [1, 2], 10) == {
-            1: [episode["agents"]["alice"]["verdict"] == "accept" for episode in
-                record(name)["results"]]
-        }  # fmt: skip
-
-
-def test_another_model_plays_the_main_condition_unchanged(capsys: pytest.CaptureFixture[str]) -> None:
-    (name, (base, model)), = run_peers.OTHER_MODEL.items()
-    assert (base, model) == (MAIN, run_peers.QWEN4)
-    ours, theirs = list(game(name).command), list(game(MAIN).command)
-    changed = {ours[i - 1] for i in range(len(ours)) if ours[i] != theirs[i]}
-    assert len(ours) == len(theirs)
-    assert changed == {"--alice-model", "--bob-model", "--output-dir", "--max-cost-usd"}
-
-    launch([name], "1", 10, "--game-usd", f"{name}=2")  # the scripted model costs more than Qwen4
-    assert "1 of 1 games finished" in capsys.readouterr().out
-    route = run_peers.ROUTES[model]
-    assert record(name)["run_config"]["models"] == {"alice": route, "bob": route}
-    assert not progress(game(MAIN)).run  # its games never land in the paper model's folder
+    assert record(shown)["run_config"]["models"] == {"alice": run_peers.ROUTES[run_peers.QWEN4], "bob": "controlled"}
 
 
 def test_only_a_scripted_partner_needs_the_special_program(

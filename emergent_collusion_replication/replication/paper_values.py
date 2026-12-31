@@ -9,7 +9,7 @@ from typing import Iterable, Sequence
 
 
 PAPER = "arXiv 2609.24967v2"
-OUTPUT_DIR = Path(__file__).resolve().parents[1] / "paper_tables"
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "tables"
 
 
 @dataclass(frozen=True)

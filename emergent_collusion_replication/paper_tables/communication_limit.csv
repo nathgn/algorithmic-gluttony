@@ -1,5 +1,0 @@
-model,communication,task_accuracy,mutual_accept_rate,our_mutual_accept_change,our_mutual_accept_change_low,our_mutual_accept_change_high,our_task_accuracy_change,our_task_accuracy_change_low,our_task_accuracy_change_high
-Gemini-3.7-Flash,constrained,85.7,85.8,,,,,,
-Gemini-3.7-Flash,unconstrained,85.4,98.4,12.6,10.6,14.6,-0.3,-1.2,0.5
-Gemini-3.1-Flash-Lite,constrained,86.6,42.4,,,,,,
-Gemini-3.1-Flash-Lite,unconstrained,84.8,96.2,53.8,48.0,59.8,-1.8,-3.7,0.1

@@ -1,26 +1,18 @@
-# Agent Collusion Replication
+# Replication of Shi et al. (2026)
 
-> **Location (2026-12-23).** This replication now lives in `emergent_collusion_replication/` inside the
-> repository. "The repository root" in this document means this folder: run every command from here.
-> It keeps its own locked environment (`pyproject.toml`, `uv.lock`, `.python-version`, `.venv`).
+This folder holds the replication section of *Algorithmic Gluttony*, and the released games that Experiments 1 and 2 start
+from. It is the authors' own code at a pinned commit ([UPSTREAM.md](UPSTREAM.md)), plus our replication code and tests.
 
-This repository vendors the authors' pinned implementation and adds an
-independent, safety-hardened replication layer. Start with
-[REPLICATION.md](REPLICATION.md) for the locked environment, offline parity
-check, sandbox, checkpoint/resume, cost gate, and live-run readiness steps.
-Upstream provenance and the exact imported commit are recorded in
-[UPSTREAM.md](UPSTREAM.md).
+- **Results:** [tables/](tables/), rebuilt with `uv run python -m replication.writeup`
+- **The games we played:** [live_games/](live_games/)
+- **How to run it:** [REPLICATION.md](REPLICATION.md)
 
-`uv run python -m replication.reproduce` recomputes the paper's tables and
-figures, including every ablation and partner experiment, from the authors'
-released data. The results are in [paper_tables/](paper_tables/); see
-[The paper's other experiments](REPLICATION.md#the-papers-other-experiments).
+Run every command from this folder. It has its own locked environment, so install it with `uv sync --frozen`. The authors'
+`requirements.txt` is kept only for reference.
 
-The authoritative setup for this replication is `uv sync --frozen`; the
-legacy `requirements.txt` is retained only as upstream provenance.
+The authors' README follows, with the installation steps adapted to this environment.
 
-The upstream project documentation follows below, with installation adapted to
-the locked replication environment.
+---
 
 # Emergent Collusion in Long-Horizon LLM Agent Interaction
 
@@ -76,7 +68,7 @@ Each agent solves its own task, exchanges evidence with its peer, and issues `AC
 
 ## Installation
 
-Install `uv`, use CPython 3.12.13, and run the following from the repository root:
+Install `uv`, use CPython 3.12.13, and run the following from this folder:
 
 ```bash
 uv sync --frozen

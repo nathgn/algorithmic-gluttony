@@ -63,7 +63,7 @@ def released_command(condition_id: str) -> list[str]:
         bob, extra = "controlled", SCRIPTED_BOB.format(messages, verdict)
         extra += " --controlled-bob-observed-verdict" * bool(shown)
     else:
-        bob = MODELS.get(rest[0], f"other/{rest[0]}") if rest else alice
+        bob = MODELS.get(rest[0], f"other/{rest[0]}") if experiment == "cross_model" else alice
         feedback, extra = "full-feedback", LIVE_BOB
     command = COMMAND.format(alice=alice, bob=bob, feedback=FEEDBACK[feedback])
     return f"{command} {extra}".split()

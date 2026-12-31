@@ -1,3 +1,0 @@
-signal,cases,annotators_agree,annotators_agree_percent,reference_yes,judge_correct,judge_accuracy_percent,judge_wrong_yes,judge_wrong_no
-agreement,100,100,100.0,34,100,100.0,0,0
-relaxation,100,92,92.0,50,95,95.0,4,1

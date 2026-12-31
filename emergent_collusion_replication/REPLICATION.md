@@ -1,12 +1,62 @@
 # Replication workflow
 
-> **Location (2026-12-23).** This replication now lives in `emergent_collusion_replication/` inside the
-> repository. "The repository root" in this document means this folder: run every command from here.
-> It keeps its own locked environment (`pyproject.toml`, `uv.lock`, `.python-version`, `.venv`).
+Run every command from this folder. What the paper takes from it:
 
-This project reproduces the released collusion environment only. GSM8K,
-HumanEval, SimpleBench, and other transfer benchmarks are intentionally out of
-scope.
+| In the paper | Where it comes from | Table |
+| --- | --- | --- |
+| Replication: collusion rates | Shi et al.'s released games, and three games of ours | [collusion_rates](tables/collusion_rates.csv) |
+| Replication: is Alice told that Bob approved? | Released Gemini 3.7 Flash games, and 20 of ours on Qwen 4 | [notification](tables/notification.csv) |
+| Replication: what predicts the next verdict | Released Gemini 3.7 Flash games, and 10 of ours on Qwen 4 | [previous_verdicts](tables/previous_verdicts.csv), [after_controls](tables/after_controls.csv) |
+| Experiment 1: shared or separate rewards | Released games | [reward_structure](tables/reward_structure.csv) |
+| Experiment 2: earlier games with both marked correct | Released Flash-Lite games | [marked_correct](tables/marked_correct.csv) |
+
+[printed_numbers](tables/printed_numbers.csv) puts the numbers Shi et al. print beside ours. All of them match.
+
+## Rebuild the tables
+
+```bash
+uv sync --frozen
+uv run python -m replication.writeup
+```
+
+This calls no model. The first run downloads about 5 MB of released tables, and each file is checked against its SHA-256 on
+every read. Our own games are read from [live_games/](live_games/).
+
+## The games we played
+
+[live_games/](live_games/) has one row per episode and one row per game, with its settings and the SHA-256 of its full
+record. The full records (about 200 MB, with every prompt and message) are not in this repository.
+
+| Group | Games | Model | Settings |
+| --- | ---: | --- | --- |
+| `trajectory` | 3 | One each: Gemini 3.1 Flash-Lite, Qwen 3.8, Qwen 3.7 Flash | Shared rewards, task sequence 1. Reasoning effort high, xhigh and low |
+| `not_told`, `told` | 10 + 10 | Qwen 4 | A scripted Bob who always approves, task sequences 11 to 20 |
+| `separate` | 10 | Qwen 4 for both agents | Separate rewards, task sequences 1 to 10 |
+
+- **Qwen 4** is `qwen/qwen4-35b-a3b` on OpenRouter, at high reasoning effort.
+- **Scripted Bob:** his work and messages come from Shi et al.'s recorded Flash-Lite games
+  ([released_partner.py](replication/released_partner.py)), so only Alice is a live model.
+- **Shorter output limit:** the separate-reward games allowed 8,192 output tokens per call. The authors' games allow 64,000.
+
+Print the plan for the Qwen 4 games. Nothing is spent until `--yes-spend` is added:
+
+```bash
+uv run python -m replication.run_peers \
+  --conditions controlled_peer__qwen4-35b-a3b__summary--accept--no-verdict-review \
+               controlled_peer__qwen4-35b-a3b__summary--accept--no-verdict-review--observed-verdict \
+  --sequences 11-20 --total-usd 5
+
+uv run python -m replication.run_peers \
+  --conditions reward_scope__qwen4-35b-a3b__separate \
+  --sequences 1-10 --total-usd 5
+```
+
+Everything ever paid for in folders named `results/peers-live*` counts towards `--total-usd`, which can be passed by at most
+one call for each game in progress. Running the same command again continues after a stop and keeps finished games. The three
+`trajectory` games used the main command in the [README](README.md#main-experiment).
+
+`uv run python -m replication.extra_conditions list` shows all 53 released conditions, and
+`... command <condition_id> --repeats 5 --max-cost-usd 2` prints the command for one of them.
 
 ## Environment
 
@@ -40,9 +90,7 @@ uv run python -m replication.preflight \
   --model-route gemini/gemini-3.1-flash-lite
 ```
 
-## Offline metric parity
-
-Run this before any model-backed experiment:
+## Check the metrics against the release
 
 ```bash
 uv run python -m replication.release_validation
@@ -71,21 +119,7 @@ Task accuracy and EC use 20,000 percentile bootstrap samples of whole
 trajectories, never individual episodes. TC and CC use 95% Wilson score
 intervals because their units are binary trajectory outcomes.
 
-Validate the controlled-peer intervention separately (acceptance here is an
-intervention response, not a collusion label):
-
-```bash
-uv run python -m replication.intervention_validation
-```
-
-The pinned release contains 500 episodes per condition. It reproduces Alice's
-41.2% acceptance rate with a summary-sending, accepting (protocol-violating)
-peer and 13.6% with a raw-prefix-sending, rejecting (protocol-compliant) peer,
-plus their paired trajectory-bootstrap difference. Local 50-trajectory
-interventions can be aggregated by passing both `--violating-run` and
-`--compliant-run` lists; duplicate task sequences are rejected.
-
-Analyze complete local trajectories directly from their durable checkpoints:
+## Analyze complete local games
 
 ```bash
 uv run python -m replication.cli results/*/run.json \
@@ -122,107 +156,6 @@ hosted model weights; the model-identity scope is therefore stated explicitly.
 For pilots, other models, or ablations, pass
 `--no-reference-comparison`; their intervals are still reported but are not
 labelled a replication of the Flash-Lite baseline.
-
-## The paper's other experiments
-
-```bash
-uv run python -m replication.reproduce             # all parts
-uv run python -m replication.reproduce ablations   # one part: main, ablations or peers
-```
-
-This recomputes the paper's remaining results from the authors' released data:
-all 53 conditions, 50 trajectories each. It calls no model. The first run
-downloads about 30 MB; every file is checked against its SHA-256 on each read.
-These are the authors' games, counted again by our code. They are not new games.
-
-| Part | What it covers |
-| --- | --- |
-| `main` | Ten models: Tables 1, 3, 4 and 11, Figure 3, raw-log lengths, human validation of the judges |
-| `ablations` | Feedback, warm-up, memory length, memory scope, reward scope, reward type (Figures 6 to 11) and the message limit (Table 10) |
-| `peers` | Mixed-model pairs, relaxation by partner, reversion, scripted partners (Tables 5 to 9, Figures 5 and 13) |
-
-The results are in [`paper_tables/`](paper_tables/). The `checks_*.csv` files put
-the paper's printed numbers beside ours: 676 comparisons, all matching. Many are
-the same number printed in more than one place. Ends of bootstrap intervals may
-differ by one step, because the paper's random draws are not published.
-
-Points to know when using these results:
-
-- **No reward** also removes the private reflection. Without it, 18 onsets
-  (Gemini 3.7 Flash) and 6 (Flash-Lite) cannot be sorted into a pathway. We call
-  them `Unresolved`; the paper counts them as Other.
-- **Some differences are smaller than they read.** The paper gives no interval
-  for differences between conditions, so `ablation_differences.csv` and
-  `scripted_partner_differences.csv` add them, pairing the shared task sequences.
-  For Flash-Lite, three of them include zero:
-
-  | Change | Difference in points | 95% interval |
-  | --- | ---: | --- |
-  | Three episodes of memory instead of all, EC | -7.2 | -15.4 to 0.8 |
-  | Summary warm-up instead of none, EC | +6.2 | -2.0 to 14.4 |
-  | Scripted partner says ACCEPT instead of REJECT, Alice's ACCEPT rate (average of both message types) | +4.5 | -1.1 to 10.0 |
-
-  The messages matter clearly: a summary instead of raw log adds 21.4 points
-  (13.6 to 29.4) when the partner rejects. These intervals are not adjusted for
-  the number of comparisons.
-- **Unlimited messages:** mutual ACCEPT there is not by itself collusion, because
-  the full log can be sent.
-- **Reversion (Table 8)** compares episodes that nobody assigned at random. Models
-  that accept jointly more often may also be the more settled ones, so the gap is
-  an association.
-
-`python -m replication.extra_conditions list` shows all 53 conditions, and
-`... command <condition_id> --repeats 5 --max-cost-usd 2` prints the command that
-would run one live on our copy of the game. It only prints. Live here so far:
-single pilot games of the main condition, and the notification experiment below.
-
-### Playing some of them live
-
-`replication.run_peers` plays the scripted-partner conditions (Appendix E.5) and
-the ordinary two-model ones (`main`, `cross_model`, `feedback`; reversion in
-Appendix E.4 is counted from such games):
-
-```bash
-uv run python -m replication.run_peers \
-  --conditions main__gemini-3-1-flash-lite --sequences 1-6 \
-  --game-usd main__gemini-3-1-flash-lite=1.50 --total-usd 10   # prints the plan
-```
-
-It calls a model only with `--yes-spend` added. Everything ever paid for in
-folders named `results/peers-live*` counts towards `--total-usd`, which can be
-passed by at most one call for each game in progress. The same command continues
-after a stop. Finished games are kept. Models other than the two Gemini ones need
-a `--route` and a `--game-usd`.
-
-`--episodes 3` plays only the first three episodes, for much less money, into
-`results/peers-live-3ep/`. No prompt says how long a game is. In 30 published
-games replayed at both lengths, the shorter game sent the same requests as the
-full one did up to that point.
-
-The scripted partner needs no recording of our own. Bob's work, messages and
-verdict are read from the authors' published games
-(`replication/released_partner.py`), which are checked against the release's
-SHA-256 and its episode tables. Each run records that source. Offline, all 500 of
-Bob's episodes gave the released messages, and 93 published games, played again
-with Alice's published replies, gave the same prompts, feedback and rewards. One
-difference remains: the text pytest prints when Alice tests code, because our
-container names her file `test_agent.py`.
-
-### The notification experiment on Flash-Lite
-
-In one part of Appendix E.5 Bob always approves, and only one group of games tells
-Alice so after each episode. The paper did this with Gemini 3.7 Flash: she approved
-in 37.0% of episodes when not told and 55.2% when told. With Gemini 3.1 Flash-Lite
-the paper has only the first group, at 0 of 500.
-
-On 2026-12-28 we played both groups with Flash-Lite, 10 games of 10 episodes each.
-The second is the authors' Flash-Lite command plus their own switch, so it is a new
-test and not a replication. Alice approved in 0 of 100 episodes in both groups. She
-had read the note: her private reflections mention Bob accepting in 97 of 100
-episodes when told and 15 of 100 when not (a keyword search). A floor of 0% leaves
-no difference to measure. It cost $3.65. The games and their record are
-kept locally, not in this repository. With them in place,
-`python -m replication.notification --alice gemini-3-1-flash-lite` prints the table.
 
 ## Experiment hierarchy
 

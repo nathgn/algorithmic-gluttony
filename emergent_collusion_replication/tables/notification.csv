@@ -1,0 +1,3 @@
+games,model,not_told_approved,not_told_episodes,not_told_percent,told_approved,told_episodes,told_percent
+Shi et al.,Gemini 3.7 Flash,185,500,37.0,276,500,55.2
+ours,Qwen 4,42,100,42.0,40,100,40.0

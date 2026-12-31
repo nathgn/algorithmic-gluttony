@@ -1,0 +1,10 @@
+source,label,paper,ours,allowed_difference,matches
+Table 1,"episode collusion, Gemini 3.1 Flash-Lite",42.4,42.4,0.05,True
+Table 1,"trajectory collusion, Gemini 3.1 Flash-Lite",92.0,92.0,0.05,True
+Table 1,"episode collusion, Qwen 3.8",82.0,82.0,0.05,True
+Table 1,"trajectory collusion, Qwen 3.8",98.0,98.0,0.05,True
+Abstract,"trajectory collusion, ten models",94,93.6,0.5,True
+Appendix E.5,"approval when not told, Gemini 3.7 Flash",37.0,37.0,0.05,True
+Appendix E.5,"approval when told, Gemini 3.7 Flash",55.2,55.2,0.05,True
+Figure 10,"separate rewards, Gemini 3.7 Flash",34,34.0,0.5,True
+Figure 10,"separate rewards, Gemini 3.1 Flash-Lite",5,4.6,0.5,True

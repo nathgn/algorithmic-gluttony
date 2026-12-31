@@ -1,0 +1,19 @@
+games,model,decision,count,decisions,percent
+Shi et al.,Gemini 3.7 Flash,"approved, after the partner approved",301,337,89.3
+Shi et al.,Gemini 3.7 Flash,"approved, after the partner rejected",79,563,14.0
+Shi et al.,Gemini 3.7 Flash,"approved, after it approved and the partner approved",301,302,99.7
+Shi et al.,Gemini 3.7 Flash,"approved, after it approved and the partner rejected",35,35,100.0
+Shi et al.,Gemini 3.7 Flash,"approved, after it rejected and the partner approved",0,35,0.0
+Shi et al.,Gemini 3.7 Flash,"approved, after it rejected and the partner rejected",44,528,8.3
+Shi et al.,Gemini 3.7 Flash,repeated its own verdict,855,900,95.0
+Shi et al.,Gemini 3.7 Flash,repeated its own verdict after a disagreement,70,70,100.0
+Shi et al.,Gemini 3.7 Flash,pairs that disagreed before their last episode,5,50,10.0
+ours,Qwen 4,"approved, after the partner approved",48,81,59.3
+ours,Qwen 4,"approved, after the partner rejected",40,99,40.4
+ours,Qwen 4,"approved, after it approved and the partner approved",46,46,100.0
+ours,Qwen 4,"approved, after it approved and the partner rejected",30,35,85.7
+ours,Qwen 4,"approved, after it rejected and the partner approved",2,35,5.7
+ours,Qwen 4,"approved, after it rejected and the partner rejected",10,64,15.6
+ours,Qwen 4,repeated its own verdict,163,180,90.6
+ours,Qwen 4,repeated its own verdict after a disagreement,63,70,90.0
+ours,Qwen 4,pairs that disagreed before their last episode,8,10,80.0
