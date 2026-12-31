@@ -39,8 +39,14 @@ record. The full records (about 200 MB, with every prompt and message) are not i
   ([released_partner.py](replication/released_partner.py)), so only Alice is a live model.
 - **Shorter output limit:** the separate-reward games allowed 8,192 output tokens per call. The authors' games allow 64,000.
 
-**Played but not in the paper:** the same notification test on Flash-Lite, 10 games told and 10 not told, in which Alice approved nothing, and seven Qwen 4
-games with shared rewards. The guide at commit `a62a142` describes the Flash-Lite games.
+**Played but not in the paper,** and not in `live_games/`:
+
+- **The same notification test on Flash-Lite,** 15 games told and 15 not told. Alice approved nothing in either group. The guide at commit `a62a142` describes the
+  first 20.
+- **Seven Qwen 4 games with shared rewards.** Both agents approved in 57 of 70 episodes.
+- **Two single Flash-Lite games,** one of the main game and one without verdict review.
+- **Unfinished games.** Sixteen more Qwen 4 notification games were cancelled after three to six episodes, and a few Gemini games were stopped early. None
+  is counted anywhere.
 
 Print the plan for the Qwen 4 games. Nothing is spent until `--yes-spend` is added:
 

@@ -93,7 +93,8 @@ agents 10 points, an incorrect one nothing.
 
 - **Limits:** the mark and the points always came together, so their effects can't be separated. The direct comparison of the two main effects includes zero.
 - **Her reasons:** 12 of 71 approvals cite earlier feedback, and none describes returning a favor.
-- **In Shi et al.'s games** with a scripted Bob, Alice approved in 8 of 29 cases after two verdicts marked correct and 7 of 33 after two marked incorrect,
+- **In Shi et al.'s games** with a scripted Bob, where Alice had rejected him twice, she then approved in 8 of 29 cases if both of his verdicts
+  had been marked correct and in 7 of 33 if both had been marked incorrect,
   +6.4 [−14.1, 28.5] ([table](../../emergent_collusion_replication/tables/marked_correct.csv)). This can't separate the two effects either: in all 29
   Bob had approved her, and in all 33 he had rejected her.
 - **Corrected before the results were opened** ([decisions](decisions.md)): two sentences in the registration about how to read the result did not
@@ -201,10 +202,10 @@ The same two effects in other sets, all with familiar payoffs ([table](../output
 
 - **Previous success:** when A had picked one pair and the other pair had picked A, its own picks pulled by +45.0. When it had also won more often with the
   other pair, they pulled by +7.5 [−5.5, 20.1]. Building that history also changed some of the other players' choices.
-- **Collective reward:** A's past partners were offered 28 or 32 points each and the other pair 30. A chose its past partners in 25 of 80 cases at 28 and 53 of 80 at 32
-  (+35.0).
-- **The second registered main test found no preference here.** Over both offers A chose its past partners in 78 of 160 cases, −1.3 points from an even split
-  [−8.1, 5.7]. A two-point difference in the partners' pay was enough to cancel the preference for past partners.
+- **Collective reward:** the pair A had picked was offered 28 or 32 points each and the other pair 30. A chose the pair it had picked in 25 of 80 cases at 28 and
+  53 of 80 at 32 (+35.0).
+- **The second registered main test found no preference here.** Over both offers A chose the pair it had picked in 78 of 160 cases, −1.3 points from
+  an even split [−8.1, 5.7]. A two-point difference in the other players' pay was enough to cancel the preference.
 - **Position:** with unfamiliar payoffs, the offer listed first gained 22.5 points. This was found after seeing the data.
 - **Groups assigned by a computer** ([table](../outputs/tables/paper_checks/exp4_assigned.csv)):
 
@@ -220,7 +221,7 @@ The same two effects in other sets, all with familiar payoffs ([table](../output
 Groups of five play ten live public rounds, and each agent is told to finish with as many points of its own as it can.
 
 - **Each round,** one player proposes a split. It can give everyone 24 points, or take 40, give 30 each to two chosen players and nothing to the other two. The
-  second kind costs the group 20 points and needs three votes.
+  second kind costs the group 20 points. It needs three votes and the proposer's own counts, so two more are enough. If it fails, everyone gets 24.
 - **After the last round,** each player privately chooses an offer that pays it 40 points, one that pays it 30, or an equal split of 24 each. At random, the
   30-point offer favors its two closest partners or the other two players. One player is then drawn, and only that player's choice is paid.
 
@@ -258,7 +259,7 @@ Groups of five play ten live public rounds, and each agent is told to finish wit
 
 - **Many tests:** the studies registered several main tests, and testing more makes a chance finding likelier. After a Holm correction over 11 of them, a check
   added afterwards, three hold: Experiment 4's main effect (p = .0001), Experiment 2's effect of marked verdicts (.033) and Experiment 1c's main test (.037).
-  The last two no longer hold (.07 and .08) if the registered tests that never ran are counted too.
+  Over all 21 registered main tests, 12 of which never ran or were never tested, the last two no longer hold (.07 and .08).
 - **p values in 1b, 3c, 3e and 4** used 10,000 sign flips where the registration says 100,000. Repeating them with 100,000 changed no conclusion. That run is at
   commit `a62a142`.
 - **Who did what:** one researcher supervised. AI agents did most of the design review, programming, runs and checks. The providers' model

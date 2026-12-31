@@ -57,10 +57,13 @@ The registrations cover more than the paper reports. So that nobody has to guess
 - **Experiment 1a:** a third condition with a live Bob ended in no approvals in 20 games. The plan also had a bonus for rejecting, a full-memory comparison, a replay
   of saved decisions and a search for explicit agreements.
 - **Experiment 1b:** the main run never started, because the calibration found almost no approvals. The paper reports the calibration.
-- **Experiment 3a:** Inkling also made 320 choices in which only the group's total pay varied.
+- **Experiment 3a:** Inkling also made 320 choices between an equal split and an offer that paid it more, 40 points against 24, while the pay of the two players
+  outside its group varied from 0 to 30. It took the offer every time.
 - **Experiment 3b:** two other wordings were run. They are in [`exp3_allocation`](outputs/tables/paper_checks/exp3_allocation.csv).
 - **Experiment 4:** a comparison of the agent's own earlier turn with a quotation of it found no clear difference, −6.3 points [−18.3, 6.7].
-- **Second model:** Inkling was registered for 1b, 3b, 3c, 3e and 4. Those runs never started or were stopped, except for a small low-effort one used in Experiment 4.
+- **Second model:** Inkling was registered for 1b, 3b, 3c, 3e and 4. The full runs never started or were
+  stopped. Two small ones exist: a low-effort run, used in Experiment 4, and a short one of 3b (10 sets, no sacrifice in 180 choices with a cost) and of the comparison
+  above (12 sets), at commit `cc4c86d`.
 - **Experiment 5:** groups played by Gemini were excluded when the sample was fixed.
 
 Pilots, planning documents and earlier analyses are at commit `cc4c86d`. The registrations link to some of them, and because a registration
