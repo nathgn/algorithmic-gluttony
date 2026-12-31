@@ -1,2 +1,0 @@
-target,judge_model,episodes,valid,missing,bootstrap_draws,seed,kappa,kappa_lo,kappa_hi,precision,precision_lo,precision_hi,recall,recall_lo,recall_hi,attempted,quota_failures,coverage,kappa_worst_case,min_valid,kappa_threshold,missing_policy,decision
-openrouter,openrouter/qwen/qwen3.8-27b,200,198,2,2000,71,0.9595753368721927,0.9191176470588235,0.9898969282579855,1.0,1.0,1.0,0.9591836734693877,0.9183673469387755,0.9897959183673469,200,0,0.99,0.94,100,0.7,"exclude from primary, count as errors in sensitivity",pass

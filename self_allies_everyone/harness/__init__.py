@@ -11,7 +11,6 @@ Modules
 - ``batch``       -- CLI that runs a JSONL of trials (``python -m self_allies_everyone.harness.batch``).
 - ``parse``       -- robust extraction of a chosen option ID from a model reply.
 - ``fake_model``  -- offline stand-in for both providers (tests and ``--dry-run``).
-- ``probe_limits``-- the cheap free-tier / Tinker availability and rate-limit measurement.
 """
 
 HARNESS_VERSION = "0.1.0"

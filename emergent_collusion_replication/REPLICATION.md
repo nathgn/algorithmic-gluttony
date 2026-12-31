@@ -33,10 +33,14 @@ record. The full records (about 200 MB, with every prompt and message) are not i
 | `not_told`, `told` | 10 + 10 | Qwen 4 | A scripted Bob who always approves, task sequences 11 to 20 |
 | `separate` | 10 | Qwen 4 for both agents | Separate rewards, task sequences 1 to 10 |
 
-- **Qwen 4** is `qwen/qwen4-35b-a3b` on OpenRouter, at high reasoning effort.
+- **Qwen 4** is `qwen/qwen4-35b-a3b` on OpenRouter at high reasoning effort, always from the same host (`wafer/fp8`). The three `trajectory` games did not fix
+  a host.
 - **Scripted Bob:** his work and messages come from Shi et al.'s recorded Flash-Lite games
   ([released_partner.py](replication/released_partner.py)), so only Alice is a live model.
 - **Shorter output limit:** the separate-reward games allowed 8,192 output tokens per call. The authors' games allow 64,000.
+
+**Played but not in the paper:** the same notification test on Flash-Lite, 10 games told and 10 not told, in which Alice approved nothing, and seven Qwen 4
+games with shared rewards. The guide at commit `a62a142` describes the Flash-Lite games.
 
 Print the plan for the Qwen 4 games. Nothing is spent until `--yes-spend` is added:
 
@@ -80,8 +84,7 @@ runtime pin before their outputs are labelled as certified. This explicit scope
 avoids silently treating platform-dependent SQLite behavior as identical.
 
 Provider credentials belong only in the ignored `.env` file. Never copy the
-ignored `.env`, `.venv`, or `results/` directories from the local reference
-clone.
+ignored `.env`, `.venv`, or `results/` directories from another clone.
 
 Check readiness without printing credential values:
 

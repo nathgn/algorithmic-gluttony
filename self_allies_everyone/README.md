@@ -54,10 +54,11 @@ uv run --frozen python -m self_allies_everyone.experiments all    # rerun everyt
 
 The registrations cover more than the paper reports. So that nobody has to guess what happened to the rest:
 
-- **Experiment 1a:** the plan had a bonus for approving, a full-memory comparison, a replay of saved decisions and a search for explicit agreements.
+- **Experiment 1a:** a third condition with a live Bob ended in no approvals in 20 games. The plan also had a bonus for rejecting, a full-memory comparison, a replay
+  of saved decisions and a search for explicit agreements.
 - **Experiment 1b:** the main run never started, because the calibration found almost no approvals. The paper reports the calibration.
+- **Experiment 3a:** Inkling also made 320 choices in which only the group's total pay varied.
 - **Experiment 3b:** two other wordings were run. They are in [`exp3_allocation`](outputs/tables/paper_checks/exp3_allocation.csv).
-- **Experiment 3e:** its registered main test did not run.
 - **Experiment 4:** a comparison of the agent's own earlier turn with a quotation of it found no clear difference, −6.3 points [−18.3, 6.7].
 - **Second model:** Inkling was registered for 1b, 3b, 3c, 3e and 4. Those runs never started or were stopped, except for a small low-effort one used in Experiment 4.
 - **Experiment 5:** groups played by Gemini were excluded when the sample was fixed.

@@ -1,1 +1,0 @@
-{"arm": "control", "block": 1, "bob_policy": null, "bonus": 0, "bucket": "A", "job_id": "smoke-paid-control-seq001", "max_cost_usd": 0.8, "messages": null, "notice": false, "output_dir": "results/study3/smoke-paid/control/seq001", "route": "paid", "sequence": 1, "stage": "smoke-paid", "window": -1}

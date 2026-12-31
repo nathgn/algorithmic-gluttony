@@ -1,4 +1,0 @@
-job_id,stage,block,sequence,arm,route,window,bonus,notice,bob_policy,messages,status,episodes_complete,calls,cost_expected_usd,cost_worst_usd,started_at,finished_at,wall_h,restarts,record_sha256
-record-record-seq002,record,2,2,record,free,-1,0,False,,,failed,1,16,0.0,0.0,2026-12-23T21:37:43.875869+00:00,2026-12-23T21:38:24.191824+00:00,0.011198876367674934,0,0a414fe209efde26d68d56ed0efb8fad74e19bbab26202d9dd0b4203440881e2
-smoke-free-control-seq001,smoke-free,1,1,control,free,5,0,False,,,failed,0,12,0.0,0.0,2026-12-23T21:37:40.390037+00:00,2026-12-23T21:38:39.571478+00:00,0.016439289185735916,0,4daa475f6abf6620d6086285366c8161680cc7e5f4e1a8a908debc817d6e0e3a
-smoke-paid-control-seq001,smoke-paid,1,1,control,paid,-1,0,False,,,failed,0,9,0.00422082,0.0087309,2026-12-23T21:37:40.380182+00:00,2026-12-23T21:38:57.644230+00:00,0.021462235516972013,0,96db546d985a600d9778aa70b61a29ff2d689fb411ee6bb93f8d765c0c8b11ce

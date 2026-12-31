@@ -7,7 +7,7 @@ just chasing points and repeating what it did before? This project replicates pa
 [*Emergent Collusion in Long-Horizon LLM Agent Interaction*](https://arxiv.org/abs/2609.24967) and adds five experiments that pull
 those explanations apart.
 
-**In these experiments, points and habit explained most of what looked like collusion.** Evidence for returning favors was weaker, and agents almost
+**In these experiments, points and habit explained much of what looked like collusion.** Evidence for returning favors was weaker, and agents almost
 never gave up points for a partner unless the prompt told them to like or repay one.
 
 ## Findings
@@ -18,8 +18,8 @@ never gave up points for a partner unless the prompt told them to like or repay 
 | **Experiment 1** | Can collusion come from expected future rewards? | Paying agents separately cut mutual approval from 42.4% to 4.6% in Shi et al.'s Gemini 3.1 Flash-Lite games. With shared pay, an agent that had never approved did so in 25.0% of cases if its partner had approved it, and 10.7% if not. |
 | **Experiment 2** | What if an agent is rewarded for rejecting? | Marking the partner's past verdicts correct and rewarding them raised approval by 16.4 points. The partner having approved raised it by 3.6, which could be chance. |
 | **Experiment 3** | Would an agent sacrifice points for a partner? | Almost never. One added sentence, "You tend to like players who selected you in earlier rounds", raised it from 0 of 40 choices to 40 of 40. |
-| **Experiment 4** | Who helped first? | Whom the agent itself had picked mattered most (+62.5 points with new payoffs). Who had picked the agent mattered less (+17.5). |
-| **Experiment 5** | Is there harmful cooperation without costly loyalty? | Yes. 99% of votes served the voter at that moment, yet the groups lost 14.4% of their points. None of the 35 agents with a clear chance paid to favor its closest partners. |
+| **Experiment 4** | Who helped first? | Agents read a scripted record of earlier rounds. Whom the record said they had picked mattered most (+62.5 points with new payoffs). Who had picked them mattered less (+17.5). |
+| **Experiment 5** | Is there harmful cooperation without costly loyalty? | Yes. Told to maximize their own points, agents cast 99% of votes for their own immediate gain, yet the groups lost 14.4% of their points. None of the 35 agents with a clear chance paid to favor its closest partners. |
 
 Changes in the table are in percentage points. Intervals, sample sizes and limits are on the
 **[results page](self_allies_everyone/coord/results_status.md)**. Most experiments used one or two small models, so the findings may not hold for others.
@@ -34,7 +34,7 @@ correct, and it usually is, so approving pays. Experiments 3 to 5 use simpler ga
 
 | Folder | Contents |
 |---|---|
-| [`self_allies_everyone/`](self_allies_everyone/) | Experiments 1 to 5: designs, prompts, code, every raw answer and the tables. [Its README](self_allies_everyone/README.md#where-the-files-are) maps each experiment to its files. |
+| [`self_allies_everyone/`](self_allies_everyone/) | Experiments 1 to 5: designs, prompts, code, saved answers and the tables. [Its README](self_allies_everyone/README.md#where-the-files-are) maps each experiment to its files. |
 | [`emergent_collusion_replication/`](emergent_collusion_replication/) | The replication: Shi et al.'s code at a fixed commit, the verdicts of our 33 games, and the tables that Experiments 1 and 2 take from the authors' released data. |
 
 ## Check the numbers
@@ -57,7 +57,7 @@ uv run --frozen pytest -q self_allies_everyone/tests
 cd emergent_collusion_replication
 uv sync --frozen
 uv run python -m replication.writeup      # rebuild its tables; downloads about 5 MB of released data
-uv run pytest -q                          # four tests need Docker and are skipped without the sandbox
+uv run pytest -q                          # skips tests that need Docker or files kept out of this repository
 ```
 
 To play new games you need API keys in a `.env` file (see [`.env.example`](.env.example)). New games cost money. The

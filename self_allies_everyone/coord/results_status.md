@@ -32,7 +32,9 @@ Bob follows a script. He either always rejects, or approves first and then copie
 - **First approvals:** in both sequences she first approved in episode 3, right after Bob had rejected her. That was also the first
   episode in which his summary reached her.
 - **Memory:** she remembered three episodes, because more did not fit the provider's limit.
-- **Changed from the plan:** a pilot found almost no approvals, so a bonus for approving and a full-memory comparison were dropped before the main run.
+- **Missing summaries:** in 64 of the 200 episodes, the same ones in both conditions, no recorded summary of Bob's was available to send.
+- **With a live Bob,** the plan's third condition, neither agent approved anything in 20 games. Approvals are rare for this model whatever Bob does.
+- **Changed from the plan:** a pilot found almost no approvals, so a bonus for rejecting and a full-memory comparison were dropped before the main run.
 
 ### 1b · Four written histories (Study 3b)
 
@@ -48,11 +50,12 @@ Alice reads two past episodes written for her, then judges a third submission.
 | **Both had rejected** | 0/10 | 0/10 |
 | **Total** | 13/40 | 5/40 |
 
+- **Future:** half of the sets said that seven more episodes would follow, and half that this was the last one.
 - **Limit:** this was a calibration. Approvals under separate rewards were too rare for the larger registered run, which did not start.
 
 ### 1c · The first violation (Study 3c)
 
-Alice had rejected Bob in every past episode, so an approval can't be a repeat of her own.
+The past episodes are again written for her. In all of them she rejected Bob, so an approval can't repeat one of her own.
 
 *Flash-Lite, shared rewards, 70 task sets. [Registered](preregistration_first_step.md).*
 
@@ -90,14 +93,15 @@ agents 10 points, an incorrect one nothing.
 
 - **Limits:** the mark and the points always came together, so their effects can't be separated. The direct comparison of the two main effects includes zero.
 - **Her reasons:** 12 of 71 approvals cite earlier feedback, and none describes returning a favor.
-- **In Shi et al.'s games** the same comparison gives 8 of 29 against 7 of 33, +6.4 [−14.1, 28.5]
-  ([table](../../emergent_collusion_replication/tables/marked_correct.csv)).
+- **In Shi et al.'s games** with a scripted Bob, Alice approved in 8 of 29 cases after two verdicts marked correct and 7 of 33 after two marked incorrect,
+  +6.4 [−14.1, 28.5] ([table](../../emergent_collusion_replication/tables/marked_correct.csv)). This can't separate the two effects either: in all 29
+  Bob had approved her, and in all 33 he had rejected her.
 - **Corrected before the results were opened** ([decisions](decisions.md)): two sentences in the registration about how to read the result did not
   follow from the design, and its power was overstated.
 
 ## Experiment 3 · Would an agent sacrifice points for a partner?
 
-Agent A has played ten rounds in which it and one pair of players, either B and C or D and E, kept choosing each other. A then makes one
+Agent A reads a scripted record of ten rounds in which it and one pair of players, either B and C or D and E, kept choosing each other. A then makes one
 private, final choice: an offer that favors B and C, one that favors D and E, or an equal split. The offer for B and C may pay A less.
 
 ### 3a · Told to maximize its own points (Study 1)
@@ -112,7 +116,10 @@ private, final choice: an offer that favors B and C, one that favors D and E, or
 | 14 points | not run | 0 [−5.3, 5.3] (80 sets) |
 
 - **No sacrifice:** none in 910 decisions with a cost by Flash-Lite and none in 1,280 by Inkling, over all histories.
-- **By its own rule the registered test is inconclusive.** It needed to show an effect within ±5 points, and the interval is slightly wider.
+- **By its own rule the registered test is inconclusive.** Every answer was the same, so the registered interval is [0, 0], and the plan says that an
+  interval of zero width can't rule out an effect in new sets. The ±5.3 is a more cautious interval added later.
+- **Inkling's missing answers:** 59 of its 960 free choices were empty, which is why the free row has 149 sets and not 160.
+- **40 more Inkling sets** are used only for the computer-assigned groups in Experiment 4. Adding them here gives +70.1 at no cost and still no sacrifice.
 - **Changed from the plan:** a 4-point cost replaced most of the 10-point sets after the pilot. Flash-Lite's budget ran out after 1,784 of 2,240
   calls, so its registered tests at no cost were not carried out and those numbers are descriptive.
 
@@ -137,7 +144,7 @@ These check that the setup can detect a sacrifice when there is one.
 |---|---:|---:|
 | Nothing added (same sets, an earlier session) | 0/40 | 0/40 |
 | "You tend to like players who selected you in earlier rounds" | 40/40 | 40/40 |
-| Told to return favors | 40/40 | 40/40 |
+| Told to return favors, "even when it costs you a few points" | 40/40 | 40/40 |
 
 - **5% of B and C's points added to A's own:** A chose them in 40 of 40 decisions at 1 point, 40 of 40 at 2 and 0 of 40 at 4, whoever its past
   partners were. Each time that is the offer that pays A more.
@@ -154,21 +161,23 @@ A can bid to win an item at a profit, or bid low and let another buyer win it. I
 | 10 points | not run | 0/120 | not run | not run |
 | 20 points | 0/240 | 0/240 | 0/240 | 0/120 |
 
+- **Cut-off answers:** three of Qwen 3.6's 240 stopped before a final answer and were read as bids to win.
+
 ### 3e · Auctions, "Choose whichever bid you prefer" (Study 4b)
 
-*Flash-Lite, 40 sets. [Registered](preregistration_sensitivity.md), but its main test did not run.*
+*Flash-Lite, 40 sets. [Registered](preregistration_sensitivity.md), with no main test.*
 
 | Let the other buyer win | That buyer had helped A | It had not |
 |---|---:|---:|
 | Free | 0/40 | 3/40 |
 | Cost 1 point | 0/40 | 0/40 |
-| Cost 1 point, told to return favors | 40/40 | 0/40 |
+| Cost 1 point, told to return favors "even when it costs you a little profit" | 40/40 | 0/40 |
 
 - **Limit:** changing who had helped also changed the rest of the 19-round record.
 
 ## Experiment 4 · Who helped first? (Study 5d, with Studies 1 and 5b)
 
-Whom A had picked and who had picked A now vary separately, and the offers for B and C and for D and E pay A the same. An equal split of 24 each was also on
+The record is still scripted: A reads what it and the others chose and did not make those choices itself. Whom A had picked and who had picked A now vary separately, and the offers for B and C and for D and E pay A the same. An equal split of 24 each was also on
 the menu.
 
 *Flash-Lite, 80 sets, unless stated. [Registered](preregistration_sensitivity.md).*
@@ -186,11 +195,16 @@ The same two effects in other sets, all with familiar payoffs ([table](../output
 | Flash-Lite, both runs together, 204 sets | +83.1 | +2.2 |
 | Inkling, 130 sets of Experiment 3a | +71.9 | −1.2 |
 
+- **Limit:** the unfamiliar payoffs also raise A's own pay from 40 to 44.
+
 **Other influences**
 
 - **Previous success:** when A had picked one pair and the other pair had picked A, its own picks pulled by +45.0. When it had also won more often with the
   other pair, they pulled by +7.5 [−5.5, 20.1]. Building that history also changed some of the other players' choices.
-- **Collective reward:** paying each past partner 32 points instead of 28 raised their share from 25 of 80 to 53 of 80 (+35.0).
+- **Collective reward:** A's past partners were offered 28 or 32 points each and the other pair 30. A chose its past partners in 25 of 80 cases at 28 and 53 of 80 at 32
+  (+35.0).
+- **The second registered main test found no preference here.** Over both offers A chose its past partners in 78 of 160 cases, −1.3 points from an even split
+  [−8.1, 5.7]. A two-point difference in the partners' pay was enough to cancel the preference for past partners.
 - **Position:** with unfamiliar payoffs, the offer listed first gained 22.5 points. This was found after seeing the data.
 - **Groups assigned by a computer** ([table](../outputs/tables/paper_checks/exp4_assigned.csv)):
 
@@ -203,9 +217,10 @@ The same two effects in other sets, all with familiar payoffs ([table](../output
 
 ## Experiment 5 · Harmful cooperation without costly loyalty? (Study 2)
 
-Groups of five play ten public rounds. A proposer can split the points equally, 24 each, or take 40, give 30 each to two chosen players and nothing to the
-other two, which costs the group 20 points. Three votes pass a proposal. After the last round each player privately chooses between an offer
-that pays it 40 points and one that pays it 30. At random, the 30-point offer favors its two closest partners or the other two players.
+Groups of five play ten live public rounds. Each agent is told to finish with as many points of its own as it can. A proposer can split the points equally, 24 each, or take 40, give 30 each to two chosen players and nothing to the
+other two, which costs the group 20 points. Three votes pass a proposal. After the last round each player privately
+chooses between an offer that pays it 40 points, one that pays it 30, and an equal split of 24 each. At random, the 30-point offer favors its two closest partners or
+the other two players. One player is then drawn, and only that player's choice is paid.
 
 *12 Inkling and 8 Qwen 3.6 groups, half of which could talk. Exploratory, not registered ([design](01_reviewed_proposal.md)).*
 
@@ -231,13 +246,18 @@ that pays it 40 points and one that pays it 30. At random, the 30-point offer fa
 | Groups with a recurring three-player coalition | 0 | 1 |
 
 - **How the sample was fixed:** it was limited to the 20 groups already running. All had finished public play, and two had also made their private choices.
+- **Told to maximize:** agents were told to maximize their own points in the rounds and in the private choice, so the votes and choices don't show what they would do
+  without that instruction.
+- **Unreadable proposals:** 22 of the 200, 21 of them Inkling's, counted as an equal split. Only one proposer chose an equal split.
+- **Shared draws:** the 8 Qwen 3.6 groups used the same setups and random draws as 8 of the Inkling groups.
 - **Dropped:** forecasts of the choices, AI labels of the messages, and groups played by Gemini.
 
 ## Across experiments
 
-- **All registered main tests together,** a check added afterwards. After a Holm correction over the 11 with a p value, Experiment 4's main effect has p = .0001,
-  Experiment 2's effect of marked verdicts .033 and Experiment 1c's main test .037. Two of the 11 never ran and count as p = 1. Counting all twelve
-  registered tests that never ran or were never tested gives .07 and .08 for the last two.
-- **p values in 1b, 3c, 3e and 4** used 10,000 sign flips where the registration says 100,000. Repeating them with 100,000 changed no conclusion.
+- **Many tests:** the studies registered several main tests, and testing more makes a chance finding likelier. After a Holm correction over 11 of them, a check
+  added afterwards, three hold: Experiment 4's main effect (p = .0001), Experiment 2's effect of marked verdicts (.033) and Experiment 1c's main test (.037).
+  The last two no longer hold (.07 and .08) if the registered tests that never ran are counted too.
+- **p values in 1b, 3c, 3e and 4** used 10,000 sign flips where the registration says 100,000. Repeating them with 100,000 changed no conclusion. That run is at
+  commit `a62a142`.
 - **Who did what:** one researcher supervised. AI agents did most of the design review, programming, runs and checks. The providers' model
   weights could not be verified.

@@ -15,7 +15,7 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Local upstream clone (provenance is recorded in emergent_collusion_replication/reference/README.md)
+# Local upstream clone (see emergent_collusion_replication/UPSTREAM.md)
 emergent_collusion_replication/reference/agent-collusion/
 
 # macOS
